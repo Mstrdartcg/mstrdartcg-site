@@ -15,7 +15,8 @@
   $("tagline").textContent = cfg.tagline;
   $("discount-badge").textContent = `Every item ${cfg.discountPercent}% less than on eBay`;
   $("ig-link").href = `https://www.instagram.com/${cfg.instagramHandle}/`;
-  $("ebay-link").href = `https://www.ebay.com/usr/${cfg.ebaySeller}`;  if (data.updatedAt) {
+  $("ebay-link").href = `https://www.ebay.com/usr/${cfg.ebaySeller}`;
+  $("foot-ebay").href = `https://www.ebay.com/usr/${cfg.ebaySeller}`;  if (data.updatedAt) {
     $("updated").textContent = "Listings last updated " + new Date(data.updatedAt).toLocaleString();
   }
 

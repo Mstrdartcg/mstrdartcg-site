@@ -43,9 +43,8 @@ a { color: inherit; }
   border-bottom: 4px solid var(--ink);
 }
 .top-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-.brand img { border-radius: 10px; border: 2px solid var(--ink); }
-.brand span { font-family: var(--display); font-size: 1.9rem; letter-spacing: 2px; color: var(--yellow); line-height: 1; padding-top: 4px; }
+.brand { display: flex; align-items: center; text-decoration: none; }
+.brand span { font-family: var(--display); font-size: 2.1rem; letter-spacing: 2.5px; color: var(--yellow); line-height: 1; padding-top: 4px; }
 .links { display: flex; gap: 10px; }
 .links a {
   text-decoration: none; font-weight: 700; font-size: .9rem; color: var(--text);
@@ -172,7 +171,20 @@ a { color: inherit; }
   margin-top: 60px; padding: 30px 0; background: var(--green-dark); border-top: 4px solid var(--ink);
   color: #dfe9e4; font-size: .85rem; text-align: center;
 }
-.foot-logo { border-radius: 12px; border: 2px solid var(--ink); }
+/* eBay wordmark in eBay's brand colors, on a white badge so it reads clearly */
+.ebay-mark {
+  display: inline-flex; align-items: baseline; text-decoration: none;
+  background: #fff; border: 3px solid var(--ink); border-radius: 12px;
+  padding: 2px 16px 6px; margin-bottom: 6px;
+  font-family: Inter, "Helvetica Neue", Arial, sans-serif; font-weight: 800;
+  font-size: 2.4rem; letter-spacing: -2.5px; line-height: 1;
+}
+.ebay-mark:hover { outline: 3px solid var(--yellow); }
+.ebay-mark .e1 { color: #e53238; }
+.ebay-mark .e2 { color: #0064d2; }
+.ebay-mark .e3 { color: #f5af02; }
+.ebay-mark .e4 { color: #86b817; }
+.foot p { margin: 6px 0; }
 
 /* ---------- item popup ---------- */
 dialog {
@@ -207,9 +219,7 @@ dialog::backdrop { background: rgba(0,0,0,.75); }
 }
 @media (max-width: 420px) {
   .wrap { padding: 0 14px; }
-  .brand { gap: 7px; }
-  .brand img { width: 36px; height: 36px; }
-  .brand span { font-size: 1.3rem; letter-spacing: 1px; }
+  .brand span { font-size: 1.6rem; letter-spacing: 1.5px; }
   .links { gap: 6px; }
   .links a { padding: 4px 8px; font-size: .72rem; }
 }

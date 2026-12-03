@@ -3,7 +3,7 @@
 // ============================================================
 window.SITE_CONFIG = {
   siteName: "MSTRDARTCG",
-  tagline: "Pokémon & trading card singles, sealed product and collectibles.",
+  tagline: "Unique and rare Pokémon cards and merchandise",
 
   // Website price = eBay price minus this percent.
   discountPercent: 15,
