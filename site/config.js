@@ -31,5 +31,5 @@ window.SITE_CONFIG = {
 
   // Visitor stats (Cloudflare Web Analytics: no cookies, no personal data).
   // Paste the site token from Cloudflare here. Leave "" to turn stats off.
-  analyticsToken: "",
+  analyticsToken: "300aebdaf3014bd8910bb92d08a5ee0a",
 };
