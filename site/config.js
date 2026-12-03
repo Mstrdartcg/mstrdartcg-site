@@ -2,8 +2,8 @@
 //  SITE SETTINGS — edit these values, nothing else needed.
 // ============================================================
 window.SITE_CONFIG = {
-  siteName: "MstrDar TCG",
-  tagline: "Pokémon & trading card singles, sealed product and collectibles",
+  siteName: "MSTRDARTCG",
+  tagline: "Pokémon & trading card singles, sealed product and collectibles.",
 
   // Website price = eBay price minus this percent.
   discountPercent: 15,

@@ -3,8 +3,23 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>MstrDar TCG</title>
-  <meta name="description" content="Shop trading cards and collectibles for less than eBay prices." />
+  <title>MSTRDARTCG — Buy · Sell · Trade</title>
+  <meta name="description" content="Pokémon & trading cards for less than eBay prices. Buy, sell and trade with MSTRDARTCG." />
+  <meta name="theme-color" content="#35745F" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+  <!-- Link preview when the site is shared in texts / DMs / social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="MSTRDARTCG — Buy · Sell · Trade" />
+  <meta property="og:description" content="Trading cards for less than eBay prices." />
+  <meta property="og:image" content="https://www.mstrdartcg.com/logo.png" />
+  <meta property="og:url" content="https://www.mstrdartcg.com/" />
+  <meta name="twitter:card" content="summary" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <script src="config.js"></script>
   <script src="listings.js"></script>
@@ -12,18 +27,26 @@
 <body>
   <header class="top">
     <div class="wrap top-inner">
-      <a class="brand" href="./" id="brand"></a>
+      <a class="brand" href="./">
+        <img src="logo.png" alt="" width="44" height="44" />
+        <span id="brand-name"></span>
+      </a>
       <nav class="links">
         <a id="ig-link" target="_blank" rel="noopener">Instagram</a>
-        <a id="ebay-link" target="_blank" rel="noopener">eBay store</a>
+        <a id="ebay-link" target="_blank" rel="noopener">eBay</a>
       </nav>
     </div>
   </header>
 
   <section class="hero">
-    <div class="wrap">
-      <h1 id="tagline"></h1>
-      <p class="badge" id="discount-badge"></p>
+    <div class="wrap hero-inner">
+      <img class="hero-logo" src="logo.png" alt="MSTRDARTCG logo — Buy, Sell, Trade" width="260" height="260" />
+      <div class="hero-text">
+        <h1 id="hero-name"></h1>
+        <p class="pillars"><span class="p-buy">Buy</span><span class="p-sell">Sell</span><span class="p-trade">Trade</span></p>
+        <p class="tagline" id="tagline"></p>
+        <p class="badge" id="discount-badge"></p>
+      </div>
     </div>
   </section>
 
@@ -44,6 +67,7 @@
 
   <footer class="foot">
     <div class="wrap">
+      <img src="logo.png" alt="" width="72" height="72" class="foot-logo" />
       <p id="updated"></p>
       <p>Items are also listed on eBay and may sell there first. Message me to confirm availability.</p>
     </div>

@@ -11,17 +11,13 @@
     new Intl.NumberFormat("en-US", { style: "currency", currency: cur || "USD" }).format(n);
 
   // ---------- header / static text ----------
-  document.title = cfg.siteName;
-  const brand = $("brand");
-  const [first, ...rest] = cfg.siteName.split(" ");
-  brand.textContent = first + " ";
-  const span = document.createElement("span");
-  span.textContent = rest.join(" ");
-  brand.appendChild(span);
+  $("brand-name").textContent = cfg.siteName;
+  $("hero-name").textContent = cfg.siteName;
   $("tagline").textContent = cfg.tagline;
   $("discount-badge").textContent = `Every item ${cfg.discountPercent}% less than on eBay`;
   $("ig-link").href = `https://www.instagram.com/${cfg.instagramHandle}/`;
   $("ebay-link").href = `https://www.ebay.com/usr/${cfg.ebaySeller}`;
+  $("ig-link").textContent = "@" + cfg.instagramHandle;
   if (data.updatedAt) {
     $("updated").textContent = "Listings last updated " + new Date(data.updatedAt).toLocaleString();
   }
