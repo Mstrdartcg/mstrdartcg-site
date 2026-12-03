@@ -50,6 +50,21 @@
     </div>
   </section>
 
+  <section class="insta" id="insta" hidden>
+    <div class="wrap">
+      <div class="insta-head">
+        <h2 class="section-title">Latest on Instagram</h2>
+        <a class="follow" id="insta-follow" target="_blank" rel="noopener"></a>
+      </div>
+      <div class="carousel" id="insta-carousel" hidden>
+        <button class="nav prev" id="insta-prev" type="button" aria-label="Previous post">‹</button>
+        <div class="track" id="insta-track" aria-live="polite"></div>
+        <button class="nav next" id="insta-next" type="button" aria-label="Next post">›</button>
+      </div>
+      <div class="dots" id="insta-dots"></div>
+    </div>
+  </section>
+
   <main class="wrap">
     <div class="toolbar">
       <input id="search" type="search" placeholder="Search cards, sets, products…" aria-label="Search listings" />
@@ -95,5 +110,6 @@
   </dialog>
 
   <script src="app.js"></script>
+  <script src="instagram.js"></script>
 </body>
 </html>

@@ -12,6 +12,12 @@ window.SITE_CONFIG = {
   instagramHandle: "mstrdartcg",
   ebaySeller: "mstrdartcg",
 
+  // Instagram carousel: paste your Behold.so feed URL here
+  // (looks like "https://feeds.behold.so/AbC123..."). Leave "" to show
+  // a simple "Follow us on Instagram" banner instead.
+  instagramFeedUrl: "",
+  instagramPostCount: 5,
+
   // Optional: an email address buyers can use. Leave "" to hide it.
   contactEmail: "",
 
