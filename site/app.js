@@ -2,6 +2,7 @@
   const cfg = window.SITE_CONFIG;
   const data = window.LISTINGS || { items: [] };
   const items = data.items || [];
+  const byId = new Map(items.map((it) => [String(it.id), it]));
   const $ = (id) => document.getElementById(id);
 
   // ---------- pricing ----------
@@ -11,32 +12,178 @@
     new Intl.NumberFormat("en-US", { style: "currency", currency: cur || "USD" }).format(n);
 
   // ---------- header / static text ----------
+  const igUrl = `https://www.instagram.com/${cfg.instagramHandle}/`;
+  const ebayUrl = `https://www.ebay.com/usr/${cfg.ebaySeller}`;
+  const dmUrl = `https://ig.me/m/${cfg.instagramHandle}`;
   $("brand-name").textContent = cfg.siteName;
   $("tagline").textContent = cfg.tagline;
   $("discount-badge").textContent = `Every item ${cfg.discountPercent}% less than on eBay`;
-  $("ig-link").href = `https://www.instagram.com/${cfg.instagramHandle}/`;
-  $("ebay-link").href = `https://www.ebay.com/usr/${cfg.ebaySeller}`;
-  $("foot-ebay").href = `https://www.ebay.com/usr/${cfg.ebaySeller}`;  if (data.updatedAt) {
+  $("ig-link").href = igUrl;
+  $("ebay-link").href = ebayUrl;
+  $("foot-ebay").href = ebayUrl;
+  if (data.updatedAt) {
     $("updated").textContent = "Listings last updated " + new Date(data.updatedAt).toLocaleString();
   }
 
-  // ---------- buy link ----------
-  function buyLink(it) {
-    const msg = `Hi! I'd like to buy "${it.title}" for ${money(sitePrice(it), it.currency)} (eBay item ${it.id}).`;
-    if (cfg.buyMethod === "email" && cfg.contactEmail) {
-      return {
-        href: `mailto:${cfg.contactEmail}?subject=${encodeURIComponent("Purchase: " + it.title)}&body=${encodeURIComponent(msg)}`,
-        label: "Buy — email me",
-      };
-    }
-    return { href: `https://ig.me/m/${cfg.instagramHandle}`, label: "Buy — message me on Instagram", msg };
+  // ---------- small helpers ----------
+  let toastTimer;
+  function toast(text) {
+    const t = $("toast");
+    t.textContent = text;
+    t.hidden = false;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      t.classList.remove("show");
+      setTimeout(() => (t.hidden = true), 250);
+    }, 2200);
+  }
+  const copy = (text) => navigator.clipboard && navigator.clipboard.writeText(text).catch(() => {});
+
+  // =====================================================================
+  //  CART  (saved in the visitor's browser; one of each item, since
+  //  listings are typically single cards)
+  // =====================================================================
+  const CART_KEY = "mstrdartcg-cart";
+  let cart = [];
+  try { cart = JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch (e) { cart = []; }
+
+  // Drop anything that is no longer listed (sold / ended on eBay).
+  const before = cart.length;
+  cart = cart.filter((id) => byId.has(String(id)));
+  const removedOnLoad = before - cart.length;
+  save();
+
+  function save() { try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {} }
+  const inCart = (id) => cart.includes(String(id));
+
+  function addToCart(it) {
+    if (inCart(it.id)) { toast("Already in your cart"); return; }
+    cart.push(String(it.id));
+    save();
+    refreshCartUI();
+    toast("Added to cart ✓");
+  }
+  function removeFromCart(id) {
+    cart = cart.filter((x) => x !== String(id));
+    save();
+    refreshCartUI();
   }
 
-  // ---------- grid ----------
+  function orderMessage() {
+    const lines = cart.map((id) => byId.get(id)).filter(Boolean)
+      .map((it) => `• ${it.title} — ${money(sitePrice(it), it.currency)} (eBay #${it.id})`);
+    const total = cart.reduce((s, id) => s + sitePrice(byId.get(id)), 0);
+    return `Hi! I'd like to buy these items from mstrdartcg.com:\n${lines.join("\n")}\nTotal: ${money(total)} + shipping`;
+  }
+
+  function refreshCartUI() {
+    // header badge
+    const badge = $("cart-count");
+    badge.textContent = cart.length;
+    badge.hidden = cart.length === 0;
+    $("cart-toggle").setAttribute("aria-label", `Open cart (${cart.length} item${cart.length === 1 ? "" : "s"})`);
+
+    // list
+    const list = $("cart-items");
+    list.replaceChildren(...cart.map((id) => byId.get(id)).filter(Boolean).map((it) => {
+      const li = document.createElement("li");
+      li.className = "cart-item";
+      const img = document.createElement("img");
+      img.src = it.image || "";
+      img.alt = "";
+      const info = document.createElement("div");
+      info.className = "ci-info";
+      const title = document.createElement("button");
+      title.type = "button";
+      title.className = "ci-title";
+      title.textContent = it.title;
+      title.addEventListener("click", () => { closeCart(); openItem(it); });
+      const price = document.createElement("div");
+      price.className = "ci-price";
+      price.textContent = money(sitePrice(it), it.currency);
+      info.append(title, price);
+      const rm = document.createElement("button");
+      rm.type = "button";
+      rm.className = "ci-remove";
+      rm.textContent = "Remove";
+      rm.setAttribute("aria-label", `Remove ${it.title}`);
+      rm.addEventListener("click", () => removeFromCart(it.id));
+      li.append(img, info, rm);
+      return li;
+    }));
+
+    const n = cart.length;
+    $("cart-empty").hidden = n > 0;
+    $("cart-foot").hidden = n === 0;
+    const subtotal = cart.reduce((s, id) => s + sitePrice(byId.get(id)), 0);
+    const ebayTotal = cart.reduce((s, id) => s + byId.get(id).ebayPrice, 0);
+    $("cart-subtotal").textContent = money(subtotal);
+    $("cart-savings").textContent = money(ebayTotal - subtotal);
+
+    // send-request link
+    const send = $("cart-send");
+    if (cfg.buyMethod === "email" && cfg.contactEmail) {
+      send.href = `mailto:${cfg.contactEmail}?subject=${encodeURIComponent("Order request")}&body=${encodeURIComponent(orderMessage())}`;
+      send.textContent = "Send order request by email";
+    } else {
+      send.href = dmUrl;
+      send.textContent = "Send order request on Instagram";
+    }
+
+    // sync every "Add to cart" button on the page
+    document.querySelectorAll("[data-add-id]").forEach((b) => setAddButton(b, inCart(b.dataset.addId)));
+    if (current) setAddButton($("m-add"), inCart(current.id));
+  }
+
+  function setAddButton(btn, added) {
+    btn.classList.toggle("added", added);
+    btn.textContent = added ? "✓ In cart" : (btn.dataset.short ? "+ Add" : "Add to cart");
+  }
+
+  // cart panel open / close
+  let lastFocus = null;
+  function openCart() {
+    lastFocus = document.activeElement;
+    $("cart").classList.add("open");
+    $("cart").setAttribute("aria-hidden", "false");
+    $("cart-backdrop").hidden = false;
+    requestAnimationFrame(() => $("cart-backdrop").classList.add("show"));
+    $("cart").focus();
+  }
+  function closeCart() {
+    $("cart").classList.remove("open");
+    $("cart").setAttribute("aria-hidden", "true");
+    $("cart-backdrop").classList.remove("show");
+    setTimeout(() => ($("cart-backdrop").hidden = true), 250);
+    if (lastFocus) lastFocus.focus();
+  }
+  $("cart-toggle").addEventListener("click", openCart);
+  $("cart-close").addEventListener("click", closeCart);
+  $("cart-backdrop").addEventListener("click", closeCart);
+  $("cart-clear").addEventListener("click", () => { cart = []; save(); refreshCartUI(); });
+  $("cart-send").addEventListener("click", () => {
+    copy(orderMessage());
+    toast("Order copied — paste it into the Instagram message");
+  });
+
+  if (removedOnLoad > 0) {
+    const note = $("cart-notice");
+    note.textContent = `${removedOnLoad} item${removedOnLoad === 1 ? " was" : "s were"} removed from your cart because ${removedOnLoad === 1 ? "it's" : "they're"} no longer available.`;
+    note.hidden = false;
+  }
+
+  // =====================================================================
+  //  PRODUCT GRID
+  // =====================================================================
   function card(it) {
-    const el = document.createElement("button");
+    const el = document.createElement("div");
     el.className = "card";
-    el.type = "button";
+
+    const open = document.createElement("button");
+    open.type = "button";
+    open.className = "card-open";
+    open.setAttribute("aria-label", `View ${it.title}`);
     const imgWrap = document.createElement("div");
     imgWrap.className = "img";
     const img = document.createElement("img");
@@ -44,24 +191,41 @@
     img.alt = it.title;
     img.loading = "lazy";
     imgWrap.appendChild(img);
-
-    const body = document.createElement("div");
-    body.className = "body";
     const t = document.createElement("div");
     t.className = "title";
     t.textContent = it.title;
-    const save = document.createElement("span");
-    save.className = "save";
-    save.textContent = `Save ${money(it.ebayPrice - sitePrice(it), it.currency)}`;
+    open.append(imgWrap, t);
+    open.addEventListener("click", () => openItem(it));
+
+    const body = document.createElement("div");
+    body.className = "body";
+    const saveTag = document.createElement("span");
+    saveTag.className = "save";
+    saveTag.textContent = `Save ${money(it.ebayPrice - sitePrice(it), it.currency)}`;
+    const row = document.createElement("div");
+    row.className = "buy-row";
     const prices = document.createElement("div");
     prices.className = "prices";
-    prices.innerHTML = `<span class="price"></span><span class="was"></span>`;
-    prices.children[0].textContent = money(sitePrice(it), it.currency);
-    prices.children[1].textContent = money(it.ebayPrice, it.currency);
-    body.append(t, save, prices);
+    const p = document.createElement("span");
+    p.className = "price";
+    p.textContent = money(sitePrice(it), it.currency);
+    const was = document.createElement("span");
+    was.className = "was";
+    was.textContent = money(it.ebayPrice, it.currency);
+    prices.append(p, was);
 
-    el.append(imgWrap, body);
-    el.addEventListener("click", () => openItem(it));
+    const add = document.createElement("button");
+    add.type = "button";
+    add.className = "add-btn";
+    add.dataset.addId = String(it.id);
+    add.dataset.short = "1";
+    add.setAttribute("aria-label", `Add ${it.title} to cart`);
+    setAddButton(add, inCart(it.id));
+    add.addEventListener("click", () => (inCart(it.id) ? openCart() : addToCart(it)));
+
+    row.append(prices, add);
+    body.append(saveTag, row);
+    el.append(open, body);
     return el;
   }
 
@@ -74,14 +238,67 @@
     else if (s === "az") list.sort((a, b) => a.title.localeCompare(b.title));
     else list.sort((a, b) => (b.listedAt || "").localeCompare(a.listedAt || ""));
 
-    const grid = $("grid");
-    grid.replaceChildren(...list.map(card));
-    $("count").textContent = `${list.length} item${list.length === 1 ? "" : "s"}`;
+    $("grid").replaceChildren(...list.map(card));
+    $("count").textContent = q
+      ? `${list.length} result${list.length === 1 ? "" : "s"} for “${$("search").value.trim()}”`
+      : `${list.length} item${list.length === 1 ? "" : "s"}`;
     $("empty").hidden = list.length > 0;
   }
 
-  // ---------- item popup ----------
+  // =====================================================================
+  //  SEARCH (header search icon + the search bar above the products
+  //  are linked: typing in either filters the products)
+  // =====================================================================
+  const topSearch = $("top-search");
+  const topInput = $("top-search-input");
+  let scrolledForSearch = false;
+
+  function openSearch() {
+    topSearch.hidden = false;
+    $("search-toggle").setAttribute("aria-expanded", "true");
+    topInput.value = $("search").value;
+    topInput.focus();
+  }
+  function closeSearch() {
+    topSearch.hidden = true;
+    $("search-toggle").setAttribute("aria-expanded", "false");
+    scrolledForSearch = false;
+  }
+  $("search-toggle").addEventListener("click", () => (topSearch.hidden ? openSearch() : closeSearch()));
+  // the × clears the search too, so the full list comes back
+  $("search-close").addEventListener("click", () => {
+    topInput.value = "";
+    $("search").value = "";
+    render();
+    closeSearch();
+  });
+
+  topInput.addEventListener("input", () => {
+    $("search").value = topInput.value;
+    render();
+    // bring the results into view the first time someone types
+    if (!scrolledForSearch && topInput.value.trim()) {
+      scrolledForSearch = true;
+      const y = $("shop").getBoundingClientRect().top + window.scrollY - document.querySelector(".top").offsetHeight - 8;
+      window.scrollTo({ top: y, behavior: "smooth" });
+    }
+  });
+  topInput.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeSearch();
+    if (e.key === "Enter") topInput.blur();
+  });
+  $("search").addEventListener("input", () => {
+    topInput.value = $("search").value;
+    render();
+  });
+  $("sort").addEventListener("change", render);
+
+  // =====================================================================
+  //  ITEM POPUP
+  // =====================================================================
+  let current = null;
   function openItem(it) {
+    current = it;
     const imgs = it.images && it.images.length ? it.images : [it.image];
     const main = $("m-img");
     main.src = imgs[0] || "";
@@ -106,22 +323,30 @@
     $("m-cond").textContent = it.condition ? "Condition: " + it.condition : "";
     $("m-price").textContent = money(sitePrice(it), it.currency);
     $("m-was").textContent = money(it.ebayPrice, it.currency) + " on eBay";
-    const b = buyLink(it);
-    const buy = $("m-buy");
-    buy.href = b.href;
-    buy.textContent = b.label;
-    buy.onclick = () => {
-      // Copy a ready-made message so the buyer can paste it into the DM.
-      if (b.msg && navigator.clipboard) navigator.clipboard.writeText(b.msg).catch(() => {});
+    setAddButton($("m-add"), inCart(it.id));
+
+    const ask = $("m-ask");
+    ask.href = dmUrl;
+    ask.onclick = () => {
+      copy(`Hi! I have a question about "${it.title}" (${money(sitePrice(it), it.currency)}, eBay #${it.id}).`);
     };
     $("m-ebay").href = it.url;
     $("m-desc").textContent = it.description || "";
     $("modal").showModal();
   }
+  $("m-add").addEventListener("click", () => {
+    if (!current) return;
+    if (inCart(current.id)) { $("modal").close(); openCart(); }
+    else addToCart(current);
+  });
   $("close").addEventListener("click", () => $("modal").close());
   $("modal").addEventListener("click", (e) => { if (e.target.id === "modal") $("modal").close(); });
+  $("modal").addEventListener("close", () => (current = null));
 
-  $("search").addEventListener("input", render);
-  $("sort").addEventListener("change", render);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && $("cart").classList.contains("open")) closeCart();
+  });
+
   render();
+  refreshCartUI();
 })();
