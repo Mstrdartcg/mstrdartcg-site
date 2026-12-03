@@ -822,16 +822,6 @@
     openRequest();
     closeMenu(false);
   });
-  // About section: menu + footer links scroll to it; its buttons message / request
-  function goToAbout() {
-    const y = $("about").getBoundingClientRect().top + window.scrollY - document.querySelector(".top").offsetHeight;
-    window.scrollTo({ top: y, behavior: "smooth" });
-  }
-  $("menu-about").addEventListener("click", () => { closeMenu(false); goToAbout(); });
-  $("foot-about").addEventListener("click", (e) => { e.preventDefault(); goToAbout(); });
-  $("about-dm").href = dmUrl;
-  $("about-request").addEventListener("click", () => openRequest());
-
   function openRequest() {
     navOpen("#request");
     if (!$("request").open) $("request").showModal();

@@ -274,6 +274,8 @@ a { color: inherit; }
   .about-actions, .about-actions .btn { width: 100%; }
 }
 .about + .foot { margin-top: 60px; }
+.about-page { margin-top: 40px; }
+.about-page .btn.ghost { text-align: center; text-decoration: none; }
 
 /* ---------- footer ---------- */
 .foot {
