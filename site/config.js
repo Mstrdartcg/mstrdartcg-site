@@ -29,6 +29,9 @@ window.SITE_CONFIG = {
   //   "email"     -> opens an email to contactEmail with the item pre-filled
   buyMethod: "instagram",
 
+  // Items listed within this many days get a "NEW" tag.
+  newDays: 7,
+
   // Visitor stats (Cloudflare Web Analytics: no cookies, no personal data).
   // Paste the site token from Cloudflare here. Leave "" to turn stats off.
   analyticsToken: "300aebdaf3014bd8910bb92d08a5ee0a",

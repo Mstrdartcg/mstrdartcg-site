@@ -8,6 +8,12 @@
   // ---------- pricing ----------
   const factor = 1 - cfg.discountPercent / 100;
   const sitePrice = (it) => Math.round(it.ebayPrice * factor * 100) / 100;
+  // "NEW" tag: listed within the last few days (set in config.js)
+  const NEW_MS = (cfg.newDays || 7) * 24 * 60 * 60 * 1000;
+  const isNew = (it) => {
+    const t = Date.parse(it.listedAt || "");
+    return !isNaN(t) && Date.now() - t < NEW_MS;
+  };
   const money = (n, cur) =>
     new Intl.NumberFormat("en-US", { style: "currency", currency: cur || "USD" }).format(n);
 
@@ -309,6 +315,12 @@
     img.alt = it.title;
     img.loading = "lazy";
     imgWrap.appendChild(img);
+    if (isNew(it)) {
+      const tag = document.createElement("span");
+      tag.className = "new-tag";
+      tag.textContent = "NEW";
+      imgWrap.appendChild(tag);
+    }
     const t = document.createElement("div");
     t.className = "title";
     t.textContent = it.title;
@@ -479,6 +491,7 @@
     $("m-fav").dataset.title = it.title;
     setFavButton($("m-fav"), isFav(it.id));
     addRecent(it);
+    $("m-new").hidden = !isNew(it);
     $("m-title").textContent = it.title;
     $("m-cond").textContent = it.condition ? "Condition: " + it.condition : "";
     $("m-price").textContent = money(sitePrice(it), it.currency);
