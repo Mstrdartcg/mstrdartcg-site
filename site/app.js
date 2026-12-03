@@ -12,13 +12,10 @@
 
   // ---------- header / static text ----------
   $("brand-name").textContent = cfg.siteName;
-  $("hero-name").textContent = cfg.siteName;
   $("tagline").textContent = cfg.tagline;
   $("discount-badge").textContent = `Every item ${cfg.discountPercent}% less than on eBay`;
   $("ig-link").href = `https://www.instagram.com/${cfg.instagramHandle}/`;
-  $("ebay-link").href = `https://www.ebay.com/usr/${cfg.ebaySeller}`;
-  $("ig-link").textContent = "@" + cfg.instagramHandle;
-  if (data.updatedAt) {
+  $("ebay-link").href = `https://www.ebay.com/usr/${cfg.ebaySeller}`;  if (data.updatedAt) {
     $("updated").textContent = "Listings last updated " + new Date(data.updatedAt).toLocaleString();
   }
 

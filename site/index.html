@@ -20,9 +20,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
-  <script src="config.js"></script>
-  <script src="listings.js"></script>
+  <link rel="stylesheet" href="styles.css?v=6" />
+  <script src="config.js?v=6"></script>
+  <script src="listings.js?v=6"></script>
 </head>
 <body>
   <header class="top">
@@ -32,7 +32,7 @@
         <span id="brand-name"></span>
       </a>
       <nav class="links">
-        <a id="ig-link" target="_blank" rel="noopener">Instagram</a>
+        <a id="ig-link" target="_blank" rel="noopener" aria-label="MSTRDARTCG on Instagram">Instagram</a>
         <a id="ebay-link" target="_blank" rel="noopener">eBay</a>
       </nav>
     </div>
@@ -40,13 +40,10 @@
 
   <section class="hero">
     <div class="wrap hero-inner">
-      <img class="hero-logo" src="logo.png" alt="MSTRDARTCG logo — Buy, Sell, Trade" width="260" height="260" />
-      <div class="hero-text">
-        <h1 id="hero-name"></h1>
-        <p class="pillars"><span class="p-buy">Buy</span><span class="p-sell">Sell</span><span class="p-trade">Trade</span></p>
-        <p class="tagline" id="tagline"></p>
-        <p class="badge" id="discount-badge"></p>
-      </div>
+      <h1 class="sr-only">MSTRDARTCG — Buy, Sell, Trade</h1>
+      <img class="hero-logo" src="logo.png" alt="MSTRDARTCG logo — Buy, Sell, Trade" width="600" height="600" />
+      <p class="tagline" id="tagline"></p>
+      <p class="badge" id="discount-badge"></p>
     </div>
   </section>
 
@@ -109,8 +106,8 @@
     </div>
   </dialog>
 
-  <script src="app.js"></script>
-  <script src="instagram-feed.js"></script>
-  <script src="instagram.js"></script>
+  <script src="app.js?v=6"></script>
+  <script src="instagram-feed.js?v=6"></script>
+  <script src="instagram.js?v=6"></script>
 </body>
 </html>
