@@ -28,4 +28,8 @@ window.SITE_CONFIG = {
   //   "instagram" -> opens an Instagram DM to you (default)
   //   "email"     -> opens an email to contactEmail with the item pre-filled
   buyMethod: "instagram",
+
+  // Visitor stats (Cloudflare Web Analytics: no cookies, no personal data).
+  // Paste the site token from Cloudflare here. Leave "" to turn stats off.
+  analyticsToken: "",
 };

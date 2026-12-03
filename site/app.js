@@ -201,11 +201,102 @@
   }
 
   // =====================================================================
+  //  FAVORITES + RECENTLY VIEWED  (both saved only in the visitor's
+  //  browser; sold items drop off automatically)
+  // =====================================================================
+  const FAV_KEY = "mstrdartcg-favs";
+  const RECENT_KEY = "mstrdartcg-recent";
+  const loadIds = (key) => {
+    try { return (JSON.parse(localStorage.getItem(key)) || []).map(String).filter((id) => byId.has(id)); }
+    catch (e) { return []; }
+  };
+  const storeIds = (key, ids) => { try { localStorage.setItem(key, JSON.stringify(ids)); } catch (e) {} };
+  let favs = loadIds(FAV_KEY);
+  let recent = loadIds(RECENT_KEY);
+  storeIds(FAV_KEY, favs);
+  storeIds(RECENT_KEY, recent);
+  let favOnly = false;
+  const isFav = (id) => favs.includes(String(id));
+
+  function setFavButton(btn, on) {
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    const name = btn.dataset.title ? ` ${btn.dataset.title}` : "";
+    btn.setAttribute("aria-label", on ? `Remove${name} from favorites` : `Save${name} to favorites`);
+  }
+  function toggleFav(it, btn) {
+    const id = String(it.id);
+    if (isFav(id)) { favs = favs.filter((x) => x !== id); toast("Removed from favorites"); }
+    else { favs.push(id); toast("Saved to favorites ♥"); }
+    storeIds(FAV_KEY, favs);
+    if (btn) { btn.classList.remove("pop"); void btn.offsetWidth; btn.classList.add("pop"); }
+    refreshFavUI();
+    if (favOnly) render();
+  }
+  function refreshFavUI() {
+    $("fav-count").textContent = favs.length;
+    document.querySelectorAll("[data-fav-id]").forEach((b) => setFavButton(b, isFav(b.dataset.favId)));
+    if (current) setFavButton($("m-fav"), isFav(current.id));
+  }
+  function setFavOnly(on) {
+    favOnly = on;
+    $("fav-filter").setAttribute("aria-pressed", on ? "true" : "false");
+    render();
+  }
+  $("fav-filter").addEventListener("click", () => setFavOnly(!favOnly));
+  $("m-fav").addEventListener("click", () => current && toggleFav(current, $("m-fav")));
+  $("menu-favs").addEventListener("click", () => {
+    closeMenu(false);
+    setFavOnly(true);
+    const y = $("shop").getBoundingClientRect().top + window.scrollY - document.querySelector(".top").offsetHeight - 8;
+    window.scrollTo({ top: y, behavior: "smooth" });
+  });
+
+  function addRecent(it) {
+    const id = String(it.id);
+    recent = [id, ...recent.filter((x) => x !== id)].slice(0, 10);
+    storeIds(RECENT_KEY, recent);
+    renderRecent();
+  }
+  function renderRecent() {
+    $("recent").hidden = recent.length === 0;
+    $("recent-row").replaceChildren(...recent.map((id) => byId.get(id)).filter(Boolean).map((it) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "recent-item";
+      b.setAttribute("aria-label", `View ${it.title}`);
+      b.title = it.title;
+      const img = document.createElement("img");
+      img.src = it.image || "";
+      img.alt = "";
+      img.loading = "lazy";
+      const price = document.createElement("span");
+      price.textContent = money(sitePrice(it), it.currency);
+      b.append(img, price);
+      b.addEventListener("click", () => openItem(it));
+      return b;
+    }));
+  }
+  $("recent-clear").addEventListener("click", () => {
+    recent = [];
+    storeIds(RECENT_KEY, recent);
+    renderRecent();
+  });
+
+  // =====================================================================
   //  PRODUCT GRID
   // =====================================================================
   function card(it) {
     const el = document.createElement("div");
     el.className = "card";
+
+    const heart = $("m-fav").cloneNode(true);
+    heart.removeAttribute("id");
+    heart.classList.remove("pop");
+    heart.dataset.favId = String(it.id);
+    heart.dataset.title = it.title;
+    setFavButton(heart, isFav(it.id));
+    heart.addEventListener("click", () => toggleFav(it, heart));
+    el.appendChild(heart);
 
     const open = document.createElement("button");
     open.type = "button";
@@ -258,7 +349,7 @@
 
   function render() {
     const q = $("search").value.trim().toLowerCase();
-    let list = items.filter((it) => !q || it.title.toLowerCase().includes(q));
+    let list = items.filter((it) => (!q || it.title.toLowerCase().includes(q)) && (!favOnly || isFav(it.id)));
     const s = $("sort").value;
     if (s === "low") list.sort((a, b) => a.ebayPrice - b.ebayPrice);
     else if (s === "high") list.sort((a, b) => b.ebayPrice - a.ebayPrice);
@@ -266,10 +357,12 @@
     else list.sort((a, b) => (b.listedAt || "").localeCompare(a.listedAt || ""));
 
     $("grid").replaceChildren(...list.map(card));
-    $("count").textContent = q
-      ? `${list.length} result${list.length === 1 ? "" : "s"} for “${$("search").value.trim()}”`
-      : `${list.length} item${list.length === 1 ? "" : "s"}`;
+    const n = `${list.length} ${favOnly ? "favorite" : (q ? "result" : "item")}${list.length === 1 ? "" : "s"}`;
+    $("count").textContent = q ? `${n} for “${$("search").value.trim()}”` : n;
     $("empty").hidden = list.length > 0;
+    $("empty").textContent = favOnly && !favs.length
+      ? "No favorites yet. Tap the ♥ on any item to save it here."
+      : "No listings match your search.";
   }
 
   // =====================================================================
@@ -324,28 +417,68 @@
   //  ITEM POPUP
   // =====================================================================
   let current = null;
+  let photos = [];   // photo addresses for the open item
+  let photoIdx = 0;  // which photo is showing
+  const slides = $("m-slides");
+
+  function showPhoto(i, smooth = true) {
+    i = Math.max(0, Math.min(photos.length - 1, i));
+    slides.scrollTo({ left: i * slides.clientWidth, behavior: smooth ? "smooth" : "auto" });
+    markPhoto(i);
+  }
+  function markPhoto(i) {
+    photoIdx = i;
+    $("m-count").textContent = photos.length > 1 ? `${i + 1} / ${photos.length}` : "";
+    $("m-prev").disabled = i === 0;
+    $("m-next").disabled = i === photos.length - 1;
+    $("m-thumbs").querySelectorAll("img").forEach((x, n) => x.classList.toggle("active", n === i));
+  }
+  // keep the counter + thumbnails in step while swiping
+  let slideTimer;
+  slides.addEventListener("scroll", () => {
+    clearTimeout(slideTimer);
+    slideTimer = setTimeout(() => {
+      const i = Math.round(slides.scrollLeft / Math.max(1, slides.clientWidth));
+      if (i !== photoIdx) markPhoto(i);
+    }, 60);
+  }, { passive: true });
+  $("m-prev").addEventListener("click", () => showPhoto(photoIdx - 1));
+  $("m-next").addEventListener("click", () => showPhoto(photoIdx + 1));
+  slides.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") { e.preventDefault(); showPhoto(photoIdx - 1); }
+    if (e.key === "ArrowRight") { e.preventDefault(); showPhoto(photoIdx + 1); }
+    if (e.key === "Enter") openZoom(photoIdx);
+  });
+
   function openItem(it) {
     current = it;
-    const imgs = it.images && it.images.length ? it.images : [it.image];
-    const main = $("m-img");
-    main.src = imgs[0] || "";
-    main.alt = it.title;
+    photos = (it.images && it.images.length ? it.images : [it.image]).filter(Boolean);
+    if (!photos.length) photos = [""];
+    slides.replaceChildren(...photos.map((src, i) => {
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = photos.length > 1 ? `${it.title} — photo ${i + 1} of ${photos.length}` : it.title;
+      img.draggable = false;
+      if (i > 0) img.loading = "lazy";
+      img.addEventListener("click", () => openZoom(i));
+      return img;
+    }));
     const thumbs = $("m-thumbs");
     thumbs.replaceChildren();
-    if (imgs.length > 1) {
-      imgs.forEach((src, i) => {
+    if (photos.length > 1) {
+      photos.forEach((src, i) => {
         const th = document.createElement("img");
         th.src = src;
         th.alt = "";
-        if (i === 0) th.className = "active";
-        th.addEventListener("click", () => {
-          main.src = src;
-          thumbs.querySelectorAll("img").forEach((x) => x.classList.remove("active"));
-          th.classList.add("active");
-        });
+        th.loading = "lazy";
+        th.addEventListener("click", () => showPhoto(i));
         thumbs.appendChild(th);
       });
     }
+    $("m-prev").hidden = $("m-next").hidden = photos.length < 2;
+    $("m-fav").dataset.title = it.title;
+    setFavButton($("m-fav"), isFav(it.id));
+    addRecent(it);
     $("m-title").textContent = it.title;
     $("m-cond").textContent = it.condition ? "Condition: " + it.condition : "";
     $("m-price").textContent = money(sitePrice(it), it.currency);
@@ -362,7 +495,102 @@
     navOpen(itemHash(it.id));
     if (!$("modal").open) $("modal").showModal();
     $("modal").scrollTop = 0;
+    showPhoto(0, false);
   }
+
+  // =====================================================================
+  //  PHOTO ZOOM  (full screen; tap to zoom in at that spot, drag or move
+  //  the mouse to look around, swipe or arrows for the next photo)
+  // =====================================================================
+  const zoom = $("zoom");
+  const stage = $("zoom-stage");
+  const zImg = $("zoom-img");
+  const SCALE = 2.6;
+  let zoomed = false, ox = 50, oy = 50;
+
+  function applyZoom() {
+    stage.classList.toggle("zoomed", zoomed);
+    zImg.style.transformOrigin = `${ox}% ${oy}%`;
+    zImg.style.transform = zoomed ? `scale(${SCALE})` : "";
+    $("zoom-tip").textContent = zoomed ? "Tap to zoom out" : "Tap to zoom in · drag to look around";
+  }
+  function zoomPhoto(i) {
+    photoIdx = Math.max(0, Math.min(photos.length - 1, i));
+    zImg.src = photos[photoIdx];
+    zImg.alt = current ? current.title : "";
+    zoomed = false; ox = oy = 50;
+    applyZoom();
+    $("zoom-prev").hidden = $("zoom-next").hidden = photos.length < 2;
+    $("zoom-prev").disabled = photoIdx === 0;
+    $("zoom-next").disabled = photoIdx === photos.length - 1;
+  }
+  function openZoom(i) {
+    if (!current) return;
+    zoomPhoto(i);
+    // its own Back-button step: Back closes the zoom, not the item
+    if (!location.hash.endsWith("&zoom")) history.pushState({ popup: true }, "", itemHash(current.id) + "&zoom");
+    if (!zoom.open) zoom.showModal();
+  }
+  zoom.addEventListener("close", () => {
+    showPhoto(photoIdx, false); // item popup lands on the photo you were looking at
+    if (location.hash.endsWith("&zoom")) history.back();
+  });
+  $("zoom-close").addEventListener("click", () => zoom.close());
+  $("zoom-prev").addEventListener("click", () => zoomPhoto(photoIdx - 1));
+  $("zoom-next").addEventListener("click", () => zoomPhoto(photoIdx + 1));
+  zoom.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") zoomPhoto(photoIdx - 1);
+    if (e.key === "ArrowRight") zoomPhoto(photoIdx + 1);
+  });
+
+  // where a point on screen sits on the (un-zoomed) photo, in %
+  function pointOnPhoto(x, y) {
+    const s = stage.getBoundingClientRect();
+    const left = s.left + zImg.offsetLeft, top = s.top + zImg.offsetTop;
+    const clamp = (v) => Math.max(0, Math.min(100, v));
+    return [clamp(((x - left) / zImg.offsetWidth) * 100), clamp(((y - top) / zImg.offsetHeight) * 100)];
+  }
+  let down = null; // pointer that is pressed: start point + start origin
+  stage.addEventListener("pointerdown", (e) => {
+    if (e.button > 0) return;
+    down = { x: e.clientX, y: e.clientY, ox, oy, moved: false, id: e.pointerId };
+    stage.setPointerCapture(e.pointerId);
+  });
+  stage.addEventListener("pointermove", (e) => {
+    // mouse: when zoomed in, the view follows the pointer
+    if (e.pointerType === "mouse" && zoomed && !down) {
+      [ox, oy] = pointOnPhoto(e.clientX, e.clientY);
+      zImg.style.transformOrigin = `${ox}% ${oy}%`;
+      return;
+    }
+    if (!down || e.pointerId !== down.id) return;
+    const dx = e.clientX - down.x, dy = e.clientY - down.y;
+    if (Math.abs(dx) + Math.abs(dy) > 8) down.moved = true;
+    if (zoomed && down.moved) {
+      // drag the photo: moving your finger right shows more of the left side
+      stage.classList.add("dragging");
+      const clamp = (v) => Math.max(0, Math.min(100, v));
+      ox = clamp(down.ox - (dx / zImg.offsetWidth) * 100 / (SCALE - 1));
+      oy = clamp(down.oy - (dy / zImg.offsetHeight) * 100 / (SCALE - 1));
+      zImg.style.transformOrigin = `${ox}% ${oy}%`;
+    }
+  });
+  function endPointer(e) {
+    if (!down || e.pointerId !== down.id) return;
+    const dx = e.clientX - down.x, dy = e.clientY - down.y;
+    stage.classList.remove("dragging");
+    if (!down.moved && e.type === "pointerup") {
+      // a tap: zoom in at that spot, or back out
+      if (!zoomed) [ox, oy] = pointOnPhoto(e.clientX, e.clientY);
+      zoomed = !zoomed;
+      applyZoom();
+    } else if (!zoomed && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+      zoomPhoto(photoIdx + (dx < 0 ? 1 : -1)); // swipe to the next/previous photo
+    }
+    down = null;
+  }
+  stage.addEventListener("pointerup", endPointer);
+  stage.addEventListener("pointercancel", endPointer);
   $("m-add").addEventListener("click", () => {
     if (!current) return;
     if (inCart(current.id)) { openCart(); $("modal").close(); }
@@ -480,16 +708,24 @@
   // Make the open popups match the address. Runs when the page loads (so a
   // shared #item-… link opens that item) and whenever Back/Forward is used.
   function syncPopups(fromLink) {
-    const h = location.hash;
+    let h = location.hash;
+    // a shared link never opens straight into the zoom view
+    if (fromLink && h.endsWith("&zoom")) {
+      h = h.slice(0, -5);
+      history.replaceState(null, "", location.pathname + location.search + h);
+    }
+    if (!h.endsWith("&zoom") && zoom.open) zoom.close();
     if (!h.startsWith("#item-") && $("modal").open) $("modal").close();
     if (h !== "#request" && $("request").open) $("request").close();
     if (h !== "#cart") closeCart();
     if (h !== "#menu") closeMenu(false);
 
     if (h.startsWith("#item-")) {
-      const it = byId.get(decodeURIComponent(h.slice(6)));
-      if (it) { if (!current || String(current.id) !== String(it.id)) openItem(it); }
-      else {
+      const it = byId.get(decodeURIComponent(h.slice(6).split("&")[0]));
+      if (it) {
+        if (!current || String(current.id) !== String(it.id)) openItem(it);
+        if (h.endsWith("&zoom") && !zoom.open) openZoom(photoIdx); // Forward button
+      } else {
         history.replaceState(null, "", location.pathname + location.search);
         if (fromLink) setTimeout(() => toast("Sorry, that item has sold or is no longer listed"), 300);
       }
@@ -499,7 +735,26 @@
   }
   window.addEventListener("popstate", () => syncPopups(false));
 
+  // ---------- back-to-top button (appears once you've scrolled down) ----------
+  const toTop = $("to-top");
+  let topTick = false;
+  window.addEventListener("scroll", () => {
+    if (topTick) return;
+    topTick = true;
+    requestAnimationFrame(() => {
+      toTop.classList.toggle("show", window.scrollY > 900);
+      topTick = false;
+    });
+  }, { passive: true });
+  toTop.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    const brand = document.querySelector(".brand");
+    if (brand) brand.focus({ preventScroll: true });
+  });
+
   render();
   refreshCartUI();
+  refreshFavUI();
+  renderRecent();
   if (location.hash) syncPopups(true);
 })();
