@@ -237,6 +237,27 @@ a { color: inherit; }
 .foot a:not(.ebay-mark) { color: var(--yellow); }
 .foot-links { margin: 6px 0 0; }
 
+/* ---------- page not found ---------- */
+.lost {
+  background: var(--green); border-bottom: 4px solid var(--ink); padding: 36px 0 44px;
+  min-height: calc(100vh - 68px - 90px); display: flex; align-items: center;
+}
+.lost > .wrap { width: 100%; }
+.lost + .foot { margin-top: 0; }
+.lost-inner { display: flex; align-items: center; justify-content: center; gap: 36px; flex-wrap: wrap; text-align: left; }
+.lost-img { width: min(280px, 62vw); height: auto; filter: drop-shadow(0 6px 0 rgba(0,0,0,.25)); }
+.lost-text { max-width: 420px; color: #fff; }
+.lost-text .lost-code {
+  margin: 0; font-family: var(--display); font-size: clamp(5rem, 16vw, 8rem); line-height: .9; letter-spacing: 4px;
+  color: var(--yellow); -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill;
+}
+.lost-text .section-title { font-size: 2.2rem; margin: 4px 0 8px; }
+.lost-text p { font-size: 1.05rem; line-height: 1.5; }
+.lost-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+.lost-actions .btn { width: auto; flex: 1 1 180px; }
+.lost-actions .btn.ghost { background: var(--green-dark); color: #fff; }
+@media (max-width: 640px) { .lost-inner { text-align: center; gap: 12px; } }
+
 /* ---------- privacy page ---------- */
 .legal { max-width: 760px; padding-top: 30px; line-height: 1.65; }
 .legal .section-title { font-size: 2.6rem; }

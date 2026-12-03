@@ -40,6 +40,28 @@
   }
   const copy = (text) => navigator.clipboard && navigator.clipboard.writeText(text).catch(() => {});
 
+  // ---------- popup addresses + the Back button ----------
+  // Each popup gets its own address (#item-123, #cart, #menu, #request).
+  // That makes item links shareable, and the phone's Back button closes the
+  // popup instead of leaving the site.
+  // Rule for switching straight from one popup to another: open the new one
+  // first, then close the old one.
+  const itemHash = (id) => "#item-" + encodeURIComponent(id);
+  // we handle scrolling ourselves; stops the page jumping when Back closes a popup
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  function navOpen(hash) {
+    if (location.hash === hash) return;
+    if (history.state && history.state.popup) history.replaceState({ popup: true }, "", hash);
+    else history.pushState({ popup: true }, "", hash);
+  }
+  // Called when a popup is closed with ×, Esc or a tap outside it.
+  // Only acts if the address still belongs to that popup.
+  function navClose(prefix) {
+    if (!location.hash.startsWith(prefix)) return;
+    if (history.state && history.state.popup) history.back();
+    else history.replaceState(null, "", location.pathname + location.search);
+  }
+
   // =====================================================================
   //  CART  (saved in the visitor's browser; one of each item, since
   //  listings are typically single cards)
@@ -98,7 +120,7 @@
       title.type = "button";
       title.className = "ci-title";
       title.textContent = it.title;
-      title.addEventListener("click", () => { closeCart(); openItem(it); });
+      title.addEventListener("click", () => { openItem(it); closeCart(); });
       const price = document.createElement("div");
       price.className = "ci-price";
       price.textContent = money(sitePrice(it), it.currency);
@@ -143,7 +165,10 @@
 
   // cart panel open / close
   let lastFocus = null;
+  const cartIsOpen = () => $("cart").classList.contains("open");
   function openCart() {
+    navOpen("#cart");
+    if (cartIsOpen()) return;
     lastFocus = document.activeElement;
     $("cart").classList.add("open");
     $("cart").setAttribute("aria-hidden", "false");
@@ -152,15 +177,17 @@
     $("cart").focus();
   }
   function closeCart() {
+    navClose("#cart");
+    if (!cartIsOpen()) return;
     $("cart").classList.remove("open");
     $("cart").setAttribute("aria-hidden", "true");
     $("cart-backdrop").classList.remove("show");
     setTimeout(() => ($("cart-backdrop").hidden = true), 250);
     if (lastFocus) lastFocus.focus();
   }
-  $("cart-toggle").addEventListener("click", openCart);
-  $("cart-close").addEventListener("click", closeCart);
-  $("cart-backdrop").addEventListener("click", closeCart);
+  $("cart-toggle").addEventListener("click", () => openCart());
+  $("cart-close").addEventListener("click", () => closeCart());
+  $("cart-backdrop").addEventListener("click", () => closeCart());
   $("cart-clear").addEventListener("click", () => { cart = []; save(); refreshCartUI(); });
   $("cart-send").addEventListener("click", () => {
     copy(orderMessage());
@@ -332,22 +359,41 @@
     };
     $("m-ebay").href = it.url;
     $("m-desc").textContent = it.description || "";
-    $("modal").showModal();
+    navOpen(itemHash(it.id));
+    if (!$("modal").open) $("modal").showModal();
+    $("modal").scrollTop = 0;
   }
   $("m-add").addEventListener("click", () => {
     if (!current) return;
-    if (inCart(current.id)) { $("modal").close(); openCart(); }
+    if (inCart(current.id)) { openCart(); $("modal").close(); }
     else addToCart(current);
+  });
+  // Share: phone share sheet where available, otherwise copy the link
+  $("m-share").addEventListener("click", async () => {
+    if (!current) return;
+    const url = location.origin + location.pathname + itemHash(current.id);
+    if (navigator.share) {
+      try { await navigator.share({ title: current.title, text: `${current.title} — MSTRDARTCG`, url }); } catch (e) {}
+    } else {
+      copy(url);
+      toast("Link copied ✓");
+    }
   });
   $("close").addEventListener("click", () => $("modal").close());
   $("modal").addEventListener("click", (e) => { if (e.target.id === "modal") $("modal").close(); });
-  $("modal").addEventListener("close", () => (current = null));
+  $("modal").addEventListener("close", () => {
+    current = null;
+    navClose("#item-");
+  });
 
   // =====================================================================
   //  MENU (left panel)
   // =====================================================================
   let menuReturn = null;
+  const menuIsOpen = () => $("menu").classList.contains("open");
   function openMenu() {
+    navOpen("#menu");
+    if (menuIsOpen()) return;
     menuReturn = document.activeElement;
     $("menu").classList.add("open");
     $("menu").setAttribute("aria-hidden", "false");
@@ -357,6 +403,8 @@
     $("menu").focus();
   }
   function closeMenu(restoreFocus = true) {
+    navClose("#menu");
+    if (!menuIsOpen()) return;
     $("menu").classList.remove("open");
     $("menu").setAttribute("aria-hidden", "true");
     $("menu-toggle").setAttribute("aria-expanded", "false");
@@ -364,7 +412,7 @@
     setTimeout(() => ($("menu-backdrop").hidden = true), 250);
     if (restoreFocus && menuReturn) menuReturn.focus();
   }
-  $("menu-toggle").addEventListener("click", openMenu);
+  $("menu-toggle").addEventListener("click", () => openMenu());
   $("menu-close").addEventListener("click", () => closeMenu());
   $("menu-backdrop").addEventListener("click", () => closeMenu());
   $("menu-home").addEventListener("click", (e) => {
@@ -379,9 +427,13 @@
   $("menu-contact").href = dmUrl;
   $("menu-contact").addEventListener("click", () => closeMenu(false));
   $("menu-request").addEventListener("click", () => {
+    openRequest();
     closeMenu(false);
-    $("request").showModal();
   });
+  function openRequest() {
+    navOpen("#request");
+    if (!$("request").open) $("request").showModal();
+  }
 
   // =====================================================================
   //  REQUEST-AN-ITEM FORM
@@ -394,6 +446,7 @@
   $("request").addEventListener("click", (e) => {
     if (e.target === $("request")) $("request").close(); // click outside the box
   });
+  $("request").addEventListener("close", () => navClose("#request"));
   $("rq-photo").addEventListener("change", () => {
     const f = $("rq-photo").files[0];
     const err = $("rq-error");
@@ -424,6 +477,29 @@
     if ($("menu").classList.contains("open")) closeMenu();
   });
 
+  // Make the open popups match the address. Runs when the page loads (so a
+  // shared #item-… link opens that item) and whenever Back/Forward is used.
+  function syncPopups(fromLink) {
+    const h = location.hash;
+    if (!h.startsWith("#item-") && $("modal").open) $("modal").close();
+    if (h !== "#request" && $("request").open) $("request").close();
+    if (h !== "#cart") closeCart();
+    if (h !== "#menu") closeMenu(false);
+
+    if (h.startsWith("#item-")) {
+      const it = byId.get(decodeURIComponent(h.slice(6)));
+      if (it) { if (!current || String(current.id) !== String(it.id)) openItem(it); }
+      else {
+        history.replaceState(null, "", location.pathname + location.search);
+        if (fromLink) setTimeout(() => toast("Sorry, that item has sold or is no longer listed"), 300);
+      }
+    } else if (h === "#cart") openCart();
+    else if (h === "#menu") openMenu();
+    else if (h === "#request") openRequest();
+  }
+  window.addEventListener("popstate", () => syncPopups(false));
+
   render();
   refreshCartUI();
+  if (location.hash) syncPopups(true);
 })();
