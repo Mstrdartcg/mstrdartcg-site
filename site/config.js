@@ -34,7 +34,7 @@ window.SITE_CONFIG = {
 
   // eBay reputation shown as a trust badge (copied from your eBay profile —
   // update these numbers now and then). Set ebayFeedback: null to hide it.
-  ebayFeedback: { percent: 100, ratings: 633, sold: 471 },
+  ebayFeedback: { percent: 100, ratings: 633 },
 
   // How many items show before the "Show more" button.
   pageSize: 24,
