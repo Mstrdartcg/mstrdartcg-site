@@ -22,7 +22,7 @@ window.SITE_CONFIG = {
   // Where "Request an item" forms are emailed (via formsubmit.co).
   // After you confirm FormSubmit's activation email, you can swap this for
   // the random code it gives you so your address isn't in the page source.
-  requestEmail: "darienbecker@yahoo.com",
+  requestEmail: "mstrdartcg@gmail.com",
 
   // What the "Buy" button does:
   //   "instagram" -> opens an Instagram DM to you (default)
