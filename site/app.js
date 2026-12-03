@@ -24,16 +24,15 @@
   $("brand-name").textContent = cfg.siteName;
   $("tagline").textContent = cfg.tagline;
   $("discount-badge").textContent = `Every item ${cfg.discountPercent}% less than on eBay`;
-  // eBay trust badge (hero + item popup)
+  // eBay trust badge (hero)
   const fb = cfg.ebayFeedback;
   if (fb) {
     const fbUrl = `https://www.ebay.com/fdbk/feedback_profile/${cfg.ebaySeller}`;
     const n = (x) => Number(x).toLocaleString("en-US");
     $("trust").textContent = `★★★★★  ${fb.percent}% positive on eBay · ${n(fb.ratings)} ratings · ${n(fb.sold)} sold`;
     $("trust").setAttribute("aria-label", `${fb.percent}% positive feedback on eBay from ${n(fb.ratings)} ratings, ${n(fb.sold)} items sold. Opens eBay feedback.`);
-    $("m-trust").textContent = `★ ${fb.percent}% positive eBay feedback (${n(fb.ratings)} ratings)`;
-    $("trust").href = $("m-trust").href = fbUrl;
-    $("trust").hidden = $("m-trust").hidden = false;
+    $("trust").href = fbUrl;
+    $("trust").hidden = false;
   }
   $("ig-link").href = igUrl;
   $("ebay-link").href = ebayUrl;
