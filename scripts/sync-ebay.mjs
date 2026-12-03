@@ -1,0 +1,130 @@
+// Pulls every active listing for one eBay seller using eBay's official
+// Browse API and writes site/listings.js for the website.
+//
+// Runs automatically on GitHub (see .github/workflows/update-site.yml).
+// Needs these secrets: EBAY_CLIENT_ID, EBAY_CLIENT_SECRET
+// Optional: EBAY_SELLER (defaults to mstrdartcg)
+
+import { writeFile } from "node:fs/promises";
+
+const CLIENT_ID = process.env.EBAY_CLIENT_ID;
+const CLIENT_SECRET = process.env.EBAY_CLIENT_SECRET;
+const SELLER = process.env.EBAY_SELLER || "mstrdartcg";
+const MARKETPLACE = "EBAY_US";
+const OUT = new URL("../site/listings.js", import.meta.url);
+const API = "https://api.ebay.com";
+
+// The Browse API search needs a category, so we search every top-level
+// eBay category for this seller's items and merge the results.
+const TOP_CATEGORIES = [
+  "20081", "550", "2984", "267", "12576", "625", "15032", "11450", "11116", "1",
+  "58058", "293", "14339", "237", "11232", "6000", "45100", "172008", "26395",
+  "11700", "281", "11233", "619", "1281", "870", "10542", "316", "888", "64482",
+  "260", "1305", "220", "3252", "1249", "99",
+];
+
+if (!CLIENT_ID || !CLIENT_SECRET) {
+  console.warn("No eBay API keys set (EBAY_CLIENT_ID / EBAY_CLIENT_SECRET). Keeping existing listings.");
+  process.exit(0);
+}
+
+async function getToken() {
+  const res = await fetch(`${API}/identity/v1/oauth2/token`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/x-www-form-urlencoded",
+      Authorization: "Basic " + Buffer.from(`${CLIENT_ID}:${CLIENT_SECRET}`).toString("base64"),
+    },
+    body: "grant_type=client_credentials&scope=" + encodeURIComponent("https://api.ebay.com/oauth/api_scope"),
+  });
+  if (!res.ok) throw new Error(`eBay login failed (${res.status}): ${await res.text()}`);
+  return (await res.json()).access_token;
+}
+
+async function api(token, path) {
+  for (let attempt = 1; ; attempt++) {
+    const res = await fetch(API + path, {
+      headers: { Authorization: `Bearer ${token}`, "X-EBAY-C-MARKETPLACE-ID": MARKETPLACE },
+    });
+    if (res.ok) return res.json();
+    if ((res.status === 429 || res.status >= 500) && attempt < 4) {
+      await new Promise((r) => setTimeout(r, 2000 * attempt));
+      continue;
+    }
+    const err = new Error(`eBay API ${res.status} for ${path}: ${await res.text()}`);
+    err.status = res.status;
+    throw err;
+  }
+}
+
+function htmlToText(html = "") {
+  return html
+    .replace(/<(script|style)[\s\S]*?<\/\1>/gi, "")
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<\/(p|div|li|h\d|tr)>/gi, "\n")
+    .replace(/<li[^>]*>/gi, "• ")
+    .replace(/<[^>]+>/g, "")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/[ \t]+/g, " ")
+    .replace(/\n\s*\n\s*\n+/g, "\n\n")
+    .trim()
+    .slice(0, 4000);
+}
+
+const bigImage = (url) => (url ? url.replace(/s-l\d+\./, "s-l1600.") : url);
+
+async function main() {
+  const token = await getToken();
+  const summaries = new Map();
+
+  for (const cat of TOP_CATEGORIES) {
+    for (let offset = 0; offset < 10000; offset += 200) {
+      const q = `/buy/browse/v1/item_summary/search?category_ids=${cat}` +
+        `&filter=${encodeURIComponent(`sellers:{${SELLER}}`)}&limit=200&offset=${offset}`;
+      const page = await api(token, q);
+      for (const s of page.itemSummaries || []) summaries.set(s.itemId, s);
+      if (!page.next || !(page.itemSummaries || []).length) break;
+    }
+  }
+  console.log(`Found ${summaries.size} listings for ${SELLER}.`);
+
+  const items = [];
+  for (const s of summaries.values()) {
+    let d = null;
+    // Listings with variations can't be fetched one-by-one; use the summary.
+    if (!s.itemGroupType) {
+      try { d = await api(token, `/buy/browse/v1/item/${encodeURIComponent(s.itemId)}`); }
+      catch (e) { console.warn(`Could not load details for ${s.itemId}: ${e.message}`); }
+    }
+    const price = d?.price || s.price;
+    if (!price) continue;
+    const mainImg = d?.image?.imageUrl || s.image?.imageUrl || s.thumbnailImages?.[0]?.imageUrl;
+    const extra = (d?.additionalImages || s.additionalImages || []).map((i) => i.imageUrl);
+    items.push({
+      id: s.legacyItemId || s.itemId,
+      title: d?.title || s.title,
+      ebayPrice: Number(price.value),
+      currency: price.currency || "USD",
+      condition: d?.condition || s.condition || "",
+      url: d?.itemWebUrl || s.itemWebUrl,
+      image: bigImage(mainImg),
+      images: [mainImg, ...extra].filter(Boolean).map(bigImage),
+      description: htmlToText(d?.description || d?.shortDescription || s.shortDescription || ""),
+      listedAt: s.itemCreationDate || d?.itemCreationDate || "",
+    });
+  }
+
+  const out = { updatedAt: new Date().toISOString(), seller: SELLER, items };
+  await writeFile(OUT, "// Generated automatically from eBay. Do not edit by hand.\nwindow.LISTINGS = " + JSON.stringify(out, null, 1) + ";\n");
+  console.log(`Wrote ${items.length} items to site/listings.js`);
+}
+
+main().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});

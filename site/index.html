@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MstrDar TCG</title>
+  <meta name="description" content="Shop trading cards and collectibles for less than eBay prices." />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="config.js"></script>
+  <script src="listings.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="./" id="brand"></a>
+      <nav class="links">
+        <a id="ig-link" target="_blank" rel="noopener">Instagram</a>
+        <a id="ebay-link" target="_blank" rel="noopener">eBay store</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <h1 id="tagline"></h1>
+      <p class="badge" id="discount-badge"></p>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Search cards, sets, products…" aria-label="Search listings" />
+      <select id="sort" aria-label="Sort listings">
+        <option value="new">Newest first</option>
+        <option value="low">Price: low to high</option>
+        <option value="high">Price: high to low</option>
+        <option value="az">Name: A–Z</option>
+      </select>
+    </div>
+    <p class="count" id="count"></p>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>No listings match your search.</p>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p id="updated"></p>
+      <p>Items are also listed on eBay and may sell there first. Message me to confirm availability.</p>
+    </div>
+  </footer>
+
+  <dialog id="modal">
+    <button class="close" id="close" aria-label="Close">×</button>
+    <div class="modal-body">
+      <div class="gallery">
+        <img id="m-img" alt="" />
+        <div class="thumbs" id="m-thumbs"></div>
+      </div>
+      <div class="info">
+        <h2 id="m-title"></h2>
+        <p class="m-cond" id="m-cond"></p>
+        <div class="prices">
+          <span class="price" id="m-price"></span>
+          <span class="was" id="m-was"></span>
+        </div>
+        <a class="btn" id="m-buy" target="_blank" rel="noopener"></a>
+        <a class="btn ghost" id="m-ebay" target="_blank" rel="noopener">View on eBay</a>
+        <div class="desc" id="m-desc"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

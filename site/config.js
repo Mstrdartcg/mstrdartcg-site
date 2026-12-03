@@ -1,0 +1,22 @@
+// ============================================================
+//  SITE SETTINGS — edit these values, nothing else needed.
+// ============================================================
+window.SITE_CONFIG = {
+  siteName: "MstrDar TCG",
+  tagline: "Pokémon & trading card singles, sealed product and collectibles",
+
+  // Website price = eBay price minus this percent.
+  discountPercent: 15,
+
+  // Your handles / links
+  instagramHandle: "mstrdartcg",
+  ebaySeller: "mstrdartcg",
+
+  // Optional: an email address buyers can use. Leave "" to hide it.
+  contactEmail: "",
+
+  // What the "Buy" button does:
+  //   "instagram" -> opens an Instagram DM to you (default)
+  //   "email"     -> opens an email to contactEmail with the item pre-filled
+  buyMethod: "instagram",
+};
