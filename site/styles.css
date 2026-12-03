@@ -275,6 +275,7 @@ a { color: inherit; }
 }
 .about + .foot { margin-top: 60px; }
 .about-page { margin-top: 40px; }
+.about-sub { font-family: var(--display); font-weight: 400; font-size: 1.7rem; letter-spacing: 1.5px; color: var(--yellow); margin: 22px 0 8px; line-height: 1; }
 .about-page .btn.ghost { text-align: center; text-decoration: none; }
 
 /* ---------- footer ---------- */
