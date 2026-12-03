@@ -343,8 +343,85 @@
   $("modal").addEventListener("click", (e) => { if (e.target.id === "modal") $("modal").close(); });
   $("modal").addEventListener("close", () => (current = null));
 
+  // =====================================================================
+  //  MENU (left panel)
+  // =====================================================================
+  let menuReturn = null;
+  function openMenu() {
+    menuReturn = document.activeElement;
+    $("menu").classList.add("open");
+    $("menu").setAttribute("aria-hidden", "false");
+    $("menu-toggle").setAttribute("aria-expanded", "true");
+    $("menu-backdrop").hidden = false;
+    requestAnimationFrame(() => $("menu-backdrop").classList.add("show"));
+    $("menu").focus();
+  }
+  function closeMenu(restoreFocus = true) {
+    $("menu").classList.remove("open");
+    $("menu").setAttribute("aria-hidden", "true");
+    $("menu-toggle").setAttribute("aria-expanded", "false");
+    $("menu-backdrop").classList.remove("show");
+    setTimeout(() => ($("menu-backdrop").hidden = true), 250);
+    if (restoreFocus && menuReturn) menuReturn.focus();
+  }
+  $("menu-toggle").addEventListener("click", openMenu);
+  $("menu-close").addEventListener("click", () => closeMenu());
+  $("menu-backdrop").addEventListener("click", () => closeMenu());
+  $("menu-home").addEventListener("click", (e) => {
+    e.preventDefault();
+    closeMenu(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  $("menu-search").addEventListener("click", () => {
+    closeMenu(false);
+    openSearch();
+  });
+  $("menu-contact").href = dmUrl;
+  $("menu-contact").addEventListener("click", () => closeMenu(false));
+  $("menu-request").addEventListener("click", () => {
+    closeMenu(false);
+    $("request").showModal();
+  });
+
+  // =====================================================================
+  //  REQUEST-AN-ITEM FORM
+  // =====================================================================
+  const reqForm = $("request-form");
+  reqForm.action = `https://formsubmit.co/${cfg.requestEmail}`;
+  // after sending, FormSubmit sends the shopper back here
+  $("rq-next").value = location.origin + location.pathname + "?request=sent";
+  $("request-close").addEventListener("click", () => $("request").close());
+  $("request").addEventListener("click", (e) => {
+    if (e.target === $("request")) $("request").close(); // click outside the box
+  });
+  $("rq-photo").addEventListener("change", () => {
+    const f = $("rq-photo").files[0];
+    const err = $("rq-error");
+    err.hidden = true;
+    if (f && f.size > 5 * 1024 * 1024) {
+      err.textContent = "That photo is over 5 MB. Please choose a smaller one (or a screenshot).";
+      err.hidden = false;
+      $("rq-photo").value = "";
+    }
+  });
+  reqForm.addEventListener("submit", () => {
+    $("rq-submit").disabled = true;
+    $("rq-submit").textContent = "Sending…";
+  });
+  // re-enable the button if the shopper comes back with the Back button
+  window.addEventListener("pageshow", () => {
+    $("rq-submit").disabled = false;
+    $("rq-submit").textContent = "Send request";
+  });
+  if (new URLSearchParams(location.search).get("request") === "sent") {
+    history.replaceState(null, "", location.pathname);
+    setTimeout(() => toast("Request sent ✓ I'll get back to you soon"), 400);
+  }
+
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && $("cart").classList.contains("open")) closeCart();
+    if (e.key !== "Escape") return;
+    if ($("cart").classList.contains("open")) closeCart();
+    if ($("menu").classList.contains("open")) closeMenu();
   });
 
   render();

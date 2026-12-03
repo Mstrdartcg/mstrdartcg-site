@@ -77,10 +77,15 @@ a { color: inherit; }
 }
 
 /* ---------- hero ---------- */
-.hero { background: var(--green); border-bottom: 4px solid var(--ink); padding: 8px 0 30px; }
+.hero { background: var(--green); border-bottom: 4px solid var(--ink); padding: 0 0 34px; }
 .hero-inner { display: flex; flex-direction: column; align-items: center; text-align: center; }
 .hero-logo { width: min(400px, 82vw); height: auto; display: block; }
-.tagline { margin: 0 0 16px; font-size: 1.1rem; color: #eaf3ef; }
+/* the logo image has empty space under the artwork, so pull the tagline up
+   to sit evenly between the logo and the badge */
+.tagline {
+  margin: calc(min(400px, 82vw) * -0.1) 0 18px; max-width: 30ch; font-size: clamp(1.2rem, 3.2vw, 1.55rem);
+  font-weight: 600; line-height: 1.3; color: #fff; text-wrap: balance;
+}
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
@@ -292,6 +297,50 @@ dialog::backdrop { background: rgba(0,0,0,.75); }
 .cart-row strong { font-size: 1.3rem; color: var(--yellow); }
 .save-row { color: var(--good, #8fd19e); font-size: .88rem; }
 .cart-note { font-size: .8rem; color: var(--muted); margin: 10px 0 12px; }
+
+/* ---------- menu panel (mirrors the cart, from the left) ---------- */
+.top-left { display: flex; align-items: center; gap: 12px; }
+.menu { right: auto; left: 0; border-left: 0; border-right: 4px solid var(--ink); width: min(340px, 86vw); transform: translateX(-105%); }
+.menu.open { transform: none; }
+.menu-list { list-style: none; margin: 0; padding: 10px 0; }
+.menu-list a, .menu-list button {
+  display: grid; grid-template-columns: 26px 1fr; column-gap: 14px; align-items: center;
+  width: 100%; padding: 14px 22px; background: none; border: 0; text-align: left;
+  color: var(--text); font: inherit; font-size: 1.05rem; font-weight: 700; text-decoration: none; cursor: pointer;
+}
+.menu-list svg { width: 24px; height: 24px; grid-row: span 2; }
+.menu-list small { grid-column: 2; font-size: .78rem; font-weight: 400; color: var(--muted); }
+.menu-list a:hover, .menu-list button:hover, .menu-list a:focus-visible, .menu-list button:focus-visible {
+  background: rgba(255,232,102,.1); color: var(--yellow); outline: none;
+}
+.menu-list li + li { border-top: 1px solid var(--panel2); }
+
+/* ---------- request-an-item form ---------- */
+dialog#request { width: min(520px, 94vw); }
+.req-form { display: flex; flex-direction: column; padding: 22px 24px 24px; }
+.req-form .section-title { margin: 0 36px 4px 0; }
+.req-intro { margin: 0 0 14px; color: var(--muted); font-size: .92rem; }
+.req-form label { font-weight: 700; font-size: .9rem; margin: 12px 0 6px; }
+.req-form .req { color: var(--yellow); }
+.req-form .opt { color: var(--muted); font-weight: 400; }
+.req-form input:not([type=file]):not(.hp), .req-form textarea {
+  width: 100%; background: #1b1e1f; color: var(--text); border: 2px solid var(--panel2);
+  border-radius: 10px; padding: 10px 12px; font: inherit; font-size: 1rem;
+}
+.req-form textarea { resize: vertical; }
+.req-form input:focus, .req-form textarea:focus { outline: none; border-color: var(--yellow); }
+.req-form input[type=file] { color: var(--muted); font: inherit; font-size: .9rem; }
+.req-form input[type=file]::file-selector-button {
+  font: inherit; font-weight: 700; margin-right: 10px; padding: 7px 14px; cursor: pointer;
+  background: var(--panel2); color: var(--text); border: 2px solid var(--ink); border-radius: 999px;
+}
+.money-input { position: relative; }
+.money-input span { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); font-weight: 700; }
+.money-input input { padding-left: 28px !important; }
+.req-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.req-error { margin: 12px 0 0; padding: 10px 12px; border-radius: 8px; background: rgba(193,39,45,.2); border: 2px solid var(--red); font-size: .88rem; }
+.req-form .btn { margin-top: 18px; }
+.req-form .btn:disabled { opacity: .6; cursor: wait; }
 
 /* little confirmation message */
 .toast {
