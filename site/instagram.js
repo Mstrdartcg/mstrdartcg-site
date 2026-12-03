@@ -1,5 +1,6 @@
-// Instagram carousel: shows your latest posts, fed by a Behold.so feed URL
-// set in config.js (instagramFeedUrl).
+// Instagram carousel: shows your latest posts. The posts come from
+// instagram-feed.js, which GitHub refreshes from your Behold.so feed
+// (feed link is set in .github/workflows/update-site.yml).
 (function () {
   const cfg = window.SITE_CONFIG;
   const $ = (id) => document.getElementById(id);
@@ -134,10 +135,6 @@
   // Exposed so the carousel can be previewed with sample posts.
   window.renderInstagram = render;
 
-  if (cfg.instagramFeedUrl) {
-    fetch(cfg.instagramFeedUrl)
-      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then((data) => render(Array.isArray(data) ? data : data.posts))
-      .catch((e) => console.warn("Instagram feed unavailable:", e));
-  }
+  // Posts are saved into instagram-feed.js by GitHub a few times a day.
+  if (Array.isArray(window.INSTAGRAM_POSTS)) render(window.INSTAGRAM_POSTS);
 })();
