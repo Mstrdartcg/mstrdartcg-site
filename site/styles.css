@@ -626,6 +626,17 @@ body {
 }
 .hero-inner { position: relative; z-index: 1; }
 .hero-logo { filter: drop-shadow(0 14px 18px rgba(0,0,0,.35)) drop-shadow(0 3px 0 rgba(0,0,0,.25)); }
+/* SELL card color shift: a green layer shaped exactly like the SELL card's
+   gray fill (logo-sell-mask.png) fades in and out over the logo */
+.hero-logo-wrap { position: relative; width: min(400px, 82vw); }
+.hero-logo-wrap .hero-logo { width: 100%; }
+.sell-fade {
+  position: absolute; inset: 0; pointer-events: none; background: var(--green);
+  -webkit-mask: url(logo-sell-mask.png) center / contain no-repeat; mask: url(logo-sell-mask.png) center / contain no-repeat;
+  opacity: 0; animation: sellfade 8s ease-in-out infinite;
+}
+@keyframes sellfade { 0%, 12% { opacity: 0; } 45%, 55% { opacity: 1; } 88%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .sell-fade { animation: none; } }
 .tagline { position: relative; text-shadow: 0 2px 8px rgba(0,0,0,.35); }
 
 /* ---- glossy, raised pills ---- */
