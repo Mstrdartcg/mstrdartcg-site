@@ -27,13 +27,23 @@ a { color: inherit; }
 .wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
 
 /* Logo-style lettering: charcoal fill, yellow outline */
-.lettering {
+/* The outline is drawn with shadows in 12 directions instead of
+   text-stroke: stroke renders thin/broken along the tops of letters in
+   some browsers, shadows come out the same thickness all the way round. */
+.lettering, .section-title {
   font-family: var(--display);
+  font-weight: 400;
   letter-spacing: 2px;
   color: var(--charcoal);
-  -webkit-text-stroke: 1.5px var(--yellow);
-  paint-order: stroke fill;
-  text-shadow: 0 0 1px var(--yellow);
+  --o: 1.5px;
+  --oc: var(--yellow);
+  text-shadow:
+    var(--o) 0 0 var(--oc), calc(var(--o) * -1) 0 0 var(--oc),
+    0 var(--o) 0 var(--oc), 0 calc(var(--o) * -1) 0 var(--oc),
+    calc(var(--o) * .87) calc(var(--o) * .5) 0 var(--oc), calc(var(--o) * -.87) calc(var(--o) * .5) 0 var(--oc),
+    calc(var(--o) * .87) calc(var(--o) * -.5) 0 var(--oc), calc(var(--o) * -.87) calc(var(--o) * -.5) 0 var(--oc),
+    calc(var(--o) * .5) calc(var(--o) * .87) 0 var(--oc), calc(var(--o) * -.5) calc(var(--o) * .87) 0 var(--oc),
+    calc(var(--o) * .5) calc(var(--o) * -.87) 0 var(--oc), calc(var(--o) * -.5) calc(var(--o) * -.87) 0 var(--oc);
 }
 
 /* ---------- header ---------- */
@@ -100,8 +110,7 @@ a { color: inherit; }
 .insta.has-posts { padding: 26px 0 22px; }
 .insta-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .section-title {
-  margin: 0; font-family: var(--display); font-weight: 400; font-size: 2rem; letter-spacing: 2px;
-  color: var(--charcoal); -webkit-text-stroke: 1.2px var(--yellow); paint-order: stroke fill;
+  margin: 0; font-size: 2rem; line-height: 1.15; padding-top: 2px;
 }
 .follow {
   text-decoration: none; font-weight: 800; font-size: .9rem; color: #fff; padding: 8px 16px; border-radius: 999px;
