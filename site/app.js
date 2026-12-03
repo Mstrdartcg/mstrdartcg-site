@@ -24,6 +24,17 @@
   $("brand-name").textContent = cfg.siteName;
   $("tagline").textContent = cfg.tagline;
   $("discount-badge").textContent = `Every item ${cfg.discountPercent}% less than on eBay`;
+  // eBay trust badge (hero + item popup)
+  const fb = cfg.ebayFeedback;
+  if (fb) {
+    const fbUrl = `https://www.ebay.com/fdbk/feedback_profile/${cfg.ebaySeller}`;
+    const n = (x) => Number(x).toLocaleString("en-US");
+    $("trust").textContent = `★★★★★  ${fb.percent}% positive on eBay · ${n(fb.ratings)} ratings · ${n(fb.sold)} sold`;
+    $("trust").setAttribute("aria-label", `${fb.percent}% positive feedback on eBay from ${n(fb.ratings)} ratings, ${n(fb.sold)} items sold. Opens eBay feedback.`);
+    $("m-trust").textContent = `★ ${fb.percent}% positive eBay feedback (${n(fb.ratings)} ratings)`;
+    $("trust").href = $("m-trust").href = fbUrl;
+    $("trust").hidden = $("m-trust").hidden = false;
+  }
   $("ig-link").href = igUrl;
   $("ebay-link").href = ebayUrl;
   $("foot-ebay").href = ebayUrl;
@@ -236,7 +247,7 @@
     storeIds(FAV_KEY, favs);
     if (btn) { btn.classList.remove("pop"); void btn.offsetWidth; btn.classList.add("pop"); }
     refreshFavUI();
-    if (favOnly) render();
+    if (favOnly) render(false);
   }
   function refreshFavUI() {
     $("fav-count").textContent = favs.length;
@@ -359,23 +370,89 @@
     return el;
   }
 
-  function render() {
-    const q = $("search").value.trim().toLowerCase();
-    let list = items.filter((it) => (!q || it.title.toLowerCase().includes(q)) && (!favOnly || isFav(it.id)));
+  // ---------- smarter search ----------
+  // Every word you type must appear somewhere (any order), accents and
+  // punctuation are ignored ("pokemon" finds "Pokémon", "charizard vmax"
+  // finds "Charizard Full Art VMAX"), and "&" matches "and".
+  const norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "")
+    .toLowerCase().replace(/&/g, " and ").replace(/['’]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+  const searchText = new Map(items.map((it) => [it, " " + norm(`${it.title} ${it.condition || ""}`) + " "]));
+  // collector shorthand: typing either side finds the other
+  const ALIASES = {
+    nm: "near mint", lp: "lightly played", mp: "moderately played", hp: "heavily played",
+    etb: "elite trainer box", jp: "japanese", jpn: "japanese", eng: "english",
+    fa: "full art", ar: "art rare", sir: "special illustration rare", ir: "illustration rare",
+  };
+  const has = (text, w) => text.includes(" " + w) || (w.length > 2 && text.includes(w));
+  function matches(it, words) {
+    const text = searchText.get(it);
+    return words.every((w) => has(text, w) || (ALIASES[w] && text.includes(" " + ALIASES[w] + " ")) ||
+      Object.keys(ALIASES).some((k) => ALIASES[k] === w && text.includes(" " + k + " ")));
+  }
+
+  // ---------- paging ("Show more" button) ----------
+  const PAGE = cfg.pageSize || 24;
+  let shown = PAGE;
+
+  function render(resetPage = true) {
+    const raw = $("search").value.trim();
+    const words = norm(raw).split(" ").filter(Boolean);
+    let list = items.filter((it) => (!words.length || matches(it, words)) && (!favOnly || isFav(it.id)));
     const s = $("sort").value;
     if (s === "low") list.sort((a, b) => a.ebayPrice - b.ebayPrice);
     else if (s === "high") list.sort((a, b) => b.ebayPrice - a.ebayPrice);
     else if (s === "az") list.sort((a, b) => a.title.localeCompare(b.title));
     else list.sort((a, b) => (b.listedAt || "").localeCompare(a.listedAt || ""));
 
-    $("grid").replaceChildren(...list.map(card));
-    const n = `${list.length} ${favOnly ? "favorite" : (q ? "result" : "item")}${list.length === 1 ? "" : "s"}`;
-    $("count").textContent = q ? `${n} for “${$("search").value.trim()}”` : n;
-    $("empty").hidden = list.length > 0;
+    if (resetPage) shown = PAGE;
+    const total = list.length;
+    $("grid").replaceChildren(...list.slice(0, shown).map(card));
+    const more = $("load-more");
+    const left = total - Math.min(shown, total);
+    more.hidden = left <= 0;
+    more.textContent = `Show more (${left} more)`;
+
+    const n = `${total} ${favOnly ? "favorite" : (raw ? "result" : "item")}${total === 1 ? "" : "s"}`;
+    const showing = left > 0 ? `Showing ${Math.min(shown, total)} of ${n}` : n;
+    $("count").textContent = raw ? `${showing} for “${raw}”` : showing;
+    $("empty").hidden = total > 0;
     $("empty").textContent = favOnly && !favs.length
       ? "No favorites yet. Tap the ♥ on any item to save it here."
-      : "No listings match your search.";
+      : "No listings match your search. Try fewer words, or request it with the menu's “Request an item”.";
+    $("share-search").hidden = !raw;
+    saveSearchInAddress(raw);
   }
+  $("load-more").addEventListener("click", () => {
+    const firstNew = shown;
+    shown += PAGE;
+    render(false);
+    // move keyboard focus to the first newly shown item
+    const next = $("grid").children[firstNew];
+    if (next) next.querySelector(".card-open").focus({ preventScroll: true });
+  });
+
+  // ---------- searches you can share (?q=charizard) ----------
+  function saveSearchInAddress(raw) {
+    const params = new URLSearchParams(location.search);
+    if (raw) params.set("q", raw); else params.delete("q");
+    const qs = params.toString();
+    const url = location.pathname + (qs ? "?" + qs : "") + location.hash;
+    if (url !== location.pathname + location.search + location.hash) history.replaceState(history.state, "", url);
+  }
+  const startQuery = new URLSearchParams(location.search).get("q") || "";
+  if (startQuery) $("search").value = startQuery;
+  // "Share this search" — phone share sheet, or copy the link
+  $("share-search").addEventListener("click", async () => {
+    const raw = $("search").value.trim();
+    if (!raw) return;
+    const url = location.origin + location.pathname + "?q=" + encodeURIComponent(raw);
+    if (navigator.share) {
+      try { await navigator.share({ title: `“${raw}” at MSTRDARTCG`, url }); } catch (e) {}
+    } else {
+      copy(url);
+      toast("Search link copied ✓");
+    }
+  });
 
   // =====================================================================
   //  SEARCH (header search icon + the search bar above the products
@@ -769,5 +846,12 @@
   refreshCartUI();
   refreshFavUI();
   renderRecent();
+  // opened from a shared search link: jump to the results
+  if (startQuery && !location.hash) {
+    setTimeout(() => {
+      const y = $("shop").getBoundingClientRect().top + window.scrollY - document.querySelector(".top").offsetHeight - 8;
+      window.scrollTo({ top: y });
+    }, 50);
+  }
   if (location.hash) syncPopups(true);
 })();

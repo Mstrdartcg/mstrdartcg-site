@@ -7,6 +7,8 @@
   <meta name="description" content="MSTRDARTCG (Mstrdar TCG) — unique and rare Pokémon cards and merchandise, every item 15% less than on eBay. Buy, sell and trade." />
   <link rel="canonical" href="https://www.mstrdartcg.com/" />
   <meta name="theme-color" content="#35745F" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="apple-mobile-web-app-title" content="MSTRDARTCG" />
   <!-- Tells Google who the site belongs to and links it to the Instagram and eBay pages -->
   <script type="application/ld+json">
   {
@@ -38,10 +40,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=22" />
-  <script src="config.js?v=22"></script>
-  <script src="listings.js?v=22"></script>
-  <script src="analytics.js?v=22" defer></script>
+  <link rel="stylesheet" href="styles.css?v=23" />
+  <script src="config.js?v=23"></script>
+  <script src="listings.js?v=23"></script>
+  <script src="analytics.js?v=23" defer></script>
 </head>
 <body>
   <header class="top">
@@ -80,6 +82,7 @@
       <img class="hero-logo" src="logo.png" alt="MSTRDARTCG logo — Buy, Sell, Trade" width="600" height="600" />
       <p class="tagline" id="tagline"></p>
       <p class="badge" id="discount-badge"></p>
+      <a class="trust" id="trust" target="_blank" rel="noopener" hidden></a>
     </div>
   </section>
 
@@ -120,8 +123,12 @@
         <option value="az">Name: A–Z</option>
       </select>
     </div>
-    <p class="count" id="count"></p>
+    <div class="count-row">
+      <p class="count" id="count"></p>
+      <button class="link-btn" id="share-search" type="button" hidden>Share this search</button>
+    </div>
     <div class="grid" id="grid"></div>
+    <button class="btn more-btn" id="load-more" type="button" hidden>Show more</button>
     <p class="empty" id="empty" hidden>No listings match your search.</p>
   </main>
 
@@ -161,6 +168,7 @@
           <span class="price" id="m-price"></span>
           <span class="was" id="m-was"></span>
         </div>
+        <a class="trust small" id="m-trust" target="_blank" rel="noopener" hidden></a>
         <button class="btn" id="m-add" type="button">Add to cart</button>
         <a class="btn ghost" id="m-ask" target="_blank" rel="noopener">Ask about this item on Instagram</a>
         <a class="btn ghost" id="m-ebay" target="_blank" rel="noopener">View on eBay</a>
@@ -265,8 +273,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="app.js?v=22"></script>
-  <script src="instagram-feed.js?v=22"></script>
-  <script src="instagram.js?v=22"></script>
+  <script src="app.js?v=23"></script>
+  <script src="instagram-feed.js?v=23"></script>
+  <script src="instagram.js?v=23"></script>
 </body>
 </html>

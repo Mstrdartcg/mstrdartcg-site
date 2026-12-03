@@ -104,6 +104,16 @@ a { color: inherit; }
   display: inline-block; margin: 0; padding: 9px 18px; border-radius: 999px;
   background: var(--yellow); color: var(--ink); font-weight: 800; border: 3px solid var(--ink);
 }
+/* eBay trust badge */
+.trust {
+  display: inline-block; margin-top: 12px; padding: 6px 14px; border-radius: 999px;
+  background: var(--green-dark); color: #fff; border: 2px solid var(--ink);
+  font-size: .88rem; font-weight: 700; text-decoration: none; white-space: pre-wrap;
+}
+.trust:hover { color: var(--yellow); }
+.trust.small { margin: 0 0 14px; background: none; border: 0; padding: 0; color: var(--yellow); font-size: .85rem; }
+.trust.small:hover { text-decoration: underline; }
+.trust[hidden] { display: none; }
 
 /* ---------- Instagram carousel ---------- */
 .insta { background: #222827; border-bottom: 4px solid var(--ink); padding: 18px 0; }
@@ -177,6 +187,10 @@ a { color: inherit; }
 .toolbar input:focus, .toolbar select:focus { outline: none; border-color: var(--yellow); }
 .toolbar input { flex: 1 1 260px; }
 .count { color: var(--muted); margin: 6px 0 16px; font-size: .9rem; }
+.count-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.count-row .link-btn { margin: 6px 0 16px; }
+.more-btn { width: auto; min-width: 240px; margin: 28px auto 0; }
+.more-btn[hidden] { display: none; }
 
 /* ---------- item cards (styled like the cards in the logo) ---------- */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
