@@ -905,6 +905,27 @@
   }
   window.addEventListener("popstate", () => syncPopups(false));
 
+  // ---------- cards lean gently toward the mouse, with a soft holo gleam ----------
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const grid = $("grid");
+    grid.addEventListener("pointermove", (e) => {
+      const c = e.target.closest(".card");
+      if (!c || e.pointerType !== "mouse") return;
+      const r = c.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      c.style.setProperty("--ry", ((x - 0.5) * 5).toFixed(2) + "deg"); // at most ~2.5° each way
+      c.style.setProperty("--rx", ((0.5 - y) * 5).toFixed(2) + "deg");
+      c.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
+      c.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+      c.style.setProperty("--fx", (x * 100).toFixed(1) + "%");
+      c.style.setProperty("--fy", (y * 100).toFixed(1) + "%");
+    });
+    grid.addEventListener("pointerout", (e) => {
+      const c = e.target.closest(".card");
+      if (c && !c.contains(e.relatedTarget)) ["--rx", "--ry"].forEach((p) => c.style.removeProperty(p));
+    });
+  }
+
   // ---------- back-to-top button (appears once you've scrolled down) ----------
   const toTop = $("to-top");
   let topTick = false;

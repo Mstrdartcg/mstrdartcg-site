@@ -589,3 +589,143 @@ dialog#order { width: min(560px, 94vw); }
   .brand span { font-size: 1.6rem; letter-spacing: 1.5px; }
   .links { gap: 8px; }
 }
+
+/* =====================================================================
+   DEPTH: light, shadow, texture and a gentle holo sheen, layered on top
+   of the flat styles above.
+   ===================================================================== */
+
+/* ---- page background: soft spotlight + fine dot texture instead of flat ---- */
+body {
+  background:
+    radial-gradient(1200px 600px at 50% -10%, rgba(54,118,101,.28), transparent 70%),
+    radial-gradient(circle at 1px 1px, rgba(255,255,255,.035) 1px, transparent 1.5px) 0 0 / 14px 14px,
+    linear-gradient(180deg, #1d2221 0%, #161a19 100%);
+  background-attachment: fixed;
+}
+
+/* ---- header: lit from above, casts a shadow on the page ---- */
+.top {
+  background: linear-gradient(180deg, #2f6a57 0%, var(--green-dark) 55%, #214a3c 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 6px 18px rgba(0,0,0,.45);
+}
+.brand span { text-shadow: 0 2px 0 var(--ink), 0 4px 10px rgba(0,0,0,.4); }
+.icon-btn {
+  background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(0,0,0,.12));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.15), 0 2px 4px rgba(0,0,0,.35);
+}
+
+/* ---- hero: spotlight behind the logo, card-table texture, depth at the edges ---- */
+.hero {
+  position: relative; overflow: hidden;
+  background:
+    radial-gradient(520px 380px at 50% 38%, rgba(255,255,255,.16), transparent 70%),
+    repeating-linear-gradient(135deg, rgba(0,0,0,.05) 0 2px, transparent 2px 9px),
+    linear-gradient(180deg, #3d8571 0%, var(--green) 45%, #2c6253 100%);
+  box-shadow: inset 0 -30px 40px -20px rgba(0,0,0,.45), inset 0 20px 30px -24px rgba(0,0,0,.5);
+}
+.hero-inner { position: relative; z-index: 1; }
+.hero-logo { filter: drop-shadow(0 14px 18px rgba(0,0,0,.35)) drop-shadow(0 3px 0 rgba(0,0,0,.25)); }
+.tagline { position: relative; text-shadow: 0 2px 8px rgba(0,0,0,.35); }
+
+/* ---- glossy, raised pills ---- */
+.badge {
+  background: linear-gradient(180deg, #fff6b0 0%, var(--yellow) 45%, #f2d23e 100%);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.7), inset 0 -3px 0 rgba(0,0,0,.12), 0 4px 0 var(--ink), 0 10px 18px rgba(0,0,0,.3);
+}
+.trust {
+  background: linear-gradient(180deg, #2f6a57, #1f4639);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 3px 0 var(--ink), 0 8px 14px rgba(0,0,0,.3);
+}
+
+/* ---- section titles: extruded lettering (yellow outline + 3D drop) ---- */
+.section-title, .lettering {
+  text-shadow:
+    var(--o) 0 0 var(--oc), calc(var(--o) * -1) 0 0 var(--oc),
+    0 var(--o) 0 var(--oc), 0 calc(var(--o) * -1) 0 var(--oc),
+    calc(var(--o) * .87) calc(var(--o) * .5) 0 var(--oc), calc(var(--o) * -.87) calc(var(--o) * .5) 0 var(--oc),
+    calc(var(--o) * .87) calc(var(--o) * -.5) 0 var(--oc), calc(var(--o) * -.87) calc(var(--o) * -.5) 0 var(--oc),
+    calc(var(--o) * .5) calc(var(--o) * .87) 0 var(--oc), calc(var(--o) * -.5) calc(var(--o) * .87) 0 var(--oc),
+    calc(var(--o) * .5) calc(var(--o) * -.87) 0 var(--oc), calc(var(--o) * -.5) calc(var(--o) * -.87) 0 var(--oc),
+    1px 3px 0 var(--ink), 2px 4px 0 var(--ink), 3px 5px 0 var(--ink), 4px 8px 10px rgba(0,0,0,.5);
+}
+
+/* ---- Instagram strip: sunk-in shelf ---- */
+.insta {
+  background: linear-gradient(180deg, #1c2120, #252b2a);
+  box-shadow: inset 0 10px 18px -10px rgba(0,0,0,.6);
+}
+
+/* ---- inputs: pressed into the surface ---- */
+.toolbar input, .toolbar select, .fav-filter, .top-search input {
+  background: linear-gradient(180deg, #232627, #2c2f31);
+  box-shadow: inset 0 2px 5px rgba(0,0,0,.45), 0 1px 0 rgba(255,255,255,.05);
+}
+.fav-filter[aria-pressed="true"] { background: linear-gradient(180deg, #fff6b0, var(--yellow) 45%, #f2d23e); box-shadow: 0 3px 0 var(--ink); }
+
+/* ---- product cards: real shadow, lit edge, tilt + holo foil on hover ---- */
+.grid { perspective: 1200px; }
+.card {
+  background: linear-gradient(180deg, #33373a 0%, var(--panel) 40%, #242729 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.12),
+    0 5px 0 var(--ink),
+    0 14px 24px rgba(0,0,0,.45);
+  transform-style: preserve-3d;
+  transition: transform .18s ease, box-shadow .18s ease;
+  will-change: transform;
+}
+.card:hover, .card:focus-within {
+  transform: translateY(-6px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 6px 0 var(--ink), 0 24px 34px rgba(0,0,0,.55);
+}
+.card .img { position: relative; overflow: hidden; box-shadow: inset 0 -10px 18px -12px rgba(0,0,0,.35); }
+/* the foil: a rainbow sheen that follows the pointer, like a holo card */
+.card .img::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background:
+    radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.22), transparent 40%),
+    linear-gradient(115deg, transparent 25%, rgba(255,0,140,.07) 38%, rgba(255,230,0,.07) 46%, rgba(0,255,200,.07) 54%, rgba(80,120,255,.07) 62%, transparent 75%);
+  background-size: 100% 100%, 250% 250%;
+  background-position: center, var(--fx, 50%) var(--fy, 50%);
+  mix-blend-mode: overlay;
+  transition: opacity .2s;
+}
+.card:hover .img::after { opacity: 1; }
+.card .title { text-shadow: 0 1px 0 rgba(0,0,0,.5); }
+.price { text-shadow: 0 2px 0 rgba(0,0,0,.45); }
+.save { box-shadow: 0 2px 0 var(--ink); background: linear-gradient(180deg, #d8343a, var(--red)); }
+.new-tag { background: linear-gradient(180deg, #fff6b0, var(--yellow) 50%, #f2d23e); box-shadow: 0 3px 0 var(--ink), 0 6px 10px rgba(0,0,0,.3); }
+.fav-btn { box-shadow: 0 3px 0 var(--ink), 0 6px 10px rgba(0,0,0,.25); }
+
+/* ---- buttons: bevelled, press down when tapped ---- */
+.btn, .add-btn {
+  background: linear-gradient(180deg, #fff6b0 0%, var(--yellow) 40%, #f0cf38 100%);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.65), inset 0 -3px 0 rgba(0,0,0,.12), 0 4px 0 var(--ink), 0 8px 14px rgba(0,0,0,.3);
+  transition: transform .08s, box-shadow .08s;
+}
+.btn:active, .add-btn:active { transform: translateY(3px); box-shadow: inset 0 2px 0 rgba(255,255,255,.5), 0 1px 0 var(--ink); }
+.add-btn.added, #m-add.added { background: linear-gradient(180deg, #4a9580, var(--green) 50%, #2b5f50); }
+.btn.ghost { background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(0,0,0,.1)); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); }
+.to-top { background: linear-gradient(180deg, #fff6b0, var(--yellow) 45%, #f0cf38); box-shadow: 0 4px 0 var(--ink), 0 10px 18px rgba(0,0,0,.4); }
+
+/* ---- recently viewed: little raised tiles ---- */
+.recent-item { box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 4px 0 var(--ink), 0 10px 16px rgba(0,0,0,.35); }
+
+/* ---- popups, cart and menu: float above the page ---- */
+dialog { box-shadow: 0 30px 80px rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.05) inset; background: linear-gradient(180deg, #303437, var(--panel) 30%); }
+dialog::backdrop { background: radial-gradient(circle at 50% 40%, rgba(0,0,0,.55), rgba(0,0,0,.85)); backdrop-filter: blur(3px); }
+.slides { box-shadow: inset 0 0 0 1px rgba(0,0,0,.08), 0 10px 22px rgba(0,0,0,.35); }
+.cart { box-shadow: -20px 0 50px rgba(0,0,0,.6); }
+.menu { box-shadow: 20px 0 50px rgba(0,0,0,.6); }
+.cart-head { background: linear-gradient(180deg, #2f6a57, var(--green-dark)); box-shadow: inset 0 1px 0 rgba(255,255,255,.15); }
+.cart-backdrop { backdrop-filter: blur(3px); }
+.step { background: linear-gradient(180deg, #252829, #1d2021); box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 6px 14px rgba(0,0,0,.3); }
+
+/* ---- footer: lit edge ---- */
+.foot { background: linear-gradient(180deg, #2c6352, var(--green-dark) 40%, #1e4436); box-shadow: inset 0 1px 0 rgba(255,255,255,.15); }
+
+/* people who prefer less motion get no tilt */
+@media (prefers-reduced-motion: reduce) {
+  .card:hover, .card:focus-within { transform: translateY(-4px); }
+}
