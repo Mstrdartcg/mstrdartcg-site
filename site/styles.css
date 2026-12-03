@@ -255,7 +255,11 @@ a { color: inherit; }
 .lost-text p { font-size: 1.05rem; line-height: 1.5; }
 .lost-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
 .lost-actions .btn { width: auto; flex: 1 1 180px; }
-.lost-actions .btn.ghost { background: var(--green-dark); color: #fff; }
+/* same raised black outline and shadow as the yellow button, in dark green */
+.lost-actions .btn.ghost {
+  background: var(--green-dark); color: #fff; font-weight: 800;
+  border-color: var(--ink); box-shadow: 0 3px 0 var(--ink);
+}
 @media (max-width: 640px) { .lost-inner { text-align: center; gap: 12px; } }
 
 /* ---------- privacy page ---------- */
