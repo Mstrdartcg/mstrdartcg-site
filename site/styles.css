@@ -234,6 +234,19 @@ a { color: inherit; }
   font-size: 2.4rem; letter-spacing: -2.5px; line-height: 1;
 }
 .ebay-mark:hover { outline: 3px solid var(--yellow); }
+.foot a:not(.ebay-mark) { color: var(--yellow); }
+.foot-links { margin: 6px 0 0; }
+
+/* ---------- privacy page ---------- */
+.legal { max-width: 760px; padding-top: 30px; line-height: 1.65; }
+.legal .section-title { font-size: 2.6rem; }
+.legal h2 { font-size: 1.15rem; margin: 28px 0 6px; color: var(--yellow); }
+.legal-date { color: var(--muted); margin-top: 4px; font-size: .9rem; }
+.legal a { color: var(--yellow); }
+.legal ul { padding-left: 20px; }
+.legal li { margin-bottom: 6px; }
+.req-privacy { margin: 14px 0 0; font-size: .8rem; color: var(--muted); }
+.req-privacy a { color: var(--yellow); }
 .ebay-mark .e1 { color: #e53238; }
 .ebay-mark .e2 { color: #0064d2; }
 .ebay-mark .e3 { color: #f5af02; }
