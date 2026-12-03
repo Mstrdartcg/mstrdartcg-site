@@ -113,8 +113,11 @@
     const lines = cart.map((id) => byId.get(id)).filter(Boolean)
       .map((it) => `• ${it.title} — ${money(sitePrice(it), it.currency)} (eBay #${it.id})`);
     const total = cart.reduce((s, id) => s + sitePrice(byId.get(id)), 0);
-    return `Hi! I'd like to buy these items from mstrdartcg.com:\n${lines.join("\n")}\nTotal: ${money(total)} + shipping`;
+    const pay = payChoice ? `\nI'd like to pay with ${payChoice}.` : "";
+    return `Hi! I'd like to buy these items from mstrdartcg.com:\n${lines.join("\n")}\nTotal: ${money(total)} + shipping${pay}`;
   }
+  let payChoice = "";
+  const payMethods = cfg.paymentMethods || [];
 
   function refreshCartUI() {
     // header badge
@@ -160,15 +163,7 @@
     $("cart-subtotal").textContent = money(subtotal);
     $("cart-savings").textContent = money(ebayTotal - subtotal);
 
-    // send-request link
-    const send = $("cart-send");
-    if (cfg.buyMethod === "email" && cfg.contactEmail) {
-      send.href = `mailto:${cfg.contactEmail}?subject=${encodeURIComponent("Order request")}&body=${encodeURIComponent(orderMessage())}`;
-      send.textContent = "Send order request by email";
-    } else {
-      send.href = dmUrl;
-      send.textContent = "Send order request on Instagram";
-    }
+    if ($("order").open) fillOrder();
 
     // sync every "Add to cart" button on the page
     document.querySelectorAll("[data-add-id]").forEach((b) => setAddButton(b, inCart(b.dataset.addId)));
@@ -206,10 +201,90 @@
   $("cart-close").addEventListener("click", () => closeCart());
   $("cart-backdrop").addEventListener("click", () => closeCart());
   $("cart-clear").addEventListener("click", () => { cart = []; save(); refreshCartUI(); });
+  // =====================================================================
+  //  SEND-YOUR-ORDER STEPS  (pick payment → copy message → paste in DM)
+  // =====================================================================
+  const byEmail = cfg.buyMethod === "email" && cfg.contactEmail;
+  // accepted payment methods, shown as little chips in the cart
+  $("cart-pay").replaceChildren(...payMethods.map((m) => {
+    const li = document.createElement("li");
+    li.textContent = m;
+    return li;
+  }));
+  // payment picker in step 1
+  $("order-pay").replaceChildren(...[...payMethods, "Decide later"].map((m) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "pay-opt";
+    b.setAttribute("role", "radio");
+    b.textContent = m;
+    b.dataset.method = m === "Decide later" ? "" : m;
+    b.addEventListener("click", () => { payChoice = b.dataset.method; fillOrder(); });
+    return b;
+  }));
+  if (byEmail) {
+    $("order-step3-title").textContent = "Paste it into an email to me";
+    $("order-open").textContent = "Open email";
+    $("order-paste-help").textContent = "Paste the message into the email body (it may already be filled in), then send.";
+  } else {
+    $("order-open").textContent = `Open Instagram chat with @${cfg.instagramHandle}`;
+    if (!matchMedia("(hover: none)").matches) {
+      const b = (t) => { const s = document.createElement("strong"); s.textContent = t; return s; };
+      $("order-paste-help").replaceChildren("In the chat, click the message box, press ", b("Ctrl+V"), " (or ", b("⌘+V"), " on a Mac), then send.");
+    }
+  }
+  let orderCopied = false;
+  function fillOrder() {
+    const msg = orderMessage();
+    $("order-msg").value = msg;
+    $("order-msg").rows = Math.min(14, msg.split("\n").length + cart.length + 1); // room for wrapped lines
+    $("order-pay").querySelectorAll(".pay-opt").forEach((b) => {
+      const on = b.dataset.method === payChoice;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-checked", on ? "true" : "false");
+    });
+    $("order-open").href = byEmail
+      ? `mailto:${cfg.contactEmail}?subject=${encodeURIComponent("Order request")}&body=${encodeURIComponent(msg)}`
+      : dmUrl;
+    setCopied(false);
+  }
+  function setCopied(on) {
+    orderCopied = on;
+    $("order-copy").textContent = on ? "✓ Copied" : "Copy message";
+    $("order-copy").classList.toggle("done", on);
+    $("order-copied").textContent = on ? "Copied! Now do step 3 and paste it into the chat." : "";
+  }
+  async function copyOrder() {
+    const msg = $("order-msg").value;
+    let ok = false;
+    try { await navigator.clipboard.writeText(msg); ok = true; } catch (e) {
+      // older browsers: select the text and copy it
+      const ta = $("order-msg");
+      ta.focus(); ta.select();
+      try { ok = document.execCommand("copy"); } catch (e2) {}
+    }
+    if (ok) setCopied(true);
+    else $("order-copied").textContent = "Couldn't copy automatically. Press and hold the message above, choose Select All, then Copy.";
+    return ok;
+  }
+  function openOrder() {
+    fillOrder();
+    navOpen("#order");
+    if (!$("order").open) $("order").showModal();
+    $("order").scrollTop = 0;
+  }
   $("cart-send").addEventListener("click", () => {
-    copy(orderMessage());
-    toast("Order copied — paste it into the Instagram message");
+    openOrder();   // open the new popup first, then close the cart
+    closeCart();
   });
+  $("order-copy").addEventListener("click", copyOrder);
+  // tapping the message selects all of it, ready to copy by hand
+  $("order-msg").addEventListener("focus", () => $("order-msg").select());
+  // step 3 copies again too, so the message is on the clipboard even if step 2 was skipped
+  $("order-open").addEventListener("click", () => { if (!orderCopied) copyOrder(); });
+  $("order-close").addEventListener("click", () => $("order").close());
+  $("order").addEventListener("click", (e) => { if (e.target === $("order")) $("order").close(); });
+  $("order").addEventListener("close", () => navClose("#order"));
 
   if (removedOnLoad > 0) {
     const note = $("cart-notice");
@@ -807,6 +882,7 @@
     if (!h.endsWith("&zoom") && zoom.open) zoom.close();
     if (!h.startsWith("#item-") && $("modal").open) $("modal").close();
     if (h !== "#request" && $("request").open) $("request").close();
+    if (h !== "#order" && $("order").open) $("order").close();
     if (h !== "#cart") closeCart();
     if (h !== "#menu") closeMenu(false);
 
@@ -822,6 +898,10 @@
     } else if (h === "#cart") openCart();
     else if (h === "#menu") openMenu();
     else if (h === "#request") openRequest();
+    else if (h === "#order") {
+      if (cart.length) openOrder();
+      else history.replaceState(null, "", location.pathname + location.search); // nothing to order
+    }
   }
   window.addEventListener("popstate", () => syncPopups(false));
 

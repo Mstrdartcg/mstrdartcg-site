@@ -525,6 +525,45 @@ dialog#request { width: min(520px, 94vw); }
 .req-form .btn { margin-top: 18px; }
 .req-form .btn:disabled { opacity: .6; cursor: wait; }
 
+/* ---------- accepted payment chips (cart) ---------- */
+.pay-list { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: -4px 0 14px; padding: 0; }
+.pay-list li {
+  font-size: .78rem; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+  background: var(--panel2); color: var(--text); border: 2px solid var(--ink);
+}
+
+/* ---------- send-your-order steps ---------- */
+dialog#order { width: min(560px, 94vw); }
+.order-body { padding: 22px 24px 24px; }
+.order-body .section-title { margin: 0 36px 4px 0; }
+.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.step { background: #1f2223; border: 2px solid var(--panel2); border-radius: 12px; padding: 14px 16px; }
+.step h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; font-size: 1.02rem; }
+.step-num {
+  flex: none; width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  background: var(--yellow); color: var(--ink); border: 2px solid var(--ink); font-family: var(--display); font-size: 1.15rem; line-height: 1; padding-top: 2px;
+}
+.step-help { margin: 8px 0 0; font-size: .82rem; color: var(--muted); }
+.step .btn { margin: 10px 0 0; }
+.step-status { margin: 6px 0 0; font-size: .85rem; font-weight: 700; color: #8fd19e; min-height: 0; }
+.step-status:empty { display: none; }
+.pay-pick { display: flex; flex-wrap: wrap; gap: 8px; }
+.pay-opt {
+  font: inherit; font-size: .88rem; font-weight: 700; cursor: pointer; padding: 7px 14px; border-radius: 999px;
+  background: var(--panel); color: var(--text); border: 2px solid var(--panel2);
+}
+.pay-opt:hover { border-color: var(--yellow); }
+.pay-opt.on { background: var(--yellow); color: var(--ink); border-color: var(--ink); box-shadow: 0 2px 0 var(--ink); }
+.order-msg {
+  width: 100%; resize: vertical; background: #fff; color: #111; border: 2px solid var(--ink); border-radius: 10px;
+  padding: 10px 12px; font: inherit; font-size: .88rem; line-height: 1.4;
+}
+#order-copy.done { background: var(--green); color: #fff; }
+.btn.insta { background: linear-gradient(90deg, #f58529, #dd2a7b 50%, #8134af); color: #fff; }
+.order-next { margin-top: 16px; font-size: .88rem; color: #d6d9d5; }
+.order-next h3 { margin: 0 0 6px; font-size: .95rem; color: var(--text); }
+.order-next ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+
 /* little confirmation message */
 .toast {
   position: fixed; left: 50%; bottom: 24px; z-index: 30; transform: translate(-50%, 20px);

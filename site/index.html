@@ -40,10 +40,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=23" />
-  <script src="config.js?v=23"></script>
-  <script src="listings.js?v=23"></script>
-  <script src="analytics.js?v=23" defer></script>
+  <link rel="stylesheet" href="styles.css?v=24" />
+  <script src="config.js?v=24"></script>
+  <script src="listings.js?v=24"></script>
+  <script src="analytics.js?v=24" defer></script>
 </head>
 <body>
   <header class="top">
@@ -204,8 +204,9 @@
     <div class="cart-foot" id="cart-foot" hidden>
       <div class="cart-row"><span>Subtotal</span><strong id="cart-subtotal"></strong></div>
       <div class="cart-row save-row"><span>You save vs. eBay</span><span id="cart-savings"></span></div>
-      <p class="cart-note">No payment is taken on the site yet. Send your order request and I'll confirm availability, shipping and payment with you directly.</p>
-      <a class="btn" id="cart-send" target="_blank" rel="noopener">Send order request on Instagram</a>
+      <p class="cart-note">Nothing is charged here. Send me your order request, I'll confirm availability and shipping, then you pay with:</p>
+      <ul class="pay-list" id="cart-pay" aria-label="Accepted payment methods"></ul>
+      <button class="btn" id="cart-send" type="button">Send order request →</button>
       <button class="btn ghost" id="cart-clear" type="button">Clear cart</button>
     </div>
   </aside>
@@ -271,10 +272,47 @@
     </form>
   </dialog>
 
+  <!-- Send-your-order steps (opened from the cart) -->
+  <dialog id="order" class="order" aria-labelledby="order-title">
+    <button class="close" id="order-close" type="button" aria-label="Close">×</button>
+    <div class="order-body">
+      <h2 class="section-title" id="order-title">Send your order</h2>
+      <p class="req-intro" id="order-intro">Orders are placed by message, with no account and no payment on this site. It takes 3 quick steps:</p>
+
+      <ol class="steps">
+        <li class="step">
+          <h3><span class="step-num">1</span> How would you like to pay?</h3>
+          <div class="pay-pick" id="order-pay" role="radiogroup" aria-label="Payment method"></div>
+          <p class="step-help">You only pay after I confirm your items and the shipping total.</p>
+        </li>
+        <li class="step">
+          <h3><span class="step-num">2</span> Copy your order message</h3>
+          <textarea class="order-msg" id="order-msg" rows="6" readonly aria-label="Your order message"></textarea>
+          <button class="btn" id="order-copy" type="button">Copy message</button>
+          <p class="step-status" id="order-copied" role="status" aria-live="polite"></p>
+        </li>
+        <li class="step">
+          <h3><span class="step-num">3</span> <span id="order-step3-title">Paste it to me on Instagram</span></h3>
+          <a class="btn insta" id="order-open" target="_blank" rel="noopener">Open Instagram chat</a>
+          <p class="step-help" id="order-paste-help">In the chat, tap the message box, choose <strong>Paste</strong>, then send.</p>
+        </li>
+      </ol>
+
+      <div class="order-next">
+        <h3>What happens next</h3>
+        <ul>
+          <li>I reply to confirm your items are available, with the total including shipping.</li>
+          <li>I send payment details for the method you picked.</li>
+          <li>Once payment arrives, I pack and ship your order and send you tracking.</li>
+        </ul>
+      </div>
+    </div>
+  </dialog>
+
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="app.js?v=23"></script>
-  <script src="instagram-feed.js?v=23"></script>
-  <script src="instagram.js?v=23"></script>
+  <script src="app.js?v=24"></script>
+  <script src="instagram-feed.js?v=24"></script>
+  <script src="instagram.js?v=24"></script>
 </body>
 </html>

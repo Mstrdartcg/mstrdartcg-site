@@ -29,6 +29,9 @@ window.SITE_CONFIG = {
   //   "email"     -> opens an email to contactEmail with the item pre-filled
   buyMethod: "instagram",
 
+  // Payment methods you accept (shown in the cart and the order steps).
+  paymentMethods: ["PayPal", "Venmo", "Zelle", "Cash App", "Wise"],
+
   // eBay reputation shown as a trust badge (copied from your eBay profile —
   // update these numbers now and then). Set ebayFeedback: null to hide it.
   ebayFeedback: { percent: 100, ratings: 633, sold: 471 },
