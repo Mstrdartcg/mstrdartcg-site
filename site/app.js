@@ -69,6 +69,37 @@
       strip.append(a);
     });
     $("drop-home").hidden = false;
+
+    // "NEW" for the first couple of weeks of a drop (config.js dropNewDays).
+    // The banner + menu dot also go away once this visitor has opened the drop.
+    const newDays = Number(cfg.dropNewDays ?? 14);
+    const age = (Date.now() - d.getTime()) / 864e5;
+    if (!isNaN(d) && newDays > 0 && age >= -1 && age < newDays) {
+      const tag = () => { const t = document.createElement("span"); t.className = "new-tag new-inline"; t.textContent = "NEW"; return t; };
+      $("drop-home-title").append(" ", tag());
+      const label = [...$("menu-drop").childNodes].find((x) => x.nodeType === 3 && x.textContent.trim());
+      if (label) {
+        const s = document.createElement("span");
+        s.append(label.textContent.trim() + " ", tag());
+        label.replaceWith(s);
+      }
+      let seen = "", hidden = "";
+      try { seen = localStorage.getItem("mstrdartcg-drop-seen") || ""; hidden = localStorage.getItem("mstrdartcg-drop-banner-x") || ""; } catch (e) {}
+      if (seen !== drop.id) {
+        $("menu-toggle").classList.add("has-dot");
+        if (hidden !== drop.id) {
+          const count = document.createElement("span");
+          count.className = "drop-banner-count";
+          count.textContent = ` · ${n} photo${n === 1 ? "" : "s"}`;
+          $("drop-banner-text").replaceChildren(`New stock drop${drop.title ? ": " + drop.title : ""}`, count);
+          $("drop-banner").hidden = false;
+        }
+      }
+      $("drop-banner-x").addEventListener("click", () => {
+        $("drop-banner").hidden = true;
+        try { localStorage.setItem("mstrdartcg-drop-banner-x", drop.id); } catch (e) {}
+      });
+    }
   }
 
   // ---------- small helpers ----------

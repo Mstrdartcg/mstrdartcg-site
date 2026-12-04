@@ -914,6 +914,12 @@ dialog.dv { overscroll-behavior: contain; }
 }
 .dv-top .close { pointer-events: auto; }
 .dv-count { color: #fff; font-weight: 800; font-size: .9rem; }
+.dv-share {
+  pointer-events: auto; margin: 0 52px 0 auto; display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 13px; border-radius: 999px; border: 2px solid rgba(255,255,255,.55);
+  background: rgba(0,0,0,.45); color: #fff; font: inherit; font-size: .85rem; font-weight: 800; cursor: pointer;
+}
+.dv-share:hover, .dv-share:focus-visible { border-color: var(--yellow); color: var(--yellow); outline: none; }
 .dv-stage { padding: 56px 12px 128px; cursor: crosshair; }
 .dv-stage.zoomed { cursor: crosshair; }
 .dv-stage.zoomed.dragging { cursor: grabbing; }
@@ -1010,6 +1016,65 @@ dialog.ask-dlg { width: min(600px, 94vw); }
 }
 .drop-strip a:hover { transform: translateY(-3px); }
 .drop-strip img { width: 100%; height: 100%; object-fit: contain; display: block; }
+/* "NEW" while a drop is fresh: banner under the header, tags, dot on the menu button */
+.new-tag.new-inline {
+  position: static; display: inline-block; vertical-align: middle;
+  font-size: .85rem; padding: 4px 8px 2px; border-width: 2px; transform: rotate(-4deg);
+}
+.section-title .new-tag.new-inline { margin-left: 6px; position: relative; top: -3px; }
+.menu-list .new-tag.new-inline { margin-left: 4px; font-size: .72rem; position: relative; top: -2px; }
+.drop-banner {
+  display: flex; align-items: center; background: var(--yellow); color: var(--ink);
+  border-bottom: 3px solid var(--ink);
+}
+.drop-banner[hidden] { display: none; }
+.drop-banner-link {
+  flex: 1; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
+  padding: 9px 8px 9px 16px; color: var(--ink); text-decoration: none; font-weight: 800; font-size: .95rem; text-align: center;
+}
+.drop-banner .new-tag.new-inline { background: var(--ink); color: var(--yellow); box-shadow: none; }
+.drop-banner-go { text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.drop-banner-link:hover .drop-banner-go { text-decoration-thickness: 3px; }
+.drop-banner-x {
+  flex: none; width: 40px; height: 40px; margin-right: 6px; border: 0; background: none;
+  color: var(--ink); font-size: 1.6rem; line-height: 1; cursor: pointer; border-radius: 50%;
+}
+.drop-banner-x:hover { background: rgba(0,0,0,.08); }
+@media (max-width: 600px) {
+  .drop-banner-link { flex-wrap: nowrap; justify-content: flex-start; gap: 8px; padding: 8px 4px 8px 12px; font-size: .84rem; }
+  .drop-banner-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .drop-banner-count { display: none; }
+  .drop-banner-x { width: 34px; height: 34px; font-size: 1.4rem; margin-right: 4px; }
+}
+.menu-btn.has-dot::after {
+  content: ""; position: absolute; top: 6px; right: 6px; width: 11px; height: 11px; border-radius: 50%;
+  background: var(--yellow); border: 2px solid var(--ink);
+}
+/* private stock drop stats page (stats.html) */
+.stats-login { max-width: 420px; margin: 18px 0; }
+.stats-login[hidden], #st-out[hidden] { display: none; }
+.stats-login label { display: block; font-weight: 700; margin-bottom: 6px; }
+.stats-login-row { display: flex; gap: 10px; }
+.stats-login-row input {
+  flex: 1; min-width: 0; background: var(--panel); color: var(--text); border: 2px solid var(--yellow);
+  border-radius: 10px; padding: 10px 12px; font: inherit;
+}
+.stats-login-row .btn { width: auto; margin: 0; padding: 10px 16px; }
+.stats-login .stats-remember { font-weight: 400; font-size: .88rem; margin-top: 10px; color: var(--muted); }
+.stats-totals { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 10px; margin: 16px 0; }
+.stats-totals div { background: var(--panel); border: 2px solid var(--ink); border-radius: 12px; padding: 12px 14px; color: var(--muted); font-size: .85rem; }
+.stats-totals strong { display: block; color: var(--yellow); font-size: 1.6rem; font-family: var(--display); letter-spacing: 1px; }
+.stats-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.stats-tools select { background: var(--panel); color: var(--text); border: 2px solid var(--panel2); border-radius: 8px; padding: 7px 10px; font: inherit; }
+.stats-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.stats-table th { text-align: left; color: var(--muted); font-size: .78rem; text-transform: uppercase; letter-spacing: .5px; padding: 6px 8px; border-bottom: 2px solid var(--panel2); }
+.stats-table td { padding: 6px 8px; border-bottom: 1px solid var(--panel2); font-weight: 700; }
+.stats-table td:first-child { color: var(--muted); width: 2.5em; }
+.stats-table td.hot { color: var(--yellow); }
+.stats-table a { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; }
+.stats-table a:hover { color: var(--yellow); }
+.stats-table img { width: 64px; height: 48px; object-fit: cover; border-radius: 6px; background: #1d2021; flex: none; }
+.stats-note { margin-top: 14px; color: var(--muted); font-size: .82rem; }
 .drop-home-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 6px; }
 .drop-home-actions .btn { width: auto; margin: 0; padding: 11px 20px; }
 .drop-home-actions p { margin: 0; color: #d6d9d5; font-size: .88rem; }

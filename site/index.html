@@ -41,11 +41,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=40" />
-  <script src="config.js?v=40"></script>
-  <script src="listings.js?v=40"></script>
-  <script src="drop-feed.js?v=40"></script>
-  <script src="analytics.js?v=40" defer></script>
+  <link rel="stylesheet" href="styles.css?v=41" />
+  <script src="config.js?v=41"></script>
+  <script src="listings.js?v=41"></script>
+  <script src="drop-feed.js?v=41"></script>
+  <script src="analytics.js?v=41" defer></script>
 </head>
 <body>
   <header class="top">
@@ -77,6 +77,16 @@
       </div>
     </div>
   </header>
+
+  <!-- shows for a couple of weeks after a new stock drop, until the visitor has seen it -->
+  <div class="drop-banner" id="drop-banner" hidden>
+    <a class="drop-banner-link" href="drop.html">
+      <span class="new-tag new-inline">NEW</span>
+      <span class="drop-banner-text" id="drop-banner-text">New stock drop</span>
+      <span class="drop-banner-go">See it →</span>
+    </a>
+    <button class="drop-banner-x" id="drop-banner-x" type="button" aria-label="Hide this message">×</button>
+  </div>
 
   <section class="hero">
     <div class="wrap hero-inner">
@@ -363,8 +373,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="app.js?v=40"></script>
-  <script src="instagram-feed.js?v=40"></script>
-  <script src="instagram.js?v=40"></script>
+  <script src="app.js?v=41"></script>
+  <script src="instagram-feed.js?v=41"></script>
+  <script src="instagram.js?v=41"></script>
 </body>
 </html>

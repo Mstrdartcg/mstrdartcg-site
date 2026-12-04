@@ -66,6 +66,27 @@
     const saved = JSON.parse(localStorage.getItem(KEY));
     if (saved && saved.drop === D.id) state = { drop: D.id, rings: saved.rings || {}, note: saved.note || "" };
   } catch (e) {}
+  // ---------- anonymous photo stats (which photos get opened / circled / asked about) ----------
+  // Counts only: no cookies, no names, nothing that identifies the visitor.
+  // Sent to the shop's own Cloudflare counter (config.js statsUrl), live site only.
+  const statsUrl = String(cfg.statsUrl || "").replace(/\/+$/, "");
+  const statsOn = !!statsUrl && (/mstrdartcg\.com$/.test(location.hostname) || cfg.statsTest === true);
+  const sentOnce = new Set();
+  function track(kind, p, once) {
+    if (!statsOn || !p || !p.id) return;
+    const k = kind + ":" + p.id;
+    if (once && sentOnce.has(k)) return;
+    sentOnce.add(k);
+    const body = JSON.stringify({ d: D.id, p: p.id, k: kind });
+    try {
+      if (!(navigator.sendBeacon && navigator.sendBeacon(statsUrl + "/e", new Blob([body], { type: "text/plain" }))))
+        fetch(statsUrl + "/e", { method: "POST", body, keepalive: true, headers: { "Content-Type": "text/plain" } }).catch(() => {});
+    } catch (e) {}
+  }
+
+  // the homepage "new drop" banner + menu dot stop once the drop has been seen
+  try { localStorage.setItem("mstrdartcg-drop-seen", D.id); } catch (e) {}
+
   const ids = new Set(photos.map((p) => p.id));
   for (const k of Object.keys(state.rings)) if (!ids.has(k) || !state.rings[k].length) delete state.rings[k];
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
@@ -259,6 +280,7 @@
     drawCurrent();
     img.src = p.src;
     if (!touchScreen && dv.open) loadSharp();
+    track("open", p, true);
     $("dv-count").textContent = `Photo ${cur + 1} of ${photos.length}`;
     $("dv-prev").disabled = cur === 0;
     $("dv-next").disabled = cur === photos.length - 1;
@@ -281,6 +303,26 @@
   }
   dv.addEventListener("close", () => navClose("#photo-"));
   $("dv-close").addEventListener("click", () => dv.close());
+
+  // ---------- share a link to this photo ----------
+  // ?d= remembers which drop the link was for, so an old link doesn't open a
+  // different photo once the next drop replaces this one.
+  let shareTimer;
+  function shareLabel(text) {
+    $("dv-share-text").textContent = text;
+    clearTimeout(shareTimer);
+    shareTimer = setTimeout(() => ($("dv-share-text").textContent = "Share"), 2200);
+  }
+  $("dv-share").addEventListener("click", async () => {
+    const url = `${location.origin}${location.pathname}?d=${encodeURIComponent(D.id.slice(0, 10))}#photo-${cur + 1}`;
+    const title = `MSTRDARTCG stock drop${D.title ? " · " + D.title : ""} · photo ${cur + 1}`;
+    track("share", photos[cur]);
+    if (navigator.share) {
+      try { await navigator.share({ title, url }); return; } catch (e) { if (e && e.name === "AbortError") return; }
+    }
+    try { await navigator.clipboard.writeText(url); shareLabel("Link copied ✓"); }
+    catch (e) { window.prompt("Copy this link:", url); }
+  });
   $("dv-prev").addEventListener("click", () => showPhoto(cur - 1));
   $("dv-next").addEventListener("click", () => showPhoto(cur + 1));
   $("dv-zin").addEventListener("click", () => { const [cx, cy] = frameCentre(); zoomAt(s * 1.6, cx + tx, cy + ty); });
@@ -317,6 +359,7 @@
       const rr = Math.min(0.35, Math.max(0.006, (BASE_R * sizeMul) / W));
       list.push({ x: +fx.toFixed(4), y: +fy.toFixed(4), r: +rr.toFixed(4) });
       if (navigator.vibrate && touchScreen) navigator.vibrate(8);
+      track("circle", p);
     }
     if (!list.length) delete state.rings[p.id];
     save();
@@ -588,6 +631,9 @@
     $("ask-copied").textContent = on ? "Copied ✓ Now save the photos and open the chat." : "";
     $("ask-copy").textContent = on ? "Copied ✓" : "Copy message";
   }
+  const trackAsk = () => circled().forEach((c) => track("ask", c.p, true));
+  $("ask-copy").addEventListener("click", trackAsk);
+  $("ask-share").addEventListener("click", trackAsk);
   $("ask-copy").addEventListener("click", async () => {
     const text = $("ask-msg").value;
     try { await navigator.clipboard.writeText(text); setCopied(true); }
@@ -664,6 +710,7 @@
       $("ask-message-field").value = state.note.trim() || "(none)";
       $("ask-subject").value = `Stock drop question: ${plural(totalRings(), "item")}${D.title ? " from " + D.title : ""}`;
       btn.textContent = "Sending…";
+      trackAsk();
       form.submit();
     } catch (ex) {
       err.textContent = "Sorry, this browser couldn't attach the photos. Please use the Instagram option instead.";
@@ -699,5 +746,10 @@
   window.addEventListener("popstate", syncPopups);
 
   refreshBadges();
-  if (location.hash) syncPopups();
+  const linkDrop = new URLSearchParams(location.search).get("d");
+  if (linkDrop && !D.id.startsWith(linkDrop)) {
+    // a shared link from an earlier drop: show the current drop instead
+    history.replaceState(null, "", location.pathname);
+    setTimeout(() => toast("That photo was from an earlier drop. Here's the newest one!"), 400);
+  } else if (location.hash) syncPopups();
 })();

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stock Drop Stats — MSTRDARTCG</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#35745F" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=41" />
+  <script src="config.js?v=41"></script>
+  <script src="drop-feed.js?v=41"></script>
+</head>
+<body class="drop-body">
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="./"><span>MSTRDARTCG</span></a>
+      <nav class="links"><a class="pill" href="drop.html" style="display:inline-block">Stock Drop</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap drop-page stats-page">
+    <h1 class="about-sub drop-h1">Stock Drop Stats</h1>
+    <p class="drop-meta" id="st-meta">Private page for the shop owner.</p>
+
+    <form class="stats-login" id="st-login" hidden>
+      <label for="st-pw">Stats password</label>
+      <div class="stats-login-row">
+        <input id="st-pw" type="password" autocomplete="current-password" required />
+        <button class="btn" type="submit">Show stats</button>
+      </div>
+      <label class="stats-remember"><input type="checkbox" id="st-remember" checked /> Remember on this device</label>
+      <p class="req-error" id="st-error" hidden></p>
+    </form>
+
+    <div id="st-out" hidden>
+      <div class="stats-totals" id="st-totals"></div>
+      <div class="stats-tools">
+        <label for="st-sort">Sort by</label>
+        <select id="st-sort">
+          <option value="circle">Most circled</option>
+          <option value="ask">Most asked about</option>
+          <option value="open">Most opened</option>
+          <option value="share">Most shared</option>
+          <option value="order">Photo order</option>
+        </select>
+        <button class="dv-tool" id="st-refresh" type="button">Refresh</button>
+        <button class="dv-tool" id="st-logout" type="button">Forget password</button>
+      </div>
+      <table class="stats-table">
+        <thead><tr><th>#</th><th>Photo</th><th>Opened</th><th>Circles</th><th>Asked</th><th>Shared</th></tr></thead>
+        <tbody id="st-rows"></tbody>
+      </table>
+      <p class="stats-note">Opened = viewed full screen (once per visit). Circles = items circled. Asked = included in a message sent on Instagram or through the site. Counts only; no visitor details are recorded.</p>
+    </div>
+    <p class="drop-empty" id="st-none" hidden>There's no stock drop up right now.</p>
+  </main>
+
+  <script src="stats.js?v=41"></script>
+</body>
+</html>

@@ -53,7 +53,14 @@ window.SITE_CONFIG = {
   // Items listed within this many days get a "NEW" tag.
   newDays: 7,
 
+  // A new stock drop gets a "NEW" tag and a homepage banner for this many days.
+  dropNewDays: 14,
+
   // Visitor stats (Cloudflare Web Analytics: no cookies, no personal data).
   // Paste the site token from Cloudflare here. Leave "" to turn stats off.
   analyticsToken: "300aebdaf3014bd8910bb92d08a5ee0a",
-};
+
+  // Stock drop photo stats: the shop's Cloudflare Worker "mstrdartcg-stats"
+  // (code in workers/stats-worker.js). See the counts at /stats.html.
+  // Leave "" to turn photo stats off.
+  statsUrl: "https://mstrdartcg-stats.mstrdartcg.workers.dev",};
