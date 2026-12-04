@@ -1020,6 +1020,7 @@ dialog.ask-dlg { width: min(600px, 94vw); }
 .new-tag.new-inline {
   position: static; display: inline-block; vertical-align: middle;
   font-size: .85rem; padding: 4px 8px 2px; border-width: 2px; transform: rotate(-4deg);
+  text-shadow: none; -webkit-text-stroke: 0; color: var(--ink);
 }
 .section-title .new-tag.new-inline { margin-left: 6px; position: relative; top: -3px; }
 .menu-list .new-tag.new-inline { margin-left: 4px; font-size: .72rem; position: relative; top: -2px; }
