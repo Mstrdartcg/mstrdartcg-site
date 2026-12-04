@@ -797,20 +797,47 @@
   const zoom = $("zoom");
   const stage = $("zoom-stage");
   const zImg = $("zoom-img");
-  const SCALE = 2.6;
-  let zoomed = false, ox = 50, oy = 50;
+  const TAP_SCALE = 2.5, MAX_SCALE = 5;
+  const touchScreen = matchMedia("(pointer: coarse)").matches;
+  let s = 1, tx = 0, ty = 0; // current zoom level + how far the photo is moved (px)
 
+  // keep the photo from being dragged off screen
+  function clampMove() {
+    const bx = Math.max(0, (zImg.offsetWidth * s - stage.clientWidth) / 2);
+    const by = Math.max(0, (zImg.offsetHeight * s - stage.clientHeight) / 2);
+    tx = Math.max(-bx, Math.min(bx, tx));
+    ty = Math.max(-by, Math.min(by, ty));
+  }
   function applyZoom() {
+    clampMove();
+    const zoomed = s > 1.01;
     stage.classList.toggle("zoomed", zoomed);
-    zImg.style.transformOrigin = `${ox}% ${oy}%`;
-    zImg.style.transform = zoomed ? `scale(${SCALE})` : "";
-    $("zoom-tip").textContent = zoomed ? "Tap to zoom out" : "Tap to zoom in · drag to look around";
+    zImg.style.transform = zoomed ? `translate(${tx}px, ${ty}px) scale(${s})` : "";
+    $("zoom-tip").textContent = zoomed
+      ? (touchScreen ? "Pinch to zoom · drag to move · tap to zoom out" : "Scroll to zoom · drag to move · click to zoom out")
+      : (touchScreen ? "Pinch or tap to zoom · swipe for next photo" : "Click or scroll to zoom in");
+  }
+  // centre of the un-zoomed photo on screen
+  function photoCentre() {
+    const r = stage.getBoundingClientRect();
+    return [r.left + zImg.offsetLeft + zImg.offsetWidth / 2, r.top + zImg.offsetTop + zImg.offsetHeight / 2];
+  }
+  // zoom to level `to`, keeping the spot under screen point (fx, fy) where it is
+  function zoomAt(to, fx, fy) {
+    to = Math.max(1, Math.min(MAX_SCALE, to));
+    const [cx, cy] = photoCentre();
+    const k = to / s;
+    tx = (fx - cx) - k * (fx - cx - tx);
+    ty = (fy - cy) - k * (fy - cy - ty);
+    s = to;
+    if (s <= 1.01) { s = 1; tx = ty = 0; }
+    applyZoom();
   }
   function zoomPhoto(i) {
     photoIdx = Math.max(0, Math.min(photos.length - 1, i));
     zImg.src = photos[photoIdx];
     zImg.alt = current ? current.title : "";
-    zoomed = false; ox = oy = 50;
+    s = 1; tx = ty = 0;
     applyZoom();
     $("zoom-prev").hidden = $("zoom-next").hidden = photos.length < 2;
     $("zoom-prev").disabled = photoIdx === 0;
@@ -835,54 +862,87 @@
     if (e.key === "ArrowRight") zoomPhoto(photoIdx + 1);
   });
 
-  // where a point on screen sits on the (un-zoomed) photo, in %
-  function pointOnPhoto(x, y) {
-    const s = stage.getBoundingClientRect();
-    const left = s.left + zImg.offsetLeft, top = s.top + zImg.offsetTop;
-    const clamp = (v) => Math.max(0, Math.min(100, v));
-    return [clamp(((x - left) / zImg.offsetWidth) * 100), clamp(((y - top) / zImg.offsetHeight) * 100)];
+  // ---- gestures: pinch (2 fingers), drag (1 finger / mouse), tap, swipe, wheel ----
+  const pts = new Map();   // pointers currently pressed: id -> {x, y}
+  let gesture = null;      // what the current press is doing
+  const mid = () => { const [a, b] = [...pts.values()]; return [(a.x + b.x) / 2, (a.y + b.y) / 2]; };
+  const dist = () => { const [a, b] = [...pts.values()]; return Math.hypot(a.x - b.x, a.y - b.y) || 1; };
+  function startGesture(e) {
+    if (pts.size >= 2) {
+      const [mx, my] = mid();
+      gesture = { pinch: true, d: dist(), s, tx, ty, mx, my, moved: true, pinched: true };
+    } else {
+      const p = [...pts.values()][0];
+      gesture = { pinch: false, x: p.x, y: p.y, tx, ty, moved: false, pinched: gesture ? gesture.pinched : false };
+    }
   }
-  let down = null; // pointer that is pressed: start point + start origin
   stage.addEventListener("pointerdown", (e) => {
     if (e.button > 0) return;
-    down = { x: e.clientX, y: e.clientY, ox, oy, moved: false, id: e.pointerId };
-    stage.setPointerCapture(e.pointerId);
+    if (e.target.closest("button")) return;
+    try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pts.size === 1) gesture = null;
+    startGesture(e);
   });
   stage.addEventListener("pointermove", (e) => {
-    // mouse: when zoomed in, the view follows the pointer
-    if (e.pointerType === "mouse" && zoomed && !down) {
-      [ox, oy] = pointOnPhoto(e.clientX, e.clientY);
-      zImg.style.transformOrigin = `${ox}% ${oy}%`;
+    if (!pts.has(e.pointerId) || !gesture) return;
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (gesture.pinch && pts.size >= 2) {
+      // pinch: zoom with the finger spread, and move with the fingers' midpoint
+      stage.classList.add("dragging");
+      const to = Math.max(1, Math.min(MAX_SCALE, gesture.s * dist() / gesture.d));
+      const [mx, my] = mid();
+      const [cx, cy] = photoCentre();
+      const k = to / gesture.s;
+      tx = (mx - cx) - k * (gesture.mx - cx - gesture.tx);
+      ty = (my - cy) - k * (gesture.my - cy - gesture.ty);
+      s = to;
+      applyZoom();
       return;
     }
-    if (!down || e.pointerId !== down.id) return;
-    const dx = e.clientX - down.x, dy = e.clientY - down.y;
-    if (Math.abs(dx) + Math.abs(dy) > 8) down.moved = true;
-    if (zoomed && down.moved) {
-      // drag the photo: moving your finger right shows more of the left side
+    const dx = e.clientX - gesture.x, dy = e.clientY - gesture.y;
+    if (Math.abs(dx) + Math.abs(dy) > 8) gesture.moved = true;
+    if (s > 1.01 && gesture.moved) {
+      // drag the zoomed photo around
       stage.classList.add("dragging");
-      const clamp = (v) => Math.max(0, Math.min(100, v));
-      ox = clamp(down.ox - (dx / zImg.offsetWidth) * 100 / (SCALE - 1));
-      oy = clamp(down.oy - (dy / zImg.offsetHeight) * 100 / (SCALE - 1));
-      zImg.style.transformOrigin = `${ox}% ${oy}%`;
+      tx = gesture.tx + dx;
+      ty = gesture.ty + dy;
+      applyZoom();
     }
   });
   function endPointer(e) {
-    if (!down || e.pointerId !== down.id) return;
-    const dx = e.clientX - down.x, dy = e.clientY - down.y;
+    if (!pts.has(e.pointerId)) return;
+    const p = pts.get(e.pointerId);
+    pts.delete(e.pointerId);
+    if (!gesture) return;
+    if (pts.size >= 1) { startGesture(e); return; } // one finger lifted mid-pinch: keep going without a jump
     stage.classList.remove("dragging");
-    if (!down.moved && e.type === "pointerup") {
-      // a tap: zoom in at that spot, or back out
-      if (!zoomed) [ox, oy] = pointOnPhoto(e.clientX, e.clientY);
-      zoomed = !zoomed;
-      applyZoom();
-    } else if (!zoomed && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+    const g = gesture;
+    gesture = null;
+    if (s < 1.05) { s = 1; tx = ty = 0; applyZoom(); }
+    if (e.type !== "pointerup" || g.pinched || g.pinch) return;
+    const dx = p.x - g.x, dy = p.y - g.y;
+    if (!g.moved) {
+      // a tap / click: zoom in at that spot, or back out
+      if (s > 1.01) { s = 1; tx = ty = 0; applyZoom(); }
+      else zoomAt(TAP_SCALE, p.x, p.y);
+    } else if (s <= 1.01 && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
       zoomPhoto(photoIdx + (dx < 0 ? 1 : -1)); // swipe to the next/previous photo
     }
-    down = null;
   }
   stage.addEventListener("pointerup", endPointer);
   stage.addEventListener("pointercancel", endPointer);
+  // computer: mouse wheel / trackpad zooms in on the cursor
+  stage.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    stage.classList.add("dragging");
+    zoomAt(s * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0015)), e.clientX, e.clientY);
+    clearTimeout(stage._wheelEnd);
+    stage._wheelEnd = setTimeout(() => stage.classList.remove("dragging"), 150);
+  }, { passive: false });
+  // iPhone Safari: stop its own page zoom from fighting the photo pinch
+  ["gesturestart", "gesturechange"].forEach((t) => stage.addEventListener(t, (e) => e.preventDefault()));
+  window.addEventListener("resize", () => { if (zoom.open) applyZoom(); });
   $("m-add").addEventListener("click", () => {
     if (!current) return;
     if (inCart(current.id)) { openCart(); $("modal").close(); }

@@ -439,10 +439,12 @@ dialog.zoom::backdrop { background: #0b0c0d; }
   position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
   overflow: hidden; touch-action: none; cursor: zoom-in; padding: 50px 12px;
 }
-.zoom-stage.zoomed { cursor: zoom-out; }
+.zoom-stage.zoomed { cursor: grab; }
+.zoom-stage.zoomed.dragging { cursor: grabbing; }
 .zoom-stage img {
   max-width: 100%; max-height: 100%; object-fit: contain; background: #fff; border-radius: 6px;
   transition: transform .2s ease; user-select: none; -webkit-user-drag: none;
+  transform-origin: 50% 50%; will-change: transform; pointer-events: none;
 }
 .zoom-stage.dragging img { transition: none; }
 .zoom .slide-nav { z-index: 3; }
