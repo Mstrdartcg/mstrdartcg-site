@@ -3,16 +3,17 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Stock Drop Stats — MSTRDARTCG</title>
+  <title>Shop Stats — MSTRDARTCG</title>
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#35745F" />
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=41" />
-  <script src="config.js?v=41"></script>
-  <script src="drop-feed.js?v=41"></script>
+  <link rel="stylesheet" href="styles.css?v=42" />
+  <script src="config.js?v=42"></script>
+  <script src="listings.js?v=42"></script>
+  <script src="drop-feed.js?v=42"></script>
 </head>
 <body class="drop-body">
   <header class="top">
@@ -23,8 +24,8 @@
   </header>
 
   <main class="wrap drop-page stats-page">
-    <h1 class="about-sub drop-h1">Stock Drop Stats</h1>
-    <p class="drop-meta" id="st-meta">Private page for the shop owner.</p>
+    <h1 class="about-sub drop-h1">Shop Stats</h1>
+    <p class="drop-meta">Private page for the shop owner.</p>
 
     <form class="stats-login" id="st-login" hidden>
       <label for="st-pw">Stats password</label>
@@ -37,28 +38,60 @@
     </form>
 
     <div id="st-out" hidden>
-      <div class="stats-totals" id="st-totals"></div>
-      <div class="stats-tools">
-        <label for="st-sort">Sort by</label>
-        <select id="st-sort">
-          <option value="circle">Most circled</option>
-          <option value="ask">Most asked about</option>
-          <option value="open">Most opened</option>
-          <option value="share">Most shared</option>
-          <option value="order">Photo order</option>
-        </select>
+      <div class="stats-tools stats-top">
         <button class="dv-tool" id="st-refresh" type="button">Refresh</button>
         <button class="dv-tool" id="st-logout" type="button">Forget password</button>
       </div>
-      <table class="stats-table">
-        <thead><tr><th>#</th><th>Photo</th><th>Opened</th><th>Circles</th><th>Asked</th><th>Shared</th></tr></thead>
-        <tbody id="st-rows"></tbody>
-      </table>
-      <p class="stats-note">Opened = viewed full screen (once per visit). Circles = items circled. Asked = included in a message sent on Instagram or through the site. Counts only; no visitor details are recorded.</p>
+
+      <section class="stats-section" id="site-sec">
+        <div class="stats-head">
+          <h2 class="stats-h2">Whole site</h2>
+          <div class="stats-period" role="group" aria-label="Time period">
+            <button type="button" data-days="1">24 hours</button>
+            <button type="button" data-days="7" aria-pressed="true">7 days</button>
+            <button type="button" data-days="30">30 days</button>
+          </div>
+        </div>
+        <p class="req-error" id="site-error" hidden></p>
+        <div id="site-out">
+          <div class="stats-totals" id="site-totals"></div>
+          <div class="stats-chart" id="site-chart" aria-label="Visits per day"></div>
+          <div class="stats-lists">
+            <div class="stats-list"><h3>Top pages</h3><ol id="site-pages"></ol></div>
+            <div class="stats-list"><h3>Where visitors came from</h3><ol id="site-refs"></ol></div>
+            <div class="stats-list"><h3>Countries</h3><ol id="site-countries"></ol></div>
+            <div class="stats-list"><h3>Devices</h3><ol id="site-devices"></ol></div>
+          </div>
+          <p class="stats-note">From Cloudflare Web Analytics. A visit is one person arriving at the site; page views count every page they open. Your own visits are included. Numbers can take a few minutes to show up.</p>
+        </div>
+      </section>
+
+      <section class="stats-section" id="drop-sec">
+        <h2 class="stats-h2">Stock Drop</h2>
+        <p class="drop-meta" id="st-meta"></p>
+        <div id="drop-out">
+          <div class="stats-totals" id="st-totals"></div>
+          <div class="stats-tools">
+            <label for="st-sort">Sort by</label>
+            <select id="st-sort">
+              <option value="circle">Most circled</option>
+              <option value="ask">Most asked about</option>
+              <option value="open">Most opened</option>
+              <option value="share">Most shared</option>
+              <option value="order">Photo order</option>
+            </select>
+          </div>
+          <table class="stats-table">
+            <thead><tr><th>#</th><th>Photo</th><th>Opened</th><th>Circles</th><th>Asked</th><th>Shared</th></tr></thead>
+            <tbody id="st-rows"></tbody>
+          </table>
+          <p class="stats-note">Opened = viewed full screen (once per visit). Circles = items circled. Asked = included in a message sent on Instagram or through the site. Counts only; no visitor details are recorded.</p>
+        </div>
+        <p class="drop-empty" id="st-none" hidden>There's no stock drop up right now.</p>
+      </section>
     </div>
-    <p class="drop-empty" id="st-none" hidden>There's no stock drop up right now.</p>
   </main>
 
-  <script src="stats.js?v=41"></script>
+  <script src="stats.js?v=42"></script>
 </body>
 </html>
