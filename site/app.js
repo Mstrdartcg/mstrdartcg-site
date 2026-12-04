@@ -29,13 +29,13 @@
   const dmUrl = `https://ig.me/m/${cfg.instagramHandle}`;
   $("brand-name").textContent = cfg.siteName;
   $("tagline").textContent = cfg.tagline;
-  $("discount-badge").textContent = `Every item ${cfg.discountPercent}% less than on eBay`;
+  $("discount-badge").textContent = `Every item ${cfg.discountPercent}% off eBay`;
   // eBay trust badge (hero)
   const fb = cfg.ebayFeedback;
   if (fb) {
     const fbUrl = `https://www.ebay.com/fdbk/feedback_profile/${cfg.ebaySeller}`;
     const n = (x) => Number(x).toLocaleString("en-US");
-    $("trust").textContent = `★★★★★  ${fb.percent}% positive on eBay · ${n(fb.ratings)} ratings`;
+    $("trust").textContent = `★★★★★  ${fb.percent}% positive feedback · ${n(fb.ratings)} ratings`;
     $("trust").setAttribute("aria-label", `${fb.percent}% positive feedback on eBay from ${n(fb.ratings)} ratings. Opens eBay feedback.`);
     $("trust").href = fbUrl;
     $("trust").hidden = false;
