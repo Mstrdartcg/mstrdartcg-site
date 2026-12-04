@@ -35,7 +35,7 @@ export function renderItemPage(it, cfg, version) {
   const name = cfg.siteName || "MSTRDARTCG";
   const desc = shortText(it.description, 300);
   const metaDesc = shortText(
-    `${it.title}. ${money(price, it.currency)} at ${name}, ${cfg.discountPercent}% less than on eBay.` +
+    `${it.title}. ${money(price, it.currency)} at ${name}, ${cfg.discountPercent}% off eBay.` +
       (desc ? " " + desc : ""), 158);
   const dm = `https://ig.me/m/${cfg.instagramHandle}`;
 
@@ -75,7 +75,7 @@ export function renderItemPage(it, cfg, version) {
   <meta property="og:type" content="product" />
   <meta property="og:site_name" content="${esc(name)}" />
   <meta property="og:title" content="${esc(it.title)}" />
-  <meta property="og:description" content="${esc(`${money(price, it.currency)} at ${name} — ${cfg.discountPercent}% less than on eBay`)}" />
+  <meta property="og:description" content="${esc(`${money(price, it.currency)} at ${name} — ${cfg.discountPercent}% off eBay`)}" />
   <meta property="og:url" content="${esc(url)}" />
   ${photos[0] ? `<meta property="og:image" content="${esc(photos[0])}" />` : ""}
   <meta name="twitter:card" content="summary_large_image" />
