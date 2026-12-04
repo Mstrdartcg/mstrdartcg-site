@@ -116,6 +116,10 @@ async function main() {
       images: [mainImg, ...extra].filter(Boolean).map(bigImage),
       description: htmlToText(d?.description || d?.shortDescription || s.shortDescription || ""),
       listedAt: s.itemCreationDate || d?.itemCreationDate || "",
+      // eBay's category path, e.g. "Toys & Hobbies|Collectible Card Games|CCG Individual Cards"
+      category: d?.categoryPath || (s.categories || []).map((c) => c.categoryName).reverse().join("|") || "",
+      // Item specifics (Language, Set, Grade, Franchise...) as { name: value }
+      aspects: Object.fromEntries((d?.localizedAspects || []).map((a) => [a.name, a.value])),
     });
   }
 
