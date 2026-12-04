@@ -47,6 +47,30 @@
     $("updated").textContent = "Listings last updated " + new Date(data.updatedAt).toLocaleString();
   }
 
+  // ---------- latest stock drop (group photos, see drop.html) ----------
+  const drop = window.DROP;
+  if (drop && Array.isArray(drop.photos) && drop.photos.length) {
+    const n = drop.photos.length;
+    const d = new Date(drop.updatedAt);
+    const when = isNaN(d) ? "" : d.toLocaleDateString("en-US", { month: "long", day: "numeric" });
+    $("drop-home-sub").textContent = [drop.title, when && "Updated " + when, `${n} photo${n === 1 ? "" : "s"}`].filter(Boolean).join(" · ");
+    $("drop-home-btn").textContent = `See all ${n} photo${n === 1 ? "" : "s"} →`;
+    const strip = $("drop-strip");
+    drop.photos.slice(0, 10).forEach((p, i) => {
+      const a = document.createElement("a");
+      a.href = `drop.html#photo-${i + 1}`;
+      a.setAttribute("aria-label", `Stock drop photo ${i + 1}`);
+      blurFill(a, p.thumb || p.src);
+      const im = document.createElement("img");
+      im.src = p.thumb || p.src;
+      im.alt = "";
+      im.loading = "lazy";
+      a.append(im);
+      strip.append(a);
+    });
+    $("drop-home").hidden = false;
+  }
+
   // ---------- small helpers ----------
   let toastTimer;
   function toast(text) {

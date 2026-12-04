@@ -41,6 +41,13 @@ jobs:
           INSTAGRAM_FEED_URL: https://feeds.behold.so/fDmYkN5sVjgkwsI3X5mg
         run: node scripts/sync-instagram.mjs
 
+      # Newest album in the Google Drive drops folder (config.js: dropsFolder).
+      # Photos are downloaded fresh each run and not saved in the repo.
+      - name: Pull latest stock drop from Google Drive
+        env:
+          DRIVE_API_KEY: ${{ secrets.DRIVE_API_KEY }}
+        run: node scripts/sync-drive.mjs
+
       # One page per item + sitemap.xml, so Google can list each item.
       # Rebuilt every run (not saved in the repo), so sold items drop off.
       - name: Build item pages for Google

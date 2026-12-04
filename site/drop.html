@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Latest Stock Drop — MSTRDARTCG</title>
+  <meta name="description" content="The newest MSTRDARTCG stock drop: group photos of rare Pokémon cards and merchandise from Japan. Circle what you like and ask for prices." />
+  <link rel="canonical" href="https://www.mstrdartcg.com/drop.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Latest Stock Drop — MSTRDARTCG" />
+  <meta property="og:description" content="New group photos of rare Pokémon finds. Circle what you like and ask for prices." />
+  <meta property="og:image" content="https://www.mstrdartcg.com/logo.png" />
+  <meta property="og:url" content="https://www.mstrdartcg.com/drop.html" />
+  <meta name="theme-color" content="#35745F" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=39" />
+  <script src="config.js?v=39"></script>
+  <script src="drop-feed.js?v=39"></script>
+  <script src="analytics.js?v=39" defer></script>
+</head>
+<body class="drop-body">
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="./"><span>MSTRDARTCG</span></a>
+      <nav class="links"><a class="pill" href="./" style="display:inline-block">← Back to shop</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap drop-page">
+    <h1 class="about-sub drop-h1">Latest Stock Drop</h1>
+    <p class="drop-meta" id="drop-meta"></p>
+
+    <div class="drop-how" id="drop-how" hidden>
+      <p><strong>Prices aren't listed on stock drops, but some items may also be listed individually with prices in the <a href="./#shop">shop</a>. Here's how to ask:</strong></p>
+      <ol>
+        <li>Open a photo and <strong>tap the items you like</strong>. Each one gets a numbered circle.</li>
+        <li>Circle items on as many photos as you want.</li>
+        <li>Tap <strong>Ask about these</strong> and send them to me on Instagram or right here. I'll reply with prices.</li>
+      </ol>
+    </div>
+
+    <div class="drop-grid" id="drop-grid"></div>
+
+    <div class="drop-empty" id="drop-empty" hidden>
+      <p>There's no stock drop up right now. New drops arrive about every 1–2 months.</p>
+      <a class="btn insta" id="drop-empty-ig" target="_blank" rel="noopener">Follow on Instagram for the next one</a>
+      <a class="btn ghost" href="./">Shop eBay listings</a>
+    </div>
+
+    <p class="drop-album" id="drop-album" hidden><a id="drop-album-link" target="_blank" rel="noopener">View the full album on Google Drive ↗</a></p>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>Drop items are first come, first served, and may already be sold. Message me to check.</p>
+      <p><a href="./">MSTRDARTCG Home</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy Notice</a></p>
+    </div>
+  </footer>
+
+  <!-- bar that appears once something is circled -->
+  <div class="ask-bar" id="ask-bar" hidden>
+    <span class="ask-bar-text" id="ask-bar-text"></span>
+    <button class="btn" id="ask-bar-btn" type="button">Ask about these →</button>
+  </div>
+
+  <!-- Full-screen photo: tap items to circle them -->
+  <dialog id="dv" class="zoom dv" aria-label="Drop photo">
+    <div class="dv-top">
+      <span class="dv-count" id="dv-count"></span>
+      <button class="close" id="dv-close" type="button" aria-label="Close photo">×</button>
+    </div>
+    <div class="zoom-stage dv-stage" id="dv-stage">
+      <div class="dv-frame" id="dv-frame">
+        <img id="dv-img" alt="" draggable="false" />
+        <svg class="dv-rings" id="dv-rings" aria-hidden="true"></svg>
+      </div>
+    </div>
+    <button class="slide-nav prev" id="dv-prev" type="button" aria-label="Previous photo">‹</button>
+    <button class="slide-nav next" id="dv-next" type="button" aria-label="Next photo">›</button>
+    <div class="dv-zoom-btns">
+      <button type="button" id="dv-zin" aria-label="Zoom in">+</button>
+      <button type="button" id="dv-zout" aria-label="Zoom out">−</button>
+    </div>
+    <div class="dv-bar">
+      <p class="dv-tip" id="dv-tip"></p>
+      <div class="dv-tools">
+        <div class="dv-size" role="group" aria-label="Circle size">
+          <span>Circle size</span>
+          <button type="button" data-size="0.7" aria-pressed="false">S</button>
+          <button type="button" data-size="1" aria-pressed="true">M</button>
+          <button type="button" data-size="1.5" aria-pressed="false">L</button>
+        </div>
+        <button class="dv-tool" id="dv-undo" type="button">Undo</button>
+        <button class="btn dv-ask" id="dv-ask" type="button">Ask about these →</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Review the circled photos and send them -->
+  <dialog id="ask" class="ask-dlg" aria-labelledby="ask-title">
+    <button class="close" id="ask-close" type="button" aria-label="Close">×</button>
+    <div class="order-body">
+      <h2 class="section-title" id="ask-title">Ask about these items</h2>
+      <p class="req-intro" id="ask-intro"></p>
+      <ul class="ask-list" id="ask-list"></ul>
+
+      <label class="ask-note-label" for="ask-note">Anything to add? <span class="opt">(optional)</span></label>
+      <textarea id="ask-note" rows="2" maxlength="1000" placeholder="e.g. Is #2 near mint? Any bundle deal?"></textarea>
+
+      <div class="ask-tabs" role="tablist" aria-label="How to send">
+        <button type="button" role="tab" id="tab-ig" aria-selected="true" aria-controls="pane-ig">Send on Instagram</button>
+        <button type="button" role="tab" id="tab-site" aria-selected="false" aria-controls="pane-site">Send through the site</button>
+      </div>
+
+      <div id="pane-ig" role="tabpanel" aria-labelledby="tab-ig">
+        <ol class="steps">
+          <li class="step">
+            <h3><span class="step-num">1</span> Copy your message</h3>
+            <textarea class="order-msg" id="ask-msg" rows="5" readonly aria-label="Your message"></textarea>
+            <button class="btn" id="ask-copy" type="button">Copy message</button>
+            <p class="step-status" id="ask-copied" role="status" aria-live="polite"></p>
+          </li>
+          <li class="step">
+            <h3><span class="step-num">2</span> <span id="ask-photos-title">Save your circled photos</span></h3>
+            <button class="btn" id="ask-share" type="button">Save photos</button>
+            <p class="step-help" id="ask-share-help"></p>
+          </li>
+          <li class="step">
+            <h3><span class="step-num">3</span> Send them to me on Instagram</h3>
+            <a class="btn insta" id="ask-open-ig" target="_blank" rel="noopener">Open Instagram chat</a>
+            <p class="step-help">In the chat, paste the message and attach the photos you saved.</p>
+          </li>
+        </ol>
+      </div>
+
+      <form id="pane-site" role="tabpanel" aria-labelledby="tab-site" class="req-form ask-form" method="POST" enctype="multipart/form-data" hidden>
+        <p class="req-intro">Your circled photos and message go straight to my inbox. I'll reply with prices.</p>
+        <label for="ask-contact">Your email or Instagram handle <span class="req">*</span></label>
+        <input id="ask-contact" name="Reply to" required maxlength="150" placeholder="So I can get back to you" />
+        <input type="hidden" name="Items" id="ask-items" />
+        <input type="hidden" name="Message" id="ask-message-field" />
+        <input type="file" name="attachment" id="ask-file" class="hp" tabindex="-1" aria-hidden="true" />
+        <input type="hidden" name="_subject" id="ask-subject" value="Stock drop question from MSTRDARTCG.com" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="_next" id="ask-next" />
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <p class="req-error" id="ask-error" hidden></p>
+        <p class="req-privacy">Your details are only used to reply about these items and are delivered to me by email through FormSubmit. See the <a href="privacy.html" target="_blank" rel="noopener">privacy notice</a>.</p>
+        <button class="btn" type="submit" id="ask-submit">Send to MSTRDARTCG</button>
+      </form>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="drop.js?v=39"></script>
+</body>
+</html>

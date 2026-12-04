@@ -44,6 +44,12 @@ window.SITE_CONFIG = {
   //   e.g.  categoryOverrides: { "123456789012": "cards" },
   categoryOverrides: {},
 
+  // Latest Stock Drop: link to the Google Drive folder that holds your drop
+  // albums (shared as "Anyone with the link"). Put each new drop in its own
+  // folder inside it; the site shows the newest one and the old one disappears.
+  // Leave "" to hide the stock drop.
+  dropsFolder: "https://drive.google.com/drive/folders/1MSL_UQ7-1nj0CMnA9TEs07cBijCOfZYW",
+
   // Items listed within this many days get a "NEW" tag.
   newDays: 7,
 

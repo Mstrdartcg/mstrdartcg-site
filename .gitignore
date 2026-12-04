@@ -1,1 +1,5 @@
 site/item/
+
+# stock drop photos (downloaded from Google Drive on GitHub each run)
+site/drop/
+site/drop-feed.js

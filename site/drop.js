@@ -1,0 +1,678 @@
+// Latest Stock Drop page: group photos from the newest Google Drive album
+// (drop-feed.js, refreshed on GitHub). Visitors tap items to circle them,
+// then send the circled photos on Instagram or through the site.
+(function () {
+  const cfg = window.SITE_CONFIG || {};
+  const D = window.DROP && Array.isArray(window.DROP.photos) && window.DROP.photos.length ? window.DROP : null;
+  const photos = D ? D.photos : [];
+  const $ = (id) => document.getElementById(id);
+  const dmUrl = `https://ig.me/m/${cfg.instagramHandle || "mstrdartcg"}`;
+  const SVG = "http://www.w3.org/2000/svg";
+  const touchScreen = matchMedia("(pointer: coarse)").matches;
+
+  // ---------- small helpers ----------
+  let toastTimer;
+  function toast(text) {
+    const t = $("toast");
+    t.textContent = text;
+    t.hidden = false;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      t.classList.remove("show");
+      setTimeout(() => (t.hidden = true), 250);
+    }, 2600);
+  }
+  const el = (tag, cls, text) => {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  };
+  const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+  const dateText = (iso) => {
+    const d = new Date(iso);
+    return isNaN(d) ? "" : d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+  };
+
+  // ---------- popup addresses + the Back button (same idea as the shop) ----------
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  function navOpen(hash) {
+    if (location.hash === hash) return;
+    if (history.state && history.state.popup) history.replaceState({ popup: true }, "", hash);
+    else history.pushState({ popup: true }, "", hash);
+  }
+  function navClose(prefix) {
+    if (!location.hash.startsWith(prefix)) return;
+    if (history.state && history.state.popup) history.back();
+    else history.replaceState(null, "", location.pathname + location.search);
+  }
+
+  // ---------- no drop right now ----------
+  $("drop-empty-ig").href = `https://www.instagram.com/${cfg.instagramHandle || "mstrdartcg"}/`;
+  if (!D) {
+    $("drop-empty").hidden = false;
+    return;
+  }
+
+  // =====================================================================
+  //  CIRCLES (saved in the visitor's browser, per drop)
+  //  rings[photoId] = [{ x, y, r }]  x, y = centre as a share of the photo's
+  //  width / height (0–1); r = radius as a share of the photo's width.
+  // =====================================================================
+  const KEY = "mstrdartcg-drop-asks";
+  let state = { drop: D.id, rings: {}, note: "" };
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY));
+    if (saved && saved.drop === D.id) state = { drop: D.id, rings: saved.rings || {}, note: saved.note || "" };
+  } catch (e) {}
+  const ids = new Set(photos.map((p) => p.id));
+  for (const k of Object.keys(state.rings)) if (!ids.has(k) || !state.rings[k].length) delete state.rings[k];
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+  // circled photos in drop order, with every circle numbered 1, 2, 3… across the whole drop
+  function circled() {
+    let n = 0;
+    const out = [];
+    photos.forEach((p, i) => {
+      const list = state.rings[p.id];
+      if (list && list.length) out.push({ p, i, rings: list.map((r) => ({ ...r, n: ++n })) });
+    });
+    return out;
+  }
+  const totalRings = () => circled().reduce((a, c) => a + c.rings.length, 0);
+  const numbersOf = (c) => c.rings.map((r) => "#" + r.n).join(", ");
+
+  // draw numbered circles into an <svg> laid over a photo
+  function drawRingsInto(svg, list, W, H) {
+    svg.replaceChildren();
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.setAttribute("preserveAspectRatio", "none");
+    for (const r of list) {
+      const cx = r.x * W, cy = r.y * H, rad = r.r * W;
+      const g = document.createElementNS(SVG, "g");
+      const back = document.createElementNS(SVG, "circle");
+      back.setAttribute("class", "ring-back");
+      const ring = document.createElementNS(SVG, "circle");
+      ring.setAttribute("class", "ring");
+      for (const c of [back, ring]) { c.setAttribute("cx", cx); c.setAttribute("cy", cy); c.setAttribute("r", rad); }
+      // number tag on the circle's upper-right edge
+      const br = Math.max(rad * 0.34, W * 0.012);
+      const bx = cx + rad * 0.71, by = cy - rad * 0.71;
+      const tag = document.createElementNS(SVG, "circle");
+      tag.setAttribute("class", "ring-tag");
+      tag.setAttribute("cx", bx); tag.setAttribute("cy", by); tag.setAttribute("r", br);
+      const num = document.createElementNS(SVG, "text");
+      num.setAttribute("class", "ring-num");
+      num.setAttribute("x", bx); num.setAttribute("y", by);
+      num.setAttribute("font-size", br * 1.25);
+      num.textContent = r.n;
+      g.append(back, ring, tag, num);
+      svg.append(g);
+    }
+  }
+  // ring numbers for one photo (from the drop-wide numbering)
+  function numberedFor(p) {
+    const c = circled().find((x) => x.p.id === p.id);
+    return c ? c.rings : [];
+  }
+
+  // =====================================================================
+  //  PAGE: title, how-to, photo grid
+  // =====================================================================
+  const when = dateText(D.updatedAt);
+  $("drop-meta").textContent = [D.title, when && "Updated " + when, plural(photos.length, "photo")].filter(Boolean).join(" · ");
+  $("drop-how").hidden = false;
+  if (D.albumUrl) {
+    $("drop-album-link").href = D.albumUrl;
+    $("drop-album").hidden = false;
+  }
+
+  const grid = $("drop-grid");
+  photos.forEach((p, i) => {
+    const b = el("button", "drop-tile");
+    b.type = "button";
+    b.setAttribute("aria-label", `Open photo ${i + 1} of ${photos.length}`);
+    const ph = el("div", "drop-ph ph-fill");
+    ph.style.setProperty("--ph", `url("${String(p.thumb || p.src).replace(/["\\\n]/g, encodeURIComponent)}")`);
+    const img = el("img");
+    img.src = p.thumb || p.src;
+    img.alt = `${D.title || "Stock drop"}, photo ${i + 1}`;
+    img.loading = i < 6 ? "eager" : "lazy";
+    img.decoding = "async";
+    ph.append(img);
+    const label = el("span", "drop-num", `Photo ${i + 1}`);
+    const badge = el("span", "drop-badge");
+    badge.dataset.id = p.id;
+    b.append(ph, label, badge);
+    b.addEventListener("click", () => openViewer(i));
+    grid.append(b);
+  });
+
+  function refreshBadges() {
+    const byId = new Map(circled().map((c) => [c.p.id, c]));
+    grid.querySelectorAll(".drop-badge").forEach((bd) => {
+      const c = byId.get(bd.dataset.id);
+      bd.textContent = c ? `◯ ${numbersOf(c)}` : "";
+      bd.hidden = !c;
+      bd.parentElement.classList.toggle("has-rings", !!c);
+    });
+    const n = totalRings(), m = circled().length;
+    $("ask-bar").hidden = n === 0;
+    $("ask-bar-text").textContent = `${plural(n, "item")} circled on ${plural(m, "photo")}`;
+    $("dv-ask").textContent = n ? `Ask about ${plural(n, "item")} →` : "Ask about these →";
+    $("dv-ask").disabled = n === 0;
+    document.body.classList.toggle("has-ask-bar", n > 0);
+  }
+
+  // =====================================================================
+  //  PHOTO VIEWER: pinch / scroll to zoom, drag to move, tap to circle
+  // =====================================================================
+  const dv = $("dv");
+  const stage = $("dv-stage");
+  const frame = $("dv-frame");
+  const img = $("dv-img");
+  const ringsSvg = $("dv-rings");
+  const MAX_SCALE = 6;
+  const BASE_R = touchScreen ? 30 : 26; // new circle's radius on screen (px)
+  let cur = 0;
+  let sizeMul = 1;
+  let s = 1, tx = 0, ty = 0;
+
+  // size the photo + circle layer to fit the screen
+  function fitFrame() {
+    const W = img.naturalWidth || photos[cur].w || 4, H = img.naturalHeight || photos[cur].h || 3;
+    const cs = getComputedStyle(stage);
+    const aw = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const ah = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    const k = Math.min(aw / W, ah / H);
+    frame.style.width = Math.max(1, Math.floor(W * k)) + "px";
+    frame.style.height = Math.max(1, Math.floor(H * k)) + "px";
+  }
+  function clampMove() {
+    const bx = Math.max(0, (frame.offsetWidth * s - stage.clientWidth) / 2 + 40);
+    const by = Math.max(0, (frame.offsetHeight * s - stage.clientHeight) / 2 + 80);
+    if (s <= 1.01) { tx = ty = 0; return; }
+    tx = Math.max(-bx, Math.min(bx, tx));
+    ty = Math.max(-by, Math.min(by, ty));
+  }
+  function applyZoom() {
+    clampMove();
+    const zoomed = s > 1.01;
+    stage.classList.toggle("zoomed", zoomed);
+    frame.style.transform = zoomed ? `translate(${tx}px, ${ty}px) scale(${s})` : "";
+    const mine = (state.rings[photos[cur].id] || []).length;
+    $("dv-tip").textContent = mine
+      ? (touchScreen ? "Tap a circle again to remove it · pinch to zoom" : "Click a circle again to remove it · scroll to zoom")
+      : (touchScreen ? "Tap an item to circle it · pinch to zoom in on small items" : "Click an item to circle it · scroll to zoom · drag to move");
+    $("dv-undo").disabled = mine === 0;
+  }
+  function frameCentre() {
+    const r = stage.getBoundingClientRect();
+    return [r.left + frame.offsetLeft + frame.offsetWidth / 2, r.top + frame.offsetTop + frame.offsetHeight / 2];
+  }
+  function zoomAt(to, fx, fy) {
+    to = Math.max(1, Math.min(MAX_SCALE, to));
+    const [cx, cy] = frameCentre();
+    const k = to / s;
+    tx = (fx - cx) - k * (fx - cx - tx);
+    ty = (fy - cy) - k * (fy - cy - ty);
+    s = to;
+    if (s <= 1.01) { s = 1; tx = ty = 0; }
+    applyZoom();
+  }
+  function drawCurrent() {
+    const p = photos[cur];
+    drawRingsInto(ringsSvg, numberedFor(p), img.naturalWidth || p.w || 1000, img.naturalHeight || p.h || 750);
+  }
+
+  function showPhoto(i) {
+    cur = Math.max(0, Math.min(photos.length - 1, i));
+    const p = photos[cur];
+    s = 1; tx = ty = 0;
+    img.removeAttribute("src");
+    img.alt = `${D.title || "Stock drop"}, photo ${cur + 1}`;
+    fitFrame();
+    drawCurrent();
+    img.src = p.src;
+    $("dv-count").textContent = `Photo ${cur + 1} of ${photos.length}`;
+    $("dv-prev").disabled = cur === 0;
+    $("dv-next").disabled = cur === photos.length - 1;
+    $("dv-prev").hidden = $("dv-next").hidden = photos.length < 2;
+    applyZoom();
+    // load the neighbours early so swiping is quick
+    [cur - 1, cur + 1].forEach((j) => { if (photos[j]) new Image().src = photos[j].src; });
+    if (dv.open) history.replaceState({ popup: true }, "", "#photo-" + (cur + 1));
+  }
+  img.addEventListener("load", () => { fitFrame(); drawCurrent(); applyZoom(); });
+
+  function openViewer(i) {
+    navOpen("#photo-" + (Math.max(0, Math.min(photos.length - 1, i)) + 1));
+    showPhoto(i);
+    if (!dv.open) dv.showModal();
+    if (ask.open) ask.close(); // "Edit circles" from the ask list
+    fitFrame();
+    applyZoom();
+  }
+  dv.addEventListener("close", () => navClose("#photo-"));
+  $("dv-close").addEventListener("click", () => dv.close());
+  $("dv-prev").addEventListener("click", () => showPhoto(cur - 1));
+  $("dv-next").addEventListener("click", () => showPhoto(cur + 1));
+  $("dv-zin").addEventListener("click", () => { const [cx, cy] = frameCentre(); zoomAt(s * 1.6, cx + tx, cy + ty); });
+  $("dv-zout").addEventListener("click", () => { const [cx, cy] = frameCentre(); zoomAt(s / 1.6, cx + tx, cy + ty); });
+  dv.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") showPhoto(cur - 1);
+    if (e.key === "ArrowRight") showPhoto(cur + 1);
+  });
+  window.addEventListener("resize", () => { if (dv.open) { fitFrame(); applyZoom(); } });
+
+  // circle size buttons
+  document.querySelectorAll(".dv-size button").forEach((b) => {
+    b.addEventListener("click", () => {
+      sizeMul = Number(b.dataset.size) || 1;
+      document.querySelectorAll(".dv-size button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    });
+  });
+
+  // a tap on the photo: remove the circle there, or add a new one
+  function tapAt(x, y) {
+    const r = frame.getBoundingClientRect();
+    const fx = (x - r.left) / r.width, fy = (y - r.top) / r.height;
+    if (fx < 0 || fx > 1 || fy < 0 || fy > 1) return;
+    const p = photos[cur];
+    const W = r.width, H = r.height;
+    const list = state.rings[p.id] || (state.rings[p.id] = []);
+    let hit = -1;
+    for (let k = list.length - 1; k >= 0; k--) {
+      const g = list[k];
+      if (Math.hypot((fx - g.x) * W, (fy - g.y) * H) <= g.r * W * 1.05) { hit = k; break; }
+    }
+    if (hit >= 0) list.splice(hit, 1);
+    else {
+      const rr = Math.min(0.35, Math.max(0.006, (BASE_R * sizeMul) / W));
+      list.push({ x: +fx.toFixed(4), y: +fy.toFixed(4), r: +rr.toFixed(4) });
+      if (navigator.vibrate && touchScreen) navigator.vibrate(8);
+    }
+    if (!list.length) delete state.rings[p.id];
+    save();
+    drawCurrent();
+    applyZoom();
+    refreshBadges();
+  }
+  $("dv-undo").addEventListener("click", () => {
+    const list = state.rings[photos[cur].id];
+    if (!list || !list.length) return;
+    list.pop();
+    if (!list.length) delete state.rings[photos[cur].id];
+    save(); drawCurrent(); applyZoom(); refreshBadges();
+  });
+
+  // ---- gestures: pinch (2 fingers), drag (1 finger / mouse), tap, swipe, wheel ----
+  const pts = new Map();
+  let gesture = null;
+  const mid = () => { const [a, b] = [...pts.values()]; return [(a.x + b.x) / 2, (a.y + b.y) / 2]; };
+  const dist = () => { const [a, b] = [...pts.values()]; return Math.hypot(a.x - b.x, a.y - b.y) || 1; };
+  function startGesture() {
+    if (pts.size >= 2) {
+      const [mx, my] = mid();
+      gesture = { pinch: true, d: dist(), s, tx, ty, mx, my, moved: true, pinched: true };
+    } else {
+      const p = [...pts.values()][0];
+      gesture = { pinch: false, x: p.x, y: p.y, tx, ty, moved: false, pinched: gesture ? gesture.pinched : false };
+    }
+  }
+  stage.addEventListener("pointerdown", (e) => {
+    if (e.button > 0) return;
+    try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pts.size === 1) gesture = null;
+    startGesture();
+  });
+  stage.addEventListener("pointermove", (e) => {
+    if (!pts.has(e.pointerId) || !gesture) return;
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (gesture.pinch && pts.size >= 2) {
+      stage.classList.add("dragging");
+      const to = Math.max(1, Math.min(MAX_SCALE, gesture.s * dist() / gesture.d));
+      const [mx, my] = mid();
+      const [cx, cy] = frameCentre();
+      const k = to / gesture.s;
+      tx = (mx - cx) - k * (gesture.mx - cx - gesture.tx);
+      ty = (my - cy) - k * (gesture.my - cy - gesture.ty);
+      s = to;
+      applyZoom();
+      return;
+    }
+    const dx = e.clientX - gesture.x, dy = e.clientY - gesture.y;
+    if (Math.abs(dx) + Math.abs(dy) > 8) gesture.moved = true;
+    if (s > 1.01 && gesture.moved) {
+      stage.classList.add("dragging");
+      tx = gesture.tx + dx;
+      ty = gesture.ty + dy;
+      applyZoom();
+    }
+  });
+  function endPointer(e) {
+    if (!pts.has(e.pointerId)) return;
+    const p = pts.get(e.pointerId);
+    pts.delete(e.pointerId);
+    if (!gesture) return;
+    if (pts.size >= 1) { startGesture(); return; }
+    stage.classList.remove("dragging");
+    const g = gesture;
+    gesture = null;
+    if (s < 1.05) { s = 1; tx = ty = 0; applyZoom(); }
+    if (e.type !== "pointerup" || g.pinched || g.pinch) return;
+    const dx = p.x - g.x, dy = p.y - g.y;
+    if (!g.moved) tapAt(p.x, p.y);
+    else if (s <= 1.01 && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) showPhoto(cur + (dx < 0 ? 1 : -1));
+  }
+  stage.addEventListener("pointerup", endPointer);
+  stage.addEventListener("pointercancel", endPointer);
+  stage.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    stage.classList.add("dragging");
+    zoomAt(s * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0015)), e.clientX, e.clientY);
+    clearTimeout(stage._wheelEnd);
+    stage._wheelEnd = setTimeout(() => stage.classList.remove("dragging"), 150);
+  }, { passive: false });
+  ["gesturestart", "gesturechange"].forEach((t) => stage.addEventListener(t, (e) => e.preventDefault()));
+
+  // =====================================================================
+  //  MARKED-UP PICTURES (the photo with its numbered circles drawn on)
+  // =====================================================================
+  const loaded = new Map();
+  function loadImage(src) {
+    if (!loaded.has(src)) {
+      loaded.set(src, new Promise((res, rej) => {
+        const im = new Image();
+        im.onload = () => res(im);
+        im.onerror = () => { loaded.delete(src); rej(new Error("Photo didn't load")); };
+        im.src = src;
+      }));
+    }
+    return loaded.get(src);
+  }
+  // draw one circled photo onto a canvas context at (0, y0), w wide
+  function paintMarked(ctx, im, c, y0, w) {
+    const h = Math.round(w * im.naturalHeight / im.naturalWidth);
+    const foot = Math.max(26, Math.round(w / 26));
+    ctx.drawImage(im, 0, y0, w, h);
+    const lw = Math.max(4, w / 150);
+    for (const r of c.rings) {
+      const cx = r.x * w, cy = y0 + r.y * h, rad = r.r * w;
+      ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+      ctx.lineWidth = lw * 2.2; ctx.strokeStyle = "rgba(17,17,19,.85)"; ctx.stroke();
+      ctx.lineWidth = lw; ctx.strokeStyle = "#ffe866"; ctx.stroke();
+      const br = Math.max(rad * 0.34, w * 0.014);
+      const bx = cx + rad * 0.71, by = cy - rad * 0.71;
+      ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2);
+      ctx.fillStyle = "#ffe866"; ctx.fill();
+      ctx.lineWidth = Math.max(2, br * 0.16); ctx.strokeStyle = "#111113"; ctx.stroke();
+      ctx.fillStyle = "#111113";
+      ctx.font = `800 ${Math.round(br * 1.2)}px Inter, Arial, sans-serif`;
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(String(r.n), bx, by + br * 0.05);
+    }
+    // label strip under the photo
+    ctx.fillStyle = "#1b1f1e";
+    ctx.fillRect(0, y0 + h, w, foot);
+    ctx.fillStyle = "#ffe866";
+    ctx.font = `800 ${Math.round(foot * 0.5)}px Inter, Arial, sans-serif`;
+    ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    const label = `Photo ${c.i + 1}  ·  ${numbersOf(c)}`;
+    ctx.fillText(label, foot * 0.45, y0 + h + foot / 2);
+    ctx.fillStyle = "#b3b8b4";
+    ctx.textAlign = "right";
+    ctx.font = `600 ${Math.round(foot * 0.42)}px Inter, Arial, sans-serif`;
+    ctx.fillText(`${D.title ? D.title + "  ·  " : ""}mstrdartcg.com`, w - foot * 0.45, y0 + h + foot / 2);
+    return h + foot;
+  }
+  const toBlob = (canvas, q) => new Promise((res) => canvas.toBlob(res, "image/jpeg", q));
+
+  // one picture per circled photo (for Instagram)
+  async function markedFiles() {
+    const out = [];
+    for (const c of circled()) {
+      const im = await loadImage(c.p.src);
+      const w = Math.min(1600, im.naturalWidth);
+      const h = Math.round(w * im.naturalHeight / im.naturalWidth);
+      const cv = document.createElement("canvas");
+      cv.width = w; cv.height = h + Math.max(26, Math.round(w / 26));
+      paintMarked(cv.getContext("2d"), im, c, 0, w);
+      const blob = await toBlob(cv, 0.88);
+      out.push(new File([blob], `mstrdartcg-drop-photo-${c.i + 1}.jpg`, { type: "image/jpeg" }));
+    }
+    return out;
+  }
+  // all circled photos stacked into one picture, kept under the 5 MB email limit
+  async function combinedFile() {
+    const list = circled();
+    const ims = [];
+    for (const c of list) ims.push(await loadImage(c.p.src));
+    let w = 1400, q = 0.85;
+    for (let attempt = 0; attempt < 6; attempt++) {
+      const heights = ims.map((im) => Math.round(w * im.naturalHeight / im.naturalWidth) + Math.max(26, Math.round(w / 26)));
+      let total = heights.reduce((a, b) => a + b, 0) + 12 * (ims.length - 1);
+      // phones can't make very large pictures; shrink if needed
+      const maxArea = 14e6;
+      if (w * total > maxArea) { w = Math.floor(Math.sqrt(maxArea * w / total)); continue; }
+      const cv = document.createElement("canvas");
+      cv.width = w; cv.height = total;
+      const ctx = cv.getContext("2d");
+      ctx.fillStyle = "#111113"; ctx.fillRect(0, 0, w, total);
+      let y = 0;
+      list.forEach((c, k) => { y += paintMarked(ctx, ims[k], c, y, w) + 12; });
+      const blob = await toBlob(cv, q);
+      if (blob && blob.size < 4.7 * 1024 * 1024) return new File([blob], "mstrdartcg-drop-circled.jpg", { type: "image/jpeg" });
+      w = Math.floor(w * 0.8); q = Math.max(0.6, q - 0.08);
+    }
+    throw new Error("Too big");
+  }
+
+  // =====================================================================
+  //  ASK: review the circled photos, then send on Instagram or the site
+  // =====================================================================
+  const ask = $("ask");
+  function messageText() {
+    const list = circled();
+    const lines = list.map((c) => `• Photo ${c.i + 1}: ${numbersOf(c)}`);
+    const note = state.note.trim();
+    return `Hi! I'm interested in these items from your stock drop${D.title ? ` "${D.title}"` : ""}:\n` +
+      lines.join("\n") +
+      (note ? `\n\n${note}` : "") +
+      `\n\nCould you send me prices? Thanks!`;
+  }
+  function fillAsk() {
+    const list = circled();
+    const n = totalRings();
+    $("ask-intro").textContent = n
+      ? `You circled ${plural(n, "item")} on ${plural(list.length, "photo")}. I'll reply with prices and availability.`
+      : "Nothing is circled yet. Open a photo and tap the items you like.";
+    const ul = $("ask-list");
+    ul.replaceChildren();
+    for (const c of list) {
+      const li = el("li", "ask-item");
+      const pic = el("div", "ask-pic");
+      const im = el("img");
+      im.src = c.p.thumb || c.p.src;
+      im.alt = `Photo ${c.i + 1}`;
+      const svg = document.createElementNS(SVG, "svg");
+      svg.setAttribute("class", "ask-rings");
+      const draw = () => {
+        pic.style.aspectRatio = `${im.naturalWidth} / ${im.naturalHeight}`;
+        drawRingsInto(svg, c.rings, im.naturalWidth, im.naturalHeight);
+      };
+      im.addEventListener("load", draw);
+      if (c.p.w && c.p.h) { pic.style.aspectRatio = `${c.p.w} / ${c.p.h}`; drawRingsInto(svg, c.rings, c.p.w, c.p.h); }
+      pic.append(im, svg);
+      const txt = el("div", "ask-item-text");
+      txt.append(el("strong", null, `Photo ${c.i + 1}`), el("span", null, numbersOf(c)));
+      const edit = el("button", "link-btn", "Edit circles");
+      edit.type = "button";
+      edit.addEventListener("click", () => openViewer(c.i));
+      const rm = el("button", "link-btn ask-rm", "Remove");
+      rm.type = "button";
+      rm.addEventListener("click", () => {
+        delete state.rings[c.p.id];
+        save(); refreshBadges(); fillAsk();
+        if (!totalRings()) toast("All circles cleared");
+      });
+      txt.append(edit, rm);
+      li.append(pic, txt);
+      ul.append(li);
+    }
+    $("ask-note").value = state.note;
+    $("ask-msg").value = messageText();
+    setCopied(false);
+    const off = n === 0;
+    ["ask-copy", "ask-share", "ask-submit"].forEach((id) => ($(id).disabled = off));
+    $("ask-open-ig").classList.toggle("is-off", off);
+  }
+  function openAsk() {
+    fillAsk();
+    navOpen("#ask");
+    if (!ask.open) ask.showModal();
+    if (dv.open) dv.close(); // open the new one first, then close the old one
+    ask.querySelector(".order-body").scrollTop = 0;
+  }
+  $("ask-bar-btn").addEventListener("click", openAsk);
+  $("dv-ask").addEventListener("click", openAsk);
+  $("ask-close").addEventListener("click", () => ask.close());
+  ask.addEventListener("click", (e) => { if (e.target === ask) ask.close(); });
+  ask.addEventListener("close", () => navClose("#ask"));
+  $("ask-note").addEventListener("input", () => {
+    state.note = $("ask-note").value;
+    save();
+    $("ask-msg").value = messageText();
+    setCopied(false);
+  });
+
+  // tabs: Instagram / through the site
+  function pickTab(site) {
+    $("tab-ig").setAttribute("aria-selected", String(!site));
+    $("tab-site").setAttribute("aria-selected", String(site));
+    $("pane-ig").hidden = site;
+    $("pane-site").hidden = !site;
+  }
+  $("tab-ig").addEventListener("click", () => pickTab(false));
+  $("tab-site").addEventListener("click", () => pickTab(true));
+
+  // --- Instagram, step 1: copy the message ---
+  function setCopied(on) {
+    $("ask-copied").textContent = on ? "Copied ✓ Now save the photos and open the chat." : "";
+    $("ask-copy").textContent = on ? "Copied ✓" : "Copy message";
+  }
+  $("ask-copy").addEventListener("click", async () => {
+    const text = $("ask-msg").value;
+    try { await navigator.clipboard.writeText(text); setCopied(true); }
+    catch (e) {
+      $("ask-msg").focus(); $("ask-msg").select();
+      try { document.execCommand("copy"); setCopied(true); } catch (err) { $("ask-copied").textContent = "Select the message and copy it."; }
+    }
+  });
+
+  // --- Instagram, step 2: share or save the circled photos ---
+  const canShareFiles = (() => {
+    try {
+      return !!(navigator.canShare && navigator.canShare({ files: [new File(["x"], "x.jpg", { type: "image/jpeg" })] }));
+    } catch (e) { return false; }
+  })();
+  if (canShareFiles) {
+    $("ask-photos-title").textContent = "Share your circled photos";
+    $("ask-share").textContent = "Share photos";
+    $("ask-share-help").textContent = "Pick Instagram and send them to @" + (cfg.instagramHandle || "mstrdartcg") +
+      ", or choose Save to keep them in your photos.";
+  } else {
+    $("ask-share-help").textContent = "They'll download to your computer, ready to attach in the chat.";
+  }
+  $("ask-share").addEventListener("click", async () => {
+    const btn = $("ask-share");
+    const label = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = "Getting photos ready…";
+    try {
+      const files = await markedFiles();
+      if (canShareFiles && navigator.canShare({ files })) {
+        try { await navigator.share({ files, title: "Circled items · MSTRDARTCG" }); } catch (e) {}
+      } else {
+        for (const f of files) {
+          const a = el("a");
+          a.href = URL.createObjectURL(f);
+          a.download = f.name;
+          document.body.append(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+          await new Promise((r) => setTimeout(r, 300));
+        }
+        toast(files.length > 1 ? `${files.length} photos saved ✓` : "Photo saved ✓");
+      }
+    } catch (e) {
+      toast("Sorry, the photos couldn't be prepared. Please try again.");
+    }
+    btn.disabled = false;
+    btn.textContent = label;
+  });
+
+  // --- Instagram, step 3 ---
+  $("ask-open-ig").href = dmUrl;
+
+  // --- through the site (emailed by FormSubmit, with the circled photos attached) ---
+  const form = $("pane-site");
+  form.action = `https://formsubmit.co/${cfg.requestEmail}`;
+  $("ask-next").value = location.origin + location.pathname + "?ask=sent";
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const err = $("ask-error");
+    err.hidden = true;
+    if (!form.reportValidity() || !totalRings()) return;
+    const btn = $("ask-submit");
+    btn.disabled = true;
+    btn.textContent = "Getting photos ready…";
+    try {
+      const file = await combinedFile();
+      const dt = new DataTransfer();
+      dt.items.add(file);
+      $("ask-file").files = dt.files;
+      $("ask-items").value = circled().map((c) => `Photo ${c.i + 1}: ${numbersOf(c)}`).join("\n");
+      $("ask-message-field").value = state.note.trim() || "(none)";
+      $("ask-subject").value = `Stock drop question: ${plural(totalRings(), "item")}${D.title ? " from " + D.title : ""}`;
+      btn.textContent = "Sending…";
+      form.submit();
+    } catch (ex) {
+      err.textContent = "Sorry, this browser couldn't attach the photos. Please use the Instagram option instead.";
+      err.hidden = false;
+      btn.disabled = false;
+      btn.textContent = "Send to MSTRDARTCG";
+    }
+  });
+  window.addEventListener("pageshow", () => {
+    $("ask-submit").disabled = !totalRings();
+    $("ask-submit").textContent = "Send to MSTRDARTCG";
+  });
+  if (new URLSearchParams(location.search).get("ask") === "sent") {
+    history.replaceState(null, "", location.pathname);
+    state.rings = {};
+    state.note = "";
+    save();
+    setTimeout(() => toast("Sent ✓ I'll get back to you with prices soon"), 400);
+  }
+
+  // ---------- keep popups in step with the address (links, Back / Forward) ----------
+  function syncPopups() {
+    const h = location.hash;
+    const m = h.match(/^#photo-(\d+)$/);
+    if (!m && dv.open) dv.close();
+    if (h !== "#ask" && ask.open) ask.close();
+    if (m) {
+      const i = Number(m[1]) - 1;
+      if (photos[i]) { if (!dv.open) openViewer(i); else if (i !== cur) showPhoto(i); }
+      else history.replaceState(null, "", location.pathname);
+    } else if (h === "#ask") openAsk();
+  }
+  window.addEventListener("popstate", syncPopups);
+
+  refreshBadges();
+  if (location.hash) syncPopups();
+})();
