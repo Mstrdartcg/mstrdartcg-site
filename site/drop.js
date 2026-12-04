@@ -199,6 +199,7 @@
   function applyZoom() {
     clampMove();
     const zoomed = s > 1.01;
+    if (zoomed) loadSharp();
     stage.classList.toggle("zoomed", zoomed);
     frame.style.transform = zoomed ? `translate(${tx}px, ${ty}px) scale(${s})` : "";
     const mine = (state.rings[photos[cur].id] || []).length;
@@ -221,6 +222,28 @@
     if (s <= 1.01) { s = 1; tx = ty = 0; }
     applyZoom();
   }
+  // Sharper copy straight from Google Drive (the album is shared publicly), so
+  // zooming in stays clear. The site's own copy shows until it has fully loaded.
+  // Phones fetch it only once you zoom in, to save mobile data.
+  // sized to this screen: enough pixels to stay crisp when zoomed in ~4x,
+  // at least 4000px, never bigger than the original photo
+  function sharpPx(p) {
+    const fit = Math.max(frame.offsetWidth, frame.offsetHeight) * (window.devicePixelRatio || 1) * 4;
+    const orig = Math.max(p.w || 0, p.h || 0) || 8000;
+    return Math.round(Math.min(orig, Math.max(4000, fit)));
+  }
+  let sharp = null;
+  function loadSharp() {
+    const p = photos[cur];
+    if (!p || !p.id || (sharp && sharp.id === p.id)) return;
+    if (sharp) { sharp.im.onload = sharp.im.onerror = null; sharp.im.src = ""; }
+    const im = new Image();
+    sharp = { id: p.id, im };
+    im.onload = () => {
+      if (sharp && sharp.im === im && photos[cur].id === p.id && im.naturalWidth > (img.naturalWidth || 0)) img.src = im.src;
+    };
+    im.src = `https://lh3.googleusercontent.com/d/${encodeURIComponent(p.id)}=s${sharpPx(p)}`;
+  }
   function drawCurrent() {
     const p = photos[cur];
     drawRingsInto(ringsSvg, numberedFor(p), img.naturalWidth || p.w || 1000, img.naturalHeight || p.h || 750);
@@ -235,6 +258,7 @@
     fitFrame();
     drawCurrent();
     img.src = p.src;
+    if (!touchScreen && dv.open) loadSharp();
     $("dv-count").textContent = `Photo ${cur + 1} of ${photos.length}`;
     $("dv-prev").disabled = cur === 0;
     $("dv-next").disabled = cur === photos.length - 1;
@@ -253,6 +277,7 @@
     if (ask.open) ask.close(); // "Edit circles" from the ask list
     fitFrame();
     applyZoom();
+    if (!touchScreen) loadSharp();
   }
   dv.addEventListener("close", () => navClose("#photo-"));
   $("dv-close").addEventListener("click", () => dv.close());
