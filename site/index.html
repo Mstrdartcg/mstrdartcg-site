@@ -41,10 +41,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=32" />
-  <script src="config.js?v=32"></script>
-  <script src="listings.js?v=32"></script>
-  <script src="analytics.js?v=32" defer></script>
+  <link rel="stylesheet" href="styles.css?v=33" />
+  <script src="config.js?v=33"></script>
+  <script src="listings.js?v=33"></script>
+  <script src="analytics.js?v=33" defer></script>
 </head>
 <body>
   <header class="top">
@@ -127,6 +127,25 @@
         <option value="high">Price: high to low</option>
         <option value="az">Name: A–Z</option>
       </select>
+    </div>
+    <div class="cat-row" id="cat-row" role="group" aria-label="Categories"></div>
+    <div class="toolbar filter-row">
+      <select id="f-price" aria-label="Filter by price">
+        <option value="">Any price</option>
+        <option value="0-25">Under $25</option>
+        <option value="25-100">$25 – $100</option>
+        <option value="100-500">$100 – $500</option>
+        <option value="500-">$500 and up</option>
+      </select>
+      <select id="f-era" aria-label="Filter by era">
+        <option value="">Any era</option>
+        <option value="vintage">Vintage (2005 and earlier)</option>
+        <option value="modern">Modern (2006 and later)</option>
+      </select>
+      <select id="f-lang" aria-label="Filter by language" hidden>
+        <option value="">Any language</option>
+      </select>
+      <button class="link-btn" id="f-clear" type="button" hidden>Clear filters</button>
     </div>
     <div class="count-row">
       <p class="count" id="count"></p>
@@ -318,8 +337,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="app.js?v=32"></script>
-  <script src="instagram-feed.js?v=32"></script>
-  <script src="instagram.js?v=32"></script>
+  <script src="app.js?v=33"></script>
+  <script src="instagram-feed.js?v=33"></script>
+  <script src="instagram.js?v=33"></script>
 </body>
 </html>

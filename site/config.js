@@ -39,6 +39,11 @@ window.SITE_CONFIG = {
   // How many items show before the "Show more" button.
   pageSize: 24,
 
+  // Move an item to a different shop category. Use the eBay item number
+  // and one of: cards, sealed, banners, paper, games, merch, other
+  //   e.g.  categoryOverrides: { "123456789012": "cards" },
+  categoryOverrides: {},
+
   // Items listed within this many days get a "NEW" tag.
   newDays: 7,
 

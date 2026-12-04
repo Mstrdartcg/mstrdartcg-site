@@ -464,6 +464,118 @@
       Object.keys(ALIASES).some((k) => ALIASES[k] === w && text.includes(" " + k + " ")));
   }
 
+  // ---------- categories + filters ----------
+  // Each item gets one shop category, worked out from its eBay category and
+  // title. To move an item, add it to categoryOverrides in config.js.
+  const CATS = [
+    ["cards", "Cards"],
+    ["sealed", "Sealed & TCG"],
+    ["banners", "Banners & Posters"],
+    ["paper", "Magazines & Paper"],
+    ["games", "Video Game Items"],
+    ["merch", "Merchandise"],
+    ["other", "Other Collectibles"],
+  ];
+  const CAT_NAME = Object.fromEntries(CATS);
+  function catOf(it) {
+    const o = (cfg.categoryOverrides || {})[it.id];
+    if (o && CAT_NAME[o]) return o;
+    const t = norm(it.title), c = (it.category || "").toLowerCase(), a = it.aspects || {};
+    const pokemon = /pokemon|pocket monster|pikachu|poke/.test(t) ||
+      /pok/i.test(`${a.Franchise || ""} ${a["TV Show"] || ""} ${a.Game || ""}`);
+    if (!pokemon) return "other";
+    if (/\b(banner|banners|poster|posters)\b/.test(t)) return "banners";
+    const ccg = c.includes("collectible card games");
+    if (ccg && /\b(e ?card|ecards?)\b/.test(t)) return "cards";
+    if (c.includes("magazines") || /\b(magazine|calendar|book|file box|album|advertisement)\b/.test(t)) return "paper";
+    if (c.includes("ccg individual cards")) return "cards";
+    if (ccg) return "sealed";
+    if (c.includes("video game")) return "games";
+    return "merch";
+  }
+  // year: eBay's "Year Manufactured", else a year in the title
+  function yearOf(it) {
+    const y = parseInt((it.aspects || {})["Year Manufactured"], 10);
+    if (y > 1990 && y < 2100) return y;
+    const m = String(it.title).match(/\b(199\d|20[0-4]\d)\b/);
+    return m ? +m[1] : 0;
+  }
+  function langOf(it) {
+    const l = String((it.aspects || {}).Language || "").trim();
+    if (l) return l.charAt(0).toUpperCase() + l.slice(1).toLowerCase();
+    if (/\bjapan(ese)?\b|\bjpn?\b/i.test(it.title)) return "Japanese";
+    if (/\benglish\b/i.test(it.title)) return "English";
+    return "";
+  }
+  const meta = new Map(items.map((it) => [it, { cat: catOf(it), year: yearOf(it), lang: langOf(it) }]));
+
+  // language dropdown only appears when there's more than one language to pick
+  const langs = [...new Set(items.map((it) => meta.get(it).lang).filter(Boolean))].sort();
+  if (langs.length > 1) {
+    $("f-lang").append(...langs.map((l) => new Option(l, l)));
+    $("f-lang").hidden = false;
+  }
+
+  let catPick = "";
+  const startParams = new URLSearchParams(location.search);
+  if (CAT_NAME[startParams.get("cat")]) catPick = startParams.get("cat");
+  const pickSelect = (id, v) => { if ([...$(id).options].some((o) => o.value === v)) $(id).value = v; };
+  pickSelect("f-price", startParams.get("price") || "");
+  pickSelect("f-era", startParams.get("era") || "");
+  pickSelect("f-lang", startParams.get("lang") || "");
+
+  function buildCatRow() {
+    const counts = {};
+    items.forEach((it) => { const c = meta.get(it).cat; counts[c] = (counts[c] || 0) + 1; });
+    const chip = (key, label, n) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "cat-chip";
+      b.setAttribute("aria-pressed", catPick === key ? "true" : "false");
+      const s = document.createElement("small");
+      s.textContent = n;
+      b.append(label, s);
+      b.addEventListener("click", () => {
+        catPick = catPick === key ? "" : key;
+        buildCatRow();
+        render();
+      });
+      return b;
+    };
+    const row = $("cat-row");
+    row.replaceChildren(chip("", "All", items.length),
+      ...CATS.filter(([k]) => counts[k]).map(([k, label]) => chip(k, label, counts[k])));
+    // phones: keep the picked chip visible in the swipeable row
+    const picked = row.querySelector('[aria-pressed="true"]');
+    if (picked && row.scrollWidth > row.clientWidth) row.scrollLeft = Math.max(0, picked.offsetLeft - row.offsetLeft - 16);
+  }
+  buildCatRow();
+
+  function passesFilters(it) {
+    const m = meta.get(it);
+    if (catPick && m.cat !== catPick) return false;
+    const pr = $("f-price").value;
+    if (pr) {
+      const [lo, hi] = pr.split("-").map((x) => (x === "" ? Infinity : +x));
+      const p = sitePrice(it);
+      if (p < lo || (hi !== Infinity && p >= hi)) return false;
+    }
+    const era = $("f-era").value;
+    if (era === "vintage" && !(m.year && m.year <= 2005)) return false;
+    if (era === "modern" && !(m.year && m.year >= 2006)) return false;
+    const lang = $("f-lang").value;
+    if (lang && m.lang !== lang) return false;
+    return true;
+  }
+  const filtersOn = () => !!(catPick || $("f-price").value || $("f-era").value || $("f-lang").value);
+  ["f-price", "f-era", "f-lang"].forEach((id) => $(id).addEventListener("change", () => render()));
+  $("f-clear").addEventListener("click", () => {
+    catPick = "";
+    ["f-price", "f-era", "f-lang"].forEach((id) => ($(id).value = ""));
+    buildCatRow();
+    render();
+  });
+
   // ---------- paging ("Show more" button) ----------
   const PAGE = cfg.pageSize || 24;
   let shown = PAGE;
@@ -471,7 +583,7 @@
   function render(resetPage = true) {
     const raw = $("search").value.trim();
     const words = norm(raw).split(" ").filter(Boolean);
-    let list = items.filter((it) => (!words.length || matches(it, words)) && (!favOnly || isFav(it.id)));
+    let list = items.filter((it) => (!words.length || matches(it, words)) && (!favOnly || isFav(it.id)) && passesFilters(it));
     const s = $("sort").value;
     if (s === "low") list.sort((a, b) => a.ebayPrice - b.ebayPrice);
     else if (s === "high") list.sort((a, b) => b.ebayPrice - a.ebayPrice);
@@ -488,12 +600,19 @@
 
     const n = `${total} ${favOnly ? "favorite" : (raw ? "result" : "item")}${total === 1 ? "" : "s"}`;
     const showing = left > 0 ? `Showing ${Math.min(shown, total)} of ${n}` : n;
-    $("count").textContent = raw ? `${showing} for “${raw}”` : showing;
+    const inCat = catPick ? ` in ${CAT_NAME[catPick]}` : "";
+    $("count").textContent = (raw ? `${showing} for “${raw}”` : showing) + inCat;
     $("empty").hidden = total > 0;
     $("empty").textContent = favOnly && !favs.length
       ? "No favorites yet. Tap the ♥ on any item to save it here."
-      : "No listings match your search. Try fewer words, or request it with the menu's “Request an item”.";
-    $("share-search").hidden = !raw;
+      : filtersOn()
+        ? "Nothing matches these filters. Try a different category or price, or tap “Clear filters”."
+        : "No listings match your search. Try fewer words, or request it with the menu's “Request an item”.";
+    const on = filtersOn();
+    $("f-clear").hidden = !on;
+    ["f-price", "f-era", "f-lang"].forEach((id) => $(id).classList.toggle("on", !!$(id).value));
+    $("share-search").hidden = !raw && !on;
+    $("share-search").textContent = raw ? "Share this search" : "Share these results";
     saveSearchInAddress(raw);
   }
   $("load-more").addEventListener("click", () => {
@@ -506,10 +625,18 @@
   });
 
   // ---------- searches you can share (?q=charizard) ----------
-  function saveSearchInAddress(raw) {
+  function filterParams(raw) {
     const params = new URLSearchParams(location.search);
-    if (raw) params.set("q", raw); else params.delete("q");
-    const qs = params.toString();
+    const put = (k, v) => (v ? params.set(k, v) : params.delete(k));
+    put("q", raw);
+    put("cat", catPick);
+    put("price", $("f-price").value);
+    put("era", $("f-era").value);
+    put("lang", $("f-lang").value);
+    return params;
+  }
+  function saveSearchInAddress(raw) {
+    const qs = filterParams(raw).toString();
     const url = location.pathname + (qs ? "?" + qs : "") + location.hash;
     if (url !== location.pathname + location.search + location.hash) history.replaceState(history.state, "", url);
   }
@@ -518,13 +645,14 @@
   // "Share this search" — phone share sheet, or copy the link
   $("share-search").addEventListener("click", async () => {
     const raw = $("search").value.trim();
-    if (!raw) return;
-    const url = location.origin + location.pathname + "?q=" + encodeURIComponent(raw);
+    if (!raw && !filtersOn()) return;
+    const url = location.origin + location.pathname + "?" + filterParams(raw).toString();
+    const what = raw ? `“${raw}”` : (catPick ? CAT_NAME[catPick] : "Listings");
     if (navigator.share) {
-      try { await navigator.share({ title: `“${raw}” at MSTRDARTCG`, url }); } catch (e) {}
+      try { await navigator.share({ title: `${what} at MSTRDARTCG`, url }); } catch (e) {}
     } else {
       copy(url);
-      toast("Search link copied ✓");
+      toast("Link copied ✓");
     }
   });
 
@@ -763,7 +891,11 @@
   // Share: phone share sheet where available, otherwise copy the link
   $("m-share").addEventListener("click", async () => {
     if (!current) return;
-    const url = location.origin + location.pathname + itemHash(current.id);
+    // On the live site, share the item's own page (its link preview shows the
+    // photo and price). Item pages are built on GitHub, so locally use the popup link.
+    const url = /mstrdartcg\.com$/.test(location.hostname)
+      ? `${location.origin}/item/${encodeURIComponent(current.id)}.html`
+      : location.origin + location.pathname + itemHash(current.id);
     if (navigator.share) {
       try { await navigator.share({ title: current.title, text: `${current.title} — MSTRDARTCG`, url }); } catch (e) {}
     } else {
@@ -947,7 +1079,7 @@
   refreshFavUI();
   renderRecent();
   // opened from a shared search link: jump to the results
-  if (startQuery && !location.hash) {
+  if ((startQuery || filtersOn()) && !location.hash) {
     setTimeout(() => {
       const y = $("shop").getBoundingClientRect().top + window.scrollY - document.querySelector(".top").offsetHeight - 8;
       window.scrollTo({ top: y });

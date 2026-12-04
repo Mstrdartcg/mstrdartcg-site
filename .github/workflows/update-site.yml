@@ -41,6 +41,11 @@ jobs:
           INSTAGRAM_FEED_URL: https://feeds.behold.so/fDmYkN5sVjgkwsI3X5mg
         run: node scripts/sync-instagram.mjs
 
+      # One page per item + sitemap.xml, so Google can list each item.
+      # Rebuilt every run (not saved in the repo), so sold items drop off.
+      - name: Build item pages for Google
+        run: node scripts/build-item-pages.mjs
+
       # Saving the fresh listings back to the repo keeps a history and keeps
       # GitHub from pausing the schedule for inactivity.
       - name: Save listings

@@ -1,0 +1,152 @@
+// Builds the HTML for one item's own page (site/item/<id>.html) and the
+// sitemap. No Node-only code here, so it can also be tried in a browser.
+
+export const SITE = "https://www.mstrdartcg.com";
+
+const esc = (s) => String(s ?? "")
+  .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+  .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+
+export const itemPath = (it) => `/item/${encodeURIComponent(String(it.id))}.html`;
+
+export function sitePrice(it, cfg) {
+  return Math.round(it.ebayPrice * (1 - cfg.discountPercent / 100) * 100) / 100;
+}
+
+const money = (n, cur) =>
+  new Intl.NumberFormat("en-US", { style: "currency", currency: cur || "USD" }).format(n);
+
+function schemaCondition(cond = "") {
+  if (/^(brand )?new\b/i.test(cond.trim())) return "https://schema.org/NewCondition";
+  if (/refurb/i.test(cond)) return "https://schema.org/RefurbishedCondition";
+  return "https://schema.org/UsedCondition";
+}
+
+function shortText(s, max) {
+  s = String(s || "").replace(/\s+/g, " ").trim();
+  return s.length > max ? s.slice(0, max - 1).replace(/\s+\S*$/, "") + "…" : s;
+}
+
+export function renderItemPage(it, cfg, version) {
+  const v = version ? `?v=${version}` : "";
+  const url = SITE + itemPath(it);
+  const price = sitePrice(it, cfg);
+  const photos = (it.images && it.images.length ? it.images : [it.image]).filter(Boolean);
+  const name = cfg.siteName || "MSTRDARTCG";
+  const desc = shortText(it.description, 300);
+  const metaDesc = shortText(
+    `${it.title}. ${money(price, it.currency)} at ${name}, ${cfg.discountPercent}% less than on eBay.` +
+      (desc ? " " + desc : ""), 158);
+  const dm = `https://ig.me/m/${cfg.instagramHandle}`;
+
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: it.title,
+    image: photos,
+    description: desc || it.title,
+    sku: String(it.id),
+    url,
+    offers: {
+      "@type": "Offer",
+      price: price.toFixed(2),
+      priceCurrency: it.currency || "USD",
+      availability: "https://schema.org/InStock",
+      itemCondition: schemaCondition(it.condition),
+      url,
+      seller: { "@type": "Organization", name, url: SITE + "/" },
+    },
+  };
+  const ldJson = JSON.stringify(ld).replace(/</g, "\\u003c");
+
+  const thumbs = photos.length > 1
+    ? `<div class="ip-thumbs">${photos.map((p, i) =>
+        `<button type="button" class="ip-thumb${i ? "" : " active"}" data-src="${esc(p)}" aria-label="Show photo ${i + 1} of ${photos.length}"><img src="${esc(p)}" alt="" loading="lazy" /></button>`).join("")}</div>`
+    : "";
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>${esc(it.title)} — ${esc(name)}</title>
+  <meta name="description" content="${esc(metaDesc)}" />
+  <link rel="canonical" href="${esc(url)}" />
+  <meta property="og:type" content="product" />
+  <meta property="og:site_name" content="${esc(name)}" />
+  <meta property="og:title" content="${esc(it.title)}" />
+  <meta property="og:description" content="${esc(`${money(price, it.currency)} at ${name} — ${cfg.discountPercent}% less than on eBay`)}" />
+  <meta property="og:url" content="${esc(url)}" />
+  ${photos[0] ? `<meta property="og:image" content="${esc(photos[0])}" />` : ""}
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#35745F" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css${v}" />
+  <script src="/config.js${v}"></script>
+  <script src="/analytics.js${v}" defer></script>
+  <script src="/item.js${v}" defer></script>
+  <script type="application/ld+json">${ldJson}</script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="/"><span>${esc(name)}</span></a>
+      <nav class="links"><a class="pill" href="/" style="display:inline-block">← Back to shop</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap item-page">
+    <div class="ip-grid">
+      <div class="ip-photos">
+        <div class="ip-main">${photos[0] ? `<img id="ip-photo" src="${esc(photos[0])}" alt="${esc(it.title)}" />` : ""}</div>
+        ${thumbs}
+      </div>
+      <div class="ip-info">
+        <h1 class="ip-title">${esc(it.title)}</h1>
+        ${it.condition ? `<p class="ip-cond">Condition: ${esc(it.condition)}</p>` : ""}
+        <div class="ip-prices">
+          <span class="price">${esc(money(price, it.currency))}</span>
+          <span class="was">${esc(money(it.ebayPrice, it.currency))} on eBay</span>
+        </div>
+        <p class="ip-save">You save ${esc(money(it.ebayPrice - price, it.currency))} buying here</p>
+        <div class="ip-actions">
+          <a class="btn" href="/#item-${encodeURIComponent(String(it.id))}">Buy in the shop</a>
+          <a class="btn insta" href="${esc(dm)}" target="_blank" rel="noopener">Ask about it on Instagram</a>
+          <a class="btn ghost" href="${esc(it.url)}" target="_blank" rel="noopener">View on eBay</a>
+        </div>
+        ${it.description ? `<h2 class="about-sub">Description</h2><div class="ip-desc">${esc(it.description)}</div>` : ""}
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>Items are also listed on eBay and may sell there first. Message me to confirm availability.</p>
+      <p><a href="/">${esc(name)} Home</a> · <a href="/about.html">About</a> · <a href="/privacy.html">Privacy Notice</a></p>
+    </div>
+  </footer>
+</body>
+</html>
+`;
+}
+
+export function renderSitemap(items) {
+  const day = (s) => (s ? String(s).slice(0, 10) : "");
+  const entry = (loc, freq, pri, lastmod) =>
+    `  <url>\n    <loc>${esc(loc)}</loc>\n${lastmod ? `    <lastmod>${lastmod}</lastmod>\n` : ""}    <changefreq>${freq}</changefreq>\n    <priority>${pri}</priority>\n  </url>`;
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${[
+    entry(SITE + "/", "daily", "1.0"),
+    entry(SITE + "/about.html", "monthly", "0.5"),
+    entry(SITE + "/privacy.html", "yearly", "0.2"),
+    ...items.map((it) => entry(SITE + itemPath(it), "weekly", "0.7", day(it.listedAt))),
+  ].join("\n")}
+</urlset>
+`;
+}
