@@ -538,7 +538,16 @@ dialog.zoom::backdrop { background: #0b0c0d; }
 }
 .btn:hover { filter: brightness(1.05); transform: translateY(-1px); }
 .btn.ghost { background: transparent; color: var(--text); border-color: var(--panel2); box-shadow: none; font-weight: 600; }
-.desc { margin-top: 16px; color: #d6d9d5; font-size: .92rem; white-space: pre-line; max-height: 40vh; overflow: auto; }
+/* item description (above the buttons) */
+.desc-box { margin: 0 0 16px; padding: 12px 14px; background: rgba(0,0,0,.18); border: 2px solid var(--panel2); border-radius: 12px; }
+.desc-box[hidden] { display: none; }
+.desc-label { margin: 0 0 6px; font-family: var(--display); font-weight: 400; font-size: 1.15rem; letter-spacing: 1.2px; color: var(--yellow); line-height: 1; }
+.desc { color: #d6d9d5; font-size: .92rem; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; }
+/* long descriptions: first few lines, fading out, with "Read more" */
+.desc.clamped { max-height: 7.6em; overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent); mask-image: linear-gradient(180deg, #000 60%, transparent); }
+.desc-more { margin-top: 4px; }
+.desc-more[hidden] { display: none; }
 
 /* ---------- cart panel ---------- */
 .cart-backdrop {

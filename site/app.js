@@ -815,12 +815,24 @@
       copy(`Hi! I have a question about "${it.title}" (${money(sitePrice(it), it.currency)}, eBay #${it.id}).`);
     };
     $("m-ebay").href = it.url;
-    $("m-desc").textContent = it.description || "";
+    const desc = $("m-desc");
+    desc.textContent = it.description || "";
+    $("m-desc-box").hidden = !it.description;
+    desc.classList.remove("clamped");
+    $("m-desc-more").hidden = true;
     navOpen(itemHash(it.id));
     if (!$("modal").open) $("modal").showModal();
     $("modal").scrollTop = 0;
     showPhoto(0, false);
+    // long description: show the first few lines + "Read more"
+    desc.classList.add("clamped");
+    if (desc.scrollHeight > desc.clientHeight + 4) $("m-desc-more").hidden = false;
+    else desc.classList.remove("clamped");
   }
+  $("m-desc-more").addEventListener("click", () => {
+    $("m-desc").classList.remove("clamped");
+    $("m-desc-more").hidden = true;
+  });
 
   // =====================================================================
   //  PHOTO ZOOM  (full screen; tap to zoom in at that spot, drag or move

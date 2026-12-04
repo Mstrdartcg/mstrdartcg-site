@@ -57,6 +57,12 @@ async function api(token, path) {
   }
 }
 
+// Turns a numeric code like &#233; into its letter (é); leaves bad ones as they were.
+function safeChar(code, fallback) {
+  return code > 0 && code <= 0x10ffff && !(code >= 0xd800 && code <= 0xdfff)
+    ? String.fromCodePoint(code) : fallback;
+}
+
 function htmlToText(html = "") {
   return html
     .replace(/<(script|style)[\s\S]*?<\/\1>/gi, "")
@@ -65,6 +71,8 @@ function htmlToText(html = "") {
     .replace(/<li[^>]*>/gi, "• ")
     .replace(/<[^>]+>/g, "")
     .replace(/&nbsp;/g, " ")
+    .replace(/&#x([0-9a-f]+);/gi, (m, h) => safeChar(parseInt(h, 16), m))
+    .replace(/&#(\d+);/g, (m, d) => safeChar(parseInt(d, 10), m))
     .replace(/&amp;/g, "&")
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")

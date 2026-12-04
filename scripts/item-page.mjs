@@ -114,12 +114,12 @@ export function renderItemPage(it, cfg, version) {
           <span class="was">${esc(money(it.ebayPrice, it.currency))} on eBay</span>
         </div>
         <p class="ip-save">You save ${esc(money(it.ebayPrice - price, it.currency))} buying here</p>
+        ${it.description ? `<div class="desc-box"><h2 class="desc-label">Description</h2><div class="desc">${esc(it.description)}</div></div>` : ""}
         <div class="ip-actions">
           <a class="btn" href="/#item-${encodeURIComponent(String(it.id))}">Buy in the shop</a>
           <a class="btn insta" href="${esc(dm)}" target="_blank" rel="noopener">Ask about it on Instagram</a>
           <a class="btn ghost" href="${esc(it.url)}" target="_blank" rel="noopener">View on eBay</a>
         </div>
-        ${it.description ? `<h2 class="about-sub">Description</h2><div class="ip-desc">${esc(it.description)}</div>` : ""}
       </div>
     </div>
   </main>
