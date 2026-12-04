@@ -14,6 +14,12 @@
     const t = Date.parse(it.listedAt || "");
     return !isNaN(t) && Date.now() - t < NEW_MS;
   };
+  // fill the empty space around a photo with a soft, blurred copy of itself
+  // (instead of white bars on tall or wide photos)
+  function blurFill(el, src) {
+    el.classList.add("ph-fill");
+    if (src) el.style.setProperty("--ph", `url("${String(src).replace(/["\\\n]/g, encodeURIComponent)}")`);
+  }
   const money = (n, cur) =>
     new Intl.NumberFormat("en-US", { style: "currency", currency: cur || "USD" }).format(n);
 
@@ -416,6 +422,7 @@
     open.setAttribute("aria-label", `View ${it.title}`);
     const imgWrap = document.createElement("div");
     imgWrap.className = "img";
+    blurFill(imgWrap, it.image);
     const img = document.createElement("img");
     img.src = it.image || "";
     img.alt = it.title;
@@ -767,13 +774,17 @@
     photos = (it.images && it.images.length ? it.images : [it.image]).filter(Boolean);
     if (!photos.length) photos = [""];
     slides.replaceChildren(...photos.map((src, i) => {
+      const slide = document.createElement("div");
+      slide.className = "slide-ph";
+      blurFill(slide, src);
       const img = document.createElement("img");
       img.src = src;
       img.alt = photos.length > 1 ? `${it.title} — photo ${i + 1} of ${photos.length}` : it.title;
       img.draggable = false;
       if (i > 0) img.loading = "lazy";
       img.addEventListener("click", () => openZoom(i));
-      return img;
+      slide.appendChild(img);
+      return slide;
     }));
     const thumbs = $("m-thumbs");
     thumbs.replaceChildren();

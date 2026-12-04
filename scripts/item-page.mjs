@@ -103,7 +103,7 @@ export function renderItemPage(it, cfg, version) {
   <main class="wrap item-page">
     <div class="ip-grid">
       <div class="ip-photos">
-        <div class="ip-main">${photos[0] ? `<img id="ip-photo" src="${esc(photos[0])}" alt="${esc(it.title)}" />` : ""}</div>
+        <div class="ip-main ph-fill" id="ip-main"${photos[0] ? ` style="--ph: url(&quot;${esc(photos[0]).replace(/"/g, "%22")}&quot;)"` : ""}>${photos[0] ?`<img id="ip-photo" src="${esc(photos[0])}" alt="${esc(it.title)}" />` : ""}</div>
         ${thumbs}
       </div>
       <div class="ip-info">
