@@ -237,6 +237,14 @@ a { color: inherit; }
   background: var(--yellow); color: var(--ink); border: 3px solid var(--ink); border-radius: 999px;
   padding: 6px 13px; box-shadow: 0 2px 0 var(--ink); white-space: nowrap;
 }
+.add-btn { display: inline-flex; align-items: center; gap: 4px; padding: 6px 11px 6px 9px; margin-left: auto; }
+.cart-ico { width: 18px; height: 18px; flex: none; }
+/* tight cards: the crossed-out eBay price drops under the price, so the
+   Add button always fits beside it */
+.card .prices { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; min-width: 0; }
+.card .prices .was { margin-left: 0; }
+#m-add { display: flex; align-items: center; justify-content: center; gap: 8px; }
+#m-add .cart-ico { width: 22px; height: 22px; }
 .add-btn:hover { filter: brightness(1.06); }
 .add-btn:active { transform: translateY(1px); box-shadow: none; }
 .add-btn.added, #m-add.added { background: var(--green); color: #fff; }

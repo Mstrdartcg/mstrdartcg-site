@@ -169,9 +169,30 @@
     if (current) setAddButton($("m-add"), inCart(current.id));
   }
 
+  // same cart as the header icon, with a + inside (or a ✓ once it's in the cart)
+  function cartIcon(added) {
+    const NS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    svg.classList.add("cart-ico");
+    const mk = (tag, attrs) => {
+      const el = document.createElementNS(NS, tag);
+      Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+      svg.appendChild(el);
+    };
+    const line = { fill: "none", stroke: "currentColor", "stroke-width": "2.3", "stroke-linecap": "round", "stroke-linejoin": "round" };
+    mk("path", { d: "M3 4h2.2l2.3 10.2a1.5 1.5 0 0 0 1.5 1.2h8.3a1.5 1.5 0 0 0 1.4-1.1L20.5 8H6.4", ...line });
+    mk("circle", { cx: "9.5", cy: "19.5", r: "1.6", fill: "currentColor" });
+    mk("circle", { cx: "17", cy: "19.5", r: "1.6", fill: "currentColor" });
+    mk("path", { d: added ? "M10.2 11.1l2 1.9 3.6-3.7" : "M13 8.9v4.4M10.8 11.1h4.4", ...line, "stroke-width": "2" });
+    return svg;
+  }
   function setAddButton(btn, added) {
     btn.classList.toggle("added", added);
-    btn.textContent = added ? "✓ In cart" : (btn.dataset.short ? "+ Add" : "Add to cart");
+    const label = document.createElement("span");
+    label.textContent = added ? "In cart" : (btn.dataset.short ? "Add" : "Add to cart");
+    btn.replaceChildren(cartIcon(added), label);
   }
 
   // cart panel open / close
