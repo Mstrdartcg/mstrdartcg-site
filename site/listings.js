@@ -1,6 +1,6 @@
 // Generated automatically from eBay. Do not edit by hand.
 window.LISTINGS = {
- "updatedAt": "2026-12-04T20:39:47.147Z",
+ "updatedAt": "2026-12-04T20:52:09.045Z",
  "seller": "mstrdartcg",
  "items": [
   {
@@ -9,7 +9,7 @@ window.LISTINGS = {
    "ebayPrice": 40,
    "currency": "USD",
    "condition": "New",
-   "url": "https://www.ebay.com/itm/188667005850?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FsG2%2FgbDMzLAz63RKNfulbwwHL5slkeN7OiRVq3BBlBQe132u6JTlVqBavvgQFLxBmT3gcbc%2BmGxtwEUulgfCl97uXr7b4joyth90HinWf09Dh9dx4poYHHP8j4IMXxrNniFStS8iA%2B4axeJbwPe41dmuTAYjqO%2F2IL2A2fJe6es44uzH0ixt%2BoOLIdISAQXI%3D",
+   "url": "https://www.ebay.com/itm/188667005850?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FsG2%2FgbDMzLAz63RKNfulbwwHL5slkeN7OiRVq3BBlBeuDt4nwhsHKGsM4Xlg07XCybbWJypYhRx7Nkw1cvtU4wl8toFGCq5ZaqbYQlLe5YqxXk9Dk7%2FV5Gpua78BBGc6vP3Rz2cESXuqnMBWErMV5cGiKEdto2cdSTyawHzaSwYOlLL09N2uY5WFu00%2FDhGc%3D",
    "image": "https://i.ebayimg.com/images/g/1yUAAeSw7dlqXUoh/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/1yUAAeSw7dlqXUoh/s-l1600.jpg",
@@ -1403,7 +1403,7 @@ window.LISTINGS = {
    "ebayPrice": 115,
    "currency": "USD",
    "condition": "New",
-   "url": "https://www.ebay.com/itm/188237828069?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FOT26D%2BCD6e6L5occ6xKmYc6BAv3kGzNerNx88SBItzhebPQGam1fJ8QyVzLmuwKF1NMmFQtZ9GCTjYtB6Nkeu0yFK6S65jlN5CQ53%2BhlFF%2FC%2FgSVSZLyqriud%2F6t7UNHhAaQMoO6%2FX%2B54vqwIKmDICADcFb1wyVUQXhkNaCmKJqRKudkxpduTqimtk%2Bbqu4o%3D",
+   "url": "https://www.ebay.com/itm/188237828069?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FOT26D%2BCD6e6L5occ6xKmYc6BAv3kGzNerNx88SBItzvZf91ywFxqfdinpRy8ery7EjWAjz%2FsIaYmrIzEVynoLW7f1XXlm2lfyqoYFx1Yngvui2VaiUWZfk%2BMSX2Xm%2BN4Mj20C5FS65JBYE50cI4Y0zPsWo2SsW95rxw5qChlG%2B4KVoWhopFKpob669h%2FDyrg%3D",
    "image": "https://i.ebayimg.com/images/g/xwkAAeSw0OtpzsXN/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/xwkAAeSw0OtpzsXN/s-l1600.jpg",
@@ -1419,6 +1419,26 @@ window.LISTINGS = {
     "Character": "donkey kong",
     "Video Game Series": "Donkey Kong",
     "Country of Origin": "Japan"
+   }
+  },
+  {
+   "id": "187378342401",
+   "title": "Nintendo DS Pokewalker neck strap Ho-oh Poke Walker Pokemon Heart Gold Soul ",
+   "ebayPrice": 85,
+   "currency": "USD",
+   "condition": "New",
+   "url": "https://www.ebay.com/itm/187378342401",
+   "image": "https://i.ebayimg.com/images/g/CCsAAeSwS8ZoY1K2/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/CCsAAeSwS8ZoY1K2/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/BlwAAeSwk7xoY1K2/s-l1600.jpg"
+   ],
+   "description": "Brand new never used ho-oh heart gold promo strap. Any questions please ask, 100% feedback, free shipping.",
+   "listedAt": "2025-07-01T03:16:22.000Z",
+   "category": "Video Games & Consoles|Video Game Merchandise",
+   "aspects": {
+    "Country of Origin": "Japan",
+    "Brand": "Nintendo DS"
    }
   },
   {
@@ -1445,26 +1465,6 @@ window.LISTINGS = {
     "Material": "Hard Shell",
     "Compatible Product": "Console, Games & Accessories",
     "Country of Origin": "Japan"
-   }
-  },
-  {
-   "id": "187378342401",
-   "title": "Nintendo DS Pokewalker neck strap Ho-oh Poke Walker Pokemon Heart Gold Soul ",
-   "ebayPrice": 85,
-   "currency": "USD",
-   "condition": "New",
-   "url": "https://www.ebay.com/itm/187378342401",
-   "image": "https://i.ebayimg.com/images/g/CCsAAeSwS8ZoY1K2/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/CCsAAeSwS8ZoY1K2/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/BlwAAeSwk7xoY1K2/s-l1600.jpg"
-   ],
-   "description": "Brand new never used ho-oh heart gold promo strap. Any questions please ask, 100% feedback, free shipping.",
-   "listedAt": "2025-07-01T03:16:22.000Z",
-   "category": "Video Games & Consoles|Video Game Merchandise",
-   "aspects": {
-    "Country of Origin": "Japan",
-    "Brand": "Nintendo DS"
    }
   },
   {
