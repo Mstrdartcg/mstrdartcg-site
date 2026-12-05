@@ -1,6 +1,6 @@
 // Generated automatically from eBay. Do not edit by hand.
 window.LISTINGS = {
- "updatedAt": "2026-12-05T02:05:02.858Z",
+ "updatedAt": "2026-12-05T02:15:43.976Z",
  "seller": "mstrdartcg",
  "items": [
   {
@@ -9,7 +9,7 @@ window.LISTINGS = {
    "ebayPrice": 40,
    "currency": "USD",
    "condition": "New",
-   "url": "https://www.ebay.com/itm/188667005850?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FsG2%2FgbDMzLAz63RKNfulbwwHL5slkeN7OiRVq3BBlBf%2BLWoYTAW4AbotyiqIdoTMfEEv%2FeE8iR0q8PAlzNTTuxwplx3qEXmdMEfQXszXA1pylNqvB5Odux2hY28Q%2BCOS5pYyBLQRP0J8651RZvgk%2FURF4AkONx88F%2FsYiCt90LJZ3Qt%2F%2BhmD7nnOq8ek3gNg%3D",
+   "url": "https://www.ebay.com/itm/188667005850?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FsG2%2FgbDMzLAz63RKNfulbwwHL5slkeN7OiRVq3BBlBT19bVtnILS6luZRc8lWQuQ7u7kG9OS0mJGPRkyJq2Si2prEvf%2BSOFs8HMkk964OhwtmFZjpoNDdihy%2FnZHNLhP8Xdx3paicu5XP4I0lR3CRgSW%2F756tS5zxeYaH5TaKjoFH8ymsNU8zJM4tBaPNK18%3D",
    "image": "https://i.ebayimg.com/images/g/1yUAAeSw7dlqXUoh/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/1yUAAeSw7dlqXUoh/s-l1600.jpg",
@@ -1403,7 +1403,7 @@ window.LISTINGS = {
    "ebayPrice": 115,
    "currency": "USD",
    "condition": "New",
-   "url": "https://www.ebay.com/itm/188237828069?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FOT26D%2BCD6e6L5occ6xKmYc6BAv3kGzNerNx88SBItzrpxbIHiM2o%2BC4hkDKhs3qPANq4Ylvs3BuiK%2BlOIbnECkAbhBN8Uu%2Bfydt5jj6KwFcGHif5sNP1%2BZbzYW71H8ut1rQzY4rAMJUH0fz0itT6nGoXfIhNCObsE7cTOQUrQFxuP%2FCWmUDGyfavJ7B12mBA%3D",
+   "url": "https://www.ebay.com/itm/188237828069?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FOT26D%2BCD6e6L5occ6xKmYc6BAv3kGzNerNx88SBItzu3u%2FM5Kus9S9dlM5GaI2ZONjYGEL9DN%2Bd768ATKtTrFu5wpPZTq5zf86VrH%2BlOTA3beSGL239%2Be%2BCJohK%2FGQmiXN8wREyFQ9I8EAhW332Hcr9HwdwLH0vruhl%2BD%2FpqVK%2FbshMkVe5fEOHiYOOgzGrA%3D",
    "image": "https://i.ebayimg.com/images/g/xwkAAeSw0OtpzsXN/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/xwkAAeSw0OtpzsXN/s-l1600.jpg",
