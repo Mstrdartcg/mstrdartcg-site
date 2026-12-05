@@ -906,7 +906,8 @@ dialog::backdrop { background: radial-gradient(circle at 50% 40%, rgba(0,0,0,.55
 body.has-ask-bar .foot { padding-bottom: 90px; }
 
 /* photo viewer */
-dialog.dv { overscroll-behavior: contain; }
+dialog.dv { overscroll-behavior: contain; touch-action: pan-x pan-y; } /* no phone double-tap/pinch zoom of the page; the photo has its own pinch zoom */
+.drop-body { touch-action: manipulation; } /* drop page: pinch still zooms, double-tap doesn't */
 .dv-top {
   position: absolute; left: 0; right: 0; top: 0; height: 54px; z-index: 3;
   display: flex; align-items: center; padding: 0 14px; pointer-events: none;

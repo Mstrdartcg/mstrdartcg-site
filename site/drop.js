@@ -292,7 +292,19 @@
   }
   img.addEventListener("load", () => { fitFrame(); drawCurrent(); applyZoom(); });
 
+  // If the phone's own page zoom is on (e.g. from a double-tap before this
+  // fix), snap the page back to normal size: briefly capping the zoom resets it.
+  function resetPageZoom() {
+    const vv = window.visualViewport;
+    const meta = document.querySelector('meta[name="viewport"]');
+    if (!vv || !meta || vv.scale <= 1.01) return;
+    const orig = meta.getAttribute("content");
+    meta.setAttribute("content", orig + ", maximum-scale=1");
+    setTimeout(() => meta.setAttribute("content", orig), 400);
+  }
+
   function openViewer(i) {
+    resetPageZoom();
     navOpen("#photo-" + (Math.max(0, Math.min(photos.length - 1, i)) + 1));
     showPhoto(i);
     if (!dv.open) dv.showModal();
@@ -301,7 +313,8 @@
     applyZoom();
     if (!touchScreen) loadSharp();
   }
-  dv.addEventListener("close", () => navClose("#photo-"));
+  dv.addEventListener("close", () => { navClose("#photo-"); resetPageZoom(); });
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", () => { if (dv.open) resetPageZoom(); });
   $("dv-close").addEventListener("click", () => dv.close());
 
   // ---------- share a link to this photo ----------
