@@ -994,9 +994,7 @@ dialog.ask-dlg { width: min(600px, 94vw); }
 }
 .ask-tabs button[aria-selected="true"] { background: var(--yellow); color: var(--ink); }
 .ask-form { padding: 0; }
-.ask-form[hidden], #pane-ig[hidden] { display: none; }
-.ask-photo-btns .btn[hidden] { display: none; }
-.ask-dlg .btn:disabled { opacity: .5; cursor: default; transform: none; }
+.ask-form[hidden], #pane-ig[hidden] { display: none; }.ask-dlg .btn:disabled { opacity: .5; cursor: default; transform: none; }
 .btn.is-off { opacity: .5; pointer-events: none; }
 
 /* home page section */

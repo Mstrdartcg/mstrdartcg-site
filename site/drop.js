@@ -607,7 +607,7 @@
     $("ask-msg").value = messageText();
     setCopied(false);
     const off = n === 0;
-    ["ask-copy", "ask-share", "ask-save", "ask-submit"].forEach((id) => ($(id).disabled = off));
+    ["ask-copy", "ask-share", "ask-submit"].forEach((id) => ($(id).disabled = off));
     $("ask-open-ig").classList.toggle("is-off", off);
   }
   function openAsk() {
@@ -647,7 +647,6 @@
   const trackAsk = () => circled().forEach((c) => track("ask", c.p, true));
   $("ask-copy").addEventListener("click", trackAsk);
   $("ask-share").addEventListener("click", trackAsk);
-  $("ask-save").addEventListener("click", trackAsk);
   $("ask-copy").addEventListener("click", async () => {
     const text = $("ask-msg").value;
     try { await navigator.clipboard.writeText(text); setCopied(true); }
@@ -657,21 +656,11 @@
     }
   });
 
-  // --- Instagram, step 2: share or save the circled photos ---
-  const canShareFiles = (() => {
-    try {
-      return !!(navigator.canShare && navigator.canShare({ files: [new File(["x"], "x.jpg", { type: "image/jpeg" })] }));
-    } catch (e) { return false; }
-  })();
-  if (canShareFiles) {
-    $("ask-photos-title").textContent = "Share or save your circled photos";
-    $("ask-share").textContent = "Share photos";
-    $("ask-save").hidden = false;
-    $("ask-share-help").textContent = "Share them straight to @" + (cfg.instagramHandle || "mstrdartcg") +
-      " on Instagram, or tap Save to device to download them first.";
-  } else {
-    $("ask-share-help").textContent = "They'll download to your computer, ready to attach in the chat.";
-  }
+  // --- Instagram, step 2: save the circled photos to the device ---
+  // (download only: the phone share menu often hides Instagram's chat option)
+  $("ask-share-help").textContent = touchScreen
+    ? "They'll save to your phone, ready to attach in the Instagram chat."
+    : "They'll download to your computer, ready to attach in the chat.";
   // download each circled photo straight to the device
   async function downloadFiles(files) {
     for (const f of files) {
@@ -686,25 +675,19 @@
     }
     toast(files.length > 1 ? `${files.length} photos saved ✓` : "Photo saved ✓");
   }
-  async function photosButton(btn, share) {
+  $("ask-share").addEventListener("click", async () => {
+    const btn = $("ask-share");
     const label = btn.textContent;
     btn.disabled = true;
     btn.textContent = "Getting photos ready…";
     try {
-      const files = await markedFiles();
-      if (share && canShareFiles && navigator.canShare({ files })) {
-        try { await navigator.share({ files, title: "Circled items · MSTRDARTCG" }); } catch (e) {}
-      } else {
-        await downloadFiles(files);
-      }
+      await downloadFiles(await markedFiles());
     } catch (e) {
       toast("Sorry, the photos couldn't be prepared. Please try again.");
     }
     btn.disabled = false;
     btn.textContent = label;
-  }
-  $("ask-share").addEventListener("click", () => photosButton($("ask-share"), true));
-  $("ask-save").addEventListener("click", () => photosButton($("ask-save"), false));
+  });
 
   // --- Instagram, step 3 ---
   $("ask-open-ig").href = dmUrl;
