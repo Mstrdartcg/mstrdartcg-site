@@ -1035,8 +1035,7 @@ dialog.ask-dlg { width: min(600px, 94vw); }
   padding: 9px 8px 9px 16px; color: var(--ink); text-decoration: none; font-weight: 800; font-size: .95rem; text-align: center;
 }
 .drop-banner .new-tag.new-inline { background: var(--ink); color: var(--yellow); box-shadow: none; }
-.drop-banner-go { text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
-.drop-banner-link:hover .drop-banner-go { text-decoration-thickness: 3px; }
+.drop-banner-go { white-space: nowrap; }
 .drop-banner-x {
   flex: none; width: 40px; height: 40px; margin-right: 6px; border: 0; background: none;
   color: var(--ink); font-size: 1.6rem; line-height: 1; cursor: pointer; border-radius: 50%;
