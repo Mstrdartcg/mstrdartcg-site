@@ -1,6 +1,6 @@
 // Generated automatically from eBay. Do not edit by hand.
 window.LISTINGS = {
- "updatedAt": "2026-12-05T16:37:59.420Z",
+ "updatedAt": "2026-12-05T20:38:26.138Z",
  "seller": "mstrdartcg",
  "items": [
   {
@@ -9,7 +9,7 @@ window.LISTINGS = {
    "ebayPrice": 40,
    "currency": "USD",
    "condition": "New",
-   "url": "https://www.ebay.com/itm/188667005850?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FsG2%2FgbDMzLAz63RKNfulbwwHL5slkeN7OiRVq3BBlBTIFZPcGKrZLa7lpnK65HCCtFDJXfkVaZZR09Q%2FIvz9ND4hmT4lLz7ZW4oLFH5ueOwHHjOmbg8i0qMcjqoV92h18URRtuMO8enup2u7l3LvV3Hm96fl5XcXe%2BfIxSfmCsI5qToA8JIBumY2T82eFv1I%3D",
+   "url": "https://www.ebay.com/itm/188667005850?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FsG2%2FgbDMzLAz63RKNfulbwwHL5slkeN7OiRVq3BBlBZVtOp2Q7SfzUurnwiZrDxrpL7L7tme8tgEsB98FJORiADwPZVEhM4XUajycZgVCl2J3BtQzopDBJy%2B0xgvPA6L6ZJ0k1LNj9%2FTx8Eg9EW8jjyG1cGh0kGpll%2BNIeHurF64Xd3qnz%2Fn--NvnwGhA31g%3D",
    "image": "https://i.ebayimg.com/images/g/1yUAAeSw7dlqXUoh/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/1yUAAeSw7dlqXUoh/s-l1600.jpg",
@@ -408,31 +408,6 @@ window.LISTINGS = {
    }
   },
   {
-   "id": "188020762138",
-   "title": "NEW Vintage Pikachu Shop-Pro Ceramic Coin Bank Pokemon Japanese ",
-   "ebayPrice": 45,
-   "currency": "USD",
-   "condition": "New",
-   "url": "https://www.ebay.com/itm/188020762138",
-   "image": "https://i.ebayimg.com/images/g/b0EAAeSwkw1pgY6p/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/b0EAAeSwkw1pgY6p/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/laIAAeSwanppgY6p/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/pPYAAeSwqxhpgY6p/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/1VUAAeSw6UtpgY6p/s-l1600.jpg"
-   ],
-   "description": "Item as seen in photos. Brand new never used.\n\n100% feedback, free shipping. Any questions please ask before buying.",
-   "listedAt": "2026-02-03T06:01:17.000Z",
-   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Figures & Statues",
-   "aspects": {
-    "Material": "Ceramic",
-    "Brand": "shop-pro",
-    "Type": "Figure",
-    "Character": "Pikachu",
-    "Year Manufactured": "1997"
-   }
-  },
-  {
    "id": "188507656892",
    "title": "Japanese Pokémon Ranger and the Temple of the Sea Fabric 7 Eleven Banner Pair",
    "ebayPrice": 600,
@@ -459,6 +434,31 @@ window.LISTINGS = {
     "Franchise": "Pokémon",
     "TV Show": "Pokémon",
     "Country of Origin": "Japan"
+   }
+  },
+  {
+   "id": "188020762138",
+   "title": "NEW Vintage Pikachu Shop-Pro Ceramic Coin Bank Pokemon Japanese ",
+   "ebayPrice": 45,
+   "currency": "USD",
+   "condition": "New",
+   "url": "https://www.ebay.com/itm/188020762138",
+   "image": "https://i.ebayimg.com/images/g/b0EAAeSwkw1pgY6p/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/b0EAAeSwkw1pgY6p/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/laIAAeSwanppgY6p/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/pPYAAeSwqxhpgY6p/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/1VUAAeSw6UtpgY6p/s-l1600.jpg"
+   ],
+   "description": "Item as seen in photos. Brand new never used.\n\n100% feedback, free shipping. Any questions please ask before buying.",
+   "listedAt": "2026-02-03T06:01:17.000Z",
+   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Figures & Statues",
+   "aspects": {
+    "Material": "Ceramic",
+    "Brand": "shop-pro",
+    "Type": "Figure",
+    "Character": "Pikachu",
+    "Year Manufactured": "1997"
    }
   },
   {
@@ -756,6 +756,41 @@ window.LISTINGS = {
    }
   },
   {
+   "id": "840065983682",
+   "title": "Pokémon Pikachu Sticker Calendar 1998 Corocoro Kagemaru Himeno Japanese- June",
+   "ebayPrice": 20,
+   "currency": "USD",
+   "condition": "Ungraded",
+   "url": "https://www.ebay.com/itm/840065983682",
+   "image": "https://i.ebayimg.com/images/g/KlQAAeSwEydq4NY5/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/KlQAAeSwEydq4NY5/s-l1600.jpg"
+   ],
+   "description": "Individual Calendar sticker illustrated by Kagemaru Himeno.",
+   "listedAt": "2026-10-27T16:50:32.000Z",
+   "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
+   "aspects": {
+    "Card Size": "Japanese",
+    "Autographed": "No",
+    "Set": "Promo",
+    "Character": "Pikachu",
+    "Custom Bundle": "No",
+    "Year Manufactured": "1998",
+    "Material": "Paper",
+    "Age Level": "4+",
+    "Modified Item": "No",
+    "Rarity": "Rare",
+    "Game": "Pokémon TCG",
+    "Language": "Japanese",
+    "Illustrator": "Kagemaru Himeno",
+    "Manufacturer": "Nintendo",
+    "Features": "Promo",
+    "Card Type": "Pokémon",
+    "Country of Origin": "Japan",
+    "Character Family": "Pokemon"
+   }
+  },
+  {
    "id": "188752941714",
    "title": "Japanese Pokemon 1999 Ciao Pipipi Adventure Fortune Card Charmander Blue B",
    "ebayPrice": 85,
@@ -879,41 +914,6 @@ window.LISTINGS = {
    }
   },
   {
-   "id": "840065983682",
-   "title": "Pokémon Pikachu Sticker Calendar 1998 Corocoro Kagemaru Himeno Japanese- June",
-   "ebayPrice": 20,
-   "currency": "USD",
-   "condition": "Ungraded",
-   "url": "https://www.ebay.com/itm/840065983682",
-   "image": "https://i.ebayimg.com/images/g/KlQAAeSwEydq4NY5/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/KlQAAeSwEydq4NY5/s-l1600.jpg"
-   ],
-   "description": "Individual Calendar sticker illustrated by Kagemaru Himeno.",
-   "listedAt": "2026-10-27T16:50:32.000Z",
-   "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
-   "aspects": {
-    "Card Size": "Japanese",
-    "Autographed": "No",
-    "Set": "Promo",
-    "Character": "Pikachu",
-    "Custom Bundle": "No",
-    "Year Manufactured": "1998",
-    "Material": "Paper",
-    "Age Level": "4+",
-    "Modified Item": "No",
-    "Rarity": "Rare",
-    "Game": "Pokémon TCG",
-    "Language": "Japanese",
-    "Illustrator": "Kagemaru Himeno",
-    "Manufacturer": "Nintendo",
-    "Features": "Promo",
-    "Card Type": "Pokémon",
-    "Country of Origin": "Japan",
-    "Character Family": "Pokemon"
-   }
-  },
-  {
    "id": "188752904835",
    "title": "Japanese Pokemon 1999 Ciao Pipipi Adventure Fortune Card Pikachu Pink A",
    "ebayPrice": 85,
@@ -936,6 +936,41 @@ window.LISTINGS = {
     "Year Manufactured": "1999",
     "Card Type": "Pokémon",
     "Country of Origin": "Japan"
+   }
+  },
+  {
+   "id": "840065970393",
+   "title": "Pokémon Pikachu Sticker Calendar 1998 Corocoro Kagemaru Himeno Japanese-February",
+   "ebayPrice": 20,
+   "currency": "USD",
+   "condition": "Ungraded",
+   "url": "https://www.ebay.com/itm/840065970393",
+   "image": "https://i.ebayimg.com/images/g/PIgAAeSwsWpq4NWl/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/PIgAAeSwsWpq4NWl/s-l1600.jpg"
+   ],
+   "description": "Individual Calendar sticker illustrated by Kagemaru Himeno.",
+   "listedAt": "2026-10-27T16:48:17.000Z",
+   "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
+   "aspects": {
+    "Card Size": "Japanese",
+    "Autographed": "No",
+    "Set": "Promo",
+    "Character": "Pikachu",
+    "Custom Bundle": "No",
+    "Year Manufactured": "1998",
+    "Material": "Paper",
+    "Age Level": "4+",
+    "Modified Item": "No",
+    "Rarity": "Rare",
+    "Game": "Pokémon TCG",
+    "Language": "Japanese",
+    "Illustrator": "Kagemaru Himeno",
+    "Manufacturer": "Nintendo",
+    "Features": "Promo",
+    "Card Type": "Pokémon",
+    "Country of Origin": "Japan",
+    "Character Family": "Pokemon"
    }
   },
   {
@@ -1001,18 +1036,18 @@ window.LISTINGS = {
    }
   },
   {
-   "id": "840065970393",
-   "title": "Pokémon Pikachu Sticker Calendar 1998 Corocoro Kagemaru Himeno Japanese-February",
+   "id": "840065977184",
+   "title": "Pokémon Pikachu Sticker Calendar 1998 Corocoro Kagemaru Himeno Japanese- April",
    "ebayPrice": 20,
    "currency": "USD",
    "condition": "Ungraded",
-   "url": "https://www.ebay.com/itm/840065970393",
-   "image": "https://i.ebayimg.com/images/g/PIgAAeSwsWpq4NWl/s-l1600.jpg",
+   "url": "https://www.ebay.com/itm/840065977184",
+   "image": "https://i.ebayimg.com/images/g/UTIAAeSwqR5q4NX0/s-l1600.jpg",
    "images": [
-    "https://i.ebayimg.com/images/g/PIgAAeSwsWpq4NWl/s-l1600.jpg"
+    "https://i.ebayimg.com/images/g/UTIAAeSwqR5q4NX0/s-l1600.jpg"
    ],
    "description": "Individual Calendar sticker illustrated by Kagemaru Himeno.",
-   "listedAt": "2026-10-27T16:48:17.000Z",
+   "listedAt": "2026-10-27T16:49:33.000Z",
    "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
    "aspects": {
     "Card Size": "Japanese",
@@ -1118,41 +1153,6 @@ window.LISTINGS = {
    ],
    "description": "Individual Calendar sticker illustrated by Kagemaru Himeno.",
    "listedAt": "2026-10-27T16:45:37.000Z",
-   "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
-   "aspects": {
-    "Card Size": "Japanese",
-    "Autographed": "No",
-    "Set": "Promo",
-    "Character": "Pikachu",
-    "Custom Bundle": "No",
-    "Year Manufactured": "1998",
-    "Material": "Paper",
-    "Age Level": "4+",
-    "Modified Item": "No",
-    "Rarity": "Rare",
-    "Game": "Pokémon TCG",
-    "Language": "Japanese",
-    "Illustrator": "Kagemaru Himeno",
-    "Manufacturer": "Nintendo",
-    "Features": "Promo",
-    "Card Type": "Pokémon",
-    "Country of Origin": "Japan",
-    "Character Family": "Pokemon"
-   }
-  },
-  {
-   "id": "840065977184",
-   "title": "Pokémon Pikachu Sticker Calendar 1998 Corocoro Kagemaru Himeno Japanese- April",
-   "ebayPrice": 20,
-   "currency": "USD",
-   "condition": "Ungraded",
-   "url": "https://www.ebay.com/itm/840065977184",
-   "image": "https://i.ebayimg.com/images/g/UTIAAeSwqR5q4NX0/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/UTIAAeSwqR5q4NX0/s-l1600.jpg"
-   ],
-   "description": "Individual Calendar sticker illustrated by Kagemaru Himeno.",
-   "listedAt": "2026-10-27T16:49:33.000Z",
    "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
    "aspects": {
     "Card Size": "Japanese",
@@ -1373,7 +1373,7 @@ window.LISTINGS = {
    "ebayPrice": 115,
    "currency": "USD",
    "condition": "New",
-   "url": "https://www.ebay.com/itm/188237828069?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FOT26D%2BCD6e6L5occ6xKmYc6BAv3kGzNerNx88SBItzjhRpemDfoLZbu0JGGGyhyZ1v2%2FeY845h85wODwtWN81mvjson2vIEkT9lzcDZDVmcyMTGvS1%2FEJNLPz9BUduKn1MwIFbCI6d6RFBD7nansxwSZFKhBhdYYgCBMTtFfvzb1XgTvNCXrOQFU8zAYU9Tc%3D",
+   "url": "https://www.ebay.com/itm/188237828069?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FOT26D%2BCD6e6L5occ6xKmYc6BAv3kGzNerNx88SBItzmnmMdgKGjtRk2kHcc88ZoHPusuXactFH28KEbXdONFGElHc4UEDLm5Wb4wAMy2m4grH0qcnSLIQ6wYMh6N064HUJeteJmPzNeRAUT5VSFTmVit%2B8%2BpcxUv7YDCN8B8rwEYPppiw5WOhgmsEc8j7sVE%3D",
    "image": "https://i.ebayimg.com/images/g/xwkAAeSw0OtpzsXN/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/xwkAAeSw0OtpzsXN/s-l1600.jpg",
