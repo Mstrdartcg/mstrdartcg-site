@@ -18,11 +18,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=47" />
-  <script src="config.js?v=47"></script>
-  <script src="ig-note.js?v=47" defer></script>
-  <script src="drop-feed.js?v=47"></script>
-  <script src="analytics.js?v=47" defer></script>
+  <link rel="stylesheet" href="styles.css?v=48" />
+  <script src="config.js?v=48"></script>
+  <script src="ig-note.js?v=48" defer></script>
+  <script src="drop-feed.js?v=48"></script>
+  <script src="analytics.js?v=48" defer></script>
 </head>
 <body class="drop-body">
   <header class="top">
@@ -132,7 +132,10 @@
           </li>
           <li class="step">
             <h3><span class="step-num">2</span> <span id="ask-photos-title">Save your circled photos</span></h3>
-            <button class="btn" id="ask-share" type="button">Save photos</button>
+            <div class="ask-photo-btns">
+              <button class="btn" id="ask-share" type="button">Save photos</button>
+              <button class="btn ghost" id="ask-save" type="button" hidden>Save to device</button>
+            </div>
             <p class="step-help" id="ask-share-help"></p>
           </li>
           <li class="step">
@@ -163,6 +166,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="drop.js?v=47"></script>
+  <script src="drop.js?v=48"></script>
 </body>
 </html>
