@@ -88,6 +88,7 @@ export function renderItemPage(it, cfg, version) {
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css${v}" />
   <script src="/config.js${v}"></script>
+  <script src="/ig-note.js${v}" defer></script>
   <script src="/analytics.js${v}" defer></script>
   <script src="/item.js${v}" defer></script>
   <script type="application/ld+json">${ldJson}</script>
