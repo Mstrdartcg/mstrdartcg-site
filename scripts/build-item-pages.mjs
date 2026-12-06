@@ -30,4 +30,14 @@ for (const it of items) {
   await writeFile(new URL(`${encodeURIComponent(String(it.id))}.html`, dir), renderItemPage(it, cfg, version));
 }
 await writeFile(new URL("sitemap.xml", site), renderSitemap(items));
-console.log(`Wrote ${items.length} item pages and sitemap.xml`);
+
+// The "Individual Items" page is a copy of the home page: a script in its <head> sees the
+// items.html address and shows only the shop. Only the title and address tags differ here.
+const itemsTitle = `Individual Items — ${cfg.siteName || "MSTRDARTCG"}`;
+const itemsPage = index
+  .replace(/<title>[^<]*<\/title>/, `<title>${itemsTitle}</title>`)
+  .replace(/(<link rel="canonical" href=")[^"]*(")/, "$1https://www.mstrdartcg.com/items.html$2")
+  .replace(/(<meta property="og:url" content=")[^"]*(")/, "$1https://www.mstrdartcg.com/items.html$2")
+  .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${itemsTitle}$2`);
+await writeFile(new URL("items.html", site), itemsPage);
+console.log(`Wrote ${items.length} item pages, items.html and sitemap.xml`);

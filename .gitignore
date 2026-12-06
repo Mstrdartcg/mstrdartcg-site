@@ -3,3 +3,5 @@ site/item/
 # stock drop photos (downloaded from Google Drive on GitHub each run)
 site/drop/
 site/drop-feed.js
+# Individual Items page (copied from index.html on GitHub each run)
+site/items.html

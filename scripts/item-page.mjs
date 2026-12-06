@@ -144,6 +144,7 @@ export function renderSitemap(items) {
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${[
     entry(SITE + "/", "daily", "1.0"),
+    entry(SITE + "/items.html", "daily", "0.9"),
     entry(SITE + "/drop.html", "weekly", "0.8"),
     entry(SITE + "/about.html", "monthly", "0.5"),
     entry(SITE + "/privacy.html", "yearly", "0.2"),

@@ -34,7 +34,7 @@
 
   // ---------- whole site ----------
   const items = new Map(((window.LISTINGS || {}).items || []).map((it) => [String(it.id), it.title]));
-  const PAGES = { "/": "Home", "/index.html": "Home", "/drop.html": "Stock Drop", "/about.html": "About", "/privacy.html": "Privacy notice", "/stats.html": "Stats (this page)", "/404.html": "Page not found" };
+  const PAGES = { "/": "Home", "/index.html": "Home", "/items.html": "Individual Items", "/drop.html": "Stock Drop", "/about.html": "About", "/privacy.html": "Privacy notice", "/stats.html": "Stats (this page)", "/404.html": "Page not found" };
   function pageName(path) {
     if (PAGES[path]) return PAGES[path];
     const m = /^\/item\/([^/]+?)(?:\.html)?$/.exec(path || "");

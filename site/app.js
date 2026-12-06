@@ -95,7 +95,7 @@
     const age = (Date.now() - d.getTime()) / 864e5;
     if (!isNaN(d) && newDays > 0 && age >= -1 && age < newDays) {
       const tag = () => { const t = document.createElement("span"); t.className = "new-tag new-inline"; t.textContent = "NEW"; return t; };
-      $("drop-home-title").append(" ", tag());
+      $("drop-home-title").append(tag());
       const label = [...$("menu-drop").childNodes].find((x) => x.nodeType === 3 && x.textContent.trim());
       if (label) {
         const s = document.createElement("span");
@@ -1124,11 +1124,18 @@
   $("menu-toggle").addEventListener("click", () => openMenu());
   $("menu-close").addEventListener("click", () => closeMenu());
   $("menu-backdrop").addEventListener("click", () => closeMenu());
-  $("menu-home").addEventListener("click", (e) => {
+  // the menu link for the page you're on just scrolls back to the top
+  const onItemsPage = document.documentElement.classList.contains("view-items");
+  $(onItemsPage ? "menu-items" : "menu-home").addEventListener("click", (e) => {
     e.preventDefault();
     closeMenu(false);
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
+  $(onItemsPage ? "menu-items" : "menu-home").setAttribute("aria-current", "page");
+  if (onItemsPage) {
+    document.title = `Individual Items — ${cfg.siteName}`;
+    $("items-sub").textContent = `${items.length} item${items.length === 1 ? "" : "s"} listed · every one ${cfg.discountPercent}% off the eBay price`;
+  }
   $("menu-search").addEventListener("click", () => {
     closeMenu(false);
     openSearch();

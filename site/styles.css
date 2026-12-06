@@ -1025,10 +1025,15 @@ dialog.ask-dlg { width: min(600px, 94vw); }
 }
 .section-title .new-tag.new-inline { margin-left: 6px; position: relative; top: -3px; }
 /* section heading that is also a link (home "Latest Stock Drop") */
-.title-link { color: inherit; text-decoration: none; }
+.title-link { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; outline: none; }
 .title-arrow { display: inline-block; margin-left: 8px; transition: transform .15s; }
-.title-link:hover, .title-link:focus-visible { color: var(--yellow); outline: none; }
-.title-link:hover .title-arrow, .title-link:focus-visible .title-arrow { transform: translateX(4px); }
+.title-link:hover .title-arrow, .title-link:focus-visible .title-arrow, .title-link:active .title-arrow { transform: translateX(4px); }
+#drop-home-title .new-tag.new-inline { margin-left: 4px; }
+/* Individual Items page (items.html, a copy of the home page): only the shop shows */
+.items-head { display: none; }
+.view-items .hero, .view-items #drop-home, .view-items #insta { display: none !important; }
+.view-items .items-head { display: block; padding: 26px 0 6px; }
+.items-sub { margin: 6px 0 0; color: var(--muted); font-weight: 600; }
 .menu-list .new-tag.new-inline { margin-left: 4px; font-size: .72rem; position: relative; top: -2px; }
 .drop-banner {
   display: flex; align-items: center; background: var(--yellow); color: var(--ink);
