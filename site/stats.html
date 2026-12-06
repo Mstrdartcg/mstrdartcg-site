@@ -10,10 +10,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=52" />
-  <script src="config.js?v=52"></script>
-  <script src="listings.js?v=52"></script>
-  <script src="drop-feed.js?v=52"></script>
+  <link rel="stylesheet" href="styles.css?v=53" />
+  <script src="config.js?v=53"></script>
+  <script src="listings.js?v=53"></script>
+  <script src="drop-feed.js?v=53"></script>
 </head>
 <body class="drop-body">
   <header class="top">
@@ -43,35 +43,6 @@
         <button class="dv-tool" id="st-logout" type="button">Forget password</button>
       </div>
 
-      <section class="stats-section" id="items-sec">
-        <h2 class="stats-h2">Items</h2>
-        <p class="drop-meta" id="it-meta"></p>
-        <p class="req-error" id="it-error" hidden></p>
-        <div id="it-out">
-          <div class="stats-totals" id="it-totals"></div>
-          <div class="stats-tools">
-            <label for="it-sort">Sort by</label>
-            <select id="it-sort">
-              <option value="score">Most wanted</option>
-              <option value="order">Most ordered</option>
-              <option value="ask">Most asked about</option>
-              <option value="cart">Most added to cart</option>
-              <option value="fav">Most favorited</option>
-              <option value="view">Most viewed</option>
-              <option value="ebay">Most opened on eBay</option>
-            </select>
-          </div>
-          <div class="stats-scroll">
-            <table class="stats-table stats-items">
-              <thead><tr><th>#</th><th>Item</th><th>Views</th><th>Faves</th><th>Cart</th><th>Orders</th><th>Asked</th><th>eBay</th></tr></thead>
-              <tbody id="it-rows"></tbody>
-            </table>
-          </div>
-          <button class="dv-tool" id="it-more" type="button" hidden></button>
-          <p class="stats-note">Counted since December 5, 2026, for items listed now (sold items drop off). Viewed = item opened in the shop or its own page (once per visit). Ordered = included in an order message sent from the cart. Asked = "Ask about it" tapped. eBay = "View on eBay" tapped. Most wanted weighs orders and questions highest, then carts, favorites, eBay and views.</p>
-        </div>
-      </section>
-
       <section class="stats-section" id="site-sec">
         <div class="stats-head">
           <h2 class="stats-h2">Visitors</h2>
@@ -91,7 +62,7 @@
             <div class="stats-list"><h3>Countries</h3><ol id="site-countries"></ol></div>
             <div class="stats-list"><h3>Devices</h3><ol id="site-devices"></ol></div>
           </div>
-          <p class="stats-note">From Cloudflare Web Analytics. A visit is one person arriving at the site; page views count every page they open. Single item pages are counted together here (each item's numbers are in Items above). Your own visits are included. Numbers can take a few minutes to show up.</p>
+          <p class="stats-note">From Cloudflare Web Analytics. A visit is one person arriving at the site; page views count every page they open. Single item pages are counted together here (each item's numbers are in Items below). Your own visits are included. Numbers can take a few minutes to show up.</p>
         </div>
       </section>
 
@@ -125,6 +96,35 @@
         <p class="req-error" id="idx-error" hidden></p>
         <p class="stats-note">From Google Search Console. Shown = the site appeared in someone's Google results (Web) or Google Images (Images); clicks = they came through to the site. The chart shows times shown per day. Google's numbers run 2–3 days behind and leave out rare searches. Pages listed: whether Google has added each page of the sitemap to its results, checked once a day; new items usually take a few days to a few weeks.</p>
       </section>
+      <section class="stats-section" id="items-sec">
+        <h2 class="stats-h2">Items</h2>
+        <p class="drop-meta" id="it-meta"></p>
+        <p class="req-error" id="it-error" hidden></p>
+        <div id="it-out">
+          <div class="stats-totals" id="it-totals"></div>
+          <div class="stats-tools">
+            <label for="it-sort">Sort by</label>
+            <select id="it-sort">
+              <option value="score">Most wanted</option>
+              <option value="order">Most ordered</option>
+              <option value="ask">Most asked about</option>
+              <option value="cart">Most added to cart</option>
+              <option value="fav">Most favorited</option>
+              <option value="view">Most viewed</option>
+              <option value="ebay">Most opened on eBay</option>
+            </select>
+          </div>
+          <div class="stats-scroll">
+            <table class="stats-table stats-items">
+              <thead><tr><th>#</th><th>Item</th><th>Views</th><th>Faves</th><th>Cart</th><th>Orders</th><th>Asked</th><th>eBay</th></tr></thead>
+              <tbody id="it-rows"></tbody>
+            </table>
+          </div>
+          <button class="dv-tool" id="it-more" type="button" hidden></button>
+          <p class="stats-note">Counted since December 5, 2026, for items listed now (sold items drop off). Viewed = item opened in the shop or its own page (once per visit). Ordered = included in an order message sent from the cart. Asked = "Ask about it" tapped. eBay = "View on eBay" tapped. Most wanted weighs orders and questions highest, then carts, favorites, eBay and views.</p>
+        </div>
+      </section>
+
       <section class="stats-section" id="drop-sec">
         <h2 class="stats-h2">Stock Drop photos</h2>
         <p class="drop-meta" id="st-meta"></p>
@@ -151,6 +151,6 @@
     </div>
   </main>
 
-  <script src="stats.js?v=52"></script>
+  <script src="stats.js?v=53"></script>
 </body>
 </html>
