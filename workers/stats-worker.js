@@ -13,6 +13,7 @@
 //   - Secret GSC_KEY (the JSON key of the Google service account
 //     stats-reader@mstrdartcg-website.iam.gserviceaccount.com, a Restricted
 //     user in Search Console), used by /gsc to read Google Search numbers
+//     and by /gsc-index to check which pages Google has listed
 //
 // Table (run once in the D1 console):
 //   CREATE TABLE IF NOT EXISTS counts (drop_id TEXT NOT NULL, photo_id TEXT NOT NULL,
@@ -43,7 +44,8 @@ async function googleToken(env) {
   return j.access_token;
 }
 
-const KINDS = new Set(["open", "circle", "ask", "share"]);
+// photo kinds (d = drop id) and item kinds (d = "items", p = eBay item number)
+const KINDS = new Set(["open", "circle", "ask", "share", "view", "fav", "cart", "order", "ebay"]);
 const SITES = ["https://www.mstrdartcg.com", "https://mstrdartcg.com"];
 const allowed = (o) => SITES.includes(o) || /^http:\/\/localhost(:\d+)?$/.test(o);
 
@@ -119,6 +121,7 @@ export default {
       if (!env.STATS_PASSWORD || given !== env.STATS_PASSWORD) return json({ error: "Wrong password" }, 401);
       if (!env.GSC_KEY) return json({ error: "The GSC_KEY secret is missing" }, 500);
       const days = Math.min(Math.max(parseInt(url.searchParams.get("days"), 10) || 28, 1), 480);
+      const type = url.searchParams.get("type") === "image" ? "image" : "web";
       const end = new Date();
       const start = new Date(end.getTime() - days * 864e5);
       const ymd = (x) => x.toISOString().slice(0, 10);
@@ -128,20 +131,61 @@ export default {
           const r = await fetch(`https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(GSC_SITE)}/searchAnalytics/query`, {
             method: "POST",
             headers: { Authorization: "Bearer " + tok, "Content-Type": "application/json" },
-            body: JSON.stringify({ startDate: ymd(start), endDate: ymd(end), dimensions: dims, rowLimit, dataState: "all" }),
+            body: JSON.stringify({ startDate: ymd(start), endDate: ymd(end), dimensions: dims, rowLimit, type, dataState: "all" }),
           });
           const j = await r.json().catch(() => ({}));
           if (!r.ok) throw new Error("Google said: " + JSON.stringify(j.error || j).slice(0, 300));
           return (j.rows || []).map((x) => ({ k: (x.keys || []).join(" "), clicks: x.clicks || 0, impressions: x.impressions || 0, ctr: x.ctr || 0, position: x.position || 0 }));
         };
-        const [total, daily, queries, pages, countries, devices] = await Promise.all([
-          q([], 1), q(["date"], 500), q(["query"], 25), q(["page"], 25), q(["country"], 15), q(["device"], 5),
-        ]);
+        // countries and devices are left out: the Cloudflare numbers already cover them
+        const [total, daily, queries, pages] = await Promise.all([q([], 1), q(["date"], 500), q(["query"], 25), q(["page"], 25)]);
         return json({
-          days, from: ymd(start), to: ymd(end),
+          days, type, from: ymd(start), to: ymd(end),
           total: total[0] || { clicks: 0, impressions: 0, ctr: 0, position: 0 },
-          daily, queries, pages, countries, devices,
+          daily, queries, pages,
         });
+      } catch (e) {
+        return json({ error: String((e && e.message) || e) }, 502);
+      }
+    }
+
+    // which pages of the sitemap Google has listed (URL Inspection API). Results are kept
+    // in D1 for a day; each call checks at most 25 pages (the free plan allows 50 outside
+    // requests per call), so the stats page calls again while "pending" is above 0.
+    if (url.pathname === "/gsc-index" && req.method === "GET") {
+      const given = (req.headers.get("Authorization") || "").replace(/^Bearer /, "");
+      if (!env.STATS_PASSWORD || given !== env.STATS_PASSWORD) return json({ error: "Wrong password" }, 401);
+      if (!env.GSC_KEY) return json({ error: "The GSC_KEY secret is missing" }, 500);
+      try {
+        await env.DB.prepare("CREATE TABLE IF NOT EXISTS idx (url TEXT PRIMARY KEY, verdict TEXT, state TEXT, crawled TEXT, checked INTEGER)").run();
+        const sm = await fetch(SITES[0] + "/sitemap.xml", { cf: { cacheTtl: 300 } });
+        const urls = [...(await sm.text()).matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => m[1]).slice(0, 500);
+        if (!urls.length) throw new Error("Couldn't read sitemap.xml");
+        const { results } = await env.DB.prepare("SELECT url, verdict, state, crawled, checked FROM idx").all();
+        const have = new Map(results.map((r) => [r.url, r]));
+        const now = Date.now();
+        const stale = urls.filter((u) => !have.has(u) || now - have.get(u).checked > 20 * 3600e3)
+          .sort((a, b) => ((have.get(a) || {}).checked || 0) - ((have.get(b) || {}).checked || 0));
+        const batch = stale.slice(0, 25);
+        if (batch.length) {
+          const tok = await googleToken(env);
+          const got = await Promise.all(batch.map(async (u) => {
+            const r = await fetch("https://searchconsole.googleapis.com/v1/urlInspection/index:inspect", {
+              method: "POST",
+              headers: { Authorization: "Bearer " + tok, "Content-Type": "application/json" },
+              body: JSON.stringify({ inspectionUrl: u, siteUrl: GSC_SITE, languageCode: "en-US" }),
+            });
+            const j = await r.json().catch(() => ({}));
+            if (!r.ok) throw new Error("Google said: " + JSON.stringify(j.error || j).slice(0, 300));
+            const s = (j.inspectionResult || {}).indexStatusResult || {};
+            return { url: u, verdict: s.verdict || "", state: s.coverageState || "", crawled: s.lastCrawlTime || "", checked: now };
+          }));
+          await env.DB.batch(got.map((g) => env.DB.prepare("INSERT OR REPLACE INTO idx (url, verdict, state, crawled, checked) VALUES (?1, ?2, ?3, ?4, ?5)").bind(g.url, g.verdict, g.state, g.crawled, g.checked)));
+          got.forEach((g) => have.set(g.url, g));
+        }
+        const gone = [...have.keys()].filter((u) => !urls.includes(u));
+        if (gone.length) await env.DB.batch(gone.map((u) => env.DB.prepare("DELETE FROM idx WHERE url = ?1").bind(u)));
+        return json({ pending: stale.length - batch.length, total: urls.length, pages: urls.filter((u) => have.has(u)).map((u) => have.get(u)) });
       } catch (e) {
         return json({ error: String((e && e.message) || e) }, 502);
       }

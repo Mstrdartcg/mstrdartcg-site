@@ -1075,6 +1075,20 @@ dialog.ask-dlg { width: min(600px, 94vw); }
 .stats-table a:hover { color: var(--yellow); }
 .stats-table img { width: 64px; height: 48px; object-fit: cover; border-radius: 6px; background: #1d2021; flex: none; }
 .stats-note { margin-top: 14px; color: var(--muted); font-size: .82rem; }
+/* items table: wide, so it scrolls sideways on phones with the item column kept short */
+.stats-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.stats-items { min-width: 600px; }
+.stats-items td:nth-child(2) { min-width: 210px; }
+.stats-items th, .stats-items td { padding-left: 6px; padding-right: 6px; }
+.stats-items th:nth-child(n+3), .stats-items td:nth-child(n+3) { text-align: right; white-space: nowrap; }
+.stats-items a span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: .86rem; max-width: 340px; }
+.stats-items img { width: 48px; height: 48px; object-fit: contain; }
+#it-more { margin-top: 10px; }
+#it-out { margin-top: 6px; }
+/* Google: listed pages */
+.stats-index { margin-top: 14px; }
+.stats-index-sum { margin: 0 0 8px; font-weight: 700; }
+.stats-li-why { font-weight: 600; color: var(--muted); font-size: .8rem; }
 .ig-note {
   width: min(420px, 92vw); padding: 22px 22px 18px; border: 4px solid var(--ink); border-radius: 18px;
   background: var(--panel); color: var(--text); box-shadow: 0 6px 0 var(--ink), 0 18px 34px rgba(0,0,0,.45);

@@ -5,6 +5,25 @@
   const byId = new Map(items.map((it) => [String(it.id), it]));
   const $ = (id) => document.getElementById(id);
 
+  // ---------- item stats ----------
+  // Counts what shoppers do with each item (viewed, favorited, added to cart, ordered,
+  // asked about, opened on eBay) on the shop's own Cloudflare counter (config.js statsUrl).
+  // Counts only: no visitor details. Live site only.
+  const statsUrl = String(cfg.statsUrl || "").replace(/\/+$/, "");
+  const statsOn = !!statsUrl && (/mstrdartcg\.com$/.test(location.hostname) || cfg.statsTest === true);
+  const sentOnce = new Set();
+  function track(kind, id, once) {
+    if (!statsOn || !id) return;
+    const key = kind + ":" + id;
+    if (once && sentOnce.has(key)) return;
+    sentOnce.add(key);
+    const body = JSON.stringify({ d: "items", p: String(id), k: kind });
+    try {
+      if (!(navigator.sendBeacon && navigator.sendBeacon(statsUrl + "/e", new Blob([body], { type: "text/plain" }))))
+        fetch(statsUrl + "/e", { method: "POST", body, keepalive: true, headers: { "Content-Type": "text/plain" } }).catch(() => {});
+    } catch (e) {}
+  }
+
   // ---------- pricing ----------
   const factor = 1 - cfg.discountPercent / 100;
   const sitePrice = (it) => Math.round(it.ebayPrice * factor * 100) / 100;
@@ -160,6 +179,7 @@
     if (inCart(it.id)) { toast("Already in your cart"); return; }
     cart.push(String(it.id));
     save();
+    track("cart", it.id, true);
     refreshCartUI();
     toast("Added to cart ✓");
   }
@@ -362,7 +382,10 @@
   // tapping the message selects all of it, ready to copy by hand
   $("order-msg").addEventListener("focus", () => $("order-msg").select());
   // step 3 copies again too, so the message is on the clipboard even if step 2 was skipped
-  $("order-open").addEventListener("click", () => { if (!orderCopied) copyOrder(); });
+  $("order-open").addEventListener("click", () => {
+    if (!orderCopied) copyOrder();
+    cart.forEach((id) => track("order", id, true));
+  });
   $("order-close").addEventListener("click", () => $("order").close());
   $("order").addEventListener("click", (e) => { if (e.target === $("order")) $("order").close(); });
   $("order").addEventListener("close", () => navClose("#order"));
@@ -399,7 +422,7 @@
   function toggleFav(it, btn) {
     const id = String(it.id);
     if (isFav(id)) { favs = favs.filter((x) => x !== id); toast("Removed from favorites"); }
-    else { favs.push(id); toast("Saved to favorites ♥"); }
+    else { favs.push(id); toast("Saved to favorites ♥"); track("fav", id, true); }
     storeIds(FAV_KEY, favs);
     if (btn) { btn.classList.remove("pop"); void btn.offsetWidth; btn.classList.add("pop"); }
     refreshFavUI();
@@ -857,6 +880,7 @@
     $("m-fav").dataset.title = it.title;
     setFavButton($("m-fav"), isFav(it.id));
     addRecent(it);
+    track("view", it.id, true);
     $("m-new").hidden = !isNew(it);
     $("m-title").textContent = it.title;
     $("m-cond").textContent = it.condition ? "Condition: " + it.condition : "";
@@ -868,8 +892,10 @@
     ask.href = dmUrl;
     ask.onclick = () => {
       copy(`Hi! I have a question about "${it.title}" (${money(sitePrice(it), it.currency)}, eBay #${it.id}).`);
+      track("ask", it.id, true);
     };
     $("m-ebay").href = it.url;
+    $("m-ebay").onclick = () => track("ebay", it.id, true);
     const desc = $("m-desc");
     desc.textContent = it.description || "";
     $("m-desc-box").hidden = !it.description;

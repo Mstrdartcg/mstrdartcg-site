@@ -1,9 +1,10 @@
 // Private shop stats (stats.html), behind the Worker's STATS_PASSWORD:
-//  - Whole site: visits, page views, top pages, referrers, countries and devices
+//  - Items: what shoppers do with each listed item (the Worker's /stats?d=items).
+//  - Visitors: visits, page views, top pages, referrers, countries and devices
 //    from Cloudflare Web Analytics (the Worker's /site endpoint).
-//  - Google Search: clicks, times shown, searches, pages, countries and devices
-//    from Google Search Console (the Worker's /gsc endpoint).
-//  - Stock Drop: which photos of the current drop get opened, circled, asked
+//  - Google Search: clicks, times shown, searches and pages (web or images) from Google
+//    Search Console (the Worker's /gsc), and which pages Google has listed (/gsc-index).
+//  - Stock Drop photos: which photos of the current drop get opened, circled, asked
 //    about and shared (the Worker's /stats endpoint).
 (function () {
   const cfg = window.SITE_CONFIG || {};
@@ -141,10 +142,13 @@
       [nf(t.visits), "visits"],
       [nf(t.views), "page views"],
       [t.visits ? (t.views / t.visits).toFixed(1) : "0", "pages per visit"],
-      [nf(group(j.refs, refName, "visits", (h) => /(^|\.)mstrdartcg\.com$/i.test(h || "")).filter((r) => r.label === "Instagram").reduce((a, r) => a + r.n, 0)), "visits from Instagram"],
     ]);
     chart("site-chart", j.daily, j.from, j.to, "visits", (r) => `${nf(r.visits)} visits, ${nf(r.views)} page views`);
-    list("site-pages", group(j.pages, pageName, "views"), "page views", true);
+    // single item pages are one row here: each item's own numbers are in the Items section
+    const ITEM_PAGES = "Single item pages (all)";
+    const pages = group(j.pages, (p) => (/^\/item\//.test(p || "") ? ITEM_PAGES : pageName(p)), "views");
+    pages.forEach((r) => { if (r.label === ITEM_PAGES) r.path = ""; });
+    list("site-pages", pages, "page views", true);
     list("site-refs", group(j.refs, refName, "visits", (h) => /(^|\.)mstrdartcg\.com$/i.test(h || "")), "visits");
     list("site-countries", group(j.countries, countryName, "visits"), "visits");
     list("site-devices", group(j.devices, deviceName, "visits"), "visits");
@@ -174,28 +178,24 @@
   }
 
   // ---------- Google Search ----------
-  // Search Console gives countries as lowercase 3-letter codes; Intl wants 2-letter ones
-  const A3 = { usa: "US", can: "CA", mex: "MX", gbr: "GB", irl: "IE", aus: "AU", nzl: "NZ", deu: "DE", fra: "FR", ita: "IT", esp: "ES", prt: "PT", nld: "NL", bel: "BE", che: "CH", aut: "AT", swe: "SE", nor: "NO", dnk: "DK", fin: "FI", isl: "IS", pol: "PL", cze: "CZ", hun: "HU", rou: "RO", bgr: "BG", grc: "GR", tur: "TR", ukr: "UA", rus: "RU", isr: "IL", are: "AE", sau: "SA", ind: "IN", pak: "PK", bgd: "BD", chn: "CN", hkg: "HK", twn: "TW", jpn: "JP", kor: "KR", sgp: "SG", mys: "MY", tha: "TH", vnm: "VN", phl: "PH", idn: "ID", bra: "BR", arg: "AR", chl: "CL", col: "CO", per: "PE", ven: "VE", pri: "PR", dom: "DO", jam: "JM", zaf: "ZA", nga: "NG", egy: "EG", ken: "KE", mar: "MA", hrv: "HR", srb: "RS", svk: "SK", svn: "SI", ltu: "LT", lva: "LV", est: "EE", lux: "LU", mlt: "MT", cyp: "CY" };
-  const gscCountry = (c) => (!c || c === "zzz" ? "Unknown" : A3[c] ? countryName(A3[c]) : c.toUpperCase());
-  const gscDevice = (d) => ({ DESKTOP: "Computer", MOBILE: "Phone", TABLET: "Tablet" })[d] || deviceName(String(d || "").toLowerCase());
   const gscPath = (u) => { try { const x = new URL(u); return x.pathname + (x.hash || ""); } catch (e) { return u; } };
   let gscDays = 28;
+  let gscType = "web";
 
   function renderGsc(j) {
     const t = j.total || {};
+    const where = gscType === "image" ? "Google Images" : "Google";
     totals("gsc-totals", [
       [nf(t.clicks), "clicks to the site"],
-      [nf(t.impressions), "times shown in Google"],
+      [nf(t.impressions), "times shown in " + where],
       [t.impressions ? ((t.clicks / t.impressions) * 100).toFixed(1) + "%" : "–", "of views clicked"],
-      [t.impressions ? t.position.toFixed(1) : "–", "average spot in results"],
+      [t.impressions && gscType === "web" ? t.position.toFixed(1) : "–", "average spot in results"],
     ]);
     chart("gsc-chart", j.daily, j.from, j.to, "impressions", (r) => `shown ${nf(r.impressions)} times, ${nf(r.clicks)} clicks`);
     // searches and pages are sorted by times shown, since clicks are often 0 for a new site
     const rows = (src, name) => (src || []).map((r) => ({ label: name(r.k), path: r.k, n: r.impressions, c: r.clicks })).filter((r) => r.n > 0).sort((a, b) => b.n - a.n || b.c - a.c);
     list("gsc-queries", rows(j.queries, (q) => q), "times shown");
     list("gsc-pages", rows((j.pages || []).map((r) => ({ ...r, k: gscPath(r.k) })), pageName), "times shown", true);
-    list("gsc-countries", rows(j.countries, gscCountry), "times shown");
-    list("gsc-devices", rows(j.devices, gscDevice), "times shown");
   }
 
   async function loadGsc(pw) {
@@ -204,7 +204,7 @@
     $("gsc-out").classList.add("loading");
     let res, j;
     try {
-      res = await get(`/gsc?days=${gscDays}`, pw);
+      res = await get(`/gsc?days=${gscDays}&type=${gscType}`, pw);
       j = await res.json().catch(() => ({}));
     } catch (e) {
       res = null;
@@ -220,6 +220,128 @@
     return "ok";
   }
 
+  // which pages Google has listed; the Worker checks up to 25 pages per call, so call
+  // again (a few times) while some are still waiting for their first check
+  const IDX_STATES = {
+    "URL is unknown to Google": "Not found by Google yet",
+    "Discovered - currently not indexed": "Found, not visited yet",
+    "Crawled - currently not indexed": "Visited, not added yet",
+  };
+  function renderIndex(j) {
+    const pages = j.pages || [];
+    const listed = pages.filter((r) => r.verdict === "PASS").length;
+    const waiting = (j.total || 0) - pages.length;
+    $("idx-sum").textContent = `Google has listed ${nf(listed)} of ${nf(j.total)} pages.` + (waiting > 0 ? ` Still checking ${nf(waiting)} more…` : "");
+    const ol = $("idx-rows");
+    ol.replaceChildren();
+    const out = pages.filter((r) => r.verdict !== "PASS");
+    if (!out.length) { if (!waiting) ol.append(el("li", "stats-li-empty", "Every page is listed")); return; }
+    out.slice(0, 15).forEach((r) => {
+      const path = gscPath(r.url);
+      const li = el("li");
+      const a = el("a", "stats-li-name", pageName(path));
+      a.href = path.slice(1) || "./";
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.title = pageName(path);
+      const why = IDX_STATES[r.state] || r.state || "Not listed";
+      li.append(a, el("span", "stats-li-n stats-li-why", why));
+      li.title = `${pageName(path)}: ${r.state || "not listed"}` + (r.crawled ? `, last visited by Google ${new Date(r.crawled).toLocaleDateString()}` : "");
+      ol.append(li);
+    });
+    if (out.length > 15) ol.append(el("li", "stats-li-empty", `and ${nf(out.length - 15)} more`));
+  }
+  async function loadIndex(pw) {
+    const err = $("idx-error");
+    err.hidden = true;
+    for (let i = 0; i < 4; i++) {
+      let res, j;
+      try {
+        res = await get("/gsc-index", pw);
+        j = await res.json().catch(() => ({}));
+      } catch (e) {
+        res = null;
+      }
+      if (!res || !res.ok) {
+        $("idx-sum").textContent = "";
+        err.textContent = "Couldn't check which pages Google has listed" + (j && j.error ? `: ${j.error}` : ". Try again in a minute.");
+        err.hidden = false;
+        return;
+      }
+      renderIndex(j);
+      if (!j.pending) return;
+    }
+  }
+
+  // ---------- items ----------
+  const IKINDS = ["view", "fav", "cart", "order", "ask", "ebay"];
+  const WEIGHT = { order: 5, ask: 4, cart: 3, fav: 2, ebay: 1, view: 0.1 };
+  const listed = ((window.LISTINGS || {}).items || []);
+  let itemData = null;
+  let itemsAll = false;
+
+  async function loadItems(pw) {
+    $("it-meta").textContent = `${listed.length} items listed now`;
+    $("it-error").hidden = true;
+    let j;
+    try {
+      const res = await get("/stats?d=items", pw);
+      if (!res.ok) throw new Error(res.status);
+      j = await res.json();
+    } catch (e) {
+      $("it-error").textContent = "Couldn't load the item counts. Try Refresh.";
+      $("it-error").hidden = false;
+      return;
+    }
+    const by = new Map();
+    for (const r of j.rows || []) {
+      const o = by.get(r.photo_id) || {};
+      o[r.kind] = r.n;
+      by.set(r.photo_id, o);
+    }
+    itemData = listed.map((it, i) => {
+      const c = by.get(String(it.id)) || {};
+      const r = { it, i, ...Object.fromEntries(IKINDS.map((k) => [k, c[k] || 0])) };
+      r.score = IKINDS.reduce((a, k) => a + r[k] * WEIGHT[k], 0);
+      return r;
+    });
+    renderItems();
+  }
+
+  function renderItems() {
+    if (!itemData) return;
+    const tot = Object.fromEntries(IKINDS.map((k) => [k, itemData.reduce((a, r) => a + r[k], 0)]));
+    totals("it-totals", [
+      [nf(tot.order), "ordered"], [nf(tot.ask), "asked about"], [nf(tot.cart), "added to cart"],
+      [nf(tot.fav), "favorited"], [nf(tot.view), "item views"], [nf(tot.ebay), "opened on eBay"],
+    ]);
+    const sort = $("it-sort").value;
+    const rows = [...itemData].sort((a, b) => (b[sort] - a[sort]) || (b.score - a.score) || a.i - b.i);
+    const show = itemsAll ? rows : rows.slice(0, 15);
+    const tbody = $("it-rows");
+    tbody.replaceChildren();
+    show.forEach((r, n) => {
+      const tr = el("tr");
+      const td = el("td");
+      const a = el("a");
+      a.href = `item/${encodeURIComponent(r.it.id)}.html`;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.title = r.it.title;
+      const im = el("img");
+      im.src = r.it.image || "";
+      im.alt = "";
+      im.loading = "lazy";
+      a.append(im, el("span", null, r.it.title));
+      td.append(a);
+      tr.append(el("td", null, String(n + 1)), td);
+      ["view", "fav", "cart", "order", "ask", "ebay"].forEach((k) => tr.append(el("td", k === sort && r[k] ? "hot" : null, r[k] ? nf(r[k]) : "–")));
+      tbody.append(tr);
+    });
+    const more = $("it-more");
+    more.hidden = rows.length <= 15;
+    more.textContent = itemsAll ? "Show top 15" : `Show all ${rows.length} items`;
+  }
   // ---------- stock drop ----------
   async function loadDrop(pw) {
     if (!D) { $("st-none").hidden = false; $("drop-out").hidden = true; return; }
@@ -283,6 +405,8 @@
     $("st-login").hidden = true;
     $("st-out").hidden = false;
     loadGsc(pw);
+    loadIndex(pw);
+    loadItems(pw);
     await loadDrop(pw);
     return true;
   }
@@ -296,13 +420,15 @@
     }
   });
   $("st-sort").addEventListener("change", renderDrop);
+  $("it-sort").addEventListener("change", renderItems);
+  $("it-more").addEventListener("click", () => { itemsAll = !itemsAll; renderItems(); });
   $("st-refresh").addEventListener("click", () => load(saved()));
   $("st-logout").addEventListener("click", () => { forget(); showLogin(""); });
   function periods(groupId, pick, reload) {
     const btns = document.querySelectorAll(`#${groupId} button`);
     btns.forEach((b) => {
       b.addEventListener("click", async () => {
-        pick(Number(b.dataset.days));
+        pick(b.dataset.type || Number(b.dataset.days));
         btns.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
         if ((await reload(saved())) === "auth") { forget(); showLogin("That password didn't work."); }
       });
@@ -310,6 +436,7 @@
   }
   periods("site-period", (n) => { days = n || 7; }, loadSite);
   periods("gsc-period", (n) => { gscDays = n || 28; }, loadGsc);
+  periods("gsc-type", (t) => { gscType = t === "image" ? "image" : "web"; }, loadGsc);
 
   const pw = saved();
   if (pw) load(pw); else $("st-login").hidden = false;
