@@ -155,8 +155,10 @@
     b.type = "button";
     b.setAttribute("aria-label", `Open photo ${i + 1} of ${photos.length}`);
     const ph = el("div", "drop-ph ph-fill");
-    ph.style.setProperty("--ph", `url("${String(p.thumb || p.src).replace(/["\\\n]/g, encodeURIComponent)}")`);
     const img = el("img");
+    // the blurred fill behind the photo uses the same file, set only once the photo has
+    // loaded: a CSS background would otherwise download all thumbnails at once
+    img.addEventListener("load", () => ph.style.setProperty("--ph", `url("${String(img.currentSrc || img.src).replace(/["\\\n]/g, encodeURIComponent)}")`), { once: true });
     img.src = p.thumb || p.src;
     img.alt = `${D.title || "Stock drop"}, photo ${i + 1}`;
     img.loading = i < 6 ? "eager" : "lazy";
@@ -271,24 +273,35 @@
     if (s <= 1.01) { s = 1; tx = ty = 0; }
     applyZoom();
   }
-  // Sharper copy straight from Google Drive (the album is shared publicly), so
-  // zooming in stays clear. The site's own copy shows until it has fully loaded.
-  // Phones fetch it only once you zoom in, to save mobile data.
-  // the full-size original (like Google Drive shows), up to 8000px
-  function sharpPx(p) {
-    return Math.round(Math.min(8000, Math.max(p.w || 0, p.h || 0) || 8000));
-  }
+  // Sharper copies straight from Google Drive (the album is shared publicly), so
+  // zooming in stays clear. Fetched only when the zoom needs more pixels than the
+  // site's own 2000px copy has, in two steps: a 3000px copy first (quick), then the
+  // full-size original (~10 MB, like Google Drive shows) only when zoomed in further.
+  // Moving to another photo or closing the viewer stops these downloads.
+  const STEP_PX = 3000;
+  const origPx = (p) => Math.round(Math.min(8000, Math.max(p.w || 0, p.h || 0) || 8000));
   let sharp = null;
+  function stopSharp() {
+    if (!sharp) return;
+    sharp.im.onload = sharp.im.onerror = null;
+    sharp.im.src = "";
+    sharp = null;
+  }
   function loadSharp() {
     const p = photos[cur];
-    if (!p || !p.id || (sharp && sharp.id === p.id)) return;
-    if (sharp) { sharp.im.onload = sharp.im.onerror = null; sharp.im.src = ""; }
+    if (!p || !p.id) return;
+    const need = Math.max(baseW, baseH) * (window.devicePixelRatio || 1) * s;
+    const have = Math.max(img.naturalWidth || 0, img.naturalHeight || 0);
+    if (have >= need * 0.9) return;
+    const target = Math.min(need <= STEP_PX * 1.1 ? STEP_PX : 8000, origPx(p));
+    if (target <= have || (sharp && sharp.id === p.id && sharp.px >= target)) return;
+    stopSharp();
     const im = new Image();
-    sharp = { id: p.id, im };
+    sharp = { id: p.id, px: target, im };
     im.onload = () => {
       if (sharp && sharp.im === im && photos[cur].id === p.id && im.naturalWidth > (img.naturalWidth || 0)) img.src = im.src;
     };
-    im.src = `https://lh3.googleusercontent.com/d/${encodeURIComponent(p.id)}=s${sharpPx(p)}`;
+    im.src = `https://lh3.googleusercontent.com/d/${encodeURIComponent(p.id)}=s${target}`;
   }
   function drawCurrent() {
     const p = photos[cur];
@@ -299,23 +312,33 @@
     cur = Math.max(0, Math.min(photos.length - 1, i));
     const p = photos[cur];
     s = 1; tx = ty = 0;
+    stopSharp();
+    // show the small grid copy (already downloaded) at once, then the sharper one over it
+    frame.style.backgroundImage = p.thumb ? `url("${String(p.thumb).replace(/["\\\n]/g, encodeURIComponent)}")` : "";
+    img.style.visibility = "hidden";
     img.removeAttribute("src");
     img.alt = `${D.title || "Stock drop"}, photo ${cur + 1}`;
     fitFrame();
     drawCurrent();
     img.src = p.src;
-    if (!touchScreen && dv.open) loadSharp();
     track("open", p, true);
     $("dv-count").textContent = `Photo ${cur + 1} of ${photos.length}`;
     $("dv-prev").disabled = cur === 0;
     $("dv-next").disabled = cur === photos.length - 1;
     $("dv-prev").hidden = $("dv-next").hidden = photos.length < 2;
     applyZoom();
-    // load the neighbours early so swiping is quick
-    [cur - 1, cur + 1].forEach((j) => { if (photos[j]) new Image().src = photos[j].src; });
     if (dv.open) history.replaceState({ popup: true }, "", "#photo-" + (cur + 1));
   }
-  img.addEventListener("load", () => { fitFrame(); drawCurrent(); applyZoom(); });
+  let preloadedFor = -1;
+  img.addEventListener("load", () => {
+    img.style.visibility = "";
+    fitFrame(); drawCurrent(); applyZoom();
+    // once this photo is showing, fetch the next two and the previous one so moving on is quick
+    if (preloadedFor !== cur) {
+      preloadedFor = cur;
+      [cur + 1, cur - 1, cur + 2].forEach((j) => { if (photos[j]) new Image().src = photos[j].src; });
+    }
+  });
 
   // If the phone's own page zoom is on (e.g. from a double-tap before this
   // fix), snap the page back to normal size: briefly capping the zoom resets it.
@@ -336,9 +359,8 @@
     if (ask.open) ask.close(); // "Edit circles" from the ask list
     fitFrame();
     applyZoom();
-    if (!touchScreen) loadSharp();
   }
-  dv.addEventListener("close", () => { navClose("#photo-"); resetPageZoom(); });
+  dv.addEventListener("close", () => { stopSharp(); navClose("#photo-"); resetPageZoom(); });
   if (window.visualViewport) window.visualViewport.addEventListener("resize", () => { if (dv.open) resetPageZoom(); });
   $("dv-close").addEventListener("click", () => dv.close());
 
