@@ -1,6 +1,6 @@
 // Generated automatically from eBay. Do not edit by hand.
 window.LISTINGS = {
- "updatedAt": "2026-12-06T08:40:26.775Z",
+ "updatedAt": "2026-12-06T12:42:38.146Z",
  "seller": "mstrdartcg",
  "items": [
   {
@@ -9,7 +9,7 @@ window.LISTINGS = {
    "ebayPrice": 40,
    "currency": "USD",
    "condition": "New",
-   "url": "https://www.ebay.com/itm/188667005850?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FsG2%2FgbDMzLAz63RKNfulbwwHL5slkeN7OiRVq3BBlBQLvDZdcwoDAGFbE6gGkJ9o%2FXBOMEfLy13M57%2BGO848jFMG9UIATYJPkYvnkoCTl%2BYrDr7%2BsBuc73nywC9u8%2BJzfGHj%2BuEQJzBdAmMek3Ms3R68ptTrjqhjneLeRYCBZH3Cxithg9qPF%2FKoiotW84Co%3D",
+   "url": "https://www.ebay.com/itm/188667005850?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FsG2%2FgbDMzLAz63RKNfulbwwHL5slkeN7OiRVq3BBlBakBgQkkyT15D949raalmDUhIoabMo67Htgys5asLbE9X3voBLEvM4hkNh4p9V3gGsDNrbXpM4ybgBOgrt90qOqypdxppc%2FEJXbH69WRv7CDHZqgzYw05gg4Zvb%2Fejz8PCoT16XZSlOK2HcVYWVYSE8%3D",
    "image": "https://i.ebayimg.com/images/g/1yUAAeSw7dlqXUoh/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/1yUAAeSw7dlqXUoh/s-l1600.jpg",
@@ -976,44 +976,6 @@ window.LISTINGS = {
    }
   },
   {
-   "id": "188887507986",
-   "title": "Pokemon Gengar vs Kirlia Topsun Top Seika Versus Card Japanese Vintage LP",
-   "ebayPrice": 125,
-   "currency": "USD",
-   "condition": "Ungraded",
-   "url": "https://www.ebay.com/itm/188887507986",
-   "image": "https://i.ebayimg.com/images/g/Kg0AAeSwjh5qm3ln/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/Kg0AAeSwjh5qm3ln/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/KQoAAeSww99qm3ln/s-l1600.jpg"
-   ],
-   "description": "LP condition, no.35 topsun gengar",
-   "listedAt": "2026-09-05T02:08:47.000Z",
-   "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
-   "aspects": {
-    "Card Size": "Standard",
-    "Autographed": "No",
-    "Set": "my251",
-    "Character": "Charizard, Eevee, Gengar, Mantine",
-    "Custom Bundle": "No",
-    "Material": "Paper",
-    "Year Manufactured": "2018",
-    "Age Level": "4+",
-    "Franchise": "Pokémon",
-    "Modified Item": "No",
-    "Vintage": "Yes",
-    "Rarity": "Rare",
-    "Game": "Pokémon TCG",
-    "Language": "Japanese",
-    "Card Name": "Gengar",
-    "Manufacturer": "Top",
-    "Features": "Promo",
-    "Card Type": "Pokémon",
-    "Country of Origin": "Japan",
-    "Character Family": "Pokemon"
-   }
-  },
-  {
    "id": "840065992385",
    "title": "Pokémon Pikachu Sticker Calendar 1998 Corocoro Kagemaru Himeno November",
    "ebayPrice": 20,
@@ -1103,6 +1065,44 @@ window.LISTINGS = {
     "Age Level": "4+",
     "Character Family": "Pokemon",
     "Country of Origin": "Japan"
+   }
+  },
+  {
+   "id": "188887507986",
+   "title": "Pokemon Gengar vs Kirlia Topsun Top Seika Versus Card Japanese Vintage LP",
+   "ebayPrice": 125,
+   "currency": "USD",
+   "condition": "Ungraded",
+   "url": "https://www.ebay.com/itm/188887507986",
+   "image": "https://i.ebayimg.com/images/g/Kg0AAeSwjh5qm3ln/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/Kg0AAeSwjh5qm3ln/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/KQoAAeSww99qm3ln/s-l1600.jpg"
+   ],
+   "description": "LP condition, no.35 topsun gengar",
+   "listedAt": "2026-09-05T02:08:47.000Z",
+   "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
+   "aspects": {
+    "Card Size": "Standard",
+    "Autographed": "No",
+    "Set": "my251",
+    "Character": "Charizard, Eevee, Gengar, Mantine",
+    "Custom Bundle": "No",
+    "Material": "Paper",
+    "Year Manufactured": "2018",
+    "Age Level": "4+",
+    "Franchise": "Pokémon",
+    "Modified Item": "No",
+    "Vintage": "Yes",
+    "Rarity": "Rare",
+    "Game": "Pokémon TCG",
+    "Language": "Japanese",
+    "Card Name": "Gengar",
+    "Manufacturer": "Top",
+    "Features": "Promo",
+    "Card Type": "Pokémon",
+    "Country of Origin": "Japan",
+    "Character Family": "Pokemon"
    }
   },
   {
@@ -1373,7 +1373,7 @@ window.LISTINGS = {
    "ebayPrice": 115,
    "currency": "USD",
    "condition": "New",
-   "url": "https://www.ebay.com/itm/188237828069?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FOT26D%2BCD6e6L5occ6xKmYc6BAv3kGzNerNx88SBItzmzi3zvNHiGtns1yKo0IVupPthVLE2Mj6s8SGUTqyO10GvAtvBPInNYIUJSrB3CRlL4AigvSuatwn7tct%2B1WK4qOMYcGc0w1dTatyJ3mid%2BUGgR%2FQ7iD3CYco25UDrp4w86E8FPeuv%2BbpGXnJTJyCXw%3D",
+   "url": "https://www.ebay.com/itm/188237828069?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FOT26D%2BCD6e6L5occ6xKmYc6BAv3kGzNerNx88SBItztYKmH%2FihfCjyVuNoe%2BU2xgpSX1YKAAw%2FQ4jAdNtCuqaH1vZ7Zc%2FxlH5dqWPjtEQarBwPaYdpQXDXSTncDNFRkDFxC9%2FUXrcZKRdpGwNFHrx6Oq9fu%2FzZgvXd3GguAjw0rEqfyTD1BQa%2FEUmEAvvzFs%3D",
    "image": "https://i.ebayimg.com/images/g/xwkAAeSw0OtpzsXN/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/xwkAAeSw0OtpzsXN/s-l1600.jpg",
