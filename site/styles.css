@@ -1095,13 +1095,15 @@ dialog.ask-dlg { width: min(600px, 94vw); }
   padding: 6px 12px; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer;
 }
 .stats-period button[aria-pressed="true"] { background: var(--yellow); color: var(--ink); border-color: var(--ink); }
-#site-out { transition: opacity .2s; }
-#site-out.loading { opacity: .45; }
+#site-out, #gsc-out { transition: opacity .2s; }
+#site-out.loading, #gsc-out.loading { opacity: .45; }
 .stats-chart {
   display: flex; align-items: stretch; gap: 6px; height: 170px; margin: 6px 0 18px;
   background: var(--panel); border: 2px solid var(--ink); border-radius: 12px; padding: 12px 12px 8px;
 }
 .stats-chart.dense { gap: 3px; }
+.stats-chart.xdense { gap: 1px; }
+.stats-chart.xdense .stats-bar span { border-radius: 2px 2px 0 0; }
 .stats-bar { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; }
 .stats-bar span { width: 100%; max-width: 46px; min-height: 2px; background: var(--yellow); border-radius: 5px 5px 2px 2px; }
 .stats-bar em { font-style: normal; font-size: .72rem; font-weight: 700; color: var(--text); }

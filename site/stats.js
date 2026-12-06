@@ -1,6 +1,8 @@
 // Private shop stats (stats.html), behind the Worker's STATS_PASSWORD:
 //  - Whole site: visits, page views, top pages, referrers, countries and devices
 //    from Cloudflare Web Analytics (the Worker's /site endpoint).
+//  - Google Search: clicks, times shown, searches, pages, countries and devices
+//    from Google Search Console (the Worker's /gsc endpoint).
 //  - Stock Drop: which photos of the current drop get opened, circled, asked
 //    about and shared (the Worker's /stats endpoint).
 (function () {
@@ -13,7 +15,7 @@
   const KINDS = ["open", "circle", "ask", "share"];
   const nf = (n) => Number(n || 0).toLocaleString();
   let data = null;
-  let days = 7;
+  let days = 7; // whole-site period
 
   if (!statsUrl) { $("st-error").textContent = "Stats aren't set up yet (config.js statsUrl)."; $("st-error").hidden = false; $("st-login").hidden = false; return; }
 
@@ -91,29 +93,33 @@
     });
   }
 
-  function chart(daily, from, to) {
-    const box = $("site-chart");
+  // one bar per day from `from` to `to`; `field` sets the bar height, `tip` the hover text
+  const fmtDay = (k) => new Date(k + "T12:00:00Z").toLocaleDateString(undefined, { month: "short", day: "numeric", timeZone: "UTC" });
+  function chart(id, daily, from, to, field, tip) {
+    const box = $(id);
     box.replaceChildren();
     const got = new Map((daily || []).map((r) => [r.k, r]));
     const out = [];
     const d = new Date(from.slice(0, 10) + "T00:00:00Z");
     const end = to.slice(0, 10);
-    for (let i = 0; i < 40; i++) {
+    for (let i = 0; i < 120; i++) {
       const k = d.toISOString().slice(0, 10);
-      out.push({ k, visits: (got.get(k) || {}).visits || 0, views: (got.get(k) || {}).views || 0 });
+      out.push({ ...(got.get(k) || {}), k });
       if (k >= end) break;
       d.setUTCDate(d.getUTCDate() + 1);
     }
-    const max = Math.max(1, ...out.map((r) => r.visits));
-    const fmt = (k) => new Date(k + "T12:00:00Z").toLocaleDateString(undefined, { month: "short", day: "numeric", timeZone: "UTC" });
+    const max = Math.max(1, ...out.map((r) => r[field] || 0));
+    const every = out.length > 60 ? 15 : out.length > 10 ? 5 : 1;
     box.classList.toggle("dense", out.length > 10);
+    box.classList.toggle("xdense", out.length > 40);
     out.forEach((r, i) => {
+      const v = r[field] || 0;
       const col = el("div", "stats-bar");
-      col.title = `${fmt(r.k)}: ${nf(r.visits)} visits, ${nf(r.views)} page views`;
+      col.title = `${fmtDay(r.k)}: ${tip(r)}`;
       const bar = el("span");
-      bar.style.height = Math.round((r.visits / max) * 100) + "%";
-      const n = el("em", null, r.visits ? nf(r.visits) : "");
-      const lab = el("small", null, out.length > 10 && i % 5 && i !== out.length - 1 ? "" : fmt(r.k));
+      bar.style.height = Math.round((v / max) * 100) + "%";
+      const n = el("em", null, v && out.length <= 40 ? nf(v) : "");
+      const lab = el("small", null, i % every && i !== out.length - 1 ? "" : fmtDay(r.k));
       col.append(n, bar, lab);
       box.append(col);
     });
@@ -137,7 +143,7 @@
       [t.visits ? (t.views / t.visits).toFixed(1) : "0", "pages per visit"],
       [nf(group(j.refs, refName, "visits", (h) => /(^|\.)mstrdartcg\.com$/i.test(h || "")).filter((r) => r.label === "Instagram").reduce((a, r) => a + r.n, 0)), "visits from Instagram"],
     ]);
-    chart(j.daily, j.from, j.to);
+    chart("site-chart", j.daily, j.from, j.to, "visits", (r) => `${nf(r.visits)} visits, ${nf(r.views)} page views`);
     list("site-pages", group(j.pages, pageName, "views"), "page views", true);
     list("site-refs", group(j.refs, refName, "visits", (h) => /(^|\.)mstrdartcg\.com$/i.test(h || "")), "visits");
     list("site-countries", group(j.countries, countryName, "visits"), "visits");
@@ -164,6 +170,53 @@
       return res ? "ok" : "error";
     }
     renderSite(j);
+    return "ok";
+  }
+
+  // ---------- Google Search ----------
+  // Search Console gives countries as lowercase 3-letter codes; Intl wants 2-letter ones
+  const A3 = { usa: "US", can: "CA", mex: "MX", gbr: "GB", irl: "IE", aus: "AU", nzl: "NZ", deu: "DE", fra: "FR", ita: "IT", esp: "ES", prt: "PT", nld: "NL", bel: "BE", che: "CH", aut: "AT", swe: "SE", nor: "NO", dnk: "DK", fin: "FI", isl: "IS", pol: "PL", cze: "CZ", hun: "HU", rou: "RO", bgr: "BG", grc: "GR", tur: "TR", ukr: "UA", rus: "RU", isr: "IL", are: "AE", sau: "SA", ind: "IN", pak: "PK", bgd: "BD", chn: "CN", hkg: "HK", twn: "TW", jpn: "JP", kor: "KR", sgp: "SG", mys: "MY", tha: "TH", vnm: "VN", phl: "PH", idn: "ID", bra: "BR", arg: "AR", chl: "CL", col: "CO", per: "PE", ven: "VE", pri: "PR", dom: "DO", jam: "JM", zaf: "ZA", nga: "NG", egy: "EG", ken: "KE", mar: "MA", hrv: "HR", srb: "RS", svk: "SK", svn: "SI", ltu: "LT", lva: "LV", est: "EE", lux: "LU", mlt: "MT", cyp: "CY" };
+  const gscCountry = (c) => (!c || c === "zzz" ? "Unknown" : A3[c] ? countryName(A3[c]) : c.toUpperCase());
+  const gscDevice = (d) => ({ DESKTOP: "Computer", MOBILE: "Phone", TABLET: "Tablet" })[d] || deviceName(String(d || "").toLowerCase());
+  const gscPath = (u) => { try { const x = new URL(u); return x.pathname + (x.hash || ""); } catch (e) { return u; } };
+  let gscDays = 28;
+
+  function renderGsc(j) {
+    const t = j.total || {};
+    totals("gsc-totals", [
+      [nf(t.clicks), "clicks to the site"],
+      [nf(t.impressions), "times shown in Google"],
+      [t.impressions ? ((t.clicks / t.impressions) * 100).toFixed(1) + "%" : "–", "of views clicked"],
+      [t.impressions ? t.position.toFixed(1) : "–", "average spot in results"],
+    ]);
+    chart("gsc-chart", j.daily, j.from, j.to, "impressions", (r) => `shown ${nf(r.impressions)} times, ${nf(r.clicks)} clicks`);
+    // searches and pages are sorted by times shown, since clicks are often 0 for a new site
+    const rows = (src, name) => (src || []).map((r) => ({ label: name(r.k), path: r.k, n: r.impressions, c: r.clicks })).filter((r) => r.n > 0).sort((a, b) => b.n - a.n || b.c - a.c);
+    list("gsc-queries", rows(j.queries, (q) => q), "times shown");
+    list("gsc-pages", rows((j.pages || []).map((r) => ({ ...r, k: gscPath(r.k) })), pageName), "times shown", true);
+    list("gsc-countries", rows(j.countries, gscCountry), "times shown");
+    list("gsc-devices", rows(j.devices, gscDevice), "times shown");
+  }
+
+  async function loadGsc(pw) {
+    const err = $("gsc-error");
+    err.hidden = true;
+    $("gsc-out").classList.add("loading");
+    let res, j;
+    try {
+      res = await get(`/gsc?days=${gscDays}`, pw);
+      j = await res.json().catch(() => ({}));
+    } catch (e) {
+      res = null;
+    }
+    $("gsc-out").classList.remove("loading");
+    if (res && res.status === 401) return "auth";
+    if (!res || !res.ok) {
+      err.textContent = "Couldn't load the Google numbers" + (j && j.error ? `: ${j.error}` : ". Try again in a minute.");
+      err.hidden = false;
+      return "error";
+    }
+    renderGsc(j);
     return "ok";
   }
 
@@ -229,6 +282,7 @@
     if (s === "error") { showLogin("Couldn't reach the stats counter. Try again in a minute."); return false; }
     $("st-login").hidden = true;
     $("st-out").hidden = false;
+    loadGsc(pw);
     await loadDrop(pw);
     return true;
   }
@@ -244,13 +298,18 @@
   $("st-sort").addEventListener("change", renderDrop);
   $("st-refresh").addEventListener("click", () => load(saved()));
   $("st-logout").addEventListener("click", () => { forget(); showLogin(""); });
-  document.querySelectorAll(".stats-period button").forEach((b) => {
-    b.addEventListener("click", async () => {
-      days = Number(b.dataset.days) || 7;
-      document.querySelectorAll(".stats-period button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-      if ((await loadSite(saved())) === "auth") { forget(); showLogin("That password didn't work."); }
+  function periods(groupId, pick, reload) {
+    const btns = document.querySelectorAll(`#${groupId} button`);
+    btns.forEach((b) => {
+      b.addEventListener("click", async () => {
+        pick(Number(b.dataset.days));
+        btns.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+        if ((await reload(saved())) === "auth") { forget(); showLogin("That password didn't work."); }
+      });
     });
-  });
+  }
+  periods("site-period", (n) => { days = n || 7; }, loadSite);
+  periods("gsc-period", (n) => { gscDays = n || 28; }, loadGsc);
 
   const pw = saved();
   if (pw) load(pw); else $("st-login").hidden = false;

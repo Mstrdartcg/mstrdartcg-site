@@ -10,6 +10,9 @@
 //   - Secret STATS_PASSWORD (the password for the private stats page, stats.html)
 //   - Secret CF_API_TOKEN (read-only Cloudflare key, "Account Analytics: Read"),
 //     used by /site to read the whole site's Web Analytics numbers
+//   - Secret GSC_KEY (the JSON key of the Google service account
+//     stats-reader@mstrdartcg-website.iam.gserviceaccount.com, a Restricted
+//     user in Search Console), used by /gsc to read Google Search numbers
 //
 // Table (run once in the D1 console):
 //   CREATE TABLE IF NOT EXISTS counts (drop_id TEXT NOT NULL, photo_id TEXT NOT NULL,
@@ -17,6 +20,29 @@
 
 const ACCOUNT = "2775f30781e9500c1d05fdc8de167789";
 const SITE_TAG = "a6ce9d51d51e432a9ffc3865042981b9";
+const GSC_SITE = "sc-domain:mstrdartcg.com";
+const b64url = (s) => btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+
+// sign in to Google as the read-only robot account in the GSC_KEY secret
+async function googleToken(env) {
+  const k = JSON.parse(env.GSC_KEY);
+  const now = Math.floor(Date.now() / 1000);
+  const head = b64url(JSON.stringify({ alg: "RS256", typ: "JWT" }));
+  const body = b64url(JSON.stringify({ iss: k.client_email, scope: "https://www.googleapis.com/auth/webmasters.readonly", aud: "https://oauth2.googleapis.com/token", iat: now, exp: now + 3600 }));
+  const der = Uint8Array.from(atob(String(k.private_key).replace(/-----[^-]+-----|\s/g, "")), (c) => c.charCodeAt(0));
+  const key = await crypto.subtle.importKey("pkcs8", der, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["sign"]);
+  const sig = new Uint8Array(await crypto.subtle.sign("RSASSA-PKCS1-v1_5", key, new TextEncoder().encode(head + "." + body)));
+  const jwt = head + "." + body + "." + b64url(String.fromCharCode(...sig));
+  const r = await fetch("https://oauth2.googleapis.com/token", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: "grant_type=" + encodeURIComponent("urn:ietf:params:oauth:grant-type:jwt-bearer") + "&assertion=" + jwt,
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!j.access_token) throw new Error("Google sign-in failed: " + JSON.stringify(j).slice(0, 300));
+  return j.access_token;
+}
+
 const KINDS = new Set(["open", "circle", "ask", "share"]);
 const SITES = ["https://www.mstrdartcg.com", "https://mstrdartcg.com"];
 const allowed = (o) => SITES.includes(o) || /^http:\/\/localhost(:\d+)?$/.test(o);
@@ -85,6 +111,40 @@ export default {
         daily: m(acc.days, "date"), pages: m(acc.pages, "requestPath"), refs: m(acc.refs, "refererHost"),
         countries: m(acc.countries, "countryName"), devices: m(acc.devices, "deviceType"),
       });
+    }
+
+    // the private stats page asks for Google Search numbers from Search Console
+    if (url.pathname === "/gsc" && req.method === "GET") {
+      const given = (req.headers.get("Authorization") || "").replace(/^Bearer /, "");
+      if (!env.STATS_PASSWORD || given !== env.STATS_PASSWORD) return json({ error: "Wrong password" }, 401);
+      if (!env.GSC_KEY) return json({ error: "The GSC_KEY secret is missing" }, 500);
+      const days = Math.min(Math.max(parseInt(url.searchParams.get("days"), 10) || 28, 1), 480);
+      const end = new Date();
+      const start = new Date(end.getTime() - days * 864e5);
+      const ymd = (x) => x.toISOString().slice(0, 10);
+      try {
+        const tok = await googleToken(env);
+        const q = async (dims, rowLimit) => {
+          const r = await fetch(`https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(GSC_SITE)}/searchAnalytics/query`, {
+            method: "POST",
+            headers: { Authorization: "Bearer " + tok, "Content-Type": "application/json" },
+            body: JSON.stringify({ startDate: ymd(start), endDate: ymd(end), dimensions: dims, rowLimit, dataState: "all" }),
+          });
+          const j = await r.json().catch(() => ({}));
+          if (!r.ok) throw new Error("Google said: " + JSON.stringify(j.error || j).slice(0, 300));
+          return (j.rows || []).map((x) => ({ k: (x.keys || []).join(" "), clicks: x.clicks || 0, impressions: x.impressions || 0, ctr: x.ctr || 0, position: x.position || 0 }));
+        };
+        const [total, daily, queries, pages, countries, devices] = await Promise.all([
+          q([], 1), q(["date"], 500), q(["query"], 25), q(["page"], 25), q(["country"], 15), q(["device"], 5),
+        ]);
+        return json({
+          days, from: ymd(start), to: ymd(end),
+          total: total[0] || { clicks: 0, impressions: 0, ctr: 0, position: 0 },
+          daily, queries, pages, countries, devices,
+        });
+      } catch (e) {
+        return json({ error: String((e && e.message) || e) }, 502);
+      }
     }
 
     return new Response("MSTRDARTCG stats counter", { headers: cors });
