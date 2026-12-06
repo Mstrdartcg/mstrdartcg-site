@@ -1,6 +1,6 @@
 // Generated automatically from eBay. Do not edit by hand.
 window.LISTINGS = {
- "updatedAt": "2026-12-06T04:45:11.570Z",
+ "updatedAt": "2026-12-06T04:56:49.190Z",
  "seller": "mstrdartcg",
  "items": [
   {
@@ -9,7 +9,7 @@ window.LISTINGS = {
    "ebayPrice": 40,
    "currency": "USD",
    "condition": "New",
-   "url": "https://www.ebay.com/itm/188667005850?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FsG2%2FgbDMzLAz63RKNfulbwwHL5slkeN7OiRVq3BBlBaonHrLiR%2Fpae%2BsvpAedeXRo4uImPEhFvByIY83uFJ0leVGADzsU8cKO1IW1A%2FfW1dwZH63OR4mDgpDw8cEKk5hMb1fpKm5exfn%2FMsmo%2FseGEsgJ699%2BrrvPZnWYTHcYKqaa0vWU8RBu3OVm2W4MyT4%3D",
+   "url": "https://www.ebay.com/itm/188667005850?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FsG2%2FgbDMzLAz63RKNfulbwwHL5slkeN7OiRVq3BBlBWNT%2BWHNyKpRK63%2BjlEVtH4Fx%2FAwSTeYIXtPbmgQRDLdINWX0BjtVp3IeEfvuHZtRXissGqkW91jhGKFQweaMFGa8AhvJu3OyuGv7zIPCs8JtckZ3bJPtYsmIBWA2kMQVk5J0lW8R8cKaPGwJLtDpGo%3D",
    "image": "https://i.ebayimg.com/images/g/1yUAAeSw7dlqXUoh/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/1yUAAeSw7dlqXUoh/s-l1600.jpg",
@@ -301,6 +301,33 @@ window.LISTINGS = {
    }
   },
   {
+   "id": "187990496956",
+   "title": "Club Nintendo Mario Playing Cards 2012 Rare Official Premium Brand New",
+   "ebayPrice": 35,
+   "currency": "USD",
+   "condition": "New",
+   "url": "https://www.ebay.com/itm/187990496956",
+   "image": "https://i.ebayimg.com/images/g/oTEAAeSwWaZpdkbx/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/oTEAAeSwWaZpdkbx/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/rrAAAeSwnBxpdkcZ/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/W38AAeSwW1Vpdkcw/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/pswAAeSw7WZpdkc9/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/xw8AAeSwdDtpdkdL/s-l1600.jpg"
+   ],
+   "description": "US Based, free shipping 100% feedback. Any questions please ask.\n\nUnopened, item as pictured in listing.",
+   "listedAt": "2026-01-25T16:41:08.000Z",
+   "category": "Collectibles|Paper|Playing Cards",
+   "aspects": {
+    "Brand": "Nintendo",
+    "Country": "Japan",
+    "Theme": "Playingcard",
+    "Age": "Everyone",
+    "Country of Origin": "Japan",
+    "California Prop 65 Warning": "No"
+   }
+  },
+  {
    "id": "188507654887",
    "title": "Japanese Pokémon: Black And White Movie Fabric 7 Eleven Banner Pair",
    "ebayPrice": 600,
@@ -327,33 +354,6 @@ window.LISTINGS = {
     "Franchise": "Pokémon",
     "TV Show": "Pokémon",
     "Country of Origin": "Japan"
-   }
-  },
-  {
-   "id": "187990496956",
-   "title": "Club Nintendo Mario Playing Cards 2012 Rare Official Premium Brand New",
-   "ebayPrice": 35,
-   "currency": "USD",
-   "condition": "New",
-   "url": "https://www.ebay.com/itm/187990496956",
-   "image": "https://i.ebayimg.com/images/g/oTEAAeSwWaZpdkbx/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/oTEAAeSwWaZpdkbx/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/rrAAAeSwnBxpdkcZ/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/W38AAeSwW1Vpdkcw/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/pswAAeSw7WZpdkc9/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/xw8AAeSwdDtpdkdL/s-l1600.jpg"
-   ],
-   "description": "US Based, free shipping 100% feedback. Any questions please ask.\n\nUnopened, item as pictured in listing.",
-   "listedAt": "2026-01-25T16:41:08.000Z",
-   "category": "Collectibles|Paper|Playing Cards",
-   "aspects": {
-    "Brand": "Nintendo",
-    "Country": "Japan",
-    "Theme": "Playingcard",
-    "Age": "Everyone",
-    "Country of Origin": "Japan",
-    "California Prop 65 Warning": "No"
    }
   },
   {
@@ -434,31 +434,6 @@ window.LISTINGS = {
     "Franchise": "Pokémon",
     "TV Show": "Pokémon",
     "Country of Origin": "Japan"
-   }
-  },
-  {
-   "id": "188020762138",
-   "title": "NEW Vintage Pikachu Shop-Pro Ceramic Coin Bank Pokemon Japanese ",
-   "ebayPrice": 45,
-   "currency": "USD",
-   "condition": "New",
-   "url": "https://www.ebay.com/itm/188020762138",
-   "image": "https://i.ebayimg.com/images/g/b0EAAeSwkw1pgY6p/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/b0EAAeSwkw1pgY6p/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/laIAAeSwanppgY6p/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/pPYAAeSwqxhpgY6p/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/1VUAAeSw6UtpgY6p/s-l1600.jpg"
-   ],
-   "description": "Item as seen in photos. Brand new never used.\n\n100% feedback, free shipping. Any questions please ask before buying.",
-   "listedAt": "2026-02-03T06:01:17.000Z",
-   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Figures & Statues",
-   "aspects": {
-    "Material": "Ceramic",
-    "Brand": "shop-pro",
-    "Type": "Figure",
-    "Character": "Pikachu",
-    "Year Manufactured": "1997"
    }
   },
   {
@@ -573,31 +548,28 @@ window.LISTINGS = {
    }
   },
   {
-   "id": "188507707455",
-   "title": "Japanese Pokémon Pokopia Promotional Family Mart Fabric Banner ",
-   "ebayPrice": 125,
+   "id": "188020762138",
+   "title": "NEW Vintage Pikachu Shop-Pro Ceramic Coin Bank Pokemon Japanese ",
+   "ebayPrice": 45,
    "currency": "USD",
-   "condition": "Used",
-   "url": "https://www.ebay.com/itm/188507707455",
-   "image": "https://i.ebayimg.com/images/g/n1kAAeSwHJ5qLbn-/s-l1600.jpg",
+   "condition": "New",
+   "url": "https://www.ebay.com/itm/188020762138",
+   "image": "https://i.ebayimg.com/images/g/b0EAAeSwkw1pgY6p/s-l1600.jpg",
    "images": [
-    "https://i.ebayimg.com/images/g/n1kAAeSwHJ5qLbn-/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/ioAAAeSw6tJqLbn-/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/khEAAeSwE2hqLbn~/s-l1600.jpg"
+    "https://i.ebayimg.com/images/g/b0EAAeSwkw1pgY6p/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/laIAAeSwanppgY6p/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/pPYAAeSwqxhpgY6p/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/1VUAAeSw6UtpgY6p/s-l1600.jpg"
    ],
-   "description": "Japanese Pokémon fabric banner. Condition and sizing can be seen in photos provided.\n\nAny questions please ask.",
-   "listedAt": "2026-06-13T20:14:34.000Z",
-   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
+   "description": "Item as seen in photos. Brand new never used.\n\n100% feedback, free shipping. Any questions please ask before buying.",
+   "listedAt": "2026-02-03T06:01:17.000Z",
+   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Figures & Statues",
    "aspects": {
-    "Brand": "Nintendo",
-    "Language": "Japanese",
-    "Color": "White",
-    "Theme": "Anime & Manga",
-    "Year Manufactured": "2025",
-    "Material": "Fabric",
-    "Franchise": "Pokémon",
-    "TV Show": "Pokémon",
-    "Country of Origin": "Japan"
+    "Material": "Ceramic",
+    "Brand": "shop-pro",
+    "Type": "Figure",
+    "Character": "Pikachu",
+    "Year Manufactured": "1997"
    }
   },
   {
@@ -622,6 +594,34 @@ window.LISTINGS = {
     "Language": "Japanese",
     "Color": "White",
     "Theme": "Anime & Manga",
+    "Material": "Fabric",
+    "Franchise": "Pokémon",
+    "TV Show": "Pokémon",
+    "Country of Origin": "Japan"
+   }
+  },
+  {
+   "id": "188507707455",
+   "title": "Japanese Pokémon Pokopia Promotional Family Mart Fabric Banner ",
+   "ebayPrice": 125,
+   "currency": "USD",
+   "condition": "Used",
+   "url": "https://www.ebay.com/itm/188507707455",
+   "image": "https://i.ebayimg.com/images/g/n1kAAeSwHJ5qLbn-/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/n1kAAeSwHJ5qLbn-/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/ioAAAeSw6tJqLbn-/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/khEAAeSwE2hqLbn~/s-l1600.jpg"
+   ],
+   "description": "Japanese Pokémon fabric banner. Condition and sizing can be seen in photos provided.\n\nAny questions please ask.",
+   "listedAt": "2026-06-13T20:14:34.000Z",
+   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
+   "aspects": {
+    "Brand": "Nintendo",
+    "Language": "Japanese",
+    "Color": "White",
+    "Theme": "Anime & Manga",
+    "Year Manufactured": "2025",
     "Material": "Fabric",
     "Franchise": "Pokémon",
     "TV Show": "Pokémon",
@@ -683,132 +683,6 @@ window.LISTINGS = {
    }
   },
   {
-   "id": "188752896512",
-   "title": "Japanese Pokemon 1999 Ciao Pipipi Adventure Fortune Card Charmander Pink A",
-   "ebayPrice": 85,
-   "currency": "USD",
-   "condition": "Ungraded",
-   "url": "https://www.ebay.com/itm/188752896512",
-   "image": "https://i.ebayimg.com/images/g/opwAAeSwTrRqdLFL/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/opwAAeSwTrRqdLFL/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/5jUAAeSwlC5qdLFL/s-l1600.jpg"
-   ],
-   "description": "Japanese Pipipi fortune card, condition as is as seen in front and back photos. If any questions please ask. \n\n100% feedback, free shipping.",
-   "listedAt": "2026-08-06T16:08:55.000Z",
-   "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
-   "aspects": {
-    "Game": "Pokémon TCG",
-    "Character": "Charmander",
-    "Language": "Japanese",
-    "Card Name": "Charmander",
-    "Year Manufactured": "1999",
-    "Card Type": "Pokémon",
-    "Country of Origin": "Japan"
-   }
-  },
-  {
-   "id": "188868165059",
-   "title": "Neo Destiny Poster Japanese Darkness and to Light 2001 Pokemon Gengar Tyranitar",
-   "ebayPrice": 180,
-   "currency": "USD",
-   "condition": "New",
-   "url": "https://www.ebay.com/itm/188868165059",
-   "image": "https://i.ebayimg.com/images/g/fw8AAeSwqlBqlghq/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/fw8AAeSwqlBqlghq/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/lrEAAeSwEu1qlghq/s-l1600.jpg"
-   ],
-   "description": "New and unused Japan Neo poster. Any questions, please ask.",
-   "listedAt": "2026-08-31T23:06:17.000Z",
-   "category": "Toys & Hobbies|Collectible Card Games|Other CCG Items",
-   "aspects": {
-    "Game": "pokemon",
-    "Character": "Tyranitar"
-   }
-  },
-  {
-   "id": "188752941714",
-   "title": "Japanese Pokemon 1999 Ciao Pipipi Adventure Fortune Card Charmander Blue B",
-   "ebayPrice": 85,
-   "currency": "USD",
-   "condition": "Ungraded",
-   "url": "https://www.ebay.com/itm/188752941714",
-   "image": "https://i.ebayimg.com/images/g/-W8AAeSwbjtqdLMR/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/-W8AAeSwbjtqdLMR/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/-k8AAeSwpAlqdLMR/s-l1600.jpg"
-   ],
-   "description": "Japanese Pipipi fortune card, condition as is as seen in front and back photos. If any questions please ask. \n\n100% feedback, free shipping.",
-   "listedAt": "2026-08-06T16:15:52.000Z",
-   "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
-   "aspects": {
-    "Attribute/MTG:Color": "Blue",
-    "Attribute/MTG:Colour": "Blue",
-    "Game": "Pokémon TCG",
-    "Character": "Charmander",
-    "Language": "Japanese",
-    "Year Manufactured": "1999",
-    "Card Type": "Pokémon",
-    "Country of Origin": "Japan"
-   }
-  },
-  {
-   "id": "188752948647",
-   "title": "Japanese Pokemon 1999 Ciao Pipipi Adventure Fortune Card Jigglypuff Blue B",
-   "ebayPrice": 30,
-   "currency": "USD",
-   "condition": "Ungraded",
-   "url": "https://www.ebay.com/itm/188752948647",
-   "image": "https://i.ebayimg.com/images/g/usUAAeSwTrRqdLON/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/usUAAeSwTrRqdLON/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/~eIAAeSwsqlqdLOM/s-l1600.jpg"
-   ],
-   "description": "Japanese Pipipi fortune card, condition as is as seen in front and back photos. If any questions please ask. \n\n100% feedback, free shipping.",
-   "listedAt": "2026-08-06T16:18:11.000Z",
-   "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
-   "aspects": {
-    "Card Name": "Jigglypuff",
-    "Attribute/MTG:Color": "Blue",
-    "Attribute/MTG:Colour": "Blue",
-    "Game": "Pokémon TCG",
-    "Character": "Jigglypuff",
-    "Language": "Japanese",
-    "Year Manufactured": "1999",
-    "Card Type": "Pokémon",
-    "Country of Origin": "Japan"
-   }
-  },
-  {
-   "id": "840031727872",
-   "title": "Pokémon TCG: Pikachu & Mewtwo Gold Star Gift Box Tin. 2005 EX Collector's Tin",
-   "ebayPrice": 750000,
-   "currency": "USD",
-   "condition": "New/Factory Sealed",
-   "url": "https://www.ebay.com/itm/840031727872",
-   "image": "https://i.ebayimg.com/images/g/onMAAeSwBxNq0962/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/onMAAeSwBxNq0962/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/gEwAAeSwJ55q0962/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/EPgAAeSwJM9q0963/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/AWsAAeSwbutq0963/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/GnIAAeSwo5Rq0964/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/~C8AAeSw0FRq0965/s-l1600.jpg"
-   ],
-   "description": "One of the rarest pieces of Pokémon Gold Stars. Still factory sealed and in pristine condition is this Pokémon TCG: Pikachu & Mewtwo Gold Star Gift Box Tin or 2005 EX Collector's Tin \"Lunchbox\". \n\nThis Japanese Gift Box includes:\n\n4 premade starter decks\n\n1 Pikachu Gold Star Promo\n\n1 Mewtwo Gold Star Promo\n\n1 Mew ex Promo\n\n1 *Japanese exclusive* Lucario ex Promo\n\nDamage Counters \n\n1 Pikachu Coin\n\n1 playmat\n\nVery few remain sealed today and in this condition. Please reach out with any questions or concerns.\n\nI have been on ebay and other platforms for over 20+ years, 100% feedback.",
-   "listedAt": "2026-10-17T20:58:24.000Z",
-   "category": "Toys & Hobbies|Collectible Card Games|CCG Sealed Boxes",
-   "aspects": {
-    "Game": "Pokémon TCG",
-    "Set": "Pokémon TCG: Pikachu & Mewtwo Gold Star Gift Box Tin",
-    "Character": "Mewtwo, Pikachu, Mew, Lucario",
-    "Configuration": "Box",
-    "Year Manufactured": "2005",
-    "Vintage": "Yes"
-   }
-  },
-  {
    "id": "840065983682",
    "title": "Pokémon Pikachu Sticker Calendar 1998 Corocoro Kagemaru Himeno Japanese- June",
    "ebayPrice": 20,
@@ -844,103 +718,6 @@ window.LISTINGS = {
    }
   },
   {
-   "id": "188752939345",
-   "title": "Japanese Pokemon 1999 Ciao Pipipi Adventure Fortune Card Pikachu Blue B",
-   "ebayPrice": 85,
-   "currency": "USD",
-   "condition": "Ungraded",
-   "url": "https://www.ebay.com/itm/188752939345",
-   "image": "https://i.ebayimg.com/images/g/4ugAAeSwA6tqdLLm/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/4ugAAeSwA6tqdLLm/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/9wQAAeSwIGNqdLLm/s-l1600.jpg"
-   ],
-   "description": "Japanese Pipipi fortune card, condition as is as seen in front and back photos. If any questions please ask. \n\n100% feedback, free shipping.",
-   "listedAt": "2026-08-06T16:14:44.000Z",
-   "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
-   "aspects": {
-    "Attribute/MTG:Color": "Blue",
-    "Attribute/MTG:Colour": "Blue",
-    "Game": "Pokémon TCG",
-    "Character": "Pikachu",
-    "Language": "Japanese",
-    "Card Name": "Pikachu",
-    "Year Manufactured": "1999",
-    "Card Type": "Pokémon",
-    "Country of Origin": "Japan"
-   }
-  },
-  {
-   "id": "188887507986",
-   "title": "Pokemon Gengar vs Kirlia Topsun Top Seika Versus Card Japanese Vintage LP",
-   "ebayPrice": 125,
-   "currency": "USD",
-   "condition": "Ungraded",
-   "url": "https://www.ebay.com/itm/188887507986",
-   "image": "https://i.ebayimg.com/images/g/Kg0AAeSwjh5qm3ln/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/Kg0AAeSwjh5qm3ln/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/KQoAAeSww99qm3ln/s-l1600.jpg"
-   ],
-   "description": "LP condition, no.35 topsun gengar",
-   "listedAt": "2026-09-05T02:08:47.000Z",
-   "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
-   "aspects": {
-    "Card Size": "Standard",
-    "Autographed": "No",
-    "Set": "my251",
-    "Character": "Charizard, Eevee, Gengar, Mantine",
-    "Custom Bundle": "No",
-    "Material": "Paper",
-    "Year Manufactured": "2018",
-    "Age Level": "4+",
-    "Franchise": "Pokémon",
-    "Modified Item": "No",
-    "Vintage": "Yes",
-    "Rarity": "Rare",
-    "Game": "Pokémon TCG",
-    "Language": "Japanese",
-    "Card Name": "Gengar",
-    "Manufacturer": "Top",
-    "Features": "Promo",
-    "Card Type": "Pokémon",
-    "Country of Origin": "Japan",
-    "Character Family": "Pokemon"
-   }
-  },
-  {
-   "id": "840066013227",
-   "title": "Summer 2002 Pokemon Trainer Magazine Special Near Mint Blank eCard Form Attached",
-   "ebayPrice": 1000,
-   "currency": "USD",
-   "condition": "New",
-   "url": "https://www.ebay.com/itm/840066013227",
-   "image": "https://i.ebayimg.com/images/g/IE4AAeSwW-pq4Nl2/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/IE4AAeSwW-pq4Nl2/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/YBcAAeSwRepq4Nl2/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/UpwAAeSw3rBq4Nl3/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/iH8AAeSwUS9q4Nl3/s-l1600.jpg"
-   ],
-   "description": "Near mint Summer 2002 special issue of Pokémon Trainers Magazine. All pages attached, no cosmetic issues. \n\nAny questions, please ask",
-   "listedAt": "2026-10-27T17:04:07.000Z",
-   "category": "Toys & Hobbies|Collectible Card Games|Other CCG Items",
-   "aspects": {
-    "Type": "Album",
-    "Set": "Neo Genesis",
-    "Game": "Pokémon TCG",
-    "Character": "Ho-Oh",
-    "Language": "Japanese",
-    "Manufacturer": "Nintendo",
-    "Year Manufactured": "1999",
-    "MPN": "104-0061",
-    "Features": "Promo",
-    "Age Level": "4+",
-    "Character Family": "Pokemon",
-    "Country of Origin": "Japan"
-   }
-  },
-  {
    "id": "840065970393",
    "title": "Pokémon Pikachu Sticker Calendar 1998 Corocoro Kagemaru Himeno Japanese-February",
    "ebayPrice": 20,
@@ -953,90 +730,6 @@ window.LISTINGS = {
    ],
    "description": "Individual Calendar sticker illustrated by Kagemaru Himeno.",
    "listedAt": "2026-10-27T16:48:17.000Z",
-   "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
-   "aspects": {
-    "Card Size": "Japanese",
-    "Autographed": "No",
-    "Set": "Promo",
-    "Character": "Pikachu",
-    "Custom Bundle": "No",
-    "Year Manufactured": "1998",
-    "Material": "Paper",
-    "Age Level": "4+",
-    "Modified Item": "No",
-    "Rarity": "Rare",
-    "Game": "Pokémon TCG",
-    "Language": "Japanese",
-    "Illustrator": "Kagemaru Himeno",
-    "Manufacturer": "Nintendo",
-    "Features": "Promo",
-    "Card Type": "Pokémon",
-    "Country of Origin": "Japan",
-    "Character Family": "Pokemon"
-   }
-  },
-  {
-   "id": "188752904835",
-   "title": "Japanese Pokemon 1999 Ciao Pipipi Adventure Fortune Card Pikachu Pink A",
-   "ebayPrice": 85,
-   "currency": "USD",
-   "condition": "Ungraded",
-   "url": "https://www.ebay.com/itm/188752904835",
-   "image": "https://i.ebayimg.com/images/g/7REAAeSwMyRqdLGt/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/7REAAeSwMyRqdLGt/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/zhgAAeSwg5hqdLGt/s-l1600.jpg"
-   ],
-   "description": "Japanese Pipipi fortune card, condition as is as seen in front and back photos. If any questions please ask. \n\n100% feedback, free shipping.",
-   "listedAt": "2026-08-06T16:09:59.000Z",
-   "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
-   "aspects": {
-    "Game": "Pokémon TCG",
-    "Character": "Charmander, Pikachu",
-    "Language": "Japanese",
-    "Card Name": "Pikachu",
-    "Year Manufactured": "1999",
-    "Card Type": "Pokémon",
-    "Country of Origin": "Japan"
-   }
-  },
-  {
-   "id": "188752890939",
-   "title": "Japanese Pokemon 1999 Ciao Pipipi Adventure Fortune Card Jigglypuff Pink A",
-   "ebayPrice": 60,
-   "currency": "USD",
-   "condition": "Ungraded",
-   "url": "https://www.ebay.com/itm/188752890939",
-   "image": "https://i.ebayimg.com/images/g/4qoAAeSwaRZqdLC1/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/4qoAAeSwaRZqdLC1/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/x~MAAeSwtH5qdLC2/s-l1600.jpg"
-   ],
-   "description": "Japanese Pipipi fortune card, condition as is as seen in front and back photos. If any questions please ask. \n\n100% feedback, free shipping.",
-   "listedAt": "2026-08-06T16:06:32.000Z",
-   "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
-   "aspects": {
-    "Game": "Pokémon TCG",
-    "Language": "Japanese",
-    "Card Name": "Jigglypuff",
-    "Year Manufactured": "1999",
-    "Card Type": "Pokémon",
-    "Country of Origin": "Japan"
-   }
-  },
-  {
-   "id": "840065991694",
-   "title": "Pokémon Pikachu Sticker Calendar 1998 Corocoro Kagemaru Himeno September",
-   "ebayPrice": 20,
-   "currency": "USD",
-   "condition": "Ungraded",
-   "url": "https://www.ebay.com/itm/840065991694",
-   "image": "https://i.ebayimg.com/images/g/-usAAeSwjjtq4Ndh/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/-usAAeSwjjtq4Ndh/s-l1600.jpg"
-   ],
-   "description": "Individual Calendar sticker illustrated by Kagemaru Himeno.",
-   "listedAt": "2026-10-27T16:55:48.000Z",
    "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
    "aspects": {
     "Card Size": "Japanese",
@@ -1095,30 +788,229 @@ window.LISTINGS = {
    }
   },
   {
-   "id": "188752958998",
-   "title": "Japanese Pokemon 1999 Ciao Pipipi Adventure Fortune Card Jigglypuff Blue B",
-   "ebayPrice": 60,
+   "id": "188868165059",
+   "title": "Neo Destiny Poster Japanese Darkness and to Light 2001 Pokemon Gengar Tyranitar",
+   "ebayPrice": 180,
+   "currency": "USD",
+   "condition": "New",
+   "url": "https://www.ebay.com/itm/188868165059",
+   "image": "https://i.ebayimg.com/images/g/fw8AAeSwqlBqlghq/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/fw8AAeSwqlBqlghq/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/lrEAAeSwEu1qlghq/s-l1600.jpg"
+   ],
+   "description": "New and unused Japan Neo poster. Any questions, please ask.",
+   "listedAt": "2026-08-31T23:06:17.000Z",
+   "category": "Toys & Hobbies|Collectible Card Games|Other CCG Items",
+   "aspects": {
+    "Game": "pokemon",
+    "Character": "Tyranitar"
+   }
+  },
+  {
+   "id": "188752896512",
+   "title": "Japanese Pokemon 1999 Ciao Pipipi Adventure Fortune Card Charmander Pink A",
+   "ebayPrice": 85,
    "currency": "USD",
    "condition": "Ungraded",
-   "url": "https://www.ebay.com/itm/188752958998",
-   "image": "https://i.ebayimg.com/images/g/zTIAAeSwcShqdLRk/s-l1600.jpg",
+   "url": "https://www.ebay.com/itm/188752896512",
+   "image": "https://i.ebayimg.com/images/g/opwAAeSwTrRqdLFL/s-l1600.jpg",
    "images": [
-    "https://i.ebayimg.com/images/g/zTIAAeSwcShqdLRk/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/BBgAAeSwUcpqdLRk/s-l1600.jpg"
+    "https://i.ebayimg.com/images/g/opwAAeSwTrRqdLFL/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/5jUAAeSwlC5qdLFL/s-l1600.jpg"
    ],
    "description": "Japanese Pipipi fortune card, condition as is as seen in front and back photos. If any questions please ask. \n\n100% feedback, free shipping.",
-   "listedAt": "2026-08-06T16:21:04.000Z",
+   "listedAt": "2026-08-06T16:08:55.000Z",
+   "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
+   "aspects": {
+    "Game": "Pokémon TCG",
+    "Character": "Charmander",
+    "Language": "Japanese",
+    "Card Name": "Charmander",
+    "Year Manufactured": "1999",
+    "Card Type": "Pokémon",
+    "Country of Origin": "Japan"
+   }
+  },
+  {
+   "id": "840031727872",
+   "title": "Pokémon TCG: Pikachu & Mewtwo Gold Star Gift Box Tin. 2005 EX Collector's Tin",
+   "ebayPrice": 750000,
+   "currency": "USD",
+   "condition": "New/Factory Sealed",
+   "url": "https://www.ebay.com/itm/840031727872",
+   "image": "https://i.ebayimg.com/images/g/onMAAeSwBxNq0962/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/onMAAeSwBxNq0962/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/gEwAAeSwJ55q0962/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/EPgAAeSwJM9q0963/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/AWsAAeSwbutq0963/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/GnIAAeSwo5Rq0964/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/~C8AAeSw0FRq0965/s-l1600.jpg"
+   ],
+   "description": "One of the rarest pieces of Pokémon Gold Stars. Still factory sealed and in pristine condition is this Pokémon TCG: Pikachu & Mewtwo Gold Star Gift Box Tin or 2005 EX Collector's Tin \"Lunchbox\". \n\nThis Japanese Gift Box includes:\n\n4 premade starter decks\n\n1 Pikachu Gold Star Promo\n\n1 Mewtwo Gold Star Promo\n\n1 Mew ex Promo\n\n1 *Japanese exclusive* Lucario ex Promo\n\nDamage Counters \n\n1 Pikachu Coin\n\n1 playmat\n\nVery few remain sealed today and in this condition. Please reach out with any questions or concerns.\n\nI have been on ebay and other platforms for over 20+ years, 100% feedback.",
+   "listedAt": "2026-10-17T20:58:24.000Z",
+   "category": "Toys & Hobbies|Collectible Card Games|CCG Sealed Boxes",
+   "aspects": {
+    "Game": "Pokémon TCG",
+    "Set": "Pokémon TCG: Pikachu & Mewtwo Gold Star Gift Box Tin",
+    "Character": "Mewtwo, Pikachu, Mew, Lucario",
+    "Configuration": "Box",
+    "Year Manufactured": "2005",
+    "Vintage": "Yes"
+   }
+  },
+  {
+   "id": "188752941714",
+   "title": "Japanese Pokemon 1999 Ciao Pipipi Adventure Fortune Card Charmander Blue B",
+   "ebayPrice": 85,
+   "currency": "USD",
+   "condition": "Ungraded",
+   "url": "https://www.ebay.com/itm/188752941714",
+   "image": "https://i.ebayimg.com/images/g/-W8AAeSwbjtqdLMR/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/-W8AAeSwbjtqdLMR/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/-k8AAeSwpAlqdLMR/s-l1600.jpg"
+   ],
+   "description": "Japanese Pipipi fortune card, condition as is as seen in front and back photos. If any questions please ask. \n\n100% feedback, free shipping.",
+   "listedAt": "2026-08-06T16:15:52.000Z",
    "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
    "aspects": {
     "Attribute/MTG:Color": "Blue",
     "Attribute/MTG:Colour": "Blue",
     "Game": "Pokémon TCG",
-    "Character": "Jigglypuff",
+    "Character": "Charmander",
     "Language": "Japanese",
-    "Card Name": "Jigglypuff",
     "Year Manufactured": "1999",
     "Card Type": "Pokémon",
     "Country of Origin": "Japan"
+   }
+  },
+  {
+   "id": "840065991694",
+   "title": "Pokémon Pikachu Sticker Calendar 1998 Corocoro Kagemaru Himeno September",
+   "ebayPrice": 20,
+   "currency": "USD",
+   "condition": "Ungraded",
+   "url": "https://www.ebay.com/itm/840065991694",
+   "image": "https://i.ebayimg.com/images/g/-usAAeSwjjtq4Ndh/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/-usAAeSwjjtq4Ndh/s-l1600.jpg"
+   ],
+   "description": "Individual Calendar sticker illustrated by Kagemaru Himeno.",
+   "listedAt": "2026-10-27T16:55:48.000Z",
+   "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
+   "aspects": {
+    "Card Size": "Japanese",
+    "Autographed": "No",
+    "Set": "Promo",
+    "Character": "Pikachu",
+    "Custom Bundle": "No",
+    "Year Manufactured": "1998",
+    "Material": "Paper",
+    "Age Level": "4+",
+    "Modified Item": "No",
+    "Rarity": "Rare",
+    "Game": "Pokémon TCG",
+    "Language": "Japanese",
+    "Illustrator": "Kagemaru Himeno",
+    "Manufacturer": "Nintendo",
+    "Features": "Promo",
+    "Card Type": "Pokémon",
+    "Country of Origin": "Japan",
+    "Character Family": "Pokemon"
+   }
+  },
+  {
+   "id": "188752939345",
+   "title": "Japanese Pokemon 1999 Ciao Pipipi Adventure Fortune Card Pikachu Blue B",
+   "ebayPrice": 85,
+   "currency": "USD",
+   "condition": "Ungraded",
+   "url": "https://www.ebay.com/itm/188752939345",
+   "image": "https://i.ebayimg.com/images/g/4ugAAeSwA6tqdLLm/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/4ugAAeSwA6tqdLLm/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/9wQAAeSwIGNqdLLm/s-l1600.jpg"
+   ],
+   "description": "Japanese Pipipi fortune card, condition as is as seen in front and back photos. If any questions please ask. \n\n100% feedback, free shipping.",
+   "listedAt": "2026-08-06T16:14:44.000Z",
+   "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
+   "aspects": {
+    "Attribute/MTG:Color": "Blue",
+    "Attribute/MTG:Colour": "Blue",
+    "Game": "Pokémon TCG",
+    "Character": "Pikachu",
+    "Language": "Japanese",
+    "Card Name": "Pikachu",
+    "Year Manufactured": "1999",
+    "Card Type": "Pokémon",
+    "Country of Origin": "Japan"
+   }
+  },
+  {
+   "id": "188752948647",
+   "title": "Japanese Pokemon 1999 Ciao Pipipi Adventure Fortune Card Jigglypuff Blue B",
+   "ebayPrice": 30,
+   "currency": "USD",
+   "condition": "Ungraded",
+   "url": "https://www.ebay.com/itm/188752948647",
+   "image": "https://i.ebayimg.com/images/g/usUAAeSwTrRqdLON/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/usUAAeSwTrRqdLON/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/~eIAAeSwsqlqdLOM/s-l1600.jpg"
+   ],
+   "description": "Japanese Pipipi fortune card, condition as is as seen in front and back photos. If any questions please ask. \n\n100% feedback, free shipping.",
+   "listedAt": "2026-08-06T16:18:11.000Z",
+   "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
+   "aspects": {
+    "Card Name": "Jigglypuff",
+    "Attribute/MTG:Color": "Blue",
+    "Attribute/MTG:Colour": "Blue",
+    "Game": "Pokémon TCG",
+    "Character": "Jigglypuff",
+    "Language": "Japanese",
+    "Year Manufactured": "1999",
+    "Card Type": "Pokémon",
+    "Country of Origin": "Japan"
+   }
+  },
+  {
+   "id": "188887507986",
+   "title": "Pokemon Gengar vs Kirlia Topsun Top Seika Versus Card Japanese Vintage LP",
+   "ebayPrice": 125,
+   "currency": "USD",
+   "condition": "Ungraded",
+   "url": "https://www.ebay.com/itm/188887507986",
+   "image": "https://i.ebayimg.com/images/g/Kg0AAeSwjh5qm3ln/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/Kg0AAeSwjh5qm3ln/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/KQoAAeSww99qm3ln/s-l1600.jpg"
+   ],
+   "description": "LP condition, no.35 topsun gengar",
+   "listedAt": "2026-09-05T02:08:47.000Z",
+   "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
+   "aspects": {
+    "Card Size": "Standard",
+    "Autographed": "No",
+    "Set": "my251",
+    "Character": "Charizard, Eevee, Gengar, Mantine",
+    "Custom Bundle": "No",
+    "Material": "Paper",
+    "Year Manufactured": "2018",
+    "Age Level": "4+",
+    "Franchise": "Pokémon",
+    "Modified Item": "No",
+    "Vintage": "Yes",
+    "Rarity": "Rare",
+    "Game": "Pokémon TCG",
+    "Language": "Japanese",
+    "Card Name": "Gengar",
+    "Manufacturer": "Top",
+    "Features": "Promo",
+    "Card Type": "Pokémon",
+    "Country of Origin": "Japan",
+    "Character Family": "Pokemon"
    }
   },
   {
@@ -1154,6 +1046,63 @@ window.LISTINGS = {
     "Card Type": "Pokémon",
     "Country of Origin": "Japan",
     "Character Family": "Pokemon"
+   }
+  },
+  {
+   "id": "188752904835",
+   "title": "Japanese Pokemon 1999 Ciao Pipipi Adventure Fortune Card Pikachu Pink A",
+   "ebayPrice": 85,
+   "currency": "USD",
+   "condition": "Ungraded",
+   "url": "https://www.ebay.com/itm/188752904835",
+   "image": "https://i.ebayimg.com/images/g/7REAAeSwMyRqdLGt/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/7REAAeSwMyRqdLGt/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/zhgAAeSwg5hqdLGt/s-l1600.jpg"
+   ],
+   "description": "Japanese Pipipi fortune card, condition as is as seen in front and back photos. If any questions please ask. \n\n100% feedback, free shipping.",
+   "listedAt": "2026-08-06T16:09:59.000Z",
+   "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
+   "aspects": {
+    "Game": "Pokémon TCG",
+    "Character": "Charmander, Pikachu",
+    "Language": "Japanese",
+    "Card Name": "Pikachu",
+    "Year Manufactured": "1999",
+    "Card Type": "Pokémon",
+    "Country of Origin": "Japan"
+   }
+  },
+  {
+   "id": "840066013227",
+   "title": "Summer 2002 Pokemon Trainer Magazine Special Near Mint Blank eCard Form Attached",
+   "ebayPrice": 1000,
+   "currency": "USD",
+   "condition": "New",
+   "url": "https://www.ebay.com/itm/840066013227",
+   "image": "https://i.ebayimg.com/images/g/IE4AAeSwW-pq4Nl2/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/IE4AAeSwW-pq4Nl2/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/YBcAAeSwRepq4Nl2/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/UpwAAeSw3rBq4Nl3/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/iH8AAeSwUS9q4Nl3/s-l1600.jpg"
+   ],
+   "description": "Near mint Summer 2002 special issue of Pokémon Trainers Magazine. All pages attached, no cosmetic issues. \n\nAny questions, please ask",
+   "listedAt": "2026-10-27T17:04:07.000Z",
+   "category": "Toys & Hobbies|Collectible Card Games|Other CCG Items",
+   "aspects": {
+    "Type": "Album",
+    "Set": "Neo Genesis",
+    "Game": "Pokémon TCG",
+    "Character": "Ho-Oh",
+    "Language": "Japanese",
+    "Manufacturer": "Nintendo",
+    "Year Manufactured": "1999",
+    "MPN": "104-0061",
+    "Features": "Promo",
+    "Age Level": "4+",
+    "Character Family": "Pokemon",
+    "Country of Origin": "Japan"
    }
   },
   {
@@ -1227,6 +1176,41 @@ window.LISTINGS = {
    }
   },
   {
+   "id": "840065986340",
+   "title": "Pokémon Pikachu Sticker Calendar 1998 Corocoro Kagemaru Himeno Japanese- August",
+   "ebayPrice": 20,
+   "currency": "USD",
+   "condition": "Ungraded",
+   "url": "https://www.ebay.com/itm/840065986340",
+   "image": "https://i.ebayimg.com/images/g/g6QAAeSwAD5q4NZw/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/g6QAAeSwAD5q4NZw/s-l1600.jpg"
+   ],
+   "description": "Individual Calendar sticker illustrated by Kagemaru Himeno.",
+   "listedAt": "2026-10-27T16:51:41.000Z",
+   "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
+   "aspects": {
+    "Card Size": "Japanese",
+    "Autographed": "No",
+    "Set": "Promo",
+    "Character": "Pikachu",
+    "Custom Bundle": "No",
+    "Year Manufactured": "1998",
+    "Material": "Paper",
+    "Age Level": "4+",
+    "Modified Item": "No",
+    "Rarity": "Rare",
+    "Game": "Pokémon TCG",
+    "Language": "Japanese",
+    "Illustrator": "Kagemaru Himeno",
+    "Manufacturer": "Nintendo",
+    "Features": "Promo",
+    "Card Type": "Pokémon",
+    "Country of Origin": "Japan",
+    "Character Family": "Pokemon"
+   }
+  },
+  {
    "id": "840065966509",
    "title": "Pokémon Pikachu Sticker Calendar 1998 Corocoro Kagemaru Himeno Japanese- January",
    "ebayPrice": 20,
@@ -1259,6 +1243,57 @@ window.LISTINGS = {
     "Card Type": "Pokémon",
     "Country of Origin": "Japan",
     "Character Family": "Pokemon"
+   }
+  },
+  {
+   "id": "188752890939",
+   "title": "Japanese Pokemon 1999 Ciao Pipipi Adventure Fortune Card Jigglypuff Pink A",
+   "ebayPrice": 60,
+   "currency": "USD",
+   "condition": "Ungraded",
+   "url": "https://www.ebay.com/itm/188752890939",
+   "image": "https://i.ebayimg.com/images/g/4qoAAeSwaRZqdLC1/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/4qoAAeSwaRZqdLC1/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/x~MAAeSwtH5qdLC2/s-l1600.jpg"
+   ],
+   "description": "Japanese Pipipi fortune card, condition as is as seen in front and back photos. If any questions please ask. \n\n100% feedback, free shipping.",
+   "listedAt": "2026-08-06T16:06:32.000Z",
+   "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
+   "aspects": {
+    "Game": "Pokémon TCG",
+    "Language": "Japanese",
+    "Card Name": "Jigglypuff",
+    "Year Manufactured": "1999",
+    "Card Type": "Pokémon",
+    "Country of Origin": "Japan"
+   }
+  },
+  {
+   "id": "188752958998",
+   "title": "Japanese Pokemon 1999 Ciao Pipipi Adventure Fortune Card Jigglypuff Blue B",
+   "ebayPrice": 60,
+   "currency": "USD",
+   "condition": "Ungraded",
+   "url": "https://www.ebay.com/itm/188752958998",
+   "image": "https://i.ebayimg.com/images/g/zTIAAeSwcShqdLRk/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/zTIAAeSwcShqdLRk/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/BBgAAeSwUcpqdLRk/s-l1600.jpg"
+   ],
+   "description": "Japanese Pipipi fortune card, condition as is as seen in front and back photos. If any questions please ask. \n\n100% feedback, free shipping.",
+   "listedAt": "2026-08-06T16:21:04.000Z",
+   "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
+   "aspects": {
+    "Attribute/MTG:Color": "Blue",
+    "Attribute/MTG:Colour": "Blue",
+    "Game": "Pokémon TCG",
+    "Character": "Jigglypuff",
+    "Language": "Japanese",
+    "Card Name": "Jigglypuff",
+    "Year Manufactured": "1999",
+    "Card Type": "Pokémon",
+    "Country of Origin": "Japan"
    }
   },
   {
@@ -1313,41 +1348,6 @@ window.LISTINGS = {
    }
   },
   {
-   "id": "840065986340",
-   "title": "Pokémon Pikachu Sticker Calendar 1998 Corocoro Kagemaru Himeno Japanese- August",
-   "ebayPrice": 20,
-   "currency": "USD",
-   "condition": "Ungraded",
-   "url": "https://www.ebay.com/itm/840065986340",
-   "image": "https://i.ebayimg.com/images/g/g6QAAeSwAD5q4NZw/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/g6QAAeSwAD5q4NZw/s-l1600.jpg"
-   ],
-   "description": "Individual Calendar sticker illustrated by Kagemaru Himeno.",
-   "listedAt": "2026-10-27T16:51:41.000Z",
-   "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
-   "aspects": {
-    "Card Size": "Japanese",
-    "Autographed": "No",
-    "Set": "Promo",
-    "Character": "Pikachu",
-    "Custom Bundle": "No",
-    "Year Manufactured": "1998",
-    "Material": "Paper",
-    "Age Level": "4+",
-    "Modified Item": "No",
-    "Rarity": "Rare",
-    "Game": "Pokémon TCG",
-    "Language": "Japanese",
-    "Illustrator": "Kagemaru Himeno",
-    "Manufacturer": "Nintendo",
-    "Features": "Promo",
-    "Card Type": "Pokémon",
-    "Country of Origin": "Japan",
-    "Character Family": "Pokemon"
-   }
-  },
-  {
    "id": "187378342401",
    "title": "Nintendo DS Pokewalker neck strap Ho-oh Poke Walker Pokemon Heart Gold Soul ",
    "ebayPrice": 85,
@@ -1373,7 +1373,7 @@ window.LISTINGS = {
    "ebayPrice": 115,
    "currency": "USD",
    "condition": "New",
-   "url": "https://www.ebay.com/itm/188237828069?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FOT26D%2BCD6e6L5occ6xKmYc6BAv3kGzNerNx88SBItzqd3Je9pEM9gMlXZgH60y65nW%2FrTN0LXEq%2F58wSIZyhFjuBjDnl%2BTm6Y5lb76qzINNgPDrZjWX7WROBGDaPfrIi8yg8fhteQwmFci5mA8T4IiKpWmB%2FDlqVRWW%2F2i2Wt1NytW4UX%2BFGYQewrB5shMDw%3D",
+   "url": "https://www.ebay.com/itm/188237828069?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FOT26D%2BCD6e6L5occ6xKmYc6BAv3kGzNerNx88SBItzkO%2Fp79ZJf%2FXXQ43TxEDOPuYz6iCKDnqirBtnwVVnCSHWL87CxtctkqfW%2F%2BXHVJHuhUWn7%2BbXRrD7G8Kp%2BqatRZ36pwlqBoR74sitBVGtK%2BcUFWQGW9TzgfsbzluJ0dZEe2jzppyvqAyAovpt23ooWs%3D",
    "image": "https://i.ebayimg.com/images/g/xwkAAeSw0OtpzsXN/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/xwkAAeSw0OtpzsXN/s-l1600.jpg",
