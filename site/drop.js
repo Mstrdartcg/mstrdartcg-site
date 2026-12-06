@@ -194,11 +194,20 @@
   const frame = $("dv-frame");
   const img = $("dv-img");
   const ringsSvg = $("dv-rings");
-  const MAX_SCALE = 6;
   const BASE_R = touchScreen ? 30 : 26; // new circle's radius on screen (px)
   let cur = 0;
   let sizeMul = 1;
   let s = 1, tx = 0, ty = 0;
+  // the photo's on-screen size at zoom 1, and the zoom/offset currently built into the
+  // frame's real size and position (see applyZoom)
+  let baseW = 1, baseH = 1, laidS = 1, laidX = 0, laidY = 0;
+  // how far in you can zoom: until the photo shows about 3 screen pixels per photo
+  // pixel (like Google Drive's viewer), at least 6x, at most 24x
+  function maxScale() {
+    const p = photos[cur] || {};
+    const orig = Math.max(p.w || 0, p.h || 0) || 4000;
+    return Math.max(6, Math.min(24, (3 * orig) / (Math.max(baseW, baseH) * (window.devicePixelRatio || 1))));
+  }
 
   // size the photo + circle layer to fit the screen
   function fitFrame() {
@@ -207,22 +216,36 @@
     const aw = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     const ah = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
     const k = Math.min(aw / W, ah / H);
-    frame.style.width = Math.max(1, Math.floor(W * k)) + "px";
-    frame.style.height = Math.max(1, Math.floor(H * k)) + "px";
+    baseW = Math.max(1, Math.floor(W * k));
+    baseH = Math.max(1, Math.floor(H * k));
+    laidS = 0; // size it again on the next applyZoom
   }
   function clampMove() {
-    const bx = Math.max(0, (frame.offsetWidth * s - stage.clientWidth) / 2 + 40);
-    const by = Math.max(0, (frame.offsetHeight * s - stage.clientHeight) / 2 + 80);
+    const bx = Math.max(0, (baseW * s - stage.clientWidth) / 2 + 40);
+    const by = Math.max(0, (baseH * s - stage.clientHeight) / 2 + 80);
     if (s <= 1.01) { tx = ty = 0; return; }
     tx = Math.max(-bx, Math.min(bx, tx));
     ty = Math.max(-by, Math.min(by, ty));
   }
+  // Two ways to show the zoom:
+  //  - while two fingers pinch (or the mouse wheel turns): a quick stretch (CSS scale)
+  //  - the rest of the time: the frame really is that big, so the browser draws the
+  //    photo from its full pixels and it stays sharp, the way Google Drive does it.
   function applyZoom() {
     clampMove();
     const zoomed = s > 1.01;
     if (zoomed) loadSharp();
     stage.classList.toggle("zoomed", zoomed);
-    frame.style.transform = zoomed ? `translate(${tx}px, ${ty}px) scale(${s})` : "";
+    if (stage.classList.contains("pinching") && laidS > 0) {
+      frame.style.transform = `translate(${tx - laidX}px, ${ty - laidY}px) scale(${s / laidS})`;
+    } else {
+      laidS = s; laidX = tx; laidY = ty;
+      frame.style.width = baseW * s + "px";
+      frame.style.height = baseH * s + "px";
+      frame.style.left = tx + "px";
+      frame.style.top = ty + "px";
+      frame.style.transform = "";
+    }
     const mine = (state.rings[photos[cur].id] || []).length;
     $("dv-tip").textContent = mine
       ? (touchScreen ? "Tap a circle again to remove it · pinch to zoom" : "Click a circle again to remove it · scroll to zoom")
@@ -230,11 +253,16 @@
     $("dv-undo").disabled = mine === 0;
   }
   function frameCentre() {
+    // the middle of the stage area (where the frame is centred before moving it)
     const r = stage.getBoundingClientRect();
-    return [r.left + frame.offsetLeft + frame.offsetWidth / 2, r.top + frame.offsetTop + frame.offsetHeight / 2];
+    const cs = getComputedStyle(stage);
+    return [
+      r.left + parseFloat(cs.paddingLeft) + (stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)) / 2,
+      r.top + parseFloat(cs.paddingTop) + (stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)) / 2,
+    ];
   }
   function zoomAt(to, fx, fy) {
-    to = Math.max(1, Math.min(MAX_SCALE, to));
+    to = Math.max(1, Math.min(maxScale(), to));
     const [cx, cy] = frameCentre();
     const k = to / s;
     tx = (fx - cx) - k * (fx - cx - tx);
@@ -246,12 +274,9 @@
   // Sharper copy straight from Google Drive (the album is shared publicly), so
   // zooming in stays clear. The site's own copy shows until it has fully loaded.
   // Phones fetch it only once you zoom in, to save mobile data.
-  // sized to this screen: enough pixels to stay crisp when zoomed in ~4x,
-  // at least 4000px, never bigger than the original photo
+  // the full-size original (like Google Drive shows), up to 8000px
   function sharpPx(p) {
-    const fit = Math.max(frame.offsetWidth, frame.offsetHeight) * (window.devicePixelRatio || 1) * 4;
-    const orig = Math.max(p.w || 0, p.h || 0) || 8000;
-    return Math.round(Math.min(orig, Math.max(4000, fit)));
+    return Math.round(Math.min(8000, Math.max(p.w || 0, p.h || 0) || 8000));
   }
   let sharp = null;
   function loadSharp() {
@@ -413,8 +438,8 @@
     if (!pts.has(e.pointerId) || !gesture) return;
     pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (gesture.pinch && pts.size >= 2) {
-      stage.classList.add("dragging");
-      const to = Math.max(1, Math.min(MAX_SCALE, gesture.s * dist() / gesture.d));
+      stage.classList.add("dragging", "pinching");
+      const to = Math.max(1, Math.min(maxScale(), gesture.s * dist() / gesture.d));
       const [mx, my] = mid();
       const [cx, cy] = frameCentre();
       const k = to / gesture.s;
@@ -438,11 +463,12 @@
     const p = pts.get(e.pointerId);
     pts.delete(e.pointerId);
     if (!gesture) return;
-    if (pts.size >= 1) { startGesture(); return; }
-    stage.classList.remove("dragging");
+    if (pts.size >= 1) { stage.classList.remove("pinching"); applyZoom(); startGesture(); return; }
+    stage.classList.remove("dragging", "pinching");
     const g = gesture;
     gesture = null;
-    if (s < 1.05) { s = 1; tx = ty = 0; applyZoom(); }
+    if (s < 1.05) { s = 1; tx = ty = 0; }
+    applyZoom();
     if (e.type !== "pointerup" || g.pinched || g.pinch) return;
     const dx = p.x - g.x, dy = p.y - g.y;
     if (!g.moved) tapAt(p.x, p.y);
@@ -452,10 +478,10 @@
   stage.addEventListener("pointercancel", endPointer);
   stage.addEventListener("wheel", (e) => {
     e.preventDefault();
-    stage.classList.add("dragging");
+    stage.classList.add("dragging", "pinching");
     zoomAt(s * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0015)), e.clientX, e.clientY);
     clearTimeout(stage._wheelEnd);
-    stage._wheelEnd = setTimeout(() => stage.classList.remove("dragging"), 150);
+    stage._wheelEnd = setTimeout(() => { stage.classList.remove("dragging", "pinching"); applyZoom(); }, 150);
   }, { passive: false });
   ["gesturestart", "gesturechange"].forEach((t) => stage.addEventListener(t, (e) => e.preventDefault()));
 

@@ -924,13 +924,10 @@ dialog.dv { overscroll-behavior: contain; touch-action: pan-x pan-y; } /* no pho
 .dv-stage { padding: 56px 12px 128px; cursor: crosshair; }
 .dv-stage.zoomed { cursor: crosshair; }
 .dv-stage.zoomed.dragging { cursor: grabbing; }
-.dv-frame {
-  position: relative; flex: none; transform-origin: 50% 50%;
-  transition: transform .2s ease;
-}
-/* will-change only while a finger/mouse is moving it: smooth gestures, then the
-   browser redraws the photo sharp at the new zoom (instead of a blurry stretch) */
-.dv-stage.dragging .dv-frame { transition: none; will-change: transform; }
+/* drop.js gives the frame its real zoomed size and position, so the photo is drawn
+   from its full pixels; a quick CSS scale is used only while pinching */
+.dv-frame { position: relative; flex: none; transform-origin: 50% 50%; }
+.dv-stage.pinching .dv-frame { will-change: transform; }
 .dv-frame img {
   width: 100%; height: 100%; display: block; border-radius: 4px; background: #1d2021;
   user-select: none; -webkit-user-drag: none; pointer-events: none;
