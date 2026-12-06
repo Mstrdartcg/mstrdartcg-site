@@ -232,6 +232,7 @@
     const listed = pages.filter((r) => r.verdict === "PASS").length;
     const waiting = (j.total || 0) - pages.length;
     $("idx-sum").textContent = `Google has listed ${nf(listed)} of ${nf(j.total)} pages.` + (waiting > 0 ? ` Still checking ${nf(waiting)} more…` : "");
+    if (j.final && waiting > 0) $("idx-sum").textContent = `Google has listed ${nf(listed)} of ${nf(j.total - waiting)} pages checked so far. Google couldn't check ${nf(waiting)} right now; they'll be tried again next time you open this page.`;
     const ol = $("idx-rows");
     ol.replaceChildren();
     const out = pages.filter((r) => r.verdict !== "PASS");
@@ -254,7 +255,7 @@
   async function loadIndex(pw) {
     const err = $("idx-error");
     err.hidden = true;
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < 6; i++) {
       let res, j;
       try {
         res = await get("/gsc-index", pw);
@@ -268,6 +269,7 @@
         err.hidden = false;
         return;
       }
+      j.final = !j.pending || i === 5;
       renderIndex(j);
       if (!j.pending) return;
     }

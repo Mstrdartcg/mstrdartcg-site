@@ -150,7 +150,7 @@ export default {
     }
 
     // which pages of the sitemap Google has listed (URL Inspection API). Results are kept
-    // in D1 for a day; each call checks at most 25 pages (the free plan allows 50 outside
+    // in D1 for a day; each call checks at most 20 pages (the free plan allows 50 outside
     // requests per call), so the stats page calls again while "pending" is above 0.
     if (url.pathname === "/gsc-index" && req.method === "GET") {
       const given = (req.headers.get("Authorization") || "").replace(/^Bearer /, "");
@@ -166,26 +166,44 @@ export default {
         const now = Date.now();
         const stale = urls.filter((u) => !have.has(u) || now - have.get(u).checked > 20 * 3600e3)
           .sort((a, b) => ((have.get(a) || {}).checked || 0) - ((have.get(b) || {}).checked || 0));
-        const batch = stale.slice(0, 25);
+        const batch = stale.slice(0, 20);
+        let failed = 0, lastError = "";
         if (batch.length) {
           const tok = await googleToken(env);
-          const got = await Promise.all(batch.map(async (u) => {
-            const r = await fetch("https://searchconsole.googleapis.com/v1/urlInspection/index:inspect", {
-              method: "POST",
-              headers: { Authorization: "Bearer " + tok, "Content-Type": "application/json" },
-              body: JSON.stringify({ inspectionUrl: u, siteUrl: GSC_SITE, languageCode: "en-US" }),
-            });
-            const j = await r.json().catch(() => ({}));
-            if (!r.ok) throw new Error("Google said: " + JSON.stringify(j.error || j).slice(0, 300));
-            const s = (j.inspectionResult || {}).indexStatusResult || {};
-            return { url: u, verdict: s.verdict || "", state: s.coverageState || "", crawled: s.lastCrawlTime || "", checked: now };
-          }));
-          await env.DB.batch(got.map((g) => env.DB.prepare("INSERT OR REPLACE INTO idx (url, verdict, state, crawled, checked) VALUES (?1, ?2, ?3, ?4, ?5)").bind(g.url, g.verdict, g.state, g.crawled, g.checked)));
+          // Google sometimes answers one page with an internal error: retry it once, and
+          // if it still fails leave it for the next call instead of failing the whole check.
+          // 5 at a time, at most 45 Google calls per run (the free plan allows 50 in all).
+          let calls = 0;
+          const inspect = async (u) => {
+            for (let attempt = 0; attempt < 2 && calls < 45; attempt++) {
+              calls++;
+              const r = await fetch("https://searchconsole.googleapis.com/v1/urlInspection/index:inspect", {
+                method: "POST",
+                headers: { Authorization: "Bearer " + tok, "Content-Type": "application/json" },
+                body: JSON.stringify({ inspectionUrl: u, siteUrl: GSC_SITE, languageCode: "en-US" }),
+              }).catch(() => null);
+              const j = r ? await r.json().catch(() => ({})) : {};
+              if (r && r.ok) {
+                const s = (j.inspectionResult || {}).indexStatusResult || {};
+                return { url: u, verdict: s.verdict || "", state: s.coverageState || "", crawled: s.lastCrawlTime || "", checked: now };
+              }
+              lastError = "Google said: " + JSON.stringify(j.error || j || "no answer").slice(0, 300);
+              // only server errors and "slow down" are worth retrying
+              if (r && r.status < 500 && r.status !== 429) break;
+              await new Promise((ok) => setTimeout(ok, 400));
+            }
+            failed++;
+            return null;
+          };
+          const got = [];
+          for (let i = 0; i < batch.length; i += 5) got.push(...(await Promise.all(batch.slice(i, i + 5).map(inspect))).filter(Boolean));
+          if (!got.length && !have.size) throw new Error(lastError || "Google didn't answer");
+          if (got.length) await env.DB.batch(got.map((g) => env.DB.prepare("INSERT OR REPLACE INTO idx (url, verdict, state, crawled, checked) VALUES (?1, ?2, ?3, ?4, ?5)").bind(g.url, g.verdict, g.state, g.crawled, g.checked)));
           got.forEach((g) => have.set(g.url, g));
         }
         const gone = [...have.keys()].filter((u) => !urls.includes(u));
         if (gone.length) await env.DB.batch(gone.map((u) => env.DB.prepare("DELETE FROM idx WHERE url = ?1").bind(u)));
-        return json({ pending: stale.length - batch.length, total: urls.length, pages: urls.filter((u) => have.has(u)).map((u) => have.get(u)) });
+        return json({ pending: stale.length - batch.length + failed, failed, total: urls.length, pages: urls.filter((u) => have.has(u)).map((u) => have.get(u)) });
       } catch (e) {
         return json({ error: String((e && e.message) || e) }, 502);
       }
