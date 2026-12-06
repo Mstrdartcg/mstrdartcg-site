@@ -1024,6 +1024,11 @@ dialog.ask-dlg { width: min(600px, 94vw); }
   text-shadow: none; -webkit-text-stroke: 0; color: var(--ink);
 }
 .section-title .new-tag.new-inline { margin-left: 6px; position: relative; top: -3px; }
+/* section heading that is also a link (home "Latest Stock Drop") */
+.title-link { color: inherit; text-decoration: none; }
+.title-arrow { display: inline-block; margin-left: 8px; transition: transform .15s; }
+.title-link:hover, .title-link:focus-visible { color: var(--yellow); outline: none; }
+.title-link:hover .title-arrow, .title-link:focus-visible .title-arrow { transform: translateX(4px); }
 .menu-list .new-tag.new-inline { margin-left: 4px; font-size: .72rem; position: relative; top: -2px; }
 .drop-banner {
   display: flex; align-items: center; background: var(--yellow); color: var(--ink);
