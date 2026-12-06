@@ -1,6 +1,6 @@
 // Generated automatically from eBay. Do not edit by hand.
 window.LISTINGS = {
- "updatedAt": "2026-12-06T12:42:38.146Z",
+ "updatedAt": "2026-12-06T16:34:27.220Z",
  "seller": "mstrdartcg",
  "items": [
   {
@@ -9,7 +9,7 @@ window.LISTINGS = {
    "ebayPrice": 40,
    "currency": "USD",
    "condition": "New",
-   "url": "https://www.ebay.com/itm/188667005850?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FsG2%2FgbDMzLAz63RKNfulbwwHL5slkeN7OiRVq3BBlBakBgQkkyT15D949raalmDUhIoabMo67Htgys5asLbE9X3voBLEvM4hkNh4p9V3gGsDNrbXpM4ybgBOgrt90qOqypdxppc%2FEJXbH69WRv7CDHZqgzYw05gg4Zvb%2Fejz8PCoT16XZSlOK2HcVYWVYSE8%3D",
+   "url": "https://www.ebay.com/itm/188667005850?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FsG2%2FgbDMzLAz63RKNfulbwwHL5slkeN7OiRVq3BBlBQhojD5e9mpf8PJ2sznNslM%2BIzRwn7T%2B8Kr5iQwI9UhqCnDIQVtt95FhAqnDyCm4tdi4i6necn69pIPakwuSQOBui4oH6exqlLz6JAkWBzal1bSSpGTTnPWTwgj%2FhqlOE8jQ9Yh3FyDyC0EOigKIMkw%3D",
    "image": "https://i.ebayimg.com/images/g/1yUAAeSw7dlqXUoh/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/1yUAAeSw7dlqXUoh/s-l1600.jpg",
@@ -236,31 +236,29 @@ window.LISTINGS = {
    }
   },
   {
-   "id": "188507649105",
-   "title": "Japanese Pokémon: Giratina and the Sky Warrior Fabric 7 Eleven Banner Pair",
-   "ebayPrice": 700,
+   "id": "188166567770",
+   "title": "2011 Pokemon Gallery Ken Sugimori Collection Pokemon Center File Box Sealed",
+   "ebayPrice": 100,
    "currency": "USD",
-   "condition": "Used",
-   "url": "https://www.ebay.com/itm/188507649105",
-   "image": "https://i.ebayimg.com/images/g/aicAAeSwOgVqLbTB/s-l1600.jpg",
+   "condition": "New",
+   "url": "https://www.ebay.com/itm/188166567770",
+   "image": "https://i.ebayimg.com/images/g/dooAAeSwfbFpty6D/s-l1600.jpg",
    "images": [
-    "https://i.ebayimg.com/images/g/aicAAeSwOgVqLbTB/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/yowAAeSwyadqLbTB/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/kMIAAeSwM8pqLbTC/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/yYMAAeSwURVqLbTC/s-l1600.jpg"
+    "https://i.ebayimg.com/images/g/dooAAeSwfbFpty6D/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/jyAAAeSwdRtpty6D/s-l1600.jpg"
    ],
-   "description": "Japanese Pokémon fabric banner pair advertised at 7 eleven stores. Condition and sizing can be seen in photos provided.\n\nAny questions please ask.",
-   "listedAt": "2026-06-13T19:53:36.000Z",
+   "description": "Sealed, pokemon center file box from the Ken Sugimori art collection. A few different art works are currently posted. These are very hard to come by let alone sealed.",
+   "listedAt": "2026-03-15T22:11:53.000Z",
    "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
    "aspects": {
-    "Brand": "Nintendo",
-    "Movie": "Pokémon: Giratina and the Sky Warrior",
-    "Language": "Japanese",
-    "Theme": "Anime & Manga",
-    "Material": "Fabric",
+    "Brand": "Pokémon Center",
+    "Character": "n, zekrom",
+    "Color": "Blue",
+    "Theme": "Animation, Anime & Manga, Video Games",
+    "Year Manufactured": "2011",
+    "Material": "Paper, Plastic",
     "Franchise": "Pokémon",
-    "TV Show": "Pokémon",
-    "Country of Origin": "Japan"
+    "TV Show": "Pokémon"
    }
   },
   {
@@ -298,6 +296,34 @@ window.LISTINGS = {
     "Unit Quantity": "1",
     "Country of Origin": "Japan",
     "Item Width": "59 cm"
+   }
+  },
+  {
+   "id": "188507649105",
+   "title": "Japanese Pokémon: Giratina and the Sky Warrior Fabric 7 Eleven Banner Pair",
+   "ebayPrice": 700,
+   "currency": "USD",
+   "condition": "Used",
+   "url": "https://www.ebay.com/itm/188507649105",
+   "image": "https://i.ebayimg.com/images/g/aicAAeSwOgVqLbTB/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/aicAAeSwOgVqLbTB/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/yowAAeSwyadqLbTB/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/kMIAAeSwM8pqLbTC/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/yYMAAeSwURVqLbTC/s-l1600.jpg"
+   ],
+   "description": "Japanese Pokémon fabric banner pair advertised at 7 eleven stores. Condition and sizing can be seen in photos provided.\n\nAny questions please ask.",
+   "listedAt": "2026-06-13T19:53:36.000Z",
+   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
+   "aspects": {
+    "Brand": "Nintendo",
+    "Movie": "Pokémon: Giratina and the Sky Warrior",
+    "Language": "Japanese",
+    "Theme": "Anime & Manga",
+    "Material": "Fabric",
+    "Franchise": "Pokémon",
+    "TV Show": "Pokémon",
+    "Country of Origin": "Japan"
    }
   },
   {
@@ -354,32 +380,6 @@ window.LISTINGS = {
     "Franchise": "Pokémon",
     "TV Show": "Pokémon",
     "Country of Origin": "Japan"
-   }
-  },
-  {
-   "id": "188166567770",
-   "title": "2011 Pokemon Gallery Ken Sugimori Collection Pokemon Center File Box Sealed",
-   "ebayPrice": 100,
-   "currency": "USD",
-   "condition": "New",
-   "url": "https://www.ebay.com/itm/188166567770",
-   "image": "https://i.ebayimg.com/images/g/dooAAeSwfbFpty6D/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/dooAAeSwfbFpty6D/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/jyAAAeSwdRtpty6D/s-l1600.jpg"
-   ],
-   "description": "Sealed, pokemon center file box from the Ken Sugimori art collection. A few different art works are currently posted. These are very hard to come by let alone sealed.",
-   "listedAt": "2026-03-15T22:11:53.000Z",
-   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
-   "aspects": {
-    "Brand": "Pokémon Center",
-    "Character": "n, zekrom",
-    "Color": "Blue",
-    "Theme": "Animation, Anime & Manga, Video Games",
-    "Year Manufactured": "2011",
-    "Material": "Paper, Plastic",
-    "Franchise": "Pokémon",
-    "TV Show": "Pokémon"
    }
   },
   {
@@ -949,33 +949,6 @@ window.LISTINGS = {
    }
   },
   {
-   "id": "188752948647",
-   "title": "Japanese Pokemon 1999 Ciao Pipipi Adventure Fortune Card Jigglypuff Blue B",
-   "ebayPrice": 30,
-   "currency": "USD",
-   "condition": "Ungraded",
-   "url": "https://www.ebay.com/itm/188752948647",
-   "image": "https://i.ebayimg.com/images/g/usUAAeSwTrRqdLON/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/usUAAeSwTrRqdLON/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/~eIAAeSwsqlqdLOM/s-l1600.jpg"
-   ],
-   "description": "Japanese Pipipi fortune card, condition as is as seen in front and back photos. If any questions please ask. \n\n100% feedback, free shipping.",
-   "listedAt": "2026-08-06T16:18:11.000Z",
-   "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
-   "aspects": {
-    "Card Name": "Jigglypuff",
-    "Attribute/MTG:Color": "Blue",
-    "Attribute/MTG:Colour": "Blue",
-    "Game": "Pokémon TCG",
-    "Character": "Jigglypuff",
-    "Language": "Japanese",
-    "Year Manufactured": "1999",
-    "Card Type": "Pokémon",
-    "Country of Origin": "Japan"
-   }
-  },
-  {
    "id": "840065992385",
    "title": "Pokémon Pikachu Sticker Calendar 1998 Corocoro Kagemaru Himeno November",
    "ebayPrice": 20,
@@ -1030,6 +1003,33 @@ window.LISTINGS = {
     "Character": "Charmander, Pikachu",
     "Language": "Japanese",
     "Card Name": "Pikachu",
+    "Year Manufactured": "1999",
+    "Card Type": "Pokémon",
+    "Country of Origin": "Japan"
+   }
+  },
+  {
+   "id": "188752948647",
+   "title": "Japanese Pokemon 1999 Ciao Pipipi Adventure Fortune Card Jigglypuff Blue B",
+   "ebayPrice": 30,
+   "currency": "USD",
+   "condition": "Ungraded",
+   "url": "https://www.ebay.com/itm/188752948647",
+   "image": "https://i.ebayimg.com/images/g/usUAAeSwTrRqdLON/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/usUAAeSwTrRqdLON/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/~eIAAeSwsqlqdLOM/s-l1600.jpg"
+   ],
+   "description": "Japanese Pipipi fortune card, condition as is as seen in front and back photos. If any questions please ask. \n\n100% feedback, free shipping.",
+   "listedAt": "2026-08-06T16:18:11.000Z",
+   "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
+   "aspects": {
+    "Card Name": "Jigglypuff",
+    "Attribute/MTG:Color": "Blue",
+    "Attribute/MTG:Colour": "Blue",
+    "Game": "Pokémon TCG",
+    "Character": "Jigglypuff",
+    "Language": "Japanese",
     "Year Manufactured": "1999",
     "Card Type": "Pokémon",
     "Country of Origin": "Japan"
@@ -1373,7 +1373,7 @@ window.LISTINGS = {
    "ebayPrice": 115,
    "currency": "USD",
    "condition": "New",
-   "url": "https://www.ebay.com/itm/188237828069?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FOT26D%2BCD6e6L5occ6xKmYc6BAv3kGzNerNx88SBItztYKmH%2FihfCjyVuNoe%2BU2xgpSX1YKAAw%2FQ4jAdNtCuqaH1vZ7Zc%2FxlH5dqWPjtEQarBwPaYdpQXDXSTncDNFRkDFxC9%2FUXrcZKRdpGwNFHrx6Oq9fu%2FzZgvXd3GguAjw0rEqfyTD1BQa%2FEUmEAvvzFs%3D",
+   "url": "https://www.ebay.com/itm/188237828069?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FOT26D%2BCD6e6L5occ6xKmYc6BAv3kGzNerNx88SBItziOpnxivwxdTP0e6fwPzjrLjiNvvXOoJteuPpF3ccSh%2BwlbuMtvmYilxWZBjbEua1A5OKIVetHncHZ4ibjY%2BetEazV6NJFLGmp59sK0G6Yu4uaYtl1uZUqrOKo4BShZwJF6YB4vBUZjlHp4jySEM1UA%3D",
    "image": "https://i.ebayimg.com/images/g/xwkAAeSw0OtpzsXN/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/xwkAAeSw0OtpzsXN/s-l1600.jpg",
