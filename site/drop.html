@@ -18,11 +18,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=60" />
-  <script src="config.js?v=60"></script>
-  <script src="ig-note.js?v=60" defer></script>
-  <script src="drop-feed.js?v=60"></script>
-  <script src="analytics.js?v=60" defer></script>
+  <link rel="stylesheet" href="styles.css?v=61" />
+  <script src="config.js?v=61"></script>
+  <script src="ig-note.js?v=61" defer></script>
+  <script src="drop-feed.js?v=61"></script>
+  <script src="drop-tags.js?v=61"></script>
+  <script src="analytics.js?v=61" defer></script>
 </head>
 <body class="drop-body">
   <header class="top">
@@ -44,6 +45,11 @@
         <li>Tap <strong>Ask about these</strong> and send them to me on Instagram or right here. I'll reply with prices.</li>
       </ol>
     </div>
+
+    <div class="toolbar drop-search" id="drop-search" hidden>
+      <input id="drop-q" type="search" placeholder="Search Pokémon in this drop… e.g. Pikachu" aria-label="Search Pokémon in this drop" autocomplete="off" />
+    </div>
+    <p class="count" id="drop-count" role="status" aria-live="polite" hidden></p>
 
     <div class="drop-grid" id="drop-grid"></div>
 
@@ -163,6 +169,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="drop.js?v=60"></script>
+  <script src="drop.js?v=61"></script>
 </body>
 </html>

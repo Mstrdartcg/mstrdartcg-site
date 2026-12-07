@@ -172,6 +172,36 @@
     grid.append(b);
   });
 
+  // ---------- search: Pokémon seen in each photo (drop-tags.js) ----------
+  const TAGS = window.DROP_TAGS || {};
+  const norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "")
+    .toLowerCase().replace(/&/g, " and ").replace(/['’]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+  const tagText = photos.map((p) => " " + norm((TAGS[p.id] || []).join(" ")) + " ");
+  if (tagText.some((t) => t.trim())) {
+    const q = $("drop-q"), count = $("drop-count"), tiles = [...grid.children];
+    const has = (text, w) => text.includes(" " + w) || (w.length > 2 && text.includes(w));
+    function runSearch() {
+      const words = norm(q.value).split(" ").filter(Boolean);
+      let n = 0;
+      tiles.forEach((t, i) => {
+        const hit = !words.length || words.every((w) => has(tagText[i], w));
+        t.hidden = !hit;
+        if (hit) n++;
+      });
+      count.hidden = !words.length;
+      count.textContent = n
+        ? `${plural(n, "photo")} with “${q.value.trim()}”`
+        : `No photos with “${q.value.trim()}” in this drop. Try another name, or message me to ask.`;
+      const u = new URL(location.href);
+      if (words.length) u.searchParams.set("q", q.value.trim()); else u.searchParams.delete("q");
+      history.replaceState(history.state, "", u);
+    }
+    q.addEventListener("input", runSearch);
+    q.value = new URLSearchParams(location.search).get("q") || "";
+    if (q.value) runSearch();
+    $("drop-search").hidden = false;
+  }
+
   function refreshBadges() {
     const byId = new Map(circled().map((c) => [c.p.id, c]));
     grid.querySelectorAll(".drop-badge").forEach((bd) => {
