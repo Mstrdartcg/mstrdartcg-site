@@ -179,16 +179,18 @@
   const tagText = photos.map((p) => " " + norm((TAGS[p.id] || []).join(" ")) + " ");
   const has = (text, w) => text.includes(" " + w) || (w.length > 2 && text.includes(w));
   let searchWords = []; // the current search, used to highlight matches in the viewer
+  let hits = null; // photo indexes matching the current search (null = no search); the viewer steps through these
   if (tagText.some((t) => t.trim())) {
     const q = $("drop-q"), count = $("drop-count"), tiles = [...grid.children];
     function runSearch() {
       const words = norm(q.value).split(" ").filter(Boolean);
       searchWords = words;
       let n = 0;
+      hits = words.length ? [] : null;
       tiles.forEach((t, i) => {
         const hit = !words.length || words.every((w) => has(tagText[i], w));
         t.hidden = !hit;
-        if (hit) n++;
+        if (hit) { n++; if (hits) hits.push(i); }
       });
       count.hidden = !words.length;
       count.textContent = n
@@ -419,6 +421,16 @@
     ringsSvg.prepend(g);
   }
 
+  // The photos the viewer moves through: the search results when a search is on
+  // and the open photo is one of them, otherwise the whole album (e.g. a shared link).
+  const allIdx = photos.map((_, i) => i);
+  function navSet() { return hits && hits.includes(cur) ? hits : allIdx; }
+  function searchLabel() { const q = $("drop-q"); return q ? q.value.trim() : ""; }
+  function step(d) {
+    const set = navSet(), k = set.indexOf(cur) + d;
+    if (k >= 0 && k < set.length) showPhoto(set[k]);
+  }
+
   function showPhoto(i) {
     cur = Math.max(0, Math.min(photos.length - 1, i));
     const p = photos[cur];
@@ -433,10 +445,13 @@
     drawCurrent();
     img.src = p.src;
     track("open", p, true);
-    $("dv-count").textContent = `Photo ${cur + 1} of ${photos.length}`;
-    $("dv-prev").disabled = cur === 0;
-    $("dv-next").disabled = cur === photos.length - 1;
-    $("dv-prev").hidden = $("dv-next").hidden = photos.length < 2;
+    const set = navSet(), k = set.indexOf(cur);
+    $("dv-count").textContent = set.length < photos.length
+      ? `${k + 1} of ${set.length} with “${searchLabel()}” · Photo ${cur + 1}`
+      : `Photo ${cur + 1} of ${photos.length}`;
+    $("dv-prev").disabled = k === 0;
+    $("dv-next").disabled = k === set.length - 1;
+    $("dv-prev").hidden = $("dv-next").hidden = set.length < 2;
     applyZoom();
     if (dv.open) history.replaceState({ popup: true }, "", "#photo-" + (cur + 1));
   }
@@ -447,7 +462,8 @@
     // once this photo is showing, fetch the next two and the previous one so moving on is quick
     if (preloadedFor !== cur) {
       preloadedFor = cur;
-      [cur + 1, cur - 1, cur + 2].forEach((j) => { if (photos[j]) new Image().src = photos[j].src; });
+      const set = navSet(), k = set.indexOf(cur);
+      [k + 1, k - 1, k + 2].forEach((j) => { const p = photos[set[j]]; if (p) new Image().src = p.src; });
     }
   });
 
@@ -494,13 +510,13 @@
     try { await navigator.clipboard.writeText(url); shareLabel("Link copied ✓"); }
     catch (e) { window.prompt("Copy this link:", url); }
   });
-  $("dv-prev").addEventListener("click", () => showPhoto(cur - 1));
-  $("dv-next").addEventListener("click", () => showPhoto(cur + 1));
+  $("dv-prev").addEventListener("click", () => step(-1));
+  $("dv-next").addEventListener("click", () => step(1));
   $("dv-zin").addEventListener("click", () => { const [cx, cy] = frameCentre(); zoomAt(s * 1.6, cx + tx, cy + ty); });
   $("dv-zout").addEventListener("click", () => { const [cx, cy] = frameCentre(); zoomAt(s / 1.6, cx + tx, cy + ty); });
   dv.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowLeft") showPhoto(cur - 1);
-    if (e.key === "ArrowRight") showPhoto(cur + 1);
+    if (e.key === "ArrowLeft") step(-1);
+    if (e.key === "ArrowRight") step(1);
   });
   window.addEventListener("resize", () => { if (dv.open) { fitFrame(); applyZoom(); } });
 
@@ -605,7 +621,7 @@
     if (e.type !== "pointerup" || g.pinched || g.pinch) return;
     const dx = p.x - g.x, dy = p.y - g.y;
     if (!g.moved) tapAt(p.x, p.y);
-    else if (s <= 1.01 && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) showPhoto(cur + (dx < 0 ? 1 : -1));
+    else if (s <= 1.01 && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
   }
   stage.addEventListener("pointerup", endPointer);
   stage.addEventListener("pointercancel", endPointer);
