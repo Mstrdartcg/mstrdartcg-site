@@ -1,6 +1,6 @@
 // Generated automatically from eBay. Do not edit by hand.
 window.LISTINGS = {
- "updatedAt": "2026-12-07T12:51:32.306Z",
+ "updatedAt": "2026-12-07T15:09:40.220Z",
  "seller": "mstrdartcg",
  "items": [
   {
@@ -9,7 +9,7 @@ window.LISTINGS = {
    "ebayPrice": 40,
    "currency": "USD",
    "condition": "New",
-   "url": "https://www.ebay.com/itm/188667005850?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FsG2%2FgbDMzLAz63RKNfulbwwHL5slkeN7OiRVq3BBlBTviQgXJSdx7jHhXzOY%2F8BoP4V9Y5Mt6HEg5sVFwzF3%2BP2SezZ98H4EcoThwoxT1AYqjBsHY8Pu794BsnVWPHyjUWG%2FNVcjkJpFzeCo76w0qw79cGDZU4sgwX2p%2Flx9zx%2FPaiUT2QbEH7EthqdSyudY%3D",
+   "url": "https://www.ebay.com/itm/188667005850?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FsG2%2FgbDMzLAz63RKNfulbwwHL5slkeN7OiRVq3BBlBarCVP6Y9MRFaQVmHD9tSpW%2FLaOmBtitHbXcV5%2FnTlAVJBt0oW7mN1ThdwIkO%2FD3JWu%2FslgJd69y4mHbuPlG92%2B8HoNs6x4esLzy817v1nqJwsofm%2BthsA5IH5d6VuB5hNQTlnU7PdL4NBm%2FVePY4Cc%3D",
    "image": "https://i.ebayimg.com/images/g/1yUAAeSw7dlqXUoh/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/1yUAAeSw7dlqXUoh/s-l1600.jpg",
@@ -99,33 +99,6 @@ window.LISTINGS = {
    }
   },
   {
-   "id": "188122278918",
-   "title": "Sealed Rayquaza Pokemon Get Coin TOMY 2004 Limited Not for Sale Nintendo ADV",
-   "ebayPrice": 50,
-   "currency": "USD",
-   "condition": "New",
-   "url": "https://www.ebay.com/itm/188122278918",
-   "image": "https://i.ebayimg.com/images/g/RpEAAeSwVeRpdkOW/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/RpEAAeSwVeRpdkOW/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/Rs0AAeSwzrZpdkLr/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/kjgAAeSwHOBpdkMT/s-l1600.jpg"
-   ],
-   "description": "US Based, free shipping 100% feedback. Any questions please ask.\n\nSealed Rayquaza Pokemon Get Coin TOMY 2004 Limited Not for Sale Nintendo ADV",
-   "listedAt": "2026-03-05T06:27:27.000Z",
-   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
-   "aspects": {
-    "Brand": "TOMY",
-    "Character": "Rayquaza",
-    "Color": "Gold",
-    "Material": "Metal",
-    "Year Manufactured": "2004",
-    "Franchise": "Pokémon",
-    "TV Show": "Pokémon",
-    "Country of Origin": "China"
-   }
-  },
-  {
    "id": "188299580779",
    "title": "Takara Tomy Arts 2014 Pokemon Tretta Eevee Box with shrink Japanese",
    "ebayPrice": 125,
@@ -205,34 +178,6 @@ window.LISTINGS = {
    }
   },
   {
-   "id": "188507649105",
-   "title": "Japanese Pokémon: Giratina and the Sky Warrior Fabric 7 Eleven Banner Pair",
-   "ebayPrice": 700,
-   "currency": "USD",
-   "condition": "Used",
-   "url": "https://www.ebay.com/itm/188507649105",
-   "image": "https://i.ebayimg.com/images/g/aicAAeSwOgVqLbTB/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/aicAAeSwOgVqLbTB/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/yowAAeSwyadqLbTB/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/kMIAAeSwM8pqLbTC/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/yYMAAeSwURVqLbTC/s-l1600.jpg"
-   ],
-   "description": "Japanese Pokémon fabric banner pair advertised at 7 eleven stores. Condition and sizing can be seen in photos provided.\n\nAny questions please ask.",
-   "listedAt": "2026-06-13T19:53:36.000Z",
-   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
-   "aspects": {
-    "Brand": "Nintendo",
-    "Movie": "Pokémon: Giratina and the Sky Warrior",
-    "Language": "Japanese",
-    "Theme": "Anime & Manga",
-    "Material": "Fabric",
-    "Franchise": "Pokémon",
-    "TV Show": "Pokémon",
-    "Country of Origin": "Japan"
-   }
-  },
-  {
    "id": "188840279033",
    "title": "SEALED Black Mega Rayquaza Kellogg Sticker Japan Pokemon 2015 Hoopa Movie US",
    "ebayPrice": 150,
@@ -260,6 +205,61 @@ window.LISTINGS = {
     "Brand": "Pokemon",
     "Type": "Sticker",
     "Language": "Japanese",
+    "Country of Origin": "Japan"
+   }
+  },
+  {
+   "id": "188122278918",
+   "title": "Sealed Rayquaza Pokemon Get Coin TOMY 2004 Limited Not for Sale Nintendo ADV",
+   "ebayPrice": 50,
+   "currency": "USD",
+   "condition": "New",
+   "url": "https://www.ebay.com/itm/188122278918",
+   "image": "https://i.ebayimg.com/images/g/RpEAAeSwVeRpdkOW/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/RpEAAeSwVeRpdkOW/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/Rs0AAeSwzrZpdkLr/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/kjgAAeSwHOBpdkMT/s-l1600.jpg"
+   ],
+   "description": "US Based, free shipping 100% feedback. Any questions please ask.\n\nSealed Rayquaza Pokemon Get Coin TOMY 2004 Limited Not for Sale Nintendo ADV",
+   "listedAt": "2026-03-05T06:27:27.000Z",
+   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
+   "aspects": {
+    "Brand": "TOMY",
+    "Character": "Rayquaza",
+    "Color": "Gold",
+    "Material": "Metal",
+    "Year Manufactured": "2004",
+    "Franchise": "Pokémon",
+    "TV Show": "Pokémon",
+    "Country of Origin": "China"
+   }
+  },
+  {
+   "id": "188507649105",
+   "title": "Japanese Pokémon: Giratina and the Sky Warrior Fabric 7 Eleven Banner Pair",
+   "ebayPrice": 700,
+   "currency": "USD",
+   "condition": "Used",
+   "url": "https://www.ebay.com/itm/188507649105",
+   "image": "https://i.ebayimg.com/images/g/aicAAeSwOgVqLbTB/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/aicAAeSwOgVqLbTB/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/yowAAeSwyadqLbTB/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/kMIAAeSwM8pqLbTC/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/yYMAAeSwURVqLbTC/s-l1600.jpg"
+   ],
+   "description": "Japanese Pokémon fabric banner pair advertised at 7 eleven stores. Condition and sizing can be seen in photos provided.\n\nAny questions please ask.",
+   "listedAt": "2026-06-13T19:53:36.000Z",
+   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
+   "aspects": {
+    "Brand": "Nintendo",
+    "Movie": "Pokémon: Giratina and the Sky Warrior",
+    "Language": "Japanese",
+    "Theme": "Anime & Manga",
+    "Material": "Fabric",
+    "Franchise": "Pokémon",
+    "TV Show": "Pokémon",
     "Country of Origin": "Japan"
    }
   },
@@ -301,6 +301,32 @@ window.LISTINGS = {
    }
   },
   {
+   "id": "188166567770",
+   "title": "2011 Pokemon Gallery Ken Sugimori Collection Pokemon Center File Box Sealed",
+   "ebayPrice": 100,
+   "currency": "USD",
+   "condition": "New",
+   "url": "https://www.ebay.com/itm/188166567770",
+   "image": "https://i.ebayimg.com/images/g/dooAAeSwfbFpty6D/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/dooAAeSwfbFpty6D/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/jyAAAeSwdRtpty6D/s-l1600.jpg"
+   ],
+   "description": "Sealed, pokemon center file box from the Ken Sugimori art collection. A few different art works are currently posted. These are very hard to come by let alone sealed.",
+   "listedAt": "2026-03-15T22:11:53.000Z",
+   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
+   "aspects": {
+    "Brand": "Pokémon Center",
+    "Character": "n, zekrom",
+    "Color": "Blue",
+    "Theme": "Animation, Anime & Manga, Video Games",
+    "Year Manufactured": "2011",
+    "Material": "Paper, Plastic",
+    "Franchise": "Pokémon",
+    "TV Show": "Pokémon"
+   }
+  },
+  {
    "id": "187990496956",
    "title": "Club Nintendo Mario Playing Cards 2012 Rare Official Premium Brand New",
    "ebayPrice": 35,
@@ -325,32 +351,6 @@ window.LISTINGS = {
     "Age": "Everyone",
     "Country of Origin": "Japan",
     "California Prop 65 Warning": "No"
-   }
-  },
-  {
-   "id": "188166567770",
-   "title": "2011 Pokemon Gallery Ken Sugimori Collection Pokemon Center File Box Sealed",
-   "ebayPrice": 100,
-   "currency": "USD",
-   "condition": "New",
-   "url": "https://www.ebay.com/itm/188166567770",
-   "image": "https://i.ebayimg.com/images/g/dooAAeSwfbFpty6D/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/dooAAeSwfbFpty6D/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/jyAAAeSwdRtpty6D/s-l1600.jpg"
-   ],
-   "description": "Sealed, pokemon center file box from the Ken Sugimori art collection. A few different art works are currently posted. These are very hard to come by let alone sealed.",
-   "listedAt": "2026-03-15T22:11:53.000Z",
-   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
-   "aspects": {
-    "Brand": "Pokémon Center",
-    "Character": "n, zekrom",
-    "Color": "Blue",
-    "Theme": "Animation, Anime & Manga, Video Games",
-    "Year Manufactured": "2011",
-    "Material": "Paper, Plastic",
-    "Franchise": "Pokémon",
-    "TV Show": "Pokémon"
    }
   },
   {
@@ -408,19 +408,19 @@ window.LISTINGS = {
    }
   },
   {
-   "id": "188507704828",
-   "title": "Japanese Pokémon Sleep Promotional Family Mart Fabric Banner ",
-   "ebayPrice": 150,
+   "id": "188507708638",
+   "title": "Japanese Pokémon Tsutaya Pikachu And Pichu Promotional Fabric Banner ",
+   "ebayPrice": 100,
    "currency": "USD",
    "condition": "Used",
-   "url": "https://www.ebay.com/itm/188507704828",
-   "image": "https://i.ebayimg.com/images/g/vF8AAeSwmOFqLbkw/s-l1600.jpg",
+   "url": "https://www.ebay.com/itm/188507708638",
+   "image": "https://i.ebayimg.com/images/g/5jAAAeSwwHJqLbpC/s-l1600.jpg",
    "images": [
-    "https://i.ebayimg.com/images/g/vF8AAeSwmOFqLbkw/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/rvAAAeSwK3ZqLbkw/s-l1600.jpg"
+    "https://i.ebayimg.com/images/g/5jAAAeSwwHJqLbpC/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/pl8AAeSwWptqLbpC/s-l1600.jpg"
    ],
    "description": "Japanese Pokémon fabric banner. Condition and sizing can be seen in photos provided.\n\nAny questions please ask.",
-   "listedAt": "2026-06-13T20:11:23.000Z",
+   "listedAt": "2026-06-13T20:15:59.000Z",
    "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
    "aspects": {
     "Brand": "Nintendo",
@@ -435,19 +435,19 @@ window.LISTINGS = {
    }
   },
   {
-   "id": "188507708638",
-   "title": "Japanese Pokémon Tsutaya Pikachu And Pichu Promotional Fabric Banner ",
-   "ebayPrice": 100,
+   "id": "188507704828",
+   "title": "Japanese Pokémon Sleep Promotional Family Mart Fabric Banner ",
+   "ebayPrice": 150,
    "currency": "USD",
    "condition": "Used",
-   "url": "https://www.ebay.com/itm/188507708638",
-   "image": "https://i.ebayimg.com/images/g/5jAAAeSwwHJqLbpC/s-l1600.jpg",
+   "url": "https://www.ebay.com/itm/188507704828",
+   "image": "https://i.ebayimg.com/images/g/vF8AAeSwmOFqLbkw/s-l1600.jpg",
    "images": [
-    "https://i.ebayimg.com/images/g/5jAAAeSwwHJqLbpC/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/pl8AAeSwWptqLbpC/s-l1600.jpg"
+    "https://i.ebayimg.com/images/g/vF8AAeSwmOFqLbkw/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/rvAAAeSwK3ZqLbkw/s-l1600.jpg"
    ],
    "description": "Japanese Pokémon fabric banner. Condition and sizing can be seen in photos provided.\n\nAny questions please ask.",
-   "listedAt": "2026-06-13T20:15:59.000Z",
+   "listedAt": "2026-06-13T20:11:23.000Z",
    "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
    "aspects": {
     "Brand": "Nintendo",
@@ -484,6 +484,34 @@ window.LISTINGS = {
     "Language": "Japanese",
     "Color": "White",
     "Theme": "Anime & Manga",
+    "Material": "Fabric",
+    "Franchise": "Pokémon",
+    "TV Show": "Pokémon",
+    "Country of Origin": "Japan"
+   }
+  },
+  {
+   "id": "188507707455",
+   "title": "Japanese Pokémon Pokopia Promotional Family Mart Fabric Banner ",
+   "ebayPrice": 125,
+   "currency": "USD",
+   "condition": "Used",
+   "url": "https://www.ebay.com/itm/188507707455",
+   "image": "https://i.ebayimg.com/images/g/n1kAAeSwHJ5qLbn-/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/n1kAAeSwHJ5qLbn-/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/ioAAAeSw6tJqLbn-/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/khEAAeSwE2hqLbn~/s-l1600.jpg"
+   ],
+   "description": "Japanese Pokémon fabric banner. Condition and sizing can be seen in photos provided.\n\nAny questions please ask.",
+   "listedAt": "2026-06-13T20:14:34.000Z",
+   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
+   "aspects": {
+    "Brand": "Nintendo",
+    "Language": "Japanese",
+    "Color": "White",
+    "Theme": "Anime & Manga",
+    "Year Manufactured": "2025",
     "Material": "Fabric",
     "Franchise": "Pokémon",
     "TV Show": "Pokémon",
@@ -538,34 +566,6 @@ window.LISTINGS = {
     "Brand": "Nintendo",
     "Language": "Japanese",
     "Theme": "Anime & Manga",
-    "Franchise": "Pokémon",
-    "TV Show": "Pokémon",
-    "Country of Origin": "Japan"
-   }
-  },
-  {
-   "id": "188507707455",
-   "title": "Japanese Pokémon Pokopia Promotional Family Mart Fabric Banner ",
-   "ebayPrice": 125,
-   "currency": "USD",
-   "condition": "Used",
-   "url": "https://www.ebay.com/itm/188507707455",
-   "image": "https://i.ebayimg.com/images/g/n1kAAeSwHJ5qLbn-/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/n1kAAeSwHJ5qLbn-/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/ioAAAeSw6tJqLbn-/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/khEAAeSwE2hqLbn~/s-l1600.jpg"
-   ],
-   "description": "Japanese Pokémon fabric banner. Condition and sizing can be seen in photos provided.\n\nAny questions please ask.",
-   "listedAt": "2026-06-13T20:14:34.000Z",
-   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
-   "aspects": {
-    "Brand": "Nintendo",
-    "Language": "Japanese",
-    "Color": "White",
-    "Theme": "Anime & Manga",
-    "Year Manufactured": "2025",
-    "Material": "Fabric",
     "Franchise": "Pokémon",
     "TV Show": "Pokémon",
     "Country of Origin": "Japan"
@@ -1041,33 +1041,6 @@ window.LISTINGS = {
    }
   },
   {
-   "id": "188752948647",
-   "title": "Japanese Pokemon 1999 Ciao Pipipi Adventure Fortune Card Jigglypuff Blue B",
-   "ebayPrice": 30,
-   "currency": "USD",
-   "condition": "Ungraded",
-   "url": "https://www.ebay.com/itm/188752948647",
-   "image": "https://i.ebayimg.com/images/g/usUAAeSwTrRqdLON/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/usUAAeSwTrRqdLON/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/~eIAAeSwsqlqdLOM/s-l1600.jpg"
-   ],
-   "description": "Japanese Pipipi fortune card, condition as is as seen in front and back photos. If any questions please ask. \n\n100% feedback, free shipping.",
-   "listedAt": "2026-08-06T16:18:11.000Z",
-   "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
-   "aspects": {
-    "Card Name": "Jigglypuff",
-    "Attribute/MTG:Color": "Blue",
-    "Attribute/MTG:Colour": "Blue",
-    "Game": "Pokémon TCG",
-    "Character": "Jigglypuff",
-    "Language": "Japanese",
-    "Year Manufactured": "1999",
-    "Card Type": "Pokémon",
-    "Country of Origin": "Japan"
-   }
-  },
-  {
    "id": "840065962910",
    "title": "Pokémon Pikachu Sticker Calendar 1998 Corocoro Kagemaru Himeno Japanese - March",
    "ebayPrice": 20,
@@ -1100,6 +1073,33 @@ window.LISTINGS = {
     "Card Type": "Pokémon",
     "Country of Origin": "Japan",
     "Character Family": "Pokemon"
+   }
+  },
+  {
+   "id": "188752948647",
+   "title": "Japanese Pokemon 1999 Ciao Pipipi Adventure Fortune Card Jigglypuff Blue B",
+   "ebayPrice": 30,
+   "currency": "USD",
+   "condition": "Ungraded",
+   "url": "https://www.ebay.com/itm/188752948647",
+   "image": "https://i.ebayimg.com/images/g/usUAAeSwTrRqdLON/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/usUAAeSwTrRqdLON/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/~eIAAeSwsqlqdLOM/s-l1600.jpg"
+   ],
+   "description": "Japanese Pipipi fortune card, condition as is as seen in front and back photos. If any questions please ask. \n\n100% feedback, free shipping.",
+   "listedAt": "2026-08-06T16:18:11.000Z",
+   "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
+   "aspects": {
+    "Card Name": "Jigglypuff",
+    "Attribute/MTG:Color": "Blue",
+    "Attribute/MTG:Colour": "Blue",
+    "Game": "Pokémon TCG",
+    "Character": "Jigglypuff",
+    "Language": "Japanese",
+    "Year Manufactured": "1999",
+    "Card Type": "Pokémon",
+    "Country of Origin": "Japan"
    }
   },
   {
@@ -1373,7 +1373,7 @@ window.LISTINGS = {
    "ebayPrice": 115,
    "currency": "USD",
    "condition": "New",
-   "url": "https://www.ebay.com/itm/188237828069?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FOT26D%2BCD6e6L5occ6xKmYc6BAv3kGzNerNx88SBItzqx%2F6cKPYdMVRmS2GEiVHScyl%2Bkk792nRQaPEBfsZfR31%2Fh4vmWg3xg3o2f9B6p0Fuo1XaOi1UIOKI1qiYzHqZaUINaqaBQNdRcDoeCiM%2BBJilRPI5NVCTRJgc%2F26r598WsjychR5AbmWbXtB5o3Zpg%3D",
+   "url": "https://www.ebay.com/itm/188237828069?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FOT26D%2BCD6e6L5occ6xKmYc6BAv3kGzNerNx88SBItzqWg55dnUt8YZ3iOLvQ6RCDR5ss%2FL8zwQp7tZyA%2BJXXI5kShvNCDgLGTBI%2BCzpr8VtZZ89C5H60B8jBjHYAOYkBU7x2dkbj1LTuBiz06L4uKV8jJ4kLDjnZMkLfGaSZOze7eRM8PN%2BDs7ZG6I6gfQNw%3D",
    "image": "https://i.ebayimg.com/images/g/xwkAAeSw0OtpzsXN/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/xwkAAeSw0OtpzsXN/s-l1600.jpg",
