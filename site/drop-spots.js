@@ -2610,5 +2610,33 @@ window.DROP_SPOTS = {
     "chimchar": [[0.039, 0.419, 0.735, 0.18]],
     "piloswine": [[0.087, 0.592, 0.303, 0.12]],
     "buneary": [[0.007, 0.712, 0.447, 0.173]]
+  },
+  "18TubWiFzQB1pbARM8n-3ZXDlF2avqLSL": {
+    "eevee": [[0.06, 0.105, 0.752, 0.36]],
+    "popplio": [[0.043, 0.419, 0.519, 0.186]],
+    "torracat": [[0.027, 0.659, 0.618, 0.246]]
+  },
+  "1u3iOkTj7lAnnsF6nmD58J4cXnHvepOX6": {
+    "rowlet": [[0.121, 0.045, 0.276, 0.1]],
+    "pikachu": [[0.073, 0.132, 0.747, 0.4]]
+  },
+  "1zefxy8uUwanVgqkL7FwGTarll2a7GeHH": {
+    "rowlet": [[0, 0.019, 0.401, 0.44]]
+  },
+  "15zQ1IcHoriHzC5xkKkj30sX2XHRVNTb6": {
+    "eevee": [[0.289, 0.019, 0.502, 0.173]],
+    "lucario": [[0.085, 0.232, 0.737, 0.173]],
+    "grookey": [[0.43, 0.452, 0.392, 0.16]]
+  },
+  "1Dw-fkCHnTmq768z7110qdZjf8uvuoP8L": {
+    "pikachu": [[0.1, 0.079, 0.66, 0.273]],
+    "scorbunny": [[0.393, 0.365, 0.414, 0.2]],
+    "sobble": [[0.022, 0.605, 0.596, 0.26]]
+  },
+  "1rxdxRA8_NHrMoBikVYKotlQ2kd7PbxX4": {
+    "pikachu": [[0.275, 0.012, 0.517, 0.113]]
+  },
+  "1zdlhi9LrcYOqQE0fRmk07BTh1DoO4IBQ": {
+    "pikachu": [[0.064, 0.132, 0.624, 0.667]]
   }
 };
