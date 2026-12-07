@@ -556,7 +556,9 @@
   // finds "Charizard Full Art VMAX"), and "&" matches "and".
   const norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "")
     .toLowerCase().replace(/&/g, " and ").replace(/['’]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
-  const searchText = new Map(items.map((it) => [it, " " + norm(`${it.title} ${it.condition || ""}`) + " "]));
+  // tags.js adds the Pokémon seen in each listing's photos
+  const TAGS = window.ITEM_TAGS || {};
+  const searchText = new Map(items.map((it) => [it, " " + norm(`${it.title} ${it.condition || ""} ${(TAGS[it.id] || []).join(" ")}`) + " "]));
   // collector shorthand: typing either side finds the other
   const ALIASES = {
     nm: "near mint", lp: "lightly played", mp: "moderately played", hp: "heavily played",
