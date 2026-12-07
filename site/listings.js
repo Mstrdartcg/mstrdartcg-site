@@ -1,6 +1,6 @@
 // Generated automatically from eBay. Do not edit by hand.
 window.LISTINGS = {
- "updatedAt": "2026-12-07T04:01:15.883Z",
+ "updatedAt": "2026-12-07T05:02:24.676Z",
  "seller": "mstrdartcg",
  "items": [
   {
@@ -9,7 +9,7 @@ window.LISTINGS = {
    "ebayPrice": 40,
    "currency": "USD",
    "condition": "New",
-   "url": "https://www.ebay.com/itm/188667005850?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FsG2%2FgbDMzLAz63RKNfulbwwHL5slkeN7OiRVq3BBlBf2aQR2oRgmI26rpu8FMSKMnDXDe8P8SxaDZDP6itOh1T0n5GzJ2%2FQy9CTsYxXDWyvMpXcoJOG41uMHsvTFKS8UlEC6IlXIhWpSUVDYoPfEEkO7tkhzjh9lsSjanyH4Xz%2FzgNfJM%2Fb0IOxdeljMCV84%3D",
+   "url": "https://www.ebay.com/itm/188667005850?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FsG2%2FgbDMzLAz63RKNfulbwwHL5slkeN7OiRVq3BBlBULMlpZ%2FvmFdz0IZsZmgJW6hRZ57%2B1iC4guOG1B2cc5hNpaUAq3BN%2BPgbRpwJri13nB3OMMtLiOxsLgNEhBTqrqITkrlXIud1cN0F3IBD0uzqkLhz%2B%2BBKYneH5Ncobs%2F0A6sCQHuccCf9kNXQSp4SpE%3D",
    "image": "https://i.ebayimg.com/images/g/1yUAAeSw7dlqXUoh/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/1yUAAeSw7dlqXUoh/s-l1600.jpg",
@@ -99,42 +99,6 @@ window.LISTINGS = {
    }
   },
   {
-   "id": "840062780696",
-   "title": "Pokemon Center News Celebi Gameboy Advance Advertisement Near Mint US Seller ",
-   "ebayPrice": 175,
-   "currency": "USD",
-   "condition": "New",
-   "url": "https://www.ebay.com/itm/840062780696",
-   "image": "https://i.ebayimg.com/images/g/Z-gAAeSwsR5po3im/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/Z-gAAeSwsR5po3im/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/e7EAAeSwTz5po3im/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/gosAAeSww4Bpo3in/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/igsAAeSwEXNpo3in/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/dBsAAeSwVHlpo3in/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/igMAAeSwuFlpo3io/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/f7sAAeSwKpFpo3io/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/fRAAAeSw0oxpo3io/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/isYAAeSwpSRpo3io/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/k3YAAeSwtCZpo3ip/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/b2kAAeSwkOFpo3ip/s-l1600.jpg"
-   ],
-   "description": "Very clean Pokemon Center News Celebi Gameboy Advance advertisement. Please see photos for exact item and closeups. \n\nAny questions, please ask.",
-   "listedAt": "2026-10-26T18:18:47.000Z",
-   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
-   "aspects": {
-    "Brand": "Pokémon Center",
-    "Character": "celebi",
-    "Language": "Japanese",
-    "Theme": "Advertising",
-    "Material": "Paper",
-    "Year Manufactured": "2001",
-    "Franchise": "Pokémon",
-    "TV Show": "Pokémon",
-    "Country of Origin": "Japan"
-   }
-  },
-  {
    "id": "188299580779",
    "title": "Takara Tomy Arts 2014 Pokemon Tretta Eevee Box with shrink Japanese",
    "ebayPrice": 125,
@@ -175,6 +139,42 @@ window.LISTINGS = {
     "Theme": "Anime & Manga",
     "Country of Origin": "Japan",
     "Item Weight": "NA"
+   }
+  },
+  {
+   "id": "840062780696",
+   "title": "Pokemon Center News Celebi Gameboy Advance Advertisement Near Mint US Seller ",
+   "ebayPrice": 175,
+   "currency": "USD",
+   "condition": "New",
+   "url": "https://www.ebay.com/itm/840062780696",
+   "image": "https://i.ebayimg.com/images/g/Z-gAAeSwsR5po3im/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/Z-gAAeSwsR5po3im/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/e7EAAeSwTz5po3im/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/gosAAeSww4Bpo3in/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/igsAAeSwEXNpo3in/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/dBsAAeSwVHlpo3in/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/igMAAeSwuFlpo3io/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/f7sAAeSwKpFpo3io/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/fRAAAeSw0oxpo3io/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/isYAAeSwpSRpo3io/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/k3YAAeSwtCZpo3ip/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/b2kAAeSwkOFpo3ip/s-l1600.jpg"
+   ],
+   "description": "Very clean Pokemon Center News Celebi Gameboy Advance advertisement. Please see photos for exact item and closeups. \n\nAny questions, please ask.",
+   "listedAt": "2026-10-26T18:18:47.000Z",
+   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
+   "aspects": {
+    "Brand": "Pokémon Center",
+    "Character": "celebi",
+    "Language": "Japanese",
+    "Theme": "Advertising",
+    "Material": "Paper",
+    "Year Manufactured": "2001",
+    "Franchise": "Pokémon",
+    "TV Show": "Pokémon",
+    "Country of Origin": "Japan"
    }
   },
   {
@@ -435,6 +435,33 @@ window.LISTINGS = {
    }
   },
   {
+   "id": "188507704828",
+   "title": "Japanese Pokémon Sleep Promotional Family Mart Fabric Banner ",
+   "ebayPrice": 150,
+   "currency": "USD",
+   "condition": "Used",
+   "url": "https://www.ebay.com/itm/188507704828",
+   "image": "https://i.ebayimg.com/images/g/vF8AAeSwmOFqLbkw/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/vF8AAeSwmOFqLbkw/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/rvAAAeSwK3ZqLbkw/s-l1600.jpg"
+   ],
+   "description": "Japanese Pokémon fabric banner. Condition and sizing can be seen in photos provided.\n\nAny questions please ask.",
+   "listedAt": "2026-06-13T20:11:23.000Z",
+   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
+   "aspects": {
+    "Brand": "Nintendo",
+    "Language": "Japanese",
+    "Color": "White",
+    "Theme": "Anime & Manga",
+    "Year Manufactured": "2025",
+    "Material": "Fabric",
+    "Franchise": "Pokémon",
+    "TV Show": "Pokémon",
+    "Country of Origin": "Japan"
+   }
+  },
+  {
    "id": "188507656892",
    "title": "Japanese Pokémon Ranger and the Temple of the Sea Fabric 7 Eleven Banner Pair",
    "ebayPrice": 600,
@@ -457,6 +484,34 @@ window.LISTINGS = {
     "Language": "Japanese",
     "Color": "White",
     "Theme": "Anime & Manga",
+    "Material": "Fabric",
+    "Franchise": "Pokémon",
+    "TV Show": "Pokémon",
+    "Country of Origin": "Japan"
+   }
+  },
+  {
+   "id": "188507707455",
+   "title": "Japanese Pokémon Pokopia Promotional Family Mart Fabric Banner ",
+   "ebayPrice": 125,
+   "currency": "USD",
+   "condition": "Used",
+   "url": "https://www.ebay.com/itm/188507707455",
+   "image": "https://i.ebayimg.com/images/g/n1kAAeSwHJ5qLbn-/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/n1kAAeSwHJ5qLbn-/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/ioAAAeSw6tJqLbn-/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/khEAAeSwE2hqLbn~/s-l1600.jpg"
+   ],
+   "description": "Japanese Pokémon fabric banner. Condition and sizing can be seen in photos provided.\n\nAny questions please ask.",
+   "listedAt": "2026-06-13T20:14:34.000Z",
+   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
+   "aspects": {
+    "Brand": "Nintendo",
+    "Language": "Japanese",
+    "Color": "White",
+    "Theme": "Anime & Manga",
+    "Year Manufactured": "2025",
     "Material": "Fabric",
     "Franchise": "Pokémon",
     "TV Show": "Pokémon",
@@ -517,33 +572,6 @@ window.LISTINGS = {
    }
   },
   {
-   "id": "188507704828",
-   "title": "Japanese Pokémon Sleep Promotional Family Mart Fabric Banner ",
-   "ebayPrice": 150,
-   "currency": "USD",
-   "condition": "Used",
-   "url": "https://www.ebay.com/itm/188507704828",
-   "image": "https://i.ebayimg.com/images/g/vF8AAeSwmOFqLbkw/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/vF8AAeSwmOFqLbkw/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/rvAAAeSwK3ZqLbkw/s-l1600.jpg"
-   ],
-   "description": "Japanese Pokémon fabric banner. Condition and sizing can be seen in photos provided.\n\nAny questions please ask.",
-   "listedAt": "2026-06-13T20:11:23.000Z",
-   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
-   "aspects": {
-    "Brand": "Nintendo",
-    "Language": "Japanese",
-    "Color": "White",
-    "Theme": "Anime & Manga",
-    "Year Manufactured": "2025",
-    "Material": "Fabric",
-    "Franchise": "Pokémon",
-    "TV Show": "Pokémon",
-    "Country of Origin": "Japan"
-   }
-  },
-  {
    "id": "188507663522",
    "title": "Japanese Pokémon The Rise of Darkrai Dialga, Palkia Fabric 7 Eleven Banner Pair",
    "ebayPrice": 600,
@@ -566,34 +594,6 @@ window.LISTINGS = {
     "Language": "Japanese",
     "Color": "White",
     "Theme": "Anime & Manga",
-    "Material": "Fabric",
-    "Franchise": "Pokémon",
-    "TV Show": "Pokémon",
-    "Country of Origin": "Japan"
-   }
-  },
-  {
-   "id": "188507707455",
-   "title": "Japanese Pokémon Pokopia Promotional Family Mart Fabric Banner ",
-   "ebayPrice": 125,
-   "currency": "USD",
-   "condition": "Used",
-   "url": "https://www.ebay.com/itm/188507707455",
-   "image": "https://i.ebayimg.com/images/g/n1kAAeSwHJ5qLbn-/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/n1kAAeSwHJ5qLbn-/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/ioAAAeSw6tJqLbn-/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/khEAAeSwE2hqLbn~/s-l1600.jpg"
-   ],
-   "description": "Japanese Pokémon fabric banner. Condition and sizing can be seen in photos provided.\n\nAny questions please ask.",
-   "listedAt": "2026-06-13T20:14:34.000Z",
-   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
-   "aspects": {
-    "Brand": "Nintendo",
-    "Language": "Japanese",
-    "Color": "White",
-    "Theme": "Anime & Manga",
-    "Year Manufactured": "2025",
     "Material": "Fabric",
     "Franchise": "Pokémon",
     "TV Show": "Pokémon",
@@ -861,41 +861,6 @@ window.LISTINGS = {
    }
   },
   {
-   "id": "840065991694",
-   "title": "Pokémon Pikachu Sticker Calendar 1998 Corocoro Kagemaru Himeno September",
-   "ebayPrice": 20,
-   "currency": "USD",
-   "condition": "Ungraded",
-   "url": "https://www.ebay.com/itm/840065991694",
-   "image": "https://i.ebayimg.com/images/g/-usAAeSwjjtq4Ndh/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/-usAAeSwjjtq4Ndh/s-l1600.jpg"
-   ],
-   "description": "Individual Calendar sticker illustrated by Kagemaru Himeno.",
-   "listedAt": "2026-10-27T16:55:48.000Z",
-   "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
-   "aspects": {
-    "Card Size": "Japanese",
-    "Autographed": "No",
-    "Set": "Promo",
-    "Character": "Pikachu",
-    "Custom Bundle": "No",
-    "Year Manufactured": "1998",
-    "Material": "Paper",
-    "Age Level": "4+",
-    "Modified Item": "No",
-    "Rarity": "Rare",
-    "Game": "Pokémon TCG",
-    "Language": "Japanese",
-    "Illustrator": "Kagemaru Himeno",
-    "Manufacturer": "Nintendo",
-    "Features": "Promo",
-    "Card Type": "Pokémon",
-    "Country of Origin": "Japan",
-    "Character Family": "Pokemon"
-   }
-  },
-  {
    "id": "188752939345",
    "title": "Japanese Pokemon 1999 Ciao Pipipi Adventure Fortune Card Pikachu Blue B",
    "ebayPrice": 85,
@@ -949,18 +914,18 @@ window.LISTINGS = {
    }
   },
   {
-   "id": "840065992385",
-   "title": "Pokémon Pikachu Sticker Calendar 1998 Corocoro Kagemaru Himeno November",
+   "id": "840065991694",
+   "title": "Pokémon Pikachu Sticker Calendar 1998 Corocoro Kagemaru Himeno September",
    "ebayPrice": 20,
    "currency": "USD",
    "condition": "Ungraded",
-   "url": "https://www.ebay.com/itm/840065992385",
-   "image": "https://i.ebayimg.com/images/g/DAEAAeSw4wxq4Nel/s-l1600.jpg",
+   "url": "https://www.ebay.com/itm/840065991694",
+   "image": "https://i.ebayimg.com/images/g/-usAAeSwjjtq4Ndh/s-l1600.jpg",
    "images": [
-    "https://i.ebayimg.com/images/g/DAEAAeSw4wxq4Nel/s-l1600.jpg"
+    "https://i.ebayimg.com/images/g/-usAAeSwjjtq4Ndh/s-l1600.jpg"
    ],
    "description": "Individual Calendar sticker illustrated by Kagemaru Himeno.",
-   "listedAt": "2026-10-27T16:56:35.000Z",
+   "listedAt": "2026-10-27T16:55:48.000Z",
    "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
    "aspects": {
     "Card Size": "Japanese",
@@ -981,6 +946,33 @@ window.LISTINGS = {
     "Card Type": "Pokémon",
     "Country of Origin": "Japan",
     "Character Family": "Pokemon"
+   }
+  },
+  {
+   "id": "188752948647",
+   "title": "Japanese Pokemon 1999 Ciao Pipipi Adventure Fortune Card Jigglypuff Blue B",
+   "ebayPrice": 30,
+   "currency": "USD",
+   "condition": "Ungraded",
+   "url": "https://www.ebay.com/itm/188752948647",
+   "image": "https://i.ebayimg.com/images/g/usUAAeSwTrRqdLON/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/usUAAeSwTrRqdLON/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/~eIAAeSwsqlqdLOM/s-l1600.jpg"
+   ],
+   "description": "Japanese Pipipi fortune card, condition as is as seen in front and back photos. If any questions please ask. \n\n100% feedback, free shipping.",
+   "listedAt": "2026-08-06T16:18:11.000Z",
+   "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
+   "aspects": {
+    "Card Name": "Jigglypuff",
+    "Attribute/MTG:Color": "Blue",
+    "Attribute/MTG:Colour": "Blue",
+    "Game": "Pokémon TCG",
+    "Character": "Jigglypuff",
+    "Language": "Japanese",
+    "Year Manufactured": "1999",
+    "Card Type": "Pokémon",
+    "Country of Origin": "Japan"
    }
   },
   {
@@ -1016,30 +1008,38 @@ window.LISTINGS = {
    }
   },
   {
-   "id": "188752948647",
-   "title": "Japanese Pokemon 1999 Ciao Pipipi Adventure Fortune Card Jigglypuff Blue B",
-   "ebayPrice": 30,
+   "id": "840065992385",
+   "title": "Pokémon Pikachu Sticker Calendar 1998 Corocoro Kagemaru Himeno November",
+   "ebayPrice": 20,
    "currency": "USD",
    "condition": "Ungraded",
-   "url": "https://www.ebay.com/itm/188752948647",
-   "image": "https://i.ebayimg.com/images/g/usUAAeSwTrRqdLON/s-l1600.jpg",
+   "url": "https://www.ebay.com/itm/840065992385",
+   "image": "https://i.ebayimg.com/images/g/DAEAAeSw4wxq4Nel/s-l1600.jpg",
    "images": [
-    "https://i.ebayimg.com/images/g/usUAAeSwTrRqdLON/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/~eIAAeSwsqlqdLOM/s-l1600.jpg"
+    "https://i.ebayimg.com/images/g/DAEAAeSw4wxq4Nel/s-l1600.jpg"
    ],
-   "description": "Japanese Pipipi fortune card, condition as is as seen in front and back photos. If any questions please ask. \n\n100% feedback, free shipping.",
-   "listedAt": "2026-08-06T16:18:11.000Z",
+   "description": "Individual Calendar sticker illustrated by Kagemaru Himeno.",
+   "listedAt": "2026-10-27T16:56:35.000Z",
    "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
    "aspects": {
-    "Card Name": "Jigglypuff",
-    "Attribute/MTG:Color": "Blue",
-    "Attribute/MTG:Colour": "Blue",
+    "Card Size": "Japanese",
+    "Autographed": "No",
+    "Set": "Promo",
+    "Character": "Pikachu",
+    "Custom Bundle": "No",
+    "Year Manufactured": "1998",
+    "Material": "Paper",
+    "Age Level": "4+",
+    "Modified Item": "No",
+    "Rarity": "Rare",
     "Game": "Pokémon TCG",
-    "Character": "Jigglypuff",
     "Language": "Japanese",
-    "Year Manufactured": "1999",
+    "Illustrator": "Kagemaru Himeno",
+    "Manufacturer": "Nintendo",
+    "Features": "Promo",
     "Card Type": "Pokémon",
-    "Country of Origin": "Japan"
+    "Country of Origin": "Japan",
+    "Character Family": "Pokemon"
    }
   },
   {
@@ -1373,7 +1373,7 @@ window.LISTINGS = {
    "ebayPrice": 115,
    "currency": "USD",
    "condition": "New",
-   "url": "https://www.ebay.com/itm/188237828069?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FOT26D%2BCD6e6L5occ6xKmYc6BAv3kGzNerNx88SBItzuF1dl9y3J%2F6lBuEWjbXpll6d2pDzwlop6AyQMQIRHo2G3XbqwdQJzXyv4QAtGHtEA4Xpkmp3zDOkfXni%2BFUmUVWqqVCQ9A0X6zSF2wsZMPUmtNjd%2BDRavH4CDMhBnAnVlrri5DHnJPiXuIIyFRmS7E%3D",
+   "url": "https://www.ebay.com/itm/188237828069?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FOT26D%2BCD6e6L5occ6xKmYc6BAv3kGzNerNx88SBItzkAhouUhjzq5FQjKUNReFBs8JaMjCOfnjFwoTA9f5CRM5VgQdWvVOotG7YxRWTHYm5B94lgGxv7oAg00tx7u3PskGwrD07stwMYOvt2GxtJRvTEBbQa5dRqA1qgQn2IDrz%2Fns0PI7UG5A4IRkU1uckw%3D",
    "image": "https://i.ebayimg.com/images/g/xwkAAeSw0OtpzsXN/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/xwkAAeSw0OtpzsXN/s-l1600.jpg",
