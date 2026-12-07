@@ -2562,5 +2562,53 @@ window.DROP_SPOTS = {
   },
   "1WikRB2Bu6mfUPhR6lvLTvqs7mvwo9_1R": {
     "pikachu": [[0.228, 0.445, 0.415, 0.094]]
+  },
+  "1qbSyRNlJs3t2Zatqm5c4kwXyz67uTzNT": {
+    "pikachu": [[0.252, 0.032, 0.479, 0.093]],
+    "zarude": [[0.106, 0.592, 0.792, 0.353]]
+  },
+  "1zjTC6AzBwLRnpOxwGI7YlSy6-MxARiSo": {
+    "palkia": [[0.235, 0.072, 0.446, 0.127]]
+  },
+  "16sMPW_d8CcJlPJd3t7DBE2TDOWk2718w": {
+    "dialga": [[0.228, 0.019, 0.451, 0.093]]
+  },
+  "1S11qpiEghwTicrMcA3aitYdw8H9fIOwJ": {
+    "pichu": [[0.208, 0.339, 0.467, 0.133], [0.592, 0.672, 0.1, 0.047]],
+    "pikachu": [[0.125, 0.445, 0.683, 0.227]],
+    "arceus": [[0.242, 0.232, 0.1, 0.067]]
+  },
+  "1hMU44v__NqUKHQz1_nxN3D06FnJQ2UBo": {
+    "pichu": [[0.236, 0.319, 0.51, 0.14], [0.658, 0.732, 0.088, 0.053]],
+    "pikachu": [[0.149, 0.445, 0.728, 0.28]],
+    "arceus": [[0.251, 0.172, 0.116, 0.1]]
+  },
+  "1I_mMrStb17PPoXNlEtueIPiUBE6mgs0P": {
+    "cherrim": [[0.292, 0.039, 0.427, 0.153]],
+    "pachirisu": [[0.149, 0.159, 0.618, 0.2]]
+  },
+  "17vnTOyrV8-TashTbqVcbJbjhIUD2Ujm7": {
+    "pikachu": [[0.055, 0.145, 0.662, 0.22]]
+  },
+  "1T6k4ucSRH-tpW8L3jm4G40an05dBpBOQ": {
+    "turtwig": [[0.119, 0.305, 0.559, 0.227]],
+    "chimchar": [[0.023, 0.499, 0.608, 0.353]]
+  },
+  "1VyUXBTLVjd2qC_UXALhyIP-0HdfhJyPU": {
+    "piplup": [[0.239, 0.285, 0.596, 0.187]],
+    "pikachu": [[0.222, 0.425, 0.53, 0.36]]
+  },
+  "1pvcLmDl_LEIQtXupIu9vBFGGO0oV8hEz": {
+    "croagunk": [[0.121, 0.005, 0.323, 0.12]],
+    "froslass": [[0.234, 0.119, 0.258, 0.053]],
+    "turtwig": [[0.089, 0.172, 0.45, 0.147]],
+    "pikachu": [[0.072, 0.252, 0.743, 0.22]]
+  },
+  "1MtKuVYTggS30RoqCCOxEKBOz4CCJvEJ5": {
+    "pachirisu": [[0.422, 0.205, 0.304, 0.087]],
+    "piplup": [[0.055, 0.285, 0.591, 0.2]],
+    "chimchar": [[0.039, 0.419, 0.735, 0.18]],
+    "piloswine": [[0.087, 0.592, 0.303, 0.12]],
+    "buneary": [[0.007, 0.712, 0.447, 0.173]]
   }
 };
