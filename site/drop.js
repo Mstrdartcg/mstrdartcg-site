@@ -346,8 +346,10 @@
 
   // ---------- highlight the searched Pokémon (positions from drop-spots.js) ----------
   const SPOTS = window.DROP_SPOTS || {};
+  let spotLit = false; // did the open photo get an outline for the search? (if not, the counter says so)
   function drawSpots(p, W, H) {
     const spots = SPOTS[p.id];
+    spotLit = false;
     if (!spots || !searchWords.length) return;
     const g = document.createElementNS(SVG, "g");
     g.setAttribute("class", "spots");
@@ -392,6 +394,7 @@
         for (const n of ex.length ? ex : names.filter((n) => starts(n, w))) lit.add(n.name);
       }
     }
+    spotLit = lit.size > 0;
     for (const [name, boxes] of Object.entries(spots)) {
       if (!lit.has(name)) continue;
       for (const [x, y, w, h] of boxes) {
@@ -447,7 +450,7 @@
     track("open", p, true);
     const set = navSet(), k = set.indexOf(cur);
     $("dv-count").textContent = set.length < photos.length
-      ? `${k + 1} of ${set.length} with “${searchLabel()}” · Photo ${cur + 1}`
+      ? `${k + 1} of ${set.length} with “${searchLabel()}” · Photo ${cur + 1}${spotLit ? "" : " · not outlined, look closely"}`
       : `Photo ${cur + 1} of ${photos.length}`;
     $("dv-prev").disabled = k === 0;
     $("dv-next").disabled = k === set.length - 1;
