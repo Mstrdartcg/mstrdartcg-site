@@ -943,6 +943,12 @@ dialog.dv { overscroll-behavior: contain; touch-action: pan-x pan-y; } /* no pho
 .ring-back { fill: none; stroke: rgba(17,17,19,.85); stroke-width: 7px; vector-effect: non-scaling-stroke; }
 .ring { fill: none; stroke: var(--yellow); stroke-width: 3.5px; vector-effect: non-scaling-stroke; }
 .ring-tag { fill: var(--yellow); stroke: var(--ink); stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.spots { pointer-events: none; }
+.spot-back { fill: none; stroke: rgba(17,17,19,.6); stroke-width: 9px; vector-effect: non-scaling-stroke; }
+.spot { fill: none; stroke: var(--yellow, #facc15); stroke-width: 4px; vector-effect: non-scaling-stroke; }
+.spot-tip { fill: var(--yellow, #facc15); }
+.spot-pill { fill: var(--yellow, #facc15); stroke: rgba(17,17,19,.85); stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.spot-name { fill: #111113; font-family: Inter, Arial, sans-serif; font-weight: 800; text-anchor: middle; dominant-baseline: central; }
 .ring-num { fill: var(--ink); font-family: Inter, Arial, sans-serif; font-weight: 800; text-anchor: middle; dominant-baseline: central; }
 .dv .slide-nav { top: calc(50% - 36px); }
 .dv-zoom-btns { position: absolute; right: 14px; top: 64px; z-index: 3; display: flex; flex-direction: column; gap: 8px; }

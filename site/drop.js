@@ -177,11 +177,13 @@
   const norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "")
     .toLowerCase().replace(/&/g, " and ").replace(/['’]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
   const tagText = photos.map((p) => " " + norm((TAGS[p.id] || []).join(" ")) + " ");
+  const has = (text, w) => text.includes(" " + w) || (w.length > 2 && text.includes(w));
+  let searchWords = []; // the current search, used to highlight matches in the viewer
   if (tagText.some((t) => t.trim())) {
     const q = $("drop-q"), count = $("drop-count"), tiles = [...grid.children];
-    const has = (text, w) => text.includes(" " + w) || (w.length > 2 && text.includes(w));
     function runSearch() {
       const words = norm(q.value).split(" ").filter(Boolean);
+      searchWords = words;
       let n = 0;
       tiles.forEach((t, i) => {
         const hit = !words.length || words.every((w) => has(tagText[i], w));
@@ -335,7 +337,86 @@
   }
   function drawCurrent() {
     const p = photos[cur];
-    drawRingsInto(ringsSvg, numberedFor(p), img.naturalWidth || p.w || 1000, img.naturalHeight || p.h || 750);
+    const W = img.naturalWidth || p.w || 1000, H = img.naturalHeight || p.h || 750;
+    drawRingsInto(ringsSvg, numberedFor(p), W, H);
+    drawSpots(p, W, H);
+  }
+
+  // ---------- highlight the searched Pokémon (positions from drop-spots.js) ----------
+  const SPOTS = window.DROP_SPOTS || {};
+  function drawSpots(p, W, H) {
+    const spots = SPOTS[p.id];
+    if (!spots || !searchWords.length) return;
+    const g = document.createElementNS(SVG, "g");
+    g.setAttribute("class", "spots");
+    const u = Math.min(W, H);
+    // soft yellow glow around the outline
+    const defs = document.createElementNS(SVG, "defs");
+    const f = document.createElementNS(SVG, "filter");
+    f.setAttribute("id", "spot-glow");
+    f.setAttribute("x", "-20%"); f.setAttribute("y", "-20%");
+    f.setAttribute("width", "140%"); f.setAttribute("height", "140%");
+    const blur = document.createElementNS(SVG, "feGaussianBlur");
+    blur.setAttribute("stdDeviation", u * 0.009);
+    blur.setAttribute("result", "b");
+    const merge = document.createElementNS(SVG, "feMerge");
+    for (const src of ["b", "b", "SourceGraphic"]) {
+      const n = document.createElementNS(SVG, "feMergeNode");
+      n.setAttribute("in", src);
+      merge.append(n);
+    }
+    f.append(blur, merge);
+    defs.append(f);
+    g.append(defs);
+    const mk = (tag, attrs) => {
+      const el = document.createElementNS(SVG, tag);
+      for (const k in attrs) el.setAttribute(k, attrs[k]);
+      return el;
+    };
+    // A name is highlighted when a search word is one of its words (or the name with spaces removed, so "hooh" finds Ho-Oh).
+    // A partly typed word ("pika") also counts, unless another Pokémon in this photo matches that word exactly ("mew" won't light up Mewtwo).
+    const names = Object.keys(spots).map((name) => {
+      const tokens = norm(name).split(" ");
+      return { name, tokens, compact: tokens.join("") };
+    });
+    const exact = (n, w) => n.tokens.includes(w) || n.compact === w;
+    const starts = (n, w) => n.tokens.some((t) => t.startsWith(w)) || n.compact.startsWith(w);
+    // If one name covers every search word ("mega rayquaza"), light only those; otherwise go word by word.
+    const all = names.filter((n) => searchWords.every((w) => exact(n, w) || starts(n, w)));
+    const lit = new Set(searchWords.length > 1 ? all.map((n) => n.name) : []);
+    if (!lit.size) {
+      for (const w of searchWords) {
+        const ex = names.filter((n) => exact(n, w));
+        for (const n of ex.length ? ex : names.filter((n) => starts(n, w))) lit.add(n.name);
+      }
+    }
+    for (const [name, boxes] of Object.entries(spots)) {
+      if (!lit.has(name)) continue;
+      for (const [x, y, w, h] of boxes) {
+        const pad = u * 0.012;
+        const bx = Math.max(0, x * W - pad), by = Math.max(0, y * H - pad);
+        const bw = Math.min(W - bx, w * W + 2 * pad), bh = Math.min(H - by, h * H + 2 * pad);
+        const box = { x: bx, y: by, width: bw, height: bh, rx: u * 0.045 };
+        g.append(mk("rect", { ...box, class: "spot-back" }), mk("rect", { ...box, class: "spot", filter: "url(#spot-glow)" }));
+        // name tag centred above the outline, pointing down at it (inside the top edge if there is no room above)
+        const fs = u * 0.032;
+        const label = name.replace(/\b\w/g, (c) => c.toUpperCase());
+        const lw = fs * 0.66 * label.length + fs * 1.4, lh = fs * 1.8, tip = fs * 0.55;
+        const cx = bx + bw / 2;
+        const lx = Math.min(Math.max(0, cx - lw / 2), W - lw);
+        const above = by - lh - tip >= 0;
+        const ly = above ? by - lh - tip : by + tip;
+        const tipY = above ? by : by + tip * 0.2;
+        const baseY = above ? ly + lh : ly;
+        const px = Math.min(Math.max(lx + tip * 2, cx), lx + lw - tip * 2);
+        g.append(
+          mk("path", { class: "spot-tip", d: `M ${px - tip} ${baseY} L ${px + tip} ${baseY} L ${px} ${above ? tipY : ly - tip + tip * 0.2} Z` }),
+          mk("rect", { class: "spot-pill", x: lx, y: ly, width: lw, height: lh, rx: lh * 0.22 }),
+          Object.assign(mk("text", { class: "spot-name", x: lx + lw / 2, y: ly + lh / 2, "font-size": fs }), { textContent: label })
+        );
+      }
+    }
+    ringsSvg.prepend(g);
   }
 
   function showPhoto(i) {
