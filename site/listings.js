@@ -1,6 +1,6 @@
 // Generated automatically from eBay. Do not edit by hand.
 window.LISTINGS = {
- "updatedAt": "2026-12-07T03:49:30.956Z",
+ "updatedAt": "2026-12-07T04:01:15.883Z",
  "seller": "mstrdartcg",
  "items": [
   {
@@ -9,7 +9,7 @@ window.LISTINGS = {
    "ebayPrice": 40,
    "currency": "USD",
    "condition": "New",
-   "url": "https://www.ebay.com/itm/188667005850?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FsG2%2FgbDMzLAz63RKNfulbwwHL5slkeN7OiRVq3BBlBdN8Ekdsf0ty9tjYKSUGFqO7vt6JfDPF1K9XRoTSSvgjw5bwWGhewJejKfiAeScvCh9O0LfJNRSTuvsNtbRPvgp5xT%2FJZrwefit6cK8JoI7lMgSGg8VDS8UnON%2BvywnoLUNdCroHhNE4NMUb5tAhmgE%3D",
+   "url": "https://www.ebay.com/itm/188667005850?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FsG2%2FgbDMzLAz63RKNfulbwwHL5slkeN7OiRVq3BBlBf2aQR2oRgmI26rpu8FMSKMnDXDe8P8SxaDZDP6itOh1T0n5GzJ2%2FQy9CTsYxXDWyvMpXcoJOG41uMHsvTFKS8UlEC6IlXIhWpSUVDYoPfEEkO7tkhzjh9lsSjanyH4Xz%2FzgNfJM%2Fb0IOxdeljMCV84%3D",
    "image": "https://i.ebayimg.com/images/g/1yUAAeSw7dlqXUoh/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/1yUAAeSw7dlqXUoh/s-l1600.jpg",
@@ -408,6 +408,33 @@ window.LISTINGS = {
    }
   },
   {
+   "id": "188507708638",
+   "title": "Japanese Pokémon Tsutaya Pikachu And Pichu Promotional Fabric Banner ",
+   "ebayPrice": 100,
+   "currency": "USD",
+   "condition": "Used",
+   "url": "https://www.ebay.com/itm/188507708638",
+   "image": "https://i.ebayimg.com/images/g/5jAAAeSwwHJqLbpC/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/5jAAAeSwwHJqLbpC/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/pl8AAeSwWptqLbpC/s-l1600.jpg"
+   ],
+   "description": "Japanese Pokémon fabric banner. Condition and sizing can be seen in photos provided.\n\nAny questions please ask.",
+   "listedAt": "2026-06-13T20:15:59.000Z",
+   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
+   "aspects": {
+    "Brand": "Nintendo",
+    "Language": "Japanese",
+    "Color": "White",
+    "Theme": "Anime & Manga",
+    "Year Manufactured": "2025",
+    "Material": "Fabric",
+    "Franchise": "Pokémon",
+    "TV Show": "Pokémon",
+    "Country of Origin": "Japan"
+   }
+  },
+  {
    "id": "188507656892",
    "title": "Japanese Pokémon Ranger and the Temple of the Sea Fabric 7 Eleven Banner Pair",
    "ebayPrice": 600,
@@ -503,33 +530,6 @@ window.LISTINGS = {
    ],
    "description": "Japanese Pokémon fabric banner. Condition and sizing can be seen in photos provided.\n\nAny questions please ask.",
    "listedAt": "2026-06-13T20:11:23.000Z",
-   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
-   "aspects": {
-    "Brand": "Nintendo",
-    "Language": "Japanese",
-    "Color": "White",
-    "Theme": "Anime & Manga",
-    "Year Manufactured": "2025",
-    "Material": "Fabric",
-    "Franchise": "Pokémon",
-    "TV Show": "Pokémon",
-    "Country of Origin": "Japan"
-   }
-  },
-  {
-   "id": "188507708638",
-   "title": "Japanese Pokémon Tsutaya Pikachu And Pichu Promotional Fabric Banner ",
-   "ebayPrice": 100,
-   "currency": "USD",
-   "condition": "Used",
-   "url": "https://www.ebay.com/itm/188507708638",
-   "image": "https://i.ebayimg.com/images/g/5jAAAeSwwHJqLbpC/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/5jAAAeSwwHJqLbpC/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/pl8AAeSwWptqLbpC/s-l1600.jpg"
-   ],
-   "description": "Japanese Pokémon fabric banner. Condition and sizing can be seen in photos provided.\n\nAny questions please ask.",
-   "listedAt": "2026-06-13T20:15:59.000Z",
    "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
    "aspects": {
     "Brand": "Nintendo",
@@ -1373,7 +1373,7 @@ window.LISTINGS = {
    "ebayPrice": 115,
    "currency": "USD",
    "condition": "New",
-   "url": "https://www.ebay.com/itm/188237828069?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FOT26D%2BCD6e6L5occ6xKmYc6BAv3kGzNerNx88SBItzvKRWCSE12KqF2B5F16clXobJItSgzhzsbyH5d3n7VuGr%2FenJhYop6a%2BrulXhrO5%2BFxHgIBtxyJd6wHxgob7pQoTUv%2FqTZJqzFAVLNaoV1Akdn%2BzOM6T%2FpPhcrHx3%2FQkUgMBOBzlZhVnGUUPQDh23AY%3D",
+   "url": "https://www.ebay.com/itm/188237828069?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FOT26D%2BCD6e6L5occ6xKmYc6BAv3kGzNerNx88SBItzuF1dl9y3J%2F6lBuEWjbXpll6d2pDzwlop6AyQMQIRHo2G3XbqwdQJzXyv4QAtGHtEA4Xpkmp3zDOkfXni%2BFUmUVWqqVCQ9A0X6zSF2wsZMPUmtNjd%2BDRavH4CDMhBnAnVlrri5DHnJPiXuIIyFRmS7E%3D",
    "image": "https://i.ebayimg.com/images/g/xwkAAeSw0OtpzsXN/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/xwkAAeSw0OtpzsXN/s-l1600.jpg",
