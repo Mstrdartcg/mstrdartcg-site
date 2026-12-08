@@ -34,7 +34,7 @@
 
   // ---------- whole site ----------
   const items = new Map(((window.LISTINGS || {}).items || []).map((it) => [String(it.id), it.title]));
-  const PAGES = { "/": "Home", "/index.html": "Home", "/items.html": "Individual Items", "/drop.html": "Stock Drop", "/about.html": "About", "/privacy.html": "Privacy notice", "/stats.html": "Stats (this page)", "/404.html": "Page not found" };
+  const PAGES = { "/": "Home", "/index.html": "Home", "/items.html": "Individual Items", "/drop.html": "Stock Drop", "/about.html": "About", "/faq.html": "FAQ", "/privacy.html": "Privacy notice", "/stats.html": "Stats (this page)", "/404.html": "Page not found" };
   function pageName(path) {
     if (PAGES[path]) return PAGES[path];
     const m = /^\/item\/([^/]+?)(?:\.html)?$/.exec(path || "");
@@ -398,6 +398,47 @@
     });
   }
 
+  // ---------- away notice (the Worker's /away) ----------
+  const longDate = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" }); };
+  const localYmd = () => { const t = new Date(); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`; };
+  function showAwayStatus(a) {
+    const st = $("away-status");
+    if (!a) { st.textContent = "Off: no away notice is set."; return; }
+    $("away-from").value = a.from;
+    $("away-back").value = a.back;
+    const today = localYmd();
+    const when = today >= a.back ? "Ended (no longer shown)" : today >= a.from ? "Showing now" : "Scheduled";
+    st.textContent = `${when}: away from ${longDate(a.from)}, back on ${longDate(a.back)}.`;
+  }
+  function awayError(msg) { $("away-error").textContent = msg || ""; $("away-error").hidden = !msg; }
+  async function loadAway() {
+    try {
+      const r = await fetch(statsUrl + "/away", { cache: "no-store" });
+      const j = r.ok ? await r.json() : null;
+      if (!j) throw new Error();
+      showAwayStatus(j.away);
+      awayError("");
+    } catch (e) { $("away-status").textContent = ""; awayError("Couldn't read the away notice. The stats Worker may need updating."); }
+  }
+  async function saveAway(body) {
+    awayError("");
+    try {
+      const r = await fetch(statsUrl + "/away", { method: "POST", headers: { Authorization: "Bearer " + saved(), "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      const j = await r.json().catch(() => ({}));
+      if (r.status === 401) { forget(); showLogin("That password didn't work."); return; }
+      if (!r.ok) { awayError(j.error || "Couldn't save. Try again in a minute."); return; }
+      showAwayStatus(j.away);
+      if (!j.away) { $("away-from").value = ""; $("away-back").value = ""; }
+    } catch (e) { awayError("Couldn't reach the stats Worker. Try again in a minute."); }
+  }
+  $("away-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const from = $("away-from").value, back = $("away-back").value;
+    if (back <= from) { awayError("The return date has to be after the start date."); return; }
+    saveAway({ from, back });
+  });
+  $("away-clear").addEventListener("click", () => saveAway({ clear: true }));
+
   // ---------- login and controls ----------
   async function load(pw) {
     if (!pw) { showLogin(""); return false; }
@@ -406,6 +447,7 @@
     if (s === "error") { showLogin("Couldn't reach the stats counter. Try again in a minute."); return false; }
     $("st-login").hidden = true;
     $("st-out").hidden = false;
+    loadAway();
     loadGsc(pw);
     loadIndex(pw);
     loadItems(pw);

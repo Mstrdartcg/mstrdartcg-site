@@ -18,6 +18,7 @@
 // Table (run once in the D1 console):
 //   CREATE TABLE IF NOT EXISTS counts (drop_id TEXT NOT NULL, photo_id TEXT NOT NULL,
 //     kind TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (drop_id, photo_id, kind));
+// (the "settings" table for the away notice is created on the first save to /away)
 
 const ACCOUNT = "2775f30781e9500c1d05fdc8de167789";
 const SITE_TAG = "a6ce9d51d51e432a9ffc3865042981b9";
@@ -206,6 +207,36 @@ export default {
         return json({ pending: stale.length - batch.length + failed, failed, total: urls.length, pages: urls.filter((u) => have.has(u)).map((u) => have.get(u)) });
       } catch (e) {
         return json({ error: String((e && e.message) || e) }, 502);
+      }
+    }
+
+    // "away" notice on the home page: anyone can read it, only the stats page (password) can
+    // set it. Dates are YYYY-MM-DD: from = first day away, back = the day replies resume.
+    if (url.pathname === "/away") {
+      if (req.method === "GET") {
+        let away = null;
+        try {
+          const row = await env.DB.prepare("SELECT value FROM settings WHERE key = 'away'").first();
+          away = row ? JSON.parse(row.value) : null;
+        } catch (e) {}
+        return new Response(JSON.stringify({ away }), { headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "public, max-age=60" } });
+      }
+      if (req.method === "POST") {
+        const given = (req.headers.get("Authorization") || "").replace(/^Bearer /, "");
+        if (!env.STATS_PASSWORD || given !== env.STATS_PASSWORD) return json({ error: "Wrong password" }, 401);
+        let b;
+        try { b = JSON.parse((await req.text()).slice(0, 500)); } catch (e) { return json({ error: "Bad request" }, 400); }
+        await env.DB.prepare("CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT)").run();
+        if (b.clear) {
+          await env.DB.prepare("DELETE FROM settings WHERE key = 'away'").run();
+          return json({ away: null });
+        }
+        const ymd = /^\d{4}-\d{2}-\d{2}$/;
+        const from = String(b.from || ""), back = String(b.back || "");
+        if (!ymd.test(from) || !ymd.test(back) || back <= from) return json({ error: "Pick a start date and a later return date" }, 400);
+        const away = { from, back };
+        await env.DB.prepare("INSERT OR REPLACE INTO settings (key, value) VALUES ('away', ?1)").bind(JSON.stringify(away)).run();
+        return json({ away });
       }
     }
 

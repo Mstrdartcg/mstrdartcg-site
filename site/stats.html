@@ -10,10 +10,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=76" />
-  <script src="config.js?v=76"></script>
-  <script src="listings.js?v=76"></script>
-  <script src="drop-feed.js?v=76"></script>
+  <link rel="stylesheet" href="styles.css?v=77" />
+  <script src="config.js?v=77"></script>
+  <script src="listings.js?v=77"></script>
+  <script src="drop-feed.js?v=77"></script>
 </head>
 <body class="drop-body">
   <header class="top">
@@ -42,6 +42,19 @@
         <button class="dv-tool" id="st-refresh" type="button">Refresh</button>
         <button class="dv-tool" id="st-logout" type="button">Forget password</button>
       </div>
+
+      <section class="stats-section" id="away-sec">
+        <h2 class="stats-h2">Away notice</h2>
+        <p class="drop-meta" id="away-status">Checking…</p>
+        <form class="away-form" id="away-form">
+          <label>Away from <input type="date" id="away-from" required /></label>
+          <label>Back on <input type="date" id="away-back" required /></label>
+          <button class="dv-tool" type="submit">Save and publish</button>
+          <button class="dv-tool" type="button" id="away-clear">Turn off</button>
+        </form>
+        <p class="req-error" id="away-error" hidden></p>
+        <p class="stats-note">Shows a banner at the top of the home page from the "away from" date until the day before you're back, telling visitors the day you return. It goes live within about a minute of saving and switches itself off on the return date.</p>
+      </section>
 
       <section class="stats-section" id="site-sec">
         <div class="stats-head">
@@ -151,6 +164,6 @@
     </div>
   </main>
 
-  <script src="stats.js?v=76"></script>
+  <script src="stats.js?v=77"></script>
 </body>
 </html>

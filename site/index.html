@@ -41,16 +41,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=76" />
+  <link rel="stylesheet" href="styles.css?v=77" />
   <!-- items.html is a copy of this page (made when the site is built): there it shows
        only the shop, without the logo banner, stock drop and Instagram sections -->
   <script>if (/\/items(\.html)?$/.test(location.pathname) || new URLSearchParams(location.search).get("view") === "items") document.documentElement.classList.add("view-items");</script>
-  <script src="config.js?v=76"></script>
-  <script src="ig-note.js?v=76" defer></script>
-  <script src="listings.js?v=76"></script>
-  <script src="tags.js?v=76"></script>
-  <script src="drop-feed.js?v=76"></script>
-  <script src="analytics.js?v=76" defer></script>
+  <script src="config.js?v=77"></script>
+  <script src="ig-note.js?v=77" defer></script>
+  <script src="listings.js?v=77"></script>
+  <script src="tags.js?v=77"></script>
+  <script src="drop-feed.js?v=77"></script>
+  <script src="analytics.js?v=77" defer></script>
 </head>
 <body>
   <header class="top">
@@ -84,6 +84,9 @@
   </header>
 
   <!-- shows for a couple of weeks after a new stock drop, until the visitor has seen it -->
+  <div class="away-banner" id="away-banner" role="status" hidden>
+    <span class="away-text" id="away-text"></span>
+  </div>
   <div class="drop-banner" id="drop-banner" hidden>
     <a class="drop-banner-link" href="drop.html">
       <span class="new-tag new-inline">NEW</span>
@@ -201,7 +204,7 @@
       </a>
       <p>Items are also listed on eBay and may sell there first. Message me to confirm availability.</p>
       <p id="updated"></p>
-      <p class="foot-links"><a href="drop.html">Stock Drop</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy Notice</a></p>
+      <p class="foot-links"><a href="drop.html">Stock Drop</a> · <a href="about.html">About</a> · <a href="faq.html">FAQ</a> · <a href="privacy.html">Privacy Notice</a></p>
     </div>
   </footer>
 
@@ -308,6 +311,9 @@
       <li><a href="about.html" id="menu-about">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 11v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.4" fill="currentColor"/></svg>
         About <small>Who's behind MSTRDARTCG</small></a></li>
+      <li><a href="faq.html" id="menu-faq">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9.4 9.3a2.7 2.7 0 1 1 3.8 2.5c-.8.4-1.2 1-1.2 1.9v.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.4" fill="currentColor"/></svg>
+        FAQ <small>Ordering, payment &amp; stock</small></a></li>
     </ul>
   </nav>
 
@@ -385,8 +391,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="app.js?v=76"></script>
-  <script src="instagram-feed.js?v=76"></script>
-  <script src="instagram.js?v=76"></script>
+  <script src="app.js?v=77"></script>
+  <script src="instagram-feed.js?v=77"></script>
+  <script src="instagram.js?v=77"></script>
 </body>
 </html>
