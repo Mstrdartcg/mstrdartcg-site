@@ -418,8 +418,49 @@
       if (!j) throw new Error();
       showAwayStatus(j.away);
       awayError("");
-    } catch (e) { $("away-status").textContent = ""; awayError("Couldn't read the away notice. The stats Worker may need updating."); }
+      if ("notice" in j) { showNoticeStatus(j.notice); noticeError(""); }
+      else { $("notice-status").textContent = ""; noticeError("The stats Worker needs updating before messages can be saved."); }
+    } catch (e) {
+      $("away-status").textContent = ""; awayError("Couldn't read the away notice. The stats Worker may need updating.");
+      $("notice-status").textContent = ""; noticeError("Couldn't read the home page message.");
+    }
   }
+
+  // ---------- custom home page message (also the Worker's /away, kind "notice") ----------
+  function noticeError(msg) { $("notice-error").textContent = msg || ""; $("notice-error").hidden = !msg; }
+  const noticeCount = () => { $("notice-count").textContent = `${$("notice-text-in").value.length} / 200`; };
+  function showNoticeStatus(n) {
+    const st = $("notice-status");
+    if (!n) { st.textContent = "Off: no message is set."; return; }
+    $("notice-text-in").value = n.text;
+    $("notice-from").value = n.from || "";
+    $("notice-until").value = n.until || "";
+    noticeCount();
+    const today = localYmd();
+    const when = n.until && today > n.until ? "Ended (no longer shown)" : n.from && today < n.from ? "Scheduled" : "Showing now";
+    const range = n.from && n.until ? `, ${longDate(n.from)} through ${longDate(n.until)}` : n.from ? `, from ${longDate(n.from)} until you turn it off` : n.until ? `, through ${longDate(n.until)}` : ", until you turn it off";
+    st.textContent = `${when}${range}.`;
+  }
+  async function saveNotice(body) {
+    noticeError("");
+    try {
+      const r = await fetch(statsUrl + "/away", { method: "POST", headers: { Authorization: "Bearer " + saved(), "Content-Type": "application/json" }, body: JSON.stringify({ kind: "notice", ...body }) });
+      const j = await r.json().catch(() => ({}));
+      if (r.status === 401) { forget(); showLogin("That password didn't work."); return; }
+      if (!r.ok) { noticeError(j.error || "Couldn't save. Try again in a minute."); return; }
+      showNoticeStatus(j.notice);
+      if (!j.notice) { $("notice-text-in").value = ""; $("notice-from").value = ""; $("notice-until").value = ""; noticeCount(); }
+    } catch (e) { noticeError("Couldn't reach the stats Worker. Try again in a minute."); }
+  }
+  $("notice-text-in").addEventListener("input", noticeCount);
+  $("notice-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const text = $("notice-text-in").value.trim(), from = $("notice-from").value, until = $("notice-until").value;
+    if (!text) { noticeError("Type a message first."); return; }
+    if (from && until && until < from) { noticeError("The \"show through\" date can't be before the start date."); return; }
+    saveNotice({ text, from, until });
+  });
+  $("notice-clear").addEventListener("click", () => saveNotice({ clear: true }));
   async function saveAway(body) {
     awayError("");
     try {

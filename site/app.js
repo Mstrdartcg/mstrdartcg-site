@@ -123,11 +123,20 @@
 
   // ---------- "away" notice (set from the stats page, stored by the stats Worker) ----------
   // Shown from the first day away until the day before the return date (visitor's local date).
+  const localToday = () => { const t = new Date(); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`; };
+  // custom message: shown from "from" through "until" (both optional), plain text only
+  function showNotice(n) {
+    const box = $("notice-banner");
+    if (!box || !n || !n.text) return;
+    const today = localToday();
+    if ((n.from && today < n.from) || (n.until && today > n.until)) return;
+    $("notice-text").textContent = n.text;
+    box.hidden = false;
+  }
   function showAway(a) {
     const box = $("away-banner");
     if (!box || !a || !a.from || !a.back) return;
-    const t = new Date();
-    const today = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
+    const today = localToday();
     if (today < a.from || today >= a.back) return;
     const [y, m, d] = a.back.split("-").map(Number);
     const back = new Date(y, m - 1, d).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
@@ -135,7 +144,7 @@
     box.hidden = false;
   }
   if (statsUrl && $("away-banner")) {
-    fetch(statsUrl + "/away").then((r) => (r.ok ? r.json() : null)).then((j) => showAway(j && j.away)).catch(() => {});
+    fetch(statsUrl + "/away").then((r) => (r.ok ? r.json() : null)).then((j) => { if (!j) return; showAway(j.away); showNotice(j.notice); }).catch(() => {});
   }
 
   // ---------- small helpers ----------

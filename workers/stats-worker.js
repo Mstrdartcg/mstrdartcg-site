@@ -210,33 +210,46 @@ export default {
       }
     }
 
-    // "away" notice on the home page: anyone can read it, only the stats page (password) can
-    // set it. Dates are YYYY-MM-DD: from = first day away, back = the day replies resume.
+    // Home-page notices: anyone can read them, only the stats page (password) can set them.
+    //  - away:   { from, back }  YYYY-MM-DD; from = first day away, back = the day replies resume.
+    //  - notice: { text, from, until }  a custom message; from/until (YYYY-MM-DD, until = last
+    //            day shown) are optional. Sent with kind: "notice".
     if (url.pathname === "/away") {
       if (req.method === "GET") {
-        let away = null;
+        const out = { away: null, notice: null };
         try {
-          const row = await env.DB.prepare("SELECT value FROM settings WHERE key = 'away'").first();
-          away = row ? JSON.parse(row.value) : null;
+          const { results } = await env.DB.prepare("SELECT key, value FROM settings WHERE key IN ('away', 'notice')").all();
+          for (const r of results) { try { out[r.key] = JSON.parse(r.value); } catch (e) {} }
         } catch (e) {}
-        return new Response(JSON.stringify({ away }), { headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "public, max-age=60" } });
+        return new Response(JSON.stringify(out), { headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "public, max-age=60" } });
       }
       if (req.method === "POST") {
         const given = (req.headers.get("Authorization") || "").replace(/^Bearer /, "");
         if (!env.STATS_PASSWORD || given !== env.STATS_PASSWORD) return json({ error: "Wrong password" }, 401);
         let b;
-        try { b = JSON.parse((await req.text()).slice(0, 500)); } catch (e) { return json({ error: "Bad request" }, 400); }
+        try { b = JSON.parse((await req.text()).slice(0, 4000)); } catch (e) { return json({ error: "Bad request" }, 400); }
         await env.DB.prepare("CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT)").run();
+        const key = b.kind === "notice" ? "notice" : "away";
         if (b.clear) {
-          await env.DB.prepare("DELETE FROM settings WHERE key = 'away'").run();
-          return json({ away: null });
+          await env.DB.prepare("DELETE FROM settings WHERE key = ?1").bind(key).run();
+          return json({ [key]: null });
         }
         const ymd = /^\d{4}-\d{2}-\d{2}$/;
-        const from = String(b.from || ""), back = String(b.back || "");
-        if (!ymd.test(from) || !ymd.test(back) || back <= from) return json({ error: "Pick a start date and a later return date" }, 400);
-        const away = { from, back };
-        await env.DB.prepare("INSERT OR REPLACE INTO settings (key, value) VALUES ('away', ?1)").bind(JSON.stringify(away)).run();
-        return json({ away });
+        let val;
+        if (key === "notice") {
+          const text = String(b.text || "").replace(/\s+/g, " ").trim();
+          const from = String(b.from || ""), until = String(b.until || "");
+          if (!text) return json({ error: "Type a message first" }, 400);
+          if (text.length > 200) return json({ error: "Keep the message to 200 characters or fewer" }, 400);
+          if ((from && !ymd.test(from)) || (until && !ymd.test(until)) || (from && until && until < from)) return json({ error: "The end date can't be before the start date" }, 400);
+          val = { text, from, until };
+        } else {
+          const from = String(b.from || ""), back = String(b.back || "");
+          if (!ymd.test(from) || !ymd.test(back) || back <= from) return json({ error: "Pick a start date and a later return date" }, 400);
+          val = { from, back };
+        }
+        await env.DB.prepare("INSERT OR REPLACE INTO settings (key, value) VALUES (?1, ?2)").bind(key, JSON.stringify(val)).run();
+        return json({ [key]: val });
       }
     }
 

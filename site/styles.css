@@ -1077,6 +1077,7 @@ dialog.ask-dlg { width: min(600px, 94vw); }
   padding: 9px 16px; text-align: center; font-weight: 700; font-size: .92rem; line-height: 1.35;
 }
 .away-banner[hidden] { display: none; }
+.notice-banner { background: var(--charcoal); color: var(--yellow); }
 @media (max-width: 600px) { .away-banner { font-size: .84rem; padding: 8px 12px; } }
 .drop-banner-link {
   flex: 1; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
@@ -1152,6 +1153,12 @@ dialog.ask-dlg { width: min(600px, 94vw); }
 .stats-section[hidden], #drop-out[hidden] { display: none; }
 .away-form { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: flex-end; margin-top: 10px; }
 .away-form label { display: grid; gap: 4px; font-size: .85rem; color: var(--muted); }
+.notice-form .notice-msg { flex: 1 1 100%; }
+.notice-form textarea {
+  background: #1d2021; color: var(--text); border: 2px solid var(--panel2); border-radius: 8px;
+  padding: 8px 10px; font: inherit; resize: vertical; width: 100%; box-sizing: border-box;
+}
+.notice-count { flex: 1 1 100%; margin-top: -6px; font-size: .78rem; color: var(--muted); text-align: right; }
 .away-form input[type="date"] {
   background: #1d2021; color: var(--text); border: 2px solid var(--panel2); border-radius: 8px;
   padding: 8px 10px; font: inherit; color-scheme: dark;

@@ -10,10 +10,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=77" />
-  <script src="config.js?v=77"></script>
-  <script src="listings.js?v=77"></script>
-  <script src="drop-feed.js?v=77"></script>
+  <link rel="stylesheet" href="styles.css?v=78" />
+  <script src="config.js?v=78"></script>
+  <script src="listings.js?v=78"></script>
+  <script src="drop-feed.js?v=78"></script>
 </head>
 <body class="drop-body">
   <header class="top">
@@ -54,6 +54,21 @@
         </form>
         <p class="req-error" id="away-error" hidden></p>
         <p class="stats-note">Shows a banner at the top of the home page from the "away from" date until the day before you're back, telling visitors the day you return. It goes live within about a minute of saving and switches itself off on the return date.</p>
+      </section>
+
+      <section class="stats-section" id="notice-sec">
+        <h2 class="stats-h2">Home page message</h2>
+        <p class="drop-meta" id="notice-status">Checking…</p>
+        <form class="away-form notice-form" id="notice-form">
+          <label class="notice-msg">Message <textarea id="notice-text-in" rows="2" maxlength="200" required placeholder="e.g. Holiday sale this weekend: message me for bundle deals!"></textarea></label>
+          <span class="notice-count" id="notice-count">0 / 200</span>
+          <label>Show from <small>(optional)</small> <input type="date" id="notice-from" /></label>
+          <label>Show through <small>(optional)</small> <input type="date" id="notice-until" /></label>
+          <button class="dv-tool" type="submit">Save and publish</button>
+          <button class="dv-tool" type="button" id="notice-clear">Turn off</button>
+        </form>
+        <p class="req-error" id="notice-error" hidden></p>
+        <p class="stats-note">Shows your message in a banner at the top of the home page, separate from the away notice (both can show at once). Plain text, up to 200 characters. Leave the dates empty to show it right away and keep it up until you turn it off. "Show through" is the last day it appears. It goes live within about a minute of saving.</p>
       </section>
 
       <section class="stats-section" id="site-sec">
@@ -164,6 +179,6 @@
     </div>
   </main>
 
-  <script src="stats.js?v=77"></script>
+  <script src="stats.js?v=78"></script>
 </body>
 </html>

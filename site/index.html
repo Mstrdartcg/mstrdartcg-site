@@ -41,16 +41,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=77" />
+  <link rel="stylesheet" href="styles.css?v=78" />
   <!-- items.html is a copy of this page (made when the site is built): there it shows
        only the shop, without the logo banner, stock drop and Instagram sections -->
   <script>if (/\/items(\.html)?$/.test(location.pathname) || new URLSearchParams(location.search).get("view") === "items") document.documentElement.classList.add("view-items");</script>
-  <script src="config.js?v=77"></script>
-  <script src="ig-note.js?v=77" defer></script>
-  <script src="listings.js?v=77"></script>
-  <script src="tags.js?v=77"></script>
-  <script src="drop-feed.js?v=77"></script>
-  <script src="analytics.js?v=77" defer></script>
+  <script src="config.js?v=78"></script>
+  <script src="ig-note.js?v=78" defer></script>
+  <script src="listings.js?v=78"></script>
+  <script src="tags.js?v=78"></script>
+  <script src="drop-feed.js?v=78"></script>
+  <script src="analytics.js?v=78" defer></script>
 </head>
 <body>
   <header class="top">
@@ -86,6 +86,9 @@
   <!-- shows for a couple of weeks after a new stock drop, until the visitor has seen it -->
   <div class="away-banner" id="away-banner" role="status" hidden>
     <span class="away-text" id="away-text"></span>
+  </div>
+  <div class="away-banner notice-banner" id="notice-banner" role="status" hidden>
+    <span class="away-text" id="notice-text"></span>
   </div>
   <div class="drop-banner" id="drop-banner" hidden>
     <a class="drop-banner-link" href="drop.html">
@@ -391,8 +394,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="app.js?v=77"></script>
-  <script src="instagram-feed.js?v=77"></script>
-  <script src="instagram.js?v=77"></script>
+  <script src="app.js?v=78"></script>
+  <script src="instagram-feed.js?v=78"></script>
+  <script src="instagram.js?v=78"></script>
 </body>
 </html>
