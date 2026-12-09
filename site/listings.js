@@ -1,6 +1,6 @@
 // Generated automatically from eBay. Do not edit by hand.
 window.LISTINGS = {
- "updatedAt": "2026-12-09T17:19:29.671Z",
+ "updatedAt": "2026-12-09T20:57:17.676Z",
  "seller": "mstrdartcg",
  "items": [
   {
@@ -9,7 +9,7 @@ window.LISTINGS = {
    "ebayPrice": 40,
    "currency": "USD",
    "condition": "New",
-   "url": "https://www.ebay.com/itm/188667005850?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FsG2%2FgbDMzLAz63RKNfulbwwHL5slkeN7OiRVq3BBlBUjda0bg34aKXaXP9yLa4etukQsf4jefbljwde1yFQf2jfE3g0Fs58NKdGO41bYzecSFp7LVUhMTzvuf7mrkgaNk3h9IxpcF273pK7aixtfBBHCRLPTF2wuWgJburhk%2FK0ifcGwkTeVyfQ6wQ%2FqBQOM%3D",
+   "url": "https://www.ebay.com/itm/188667005850?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FsG2%2FgbDMzLAz63RKNfulbwwHL5slkeN7OiRVq3BBlBXz4iwF99TQ9ZkzWAeXM%2Ba3m2xvK3o5uCvFed77uuUHwO3glu18fqTZXIFt4%2BNf8aZvXxA3cPFayPIPegFUf3X09vBVKTA3eBD3lUqECEIIC%2FLfeMpcuZ%2BsFjIR%2BAxVVoDBmsrCkPrmsiDg--L4HX0I%3D",
    "image": "https://i.ebayimg.com/images/g/1yUAAeSw7dlqXUoh/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/1yUAAeSw7dlqXUoh/s-l1600.jpg",
@@ -381,31 +381,6 @@ window.LISTINGS = {
    }
   },
   {
-   "id": "188237840511",
-   "title": "Eevee Family Mart Gathering! Pokemon TCG Pocket Store Banner Ad ",
-   "ebayPrice": 199.99,
-   "currency": "USD",
-   "condition": "New",
-   "url": "https://www.ebay.com/itm/188237840511",
-   "image": "https://i.ebayimg.com/images/g/RrQAAeSwN~9pzsdo/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/RrQAAeSwN~9pzsdo/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/BcQAAeSwsr5pzsdo/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/dcYAAeSwVklpzsdo/s-l1600.jpg"
-   ],
-   "description": "Family Mart Japan store banner advertising Pokemon TCG Pocket expansion set featuring all eeveelutions. \n\nWill be folded and shipped in a waterproof mailer.",
-   "listedAt": "2026-04-02T19:48:31.000Z",
-   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
-   "aspects": {
-    "Brand": "Nintendo",
-    "Language": "Japanese",
-    "Theme": "Anime & Manga",
-    "Franchise": "Pokémon",
-    "TV Show": "Pokémon",
-    "Country of Origin": "Japan"
-   }
-  },
-  {
    "id": "188507654887",
    "title": "Japanese Pokémon: Black And White Movie Fabric 7 Eleven Banner Pair",
    "ebayPrice": 600,
@@ -457,6 +432,31 @@ window.LISTINGS = {
     "Theme": "Anime & Manga",
     "Year Manufactured": "2025",
     "Material": "Fabric",
+    "Franchise": "Pokémon",
+    "TV Show": "Pokémon",
+    "Country of Origin": "Japan"
+   }
+  },
+  {
+   "id": "188237840511",
+   "title": "Eevee Family Mart Gathering! Pokemon TCG Pocket Store Banner Ad ",
+   "ebayPrice": 199.99,
+   "currency": "USD",
+   "condition": "New",
+   "url": "https://www.ebay.com/itm/188237840511",
+   "image": "https://i.ebayimg.com/images/g/RrQAAeSwN~9pzsdo/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/RrQAAeSwN~9pzsdo/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/BcQAAeSwsr5pzsdo/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/dcYAAeSwVklpzsdo/s-l1600.jpg"
+   ],
+   "description": "Family Mart Japan store banner advertising Pokemon TCG Pocket expansion set featuring all eeveelutions. \n\nWill be folded and shipped in a waterproof mailer.",
+   "listedAt": "2026-04-02T19:48:31.000Z",
+   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
+   "aspects": {
+    "Brand": "Nintendo",
+    "Language": "Japanese",
+    "Theme": "Anime & Manga",
     "Franchise": "Pokémon",
     "TV Show": "Pokémon",
     "Country of Origin": "Japan"
@@ -755,41 +755,6 @@ window.LISTINGS = {
    }
   },
   {
-   "id": "840065970393",
-   "title": "Pokémon Pikachu Sticker Calendar 1998 Corocoro Kagemaru Himeno Japanese-February",
-   "ebayPrice": 20,
-   "currency": "USD",
-   "condition": "Ungraded",
-   "url": "https://www.ebay.com/itm/840065970393",
-   "image": "https://i.ebayimg.com/images/g/PIgAAeSwsWpq4NWl/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/PIgAAeSwsWpq4NWl/s-l1600.jpg"
-   ],
-   "description": "Individual Calendar sticker illustrated by Kagemaru Himeno.",
-   "listedAt": "2026-10-27T16:48:17.000Z",
-   "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
-   "aspects": {
-    "Card Size": "Japanese",
-    "Autographed": "No",
-    "Set": "Promo",
-    "Character": "Pikachu",
-    "Custom Bundle": "No",
-    "Year Manufactured": "1998",
-    "Material": "Paper",
-    "Age Level": "4+",
-    "Modified Item": "No",
-    "Rarity": "Rare",
-    "Game": "Pokémon TCG",
-    "Language": "Japanese",
-    "Illustrator": "Kagemaru Himeno",
-    "Manufacturer": "Nintendo",
-    "Features": "Promo",
-    "Card Type": "Pokémon",
-    "Country of Origin": "Japan",
-    "Character Family": "Pokemon"
-   }
-  },
-  {
    "id": "840065983682",
    "title": "Pokémon Pikachu Sticker Calendar 1998 Corocoro Kagemaru Himeno Japanese- June",
    "ebayPrice": 20,
@@ -825,18 +790,18 @@ window.LISTINGS = {
    }
   },
   {
-   "id": "840065977184",
-   "title": "Pokémon Pikachu Sticker Calendar 1998 Corocoro Kagemaru Himeno Japanese- April",
+   "id": "840065970393",
+   "title": "Pokémon Pikachu Sticker Calendar 1998 Corocoro Kagemaru Himeno Japanese-February",
    "ebayPrice": 20,
    "currency": "USD",
    "condition": "Ungraded",
-   "url": "https://www.ebay.com/itm/840065977184",
-   "image": "https://i.ebayimg.com/images/g/UTIAAeSwqR5q4NX0/s-l1600.jpg",
+   "url": "https://www.ebay.com/itm/840065970393",
+   "image": "https://i.ebayimg.com/images/g/PIgAAeSwsWpq4NWl/s-l1600.jpg",
    "images": [
-    "https://i.ebayimg.com/images/g/UTIAAeSwqR5q4NX0/s-l1600.jpg"
+    "https://i.ebayimg.com/images/g/PIgAAeSwsWpq4NWl/s-l1600.jpg"
    ],
    "description": "Individual Calendar sticker illustrated by Kagemaru Himeno.",
-   "listedAt": "2026-10-27T16:49:33.000Z",
+   "listedAt": "2026-10-27T16:48:17.000Z",
    "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
    "aspects": {
     "Card Size": "Japanese",
@@ -884,6 +849,41 @@ window.LISTINGS = {
     "Year Manufactured": "1999",
     "Card Type": "Pokémon",
     "Country of Origin": "Japan"
+   }
+  },
+  {
+   "id": "840065977184",
+   "title": "Pokémon Pikachu Sticker Calendar 1998 Corocoro Kagemaru Himeno Japanese- April",
+   "ebayPrice": 20,
+   "currency": "USD",
+   "condition": "Ungraded",
+   "url": "https://www.ebay.com/itm/840065977184",
+   "image": "https://i.ebayimg.com/images/g/UTIAAeSwqR5q4NX0/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/UTIAAeSwqR5q4NX0/s-l1600.jpg"
+   ],
+   "description": "Individual Calendar sticker illustrated by Kagemaru Himeno.",
+   "listedAt": "2026-10-27T16:49:33.000Z",
+   "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
+   "aspects": {
+    "Card Size": "Japanese",
+    "Autographed": "No",
+    "Set": "Promo",
+    "Character": "Pikachu",
+    "Custom Bundle": "No",
+    "Year Manufactured": "1998",
+    "Material": "Paper",
+    "Age Level": "4+",
+    "Modified Item": "No",
+    "Rarity": "Rare",
+    "Game": "Pokémon TCG",
+    "Language": "Japanese",
+    "Illustrator": "Kagemaru Himeno",
+    "Manufacturer": "Nintendo",
+    "Features": "Promo",
+    "Card Type": "Pokémon",
+    "Country of Origin": "Japan",
+    "Character Family": "Pokemon"
    }
   },
   {
@@ -977,41 +977,6 @@ window.LISTINGS = {
    }
   },
   {
-   "id": "840065992385",
-   "title": "Pokémon Pikachu Sticker Calendar 1998 Corocoro Kagemaru Himeno November",
-   "ebayPrice": 20,
-   "currency": "USD",
-   "condition": "Ungraded",
-   "url": "https://www.ebay.com/itm/840065992385",
-   "image": "https://i.ebayimg.com/images/g/DAEAAeSw4wxq4Nel/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/DAEAAeSw4wxq4Nel/s-l1600.jpg"
-   ],
-   "description": "Individual Calendar sticker illustrated by Kagemaru Himeno.",
-   "listedAt": "2026-10-27T16:56:35.000Z",
-   "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
-   "aspects": {
-    "Card Size": "Japanese",
-    "Autographed": "No",
-    "Set": "Promo",
-    "Character": "Pikachu",
-    "Custom Bundle": "No",
-    "Year Manufactured": "1998",
-    "Material": "Paper",
-    "Age Level": "4+",
-    "Modified Item": "No",
-    "Rarity": "Rare",
-    "Game": "Pokémon TCG",
-    "Language": "Japanese",
-    "Illustrator": "Kagemaru Himeno",
-    "Manufacturer": "Nintendo",
-    "Features": "Promo",
-    "Card Type": "Pokémon",
-    "Country of Origin": "Japan",
-    "Character Family": "Pokemon"
-   }
-  },
-  {
    "id": "188887507986",
    "title": "Pokemon Gengar vs Kirlia Topsun Top Seika Versus Card Japanese Vintage LP",
    "ebayPrice": 125,
@@ -1050,6 +1015,41 @@ window.LISTINGS = {
    }
   },
   {
+   "id": "840065992385",
+   "title": "Pokémon Pikachu Sticker Calendar 1998 Corocoro Kagemaru Himeno November",
+   "ebayPrice": 20,
+   "currency": "USD",
+   "condition": "Ungraded",
+   "url": "https://www.ebay.com/itm/840065992385",
+   "image": "https://i.ebayimg.com/images/g/DAEAAeSw4wxq4Nel/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/DAEAAeSw4wxq4Nel/s-l1600.jpg"
+   ],
+   "description": "Individual Calendar sticker illustrated by Kagemaru Himeno.",
+   "listedAt": "2026-10-27T16:56:35.000Z",
+   "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
+   "aspects": {
+    "Card Size": "Japanese",
+    "Autographed": "No",
+    "Set": "Promo",
+    "Character": "Pikachu",
+    "Custom Bundle": "No",
+    "Year Manufactured": "1998",
+    "Material": "Paper",
+    "Age Level": "4+",
+    "Modified Item": "No",
+    "Rarity": "Rare",
+    "Game": "Pokémon TCG",
+    "Language": "Japanese",
+    "Illustrator": "Kagemaru Himeno",
+    "Manufacturer": "Nintendo",
+    "Features": "Promo",
+    "Card Type": "Pokémon",
+    "Country of Origin": "Japan",
+    "Character Family": "Pokemon"
+   }
+  },
+  {
    "id": "188752941714",
    "title": "Japanese Pokemon 1999 Ciao Pipipi Adventure Fortune Card Charmander Blue B",
    "ebayPrice": 85,
@@ -1070,6 +1070,31 @@ window.LISTINGS = {
     "Game": "Pokémon TCG",
     "Character": "Charmander",
     "Language": "Japanese",
+    "Year Manufactured": "1999",
+    "Card Type": "Pokémon",
+    "Country of Origin": "Japan"
+   }
+  },
+  {
+   "id": "188752904835",
+   "title": "Japanese Pokemon 1999 Ciao Pipipi Adventure Fortune Card Pikachu Pink A",
+   "ebayPrice": 85,
+   "currency": "USD",
+   "condition": "Ungraded",
+   "url": "https://www.ebay.com/itm/188752904835",
+   "image": "https://i.ebayimg.com/images/g/7REAAeSwMyRqdLGt/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/7REAAeSwMyRqdLGt/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/zhgAAeSwg5hqdLGt/s-l1600.jpg"
+   ],
+   "description": "Japanese Pipipi fortune card, condition as is as seen in front and back photos. If any questions please ask. \n\n100% feedback, free shipping.",
+   "listedAt": "2026-08-06T16:09:59.000Z",
+   "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
+   "aspects": {
+    "Game": "Pokémon TCG",
+    "Character": "Charmander, Pikachu",
+    "Language": "Japanese",
+    "Card Name": "Pikachu",
     "Year Manufactured": "1999",
     "Card Type": "Pokémon",
     "Country of Origin": "Japan"
@@ -1108,31 +1133,6 @@ window.LISTINGS = {
     "Card Type": "Pokémon",
     "Country of Origin": "Japan",
     "Character Family": "Pokemon"
-   }
-  },
-  {
-   "id": "188752904835",
-   "title": "Japanese Pokemon 1999 Ciao Pipipi Adventure Fortune Card Pikachu Pink A",
-   "ebayPrice": 85,
-   "currency": "USD",
-   "condition": "Ungraded",
-   "url": "https://www.ebay.com/itm/188752904835",
-   "image": "https://i.ebayimg.com/images/g/7REAAeSwMyRqdLGt/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/7REAAeSwMyRqdLGt/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/zhgAAeSwg5hqdLGt/s-l1600.jpg"
-   ],
-   "description": "Japanese Pipipi fortune card, condition as is as seen in front and back photos. If any questions please ask. \n\n100% feedback, free shipping.",
-   "listedAt": "2026-08-06T16:09:59.000Z",
-   "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
-   "aspects": {
-    "Game": "Pokémon TCG",
-    "Character": "Charmander, Pikachu",
-    "Language": "Japanese",
-    "Card Name": "Pikachu",
-    "Year Manufactured": "1999",
-    "Card Type": "Pokémon",
-    "Country of Origin": "Japan"
    }
   },
   {
@@ -1400,7 +1400,7 @@ window.LISTINGS = {
    "ebayPrice": 115,
    "currency": "USD",
    "condition": "New",
-   "url": "https://www.ebay.com/itm/188237828069?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FOT26D%2BCD6e6L5occ6xKmYc6BAv3kGzNerNx88SBItzsOmNNHHfD2eO%2BORIXuwYRGA%2BjuPAbJTKW5khuGUSQL4%2B9oVNWH2VFiE2%2B7cTb5pB%2B%2FRCYqrLCHRE3bePuUxOwnukTn4JtdRRkb9bQsZ8JN2Tvori97By0uc3WNbSVl8K4Io%2FlRvRb1kr9Vuukv9nP0%3D",
+   "url": "https://www.ebay.com/itm/188237828069?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FOT26D%2BCD6e6L5occ6xKmYc6BAv3kGzNerNx88SBItzmrwOXRvhiGCY%2BzEV%2BB3DXpaWdPW0Z%2FiXp5R6%2BOV9BKp8e4yhMhtVaFC2EdKPGbqZ9x75BQyeRZL56RirzR6xuzgRllg%2Bl4mM3r%2BTUw%2Bx960a%2FL0ShAkTyibYhg5wlyxQaNC1CF68Bs9pfrFQNuARX4%3D",
    "image": "https://i.ebayimg.com/images/g/xwkAAeSw0OtpzsXN/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/xwkAAeSw0OtpzsXN/s-l1600.jpg",
