@@ -1,6 +1,6 @@
 // Generated automatically from eBay. Do not edit by hand.
 window.LISTINGS = {
- "updatedAt": "2026-12-08T20:41:10.769Z",
+ "updatedAt": "2026-12-09T00:52:02.104Z",
  "seller": "mstrdartcg",
  "items": [
   {
@@ -9,7 +9,7 @@ window.LISTINGS = {
    "ebayPrice": 40,
    "currency": "USD",
    "condition": "New",
-   "url": "https://www.ebay.com/itm/188667005850?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FsG2%2FgbDMzLAz63RKNfulbwwHL5slkeN7OiRVq3BBlBZd3%2Bzlh%2BMR6kRaNv1UlYTxkMgiIgCMVjYRNtD3Yg9py0wvE6qc2UvAF3g%2FoUlOEzRdSXilZNoSaj9OSs%2BKRByxki2zgTV%2FoQ3eQkIIAA8FwOc9oDjSSsX76Ga0v4ve6sel%2FlStDA%2FTMpnjpMymVtG8%3D",
+   "url": "https://www.ebay.com/itm/188667005850?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FsG2%2FgbDMzLAz63RKNfulbwwHL5slkeN7OiRVq3BBlBSLB6UpySKnqiwv0O8iJnW2pWK10UJK5x5TKHgr4aw5qWhSQELRj%2BWKArNuLmgOcG63GIUScVEhIFysKsgY6Z%2BB9eigodo2yMZqa0Mu1Nv%2B038KkBbqKgrp%2BY8nXDWVwcFZxVb18qcW55G81T8eeIwk%3D",
    "image": "https://i.ebayimg.com/images/g/1yUAAeSw7dlqXUoh/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/1yUAAeSw7dlqXUoh/s-l1600.jpg",
@@ -950,6 +950,41 @@ window.LISTINGS = {
    }
   },
   {
+   "id": "840065992385",
+   "title": "Pokémon Pikachu Sticker Calendar 1998 Corocoro Kagemaru Himeno November",
+   "ebayPrice": 20,
+   "currency": "USD",
+   "condition": "Ungraded",
+   "url": "https://www.ebay.com/itm/840065992385",
+   "image": "https://i.ebayimg.com/images/g/DAEAAeSw4wxq4Nel/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/DAEAAeSw4wxq4Nel/s-l1600.jpg"
+   ],
+   "description": "Individual Calendar sticker illustrated by Kagemaru Himeno.",
+   "listedAt": "2026-10-27T16:56:35.000Z",
+   "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
+   "aspects": {
+    "Card Size": "Japanese",
+    "Autographed": "No",
+    "Set": "Promo",
+    "Character": "Pikachu",
+    "Custom Bundle": "No",
+    "Year Manufactured": "1998",
+    "Material": "Paper",
+    "Age Level": "4+",
+    "Modified Item": "No",
+    "Rarity": "Rare",
+    "Game": "Pokémon TCG",
+    "Language": "Japanese",
+    "Illustrator": "Kagemaru Himeno",
+    "Manufacturer": "Nintendo",
+    "Features": "Promo",
+    "Card Type": "Pokémon",
+    "Country of Origin": "Japan",
+    "Character Family": "Pokemon"
+   }
+  },
+  {
    "id": "188887507986",
    "title": "Pokemon Gengar vs Kirlia Topsun Top Seika Versus Card Japanese Vintage LP",
    "ebayPrice": 125,
@@ -981,41 +1016,6 @@ window.LISTINGS = {
     "Language": "Japanese",
     "Card Name": "Gengar",
     "Manufacturer": "Top",
-    "Features": "Promo",
-    "Card Type": "Pokémon",
-    "Country of Origin": "Japan",
-    "Character Family": "Pokemon"
-   }
-  },
-  {
-   "id": "840065992385",
-   "title": "Pokémon Pikachu Sticker Calendar 1998 Corocoro Kagemaru Himeno November",
-   "ebayPrice": 20,
-   "currency": "USD",
-   "condition": "Ungraded",
-   "url": "https://www.ebay.com/itm/840065992385",
-   "image": "https://i.ebayimg.com/images/g/DAEAAeSw4wxq4Nel/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/DAEAAeSw4wxq4Nel/s-l1600.jpg"
-   ],
-   "description": "Individual Calendar sticker illustrated by Kagemaru Himeno.",
-   "listedAt": "2026-10-27T16:56:35.000Z",
-   "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
-   "aspects": {
-    "Card Size": "Japanese",
-    "Autographed": "No",
-    "Set": "Promo",
-    "Character": "Pikachu",
-    "Custom Bundle": "No",
-    "Year Manufactured": "1998",
-    "Material": "Paper",
-    "Age Level": "4+",
-    "Modified Item": "No",
-    "Rarity": "Rare",
-    "Game": "Pokémon TCG",
-    "Language": "Japanese",
-    "Illustrator": "Kagemaru Himeno",
-    "Manufacturer": "Nintendo",
     "Features": "Promo",
     "Card Type": "Pokémon",
     "Country of Origin": "Japan",
@@ -1109,38 +1109,6 @@ window.LISTINGS = {
    }
   },
   {
-   "id": "840066013227",
-   "title": "Summer 2002 Pokemon Trainer Magazine Special Near Mint Blank eCard Form Attached",
-   "ebayPrice": 1000,
-   "currency": "USD",
-   "condition": "New",
-   "url": "https://www.ebay.com/itm/840066013227",
-   "image": "https://i.ebayimg.com/images/g/IE4AAeSwW-pq4Nl2/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/IE4AAeSwW-pq4Nl2/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/YBcAAeSwRepq4Nl2/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/UpwAAeSw3rBq4Nl3/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/iH8AAeSwUS9q4Nl3/s-l1600.jpg"
-   ],
-   "description": "Near mint Summer 2002 special issue of Pokémon Trainers Magazine. All pages attached, no cosmetic issues. \n\nAny questions, please ask",
-   "listedAt": "2026-10-27T17:04:07.000Z",
-   "category": "Toys & Hobbies|Collectible Card Games|Other CCG Items",
-   "aspects": {
-    "Type": "Album",
-    "Set": "Neo Genesis",
-    "Game": "Pokémon TCG",
-    "Character": "Ho-Oh",
-    "Language": "Japanese",
-    "Manufacturer": "Nintendo",
-    "Year Manufactured": "1999",
-    "MPN": "104-0061",
-    "Features": "Promo",
-    "Age Level": "4+",
-    "Character Family": "Pokemon",
-    "Country of Origin": "Japan"
-   }
-  },
-  {
    "id": "840065987373",
    "title": "Pokémon Pikachu Sticker Calendar 1998 Corocoro Kagemaru Himeno Japanese- October",
    "ebayPrice": 20,
@@ -1173,6 +1141,38 @@ window.LISTINGS = {
     "Card Type": "Pokémon",
     "Country of Origin": "Japan",
     "Character Family": "Pokemon"
+   }
+  },
+  {
+   "id": "840066013227",
+   "title": "Summer 2002 Pokemon Trainer Magazine Special Near Mint Blank eCard Form Attached",
+   "ebayPrice": 1000,
+   "currency": "USD",
+   "condition": "New",
+   "url": "https://www.ebay.com/itm/840066013227",
+   "image": "https://i.ebayimg.com/images/g/IE4AAeSwW-pq4Nl2/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/IE4AAeSwW-pq4Nl2/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/YBcAAeSwRepq4Nl2/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/UpwAAeSw3rBq4Nl3/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/iH8AAeSwUS9q4Nl3/s-l1600.jpg"
+   ],
+   "description": "Near mint Summer 2002 special issue of Pokémon Trainers Magazine. All pages attached, no cosmetic issues. \n\nAny questions, please ask",
+   "listedAt": "2026-10-27T17:04:07.000Z",
+   "category": "Toys & Hobbies|Collectible Card Games|Other CCG Items",
+   "aspects": {
+    "Type": "Album",
+    "Set": "Neo Genesis",
+    "Game": "Pokémon TCG",
+    "Character": "Ho-Oh",
+    "Language": "Japanese",
+    "Manufacturer": "Nintendo",
+    "Year Manufactured": "1999",
+    "MPN": "104-0061",
+    "Features": "Promo",
+    "Age Level": "4+",
+    "Character Family": "Pokemon",
+    "Country of Origin": "Japan"
    }
   },
   {
@@ -1373,7 +1373,7 @@ window.LISTINGS = {
    "ebayPrice": 115,
    "currency": "USD",
    "condition": "New",
-   "url": "https://www.ebay.com/itm/188237828069?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FOT26D%2BCD6e6L5occ6xKmYc6BAv3kGzNerNx88SBItzisyxQFiKJrAlv8%2BuD4C8PSyG%2B%2BknjDhYzVGa94w9GQnda8qkIX3zH%2FxKW33Mld8dutzQfUZJT8HwkykfKDICcCvihCY9%2BHypYhzzRncbn0zKv2x0vAJD4h3zwSQ55vJN0aJTGqu1Xy90866HqWMFAU%3D",
+   "url": "https://www.ebay.com/itm/188237828069?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FOT26D%2BCD6e6L5occ6xKmYc6BAv3kGzNerNx88SBItzuASk3QNHJc3gonegA1TQgM5%2BZg18mu8A23eNz8YICKAO%2Fz3SlYWzn0n2EOpQFVWn3aKimrPNt%2FxyGVTWPHe7pCR8nt1146O2BY6zt8fdI%2BV%2B3FrSmzPBzwKpw7uYpV6PN7OCsyZH8YXaZLn3wGlj1c%3D",
    "image": "https://i.ebayimg.com/images/g/xwkAAeSw0OtpzsXN/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/xwkAAeSw0OtpzsXN/s-l1600.jpg",
