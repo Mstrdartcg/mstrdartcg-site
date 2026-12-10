@@ -1,6 +1,6 @@
 // Generated automatically from eBay. Do not edit by hand.
 window.LISTINGS = {
- "updatedAt": "2026-12-10T01:04:22.877Z",
+ "updatedAt": "2026-12-10T05:30:43.784Z",
  "seller": "mstrdartcg",
  "items": [
   {
@@ -9,7 +9,7 @@ window.LISTINGS = {
    "ebayPrice": 40,
    "currency": "USD",
    "condition": "New",
-   "url": "https://www.ebay.com/itm/188667005850?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FsG2%2FgbDMzLAz63RKNfulbwwHL5slkeN7OiRVq3BBlBXv%2Fi0Qyw4Pp1oAjc4xfyv0ffEwMjq%2BV89WtmmKS6RJEQBSjatsWWXRCSE4FCCXNeK2RtHlkyl1tyIso6qSgx2k%2BjzgdGNGLsqXaVeh%2BNNGsWt7C%2BqWsM6HkXrZ37QKOkVhUeFmAcmLcr83SZmLjJ1I%3D",
+   "url": "https://www.ebay.com/itm/188667005850?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FsG2%2FgbDMzLAz63RKNfulbwwHL5slkeN7OiRVq3BBlBQyecwcxYFGih0Sa34mePlPkRZBqP6WTpUkP3MPpcndEcDSBtYVwr6pARVqb034pYLOabXsa%2B3ROB3cwPZJq8zQLvbr764OyrLnNY0iFZzxwvnBduA%2BrvsFi7wnvJZrOP4k8DWxWW0qBEmeGZjr2Vjs%3D",
    "image": "https://i.ebayimg.com/images/g/1yUAAeSw7dlqXUoh/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/1yUAAeSw7dlqXUoh/s-l1600.jpg",
@@ -123,6 +123,42 @@ window.LISTINGS = {
     "Theme": "Anime,Manga",
     "Country of Origin": "NA",
     "Item Weight": "NA"
+   }
+  },
+  {
+   "id": "840062780696",
+   "title": "Pokemon Center News Celebi Gameboy Advance Advertisement Near Mint US Seller ",
+   "ebayPrice": 175,
+   "currency": "USD",
+   "condition": "New",
+   "url": "https://www.ebay.com/itm/840062780696",
+   "image": "https://i.ebayimg.com/images/g/Z-gAAeSwsR5po3im/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/Z-gAAeSwsR5po3im/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/e7EAAeSwTz5po3im/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/gosAAeSww4Bpo3in/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/igsAAeSwEXNpo3in/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/dBsAAeSwVHlpo3in/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/igMAAeSwuFlpo3io/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/f7sAAeSwKpFpo3io/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/fRAAAeSw0oxpo3io/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/isYAAeSwpSRpo3io/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/k3YAAeSwtCZpo3ip/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/b2kAAeSwkOFpo3ip/s-l1600.jpg"
+   ],
+   "description": "Very clean Pokemon Center News Celebi Gameboy Advance advertisement. Please see photos for exact item and closeups. \n\nAny questions, please ask.",
+   "listedAt": "2026-10-26T18:18:47.000Z",
+   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
+   "aspects": {
+    "Brand": "Pokémon Center",
+    "Character": "celebi",
+    "Language": "Japanese",
+    "Theme": "Advertising",
+    "Material": "Paper",
+    "Year Manufactured": "2001",
+    "Franchise": "Pokémon",
+    "TV Show": "Pokémon",
+    "Country of Origin": "Japan"
    }
   },
   {
@@ -251,42 +287,6 @@ window.LISTINGS = {
    }
   },
   {
-   "id": "840062780696",
-   "title": "Pokemon Center News Celebi Gameboy Advance Advertisement Near Mint US Seller ",
-   "ebayPrice": 175,
-   "currency": "USD",
-   "condition": "New",
-   "url": "https://www.ebay.com/itm/840062780696",
-   "image": "https://i.ebayimg.com/images/g/Z-gAAeSwsR5po3im/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/Z-gAAeSwsR5po3im/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/e7EAAeSwTz5po3im/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/gosAAeSww4Bpo3in/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/igsAAeSwEXNpo3in/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/dBsAAeSwVHlpo3in/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/igMAAeSwuFlpo3io/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/f7sAAeSwKpFpo3io/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/fRAAAeSw0oxpo3io/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/isYAAeSwpSRpo3io/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/k3YAAeSwtCZpo3ip/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/b2kAAeSwkOFpo3ip/s-l1600.jpg"
-   ],
-   "description": "Very clean Pokemon Center News Celebi Gameboy Advance advertisement. Please see photos for exact item and closeups. \n\nAny questions, please ask.",
-   "listedAt": "2026-10-26T18:18:47.000Z",
-   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
-   "aspects": {
-    "Brand": "Pokémon Center",
-    "Character": "celebi",
-    "Language": "Japanese",
-    "Theme": "Advertising",
-    "Material": "Paper",
-    "Year Manufactured": "2001",
-    "Franchise": "Pokémon",
-    "TV Show": "Pokémon",
-    "Country of Origin": "Japan"
-   }
-  },
-  {
    "id": "188840279033",
    "title": "SEALED Black Mega Rayquaza Kellogg Sticker Japan Pokemon 2015 Hoopa Movie US",
    "ebayPrice": 150,
@@ -355,6 +355,60 @@ window.LISTINGS = {
    }
   },
   {
+   "id": "188507654887",
+   "title": "Japanese Pokémon: Black And White Movie Fabric 7 Eleven Banner Pair",
+   "ebayPrice": 600,
+   "currency": "USD",
+   "condition": "Used",
+   "url": "https://www.ebay.com/itm/188507654887",
+   "image": "https://i.ebayimg.com/images/g/cpYAAeSwt81qLbWD/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/cpYAAeSwt81qLbWD/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/3AUAAeSwS9pqLbWD/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/lNUAAeSw9gVqLbWD/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/98EAAeSw1~xqLbWE/s-l1600.jpg"
+   ],
+   "description": "Japanese Pokémon fabric banner pair advertised at 7 eleven stores. Condition and sizing can be seen in photos provided.\n\nAny questions please ask.",
+   "listedAt": "2026-06-13T19:57:41.000Z",
+   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
+   "aspects": {
+    "Color": "White",
+    "Brand": "Nintendo",
+    "Movie": "Black—Victini and Reshiram and White—Victini and Zekrom.",
+    "Language": "Japanese",
+    "Theme": "Anime & Manga",
+    "Material": "Fabric",
+    "Franchise": "Pokémon",
+    "TV Show": "Pokémon",
+    "Country of Origin": "Japan"
+   }
+  },
+  {
+   "id": "188237840511",
+   "title": "Eevee Family Mart Gathering! Pokemon TCG Pocket Store Banner Ad ",
+   "ebayPrice": 199.99,
+   "currency": "USD",
+   "condition": "New",
+   "url": "https://www.ebay.com/itm/188237840511",
+   "image": "https://i.ebayimg.com/images/g/RrQAAeSwN~9pzsdo/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/RrQAAeSwN~9pzsdo/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/BcQAAeSwsr5pzsdo/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/dcYAAeSwVklpzsdo/s-l1600.jpg"
+   ],
+   "description": "Family Mart Japan store banner advertising Pokemon TCG Pocket expansion set featuring all eeveelutions. \n\nWill be folded and shipped in a waterproof mailer.",
+   "listedAt": "2026-04-02T19:48:31.000Z",
+   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
+   "aspects": {
+    "Brand": "Nintendo",
+    "Language": "Japanese",
+    "Theme": "Anime & Manga",
+    "Franchise": "Pokémon",
+    "TV Show": "Pokémon",
+    "Country of Origin": "Japan"
+   }
+  },
+  {
    "id": "188166567770",
    "title": "2011 Pokemon Gallery Ken Sugimori Collection Pokemon Center File Box Sealed",
    "ebayPrice": 100,
@@ -381,28 +435,26 @@ window.LISTINGS = {
    }
   },
   {
-   "id": "188507654887",
-   "title": "Japanese Pokémon: Black And White Movie Fabric 7 Eleven Banner Pair",
-   "ebayPrice": 600,
+   "id": "188507704828",
+   "title": "Japanese Pokémon Sleep Promotional Family Mart Fabric Banner ",
+   "ebayPrice": 150,
    "currency": "USD",
    "condition": "Used",
-   "url": "https://www.ebay.com/itm/188507654887",
-   "image": "https://i.ebayimg.com/images/g/cpYAAeSwt81qLbWD/s-l1600.jpg",
+   "url": "https://www.ebay.com/itm/188507704828",
+   "image": "https://i.ebayimg.com/images/g/vF8AAeSwmOFqLbkw/s-l1600.jpg",
    "images": [
-    "https://i.ebayimg.com/images/g/cpYAAeSwt81qLbWD/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/3AUAAeSwS9pqLbWD/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/lNUAAeSw9gVqLbWD/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/98EAAeSw1~xqLbWE/s-l1600.jpg"
+    "https://i.ebayimg.com/images/g/vF8AAeSwmOFqLbkw/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/rvAAAeSwK3ZqLbkw/s-l1600.jpg"
    ],
-   "description": "Japanese Pokémon fabric banner pair advertised at 7 eleven stores. Condition and sizing can be seen in photos provided.\n\nAny questions please ask.",
-   "listedAt": "2026-06-13T19:57:41.000Z",
+   "description": "Japanese Pokémon fabric banner. Condition and sizing can be seen in photos provided.\n\nAny questions please ask.",
+   "listedAt": "2026-06-13T20:11:23.000Z",
    "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
    "aspects": {
-    "Color": "White",
     "Brand": "Nintendo",
-    "Movie": "Black—Victini and Reshiram and White—Victini and Zekrom.",
     "Language": "Japanese",
+    "Color": "White",
     "Theme": "Anime & Manga",
+    "Year Manufactured": "2025",
     "Material": "Fabric",
     "Franchise": "Pokémon",
     "TV Show": "Pokémon",
@@ -438,58 +490,6 @@ window.LISTINGS = {
    }
   },
   {
-   "id": "188237840511",
-   "title": "Eevee Family Mart Gathering! Pokemon TCG Pocket Store Banner Ad ",
-   "ebayPrice": 199.99,
-   "currency": "USD",
-   "condition": "New",
-   "url": "https://www.ebay.com/itm/188237840511",
-   "image": "https://i.ebayimg.com/images/g/RrQAAeSwN~9pzsdo/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/RrQAAeSwN~9pzsdo/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/BcQAAeSwsr5pzsdo/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/dcYAAeSwVklpzsdo/s-l1600.jpg"
-   ],
-   "description": "Family Mart Japan store banner advertising Pokemon TCG Pocket expansion set featuring all eeveelutions. \n\nWill be folded and shipped in a waterproof mailer.",
-   "listedAt": "2026-04-02T19:48:31.000Z",
-   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
-   "aspects": {
-    "Brand": "Nintendo",
-    "Language": "Japanese",
-    "Theme": "Anime & Manga",
-    "Franchise": "Pokémon",
-    "TV Show": "Pokémon",
-    "Country of Origin": "Japan"
-   }
-  },
-  {
-   "id": "188507704828",
-   "title": "Japanese Pokémon Sleep Promotional Family Mart Fabric Banner ",
-   "ebayPrice": 150,
-   "currency": "USD",
-   "condition": "Used",
-   "url": "https://www.ebay.com/itm/188507704828",
-   "image": "https://i.ebayimg.com/images/g/vF8AAeSwmOFqLbkw/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/vF8AAeSwmOFqLbkw/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/rvAAAeSwK3ZqLbkw/s-l1600.jpg"
-   ],
-   "description": "Japanese Pokémon fabric banner. Condition and sizing can be seen in photos provided.\n\nAny questions please ask.",
-   "listedAt": "2026-06-13T20:11:23.000Z",
-   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
-   "aspects": {
-    "Brand": "Nintendo",
-    "Language": "Japanese",
-    "Color": "White",
-    "Theme": "Anime & Manga",
-    "Year Manufactured": "2025",
-    "Material": "Fabric",
-    "Franchise": "Pokémon",
-    "TV Show": "Pokémon",
-    "Country of Origin": "Japan"
-   }
-  },
-  {
    "id": "188507708638",
    "title": "Japanese Pokémon Tsutaya Pikachu And Pichu Promotional Fabric Banner ",
    "ebayPrice": 100,
@@ -510,35 +510,6 @@ window.LISTINGS = {
     "Color": "White",
     "Theme": "Anime & Manga",
     "Year Manufactured": "2025",
-    "Material": "Fabric",
-    "Franchise": "Pokémon",
-    "TV Show": "Pokémon",
-    "Country of Origin": "Japan"
-   }
-  },
-  {
-   "id": "188507656892",
-   "title": "Japanese Pokémon Ranger and the Temple of the Sea Fabric 7 Eleven Banner Pair",
-   "ebayPrice": 600,
-   "currency": "USD",
-   "condition": "Used",
-   "url": "https://www.ebay.com/itm/188507656892",
-   "image": "https://i.ebayimg.com/images/g/peoAAeSw0DRqLbZZ/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/peoAAeSw0DRqLbZZ/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/yQ8AAeSwUGhqLbZY/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/e5sAAeSwp91qLbZZ/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/yRQAAeSwUGhqLbZZ/s-l1600.jpg"
-   ],
-   "description": "Japanese Pokémon fabric banner pair advertised at 7 eleven stores. Condition and sizing can be seen in photos provided.\n\nAny questions please ask.",
-   "listedAt": "2026-06-13T19:59:32.000Z",
-   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
-   "aspects": {
-    "Brand": "Nintendo",
-    "Movie": "Pokémon Ranger and the Temple of the Sea",
-    "Language": "Japanese",
-    "Color": "White",
-    "Theme": "Anime & Manga",
     "Material": "Fabric",
     "Franchise": "Pokémon",
     "TV Show": "Pokémon",
@@ -593,6 +564,35 @@ window.LISTINGS = {
     "Brand": "Nintendo",
     "Language": "Japanese",
     "Theme": "Anime & Manga",
+    "Franchise": "Pokémon",
+    "TV Show": "Pokémon",
+    "Country of Origin": "Japan"
+   }
+  },
+  {
+   "id": "188507656892",
+   "title": "Japanese Pokémon Ranger and the Temple of the Sea Fabric 7 Eleven Banner Pair",
+   "ebayPrice": 600,
+   "currency": "USD",
+   "condition": "Used",
+   "url": "https://www.ebay.com/itm/188507656892",
+   "image": "https://i.ebayimg.com/images/g/peoAAeSw0DRqLbZZ/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/peoAAeSw0DRqLbZZ/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/yQ8AAeSwUGhqLbZY/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/e5sAAeSwp91qLbZZ/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/yRQAAeSwUGhqLbZZ/s-l1600.jpg"
+   ],
+   "description": "Japanese Pokémon fabric banner pair advertised at 7 eleven stores. Condition and sizing can be seen in photos provided.\n\nAny questions please ask.",
+   "listedAt": "2026-06-13T19:59:32.000Z",
+   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
+   "aspects": {
+    "Brand": "Nintendo",
+    "Movie": "Pokémon Ranger and the Temple of the Sea",
+    "Language": "Japanese",
+    "Color": "White",
+    "Theme": "Anime & Manga",
+    "Material": "Fabric",
     "Franchise": "Pokémon",
     "TV Show": "Pokémon",
     "Country of Origin": "Japan"
@@ -702,28 +702,41 @@ window.LISTINGS = {
    }
   },
   {
-   "id": "188752896512",
-   "title": "Japanese Pokemon 1999 Ciao Pipipi Adventure Fortune Card Charmander Pink A",
-   "ebayPrice": 85,
+   "id": "188887507986",
+   "title": "Pokemon Gengar vs Kirlia Topsun Top Seika Versus Card Japanese Vintage LP",
+   "ebayPrice": 125,
    "currency": "USD",
    "condition": "Ungraded",
-   "url": "https://www.ebay.com/itm/188752896512",
-   "image": "https://i.ebayimg.com/images/g/opwAAeSwTrRqdLFL/s-l1600.jpg",
+   "url": "https://www.ebay.com/itm/188887507986",
+   "image": "https://i.ebayimg.com/images/g/Kg0AAeSwjh5qm3ln/s-l1600.jpg",
    "images": [
-    "https://i.ebayimg.com/images/g/opwAAeSwTrRqdLFL/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/5jUAAeSwlC5qdLFL/s-l1600.jpg"
+    "https://i.ebayimg.com/images/g/Kg0AAeSwjh5qm3ln/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/KQoAAeSww99qm3ln/s-l1600.jpg"
    ],
-   "description": "Japanese Pipipi fortune card, condition as is as seen in front and back photos. If any questions please ask. \n\n100% feedback, free shipping.",
-   "listedAt": "2026-08-06T16:08:55.000Z",
+   "description": "LP condition, no.35 topsun gengar",
+   "listedAt": "2026-09-05T02:08:47.000Z",
    "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
    "aspects": {
+    "Card Size": "Standard",
+    "Autographed": "No",
+    "Set": "my251",
+    "Character": "Charizard, Eevee, Gengar, Mantine",
+    "Custom Bundle": "No",
+    "Material": "Paper",
+    "Year Manufactured": "2018",
+    "Age Level": "4+",
+    "Franchise": "Pokémon",
+    "Modified Item": "No",
+    "Vintage": "Yes",
+    "Rarity": "Rare",
     "Game": "Pokémon TCG",
-    "Character": "Charmander",
     "Language": "Japanese",
-    "Card Name": "Charmander",
-    "Year Manufactured": "1999",
+    "Card Name": "Gengar",
+    "Manufacturer": "Top",
+    "Features": "Promo",
     "Card Type": "Pokémon",
-    "Country of Origin": "Japan"
+    "Country of Origin": "Japan",
+    "Character Family": "Pokemon"
    }
   },
   {
@@ -752,6 +765,31 @@ window.LISTINGS = {
     "Year Manufactured": "2004",
     "Features": "Promo",
     "Card Type": "Pokémon"
+   }
+  },
+  {
+   "id": "188752896512",
+   "title": "Japanese Pokemon 1999 Ciao Pipipi Adventure Fortune Card Charmander Pink A",
+   "ebayPrice": 85,
+   "currency": "USD",
+   "condition": "Ungraded",
+   "url": "https://www.ebay.com/itm/188752896512",
+   "image": "https://i.ebayimg.com/images/g/opwAAeSwTrRqdLFL/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/opwAAeSwTrRqdLFL/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/5jUAAeSwlC5qdLFL/s-l1600.jpg"
+   ],
+   "description": "Japanese Pipipi fortune card, condition as is as seen in front and back photos. If any questions please ask. \n\n100% feedback, free shipping.",
+   "listedAt": "2026-08-06T16:08:55.000Z",
+   "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
+   "aspects": {
+    "Game": "Pokémon TCG",
+    "Character": "Charmander",
+    "Language": "Japanese",
+    "Card Name": "Charmander",
+    "Year Manufactured": "1999",
+    "Card Type": "Pokémon",
+    "Country of Origin": "Japan"
    }
   },
   {
@@ -852,33 +890,6 @@ window.LISTINGS = {
    }
   },
   {
-   "id": "188752939345",
-   "title": "Japanese Pokemon 1999 Ciao Pipipi Adventure Fortune Card Pikachu Blue B",
-   "ebayPrice": 85,
-   "currency": "USD",
-   "condition": "Ungraded",
-   "url": "https://www.ebay.com/itm/188752939345",
-   "image": "https://i.ebayimg.com/images/g/4ugAAeSwA6tqdLLm/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/4ugAAeSwA6tqdLLm/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/9wQAAeSwIGNqdLLm/s-l1600.jpg"
-   ],
-   "description": "Japanese Pipipi fortune card, condition as is as seen in front and back photos. If any questions please ask. \n\n100% feedback, free shipping.",
-   "listedAt": "2026-08-06T16:14:44.000Z",
-   "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
-   "aspects": {
-    "Attribute/MTG:Color": "Blue",
-    "Attribute/MTG:Colour": "Blue",
-    "Game": "Pokémon TCG",
-    "Character": "Pikachu",
-    "Language": "Japanese",
-    "Card Name": "Pikachu",
-    "Year Manufactured": "1999",
-    "Card Type": "Pokémon",
-    "Country of Origin": "Japan"
-   }
-  },
-  {
    "id": "840065977184",
    "title": "Pokémon Pikachu Sticker Calendar 1998 Corocoro Kagemaru Himeno Japanese- April",
    "ebayPrice": 20,
@@ -949,23 +960,25 @@ window.LISTINGS = {
    }
   },
   {
-   "id": "188752904835",
-   "title": "Japanese Pokemon 1999 Ciao Pipipi Adventure Fortune Card Pikachu Pink A",
+   "id": "188752939345",
+   "title": "Japanese Pokemon 1999 Ciao Pipipi Adventure Fortune Card Pikachu Blue B",
    "ebayPrice": 85,
    "currency": "USD",
    "condition": "Ungraded",
-   "url": "https://www.ebay.com/itm/188752904835",
-   "image": "https://i.ebayimg.com/images/g/7REAAeSwMyRqdLGt/s-l1600.jpg",
+   "url": "https://www.ebay.com/itm/188752939345",
+   "image": "https://i.ebayimg.com/images/g/4ugAAeSwA6tqdLLm/s-l1600.jpg",
    "images": [
-    "https://i.ebayimg.com/images/g/7REAAeSwMyRqdLGt/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/zhgAAeSwg5hqdLGt/s-l1600.jpg"
+    "https://i.ebayimg.com/images/g/4ugAAeSwA6tqdLLm/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/9wQAAeSwIGNqdLLm/s-l1600.jpg"
    ],
    "description": "Japanese Pipipi fortune card, condition as is as seen in front and back photos. If any questions please ask. \n\n100% feedback, free shipping.",
-   "listedAt": "2026-08-06T16:09:59.000Z",
+   "listedAt": "2026-08-06T16:14:44.000Z",
    "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
    "aspects": {
+    "Attribute/MTG:Color": "Blue",
+    "Attribute/MTG:Colour": "Blue",
     "Game": "Pokémon TCG",
-    "Character": "Charmander, Pikachu",
+    "Character": "Pikachu",
     "Language": "Japanese",
     "Card Name": "Pikachu",
     "Year Manufactured": "1999",
@@ -999,70 +1012,6 @@ window.LISTINGS = {
     "Configuration": "Box",
     "Year Manufactured": "2005",
     "Vintage": "Yes"
-   }
-  },
-  {
-   "id": "188752941714",
-   "title": "Japanese Pokemon 1999 Ciao Pipipi Adventure Fortune Card Charmander Blue B",
-   "ebayPrice": 85,
-   "currency": "USD",
-   "condition": "Ungraded",
-   "url": "https://www.ebay.com/itm/188752941714",
-   "image": "https://i.ebayimg.com/images/g/-W8AAeSwbjtqdLMR/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/-W8AAeSwbjtqdLMR/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/-k8AAeSwpAlqdLMR/s-l1600.jpg"
-   ],
-   "description": "Japanese Pipipi fortune card, condition as is as seen in front and back photos. If any questions please ask. \n\n100% feedback, free shipping.",
-   "listedAt": "2026-08-06T16:15:52.000Z",
-   "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
-   "aspects": {
-    "Attribute/MTG:Color": "Blue",
-    "Attribute/MTG:Colour": "Blue",
-    "Game": "Pokémon TCG",
-    "Character": "Charmander",
-    "Language": "Japanese",
-    "Year Manufactured": "1999",
-    "Card Type": "Pokémon",
-    "Country of Origin": "Japan"
-   }
-  },
-  {
-   "id": "188887507986",
-   "title": "Pokemon Gengar vs Kirlia Topsun Top Seika Versus Card Japanese Vintage LP",
-   "ebayPrice": 125,
-   "currency": "USD",
-   "condition": "Ungraded",
-   "url": "https://www.ebay.com/itm/188887507986",
-   "image": "https://i.ebayimg.com/images/g/Kg0AAeSwjh5qm3ln/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/Kg0AAeSwjh5qm3ln/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/KQoAAeSww99qm3ln/s-l1600.jpg"
-   ],
-   "description": "LP condition, no.35 topsun gengar",
-   "listedAt": "2026-09-05T02:08:47.000Z",
-   "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
-   "aspects": {
-    "Card Size": "Standard",
-    "Autographed": "No",
-    "Set": "my251",
-    "Character": "Charizard, Eevee, Gengar, Mantine",
-    "Custom Bundle": "No",
-    "Material": "Paper",
-    "Year Manufactured": "2018",
-    "Age Level": "4+",
-    "Franchise": "Pokémon",
-    "Modified Item": "No",
-    "Vintage": "Yes",
-    "Rarity": "Rare",
-    "Game": "Pokémon TCG",
-    "Language": "Japanese",
-    "Card Name": "Gengar",
-    "Manufacturer": "Top",
-    "Features": "Promo",
-    "Card Type": "Pokémon",
-    "Country of Origin": "Japan",
-    "Character Family": "Pokemon"
    }
   },
   {
@@ -1101,6 +1050,57 @@ window.LISTINGS = {
    }
   },
   {
+   "id": "188752904835",
+   "title": "Japanese Pokemon 1999 Ciao Pipipi Adventure Fortune Card Pikachu Pink A",
+   "ebayPrice": 85,
+   "currency": "USD",
+   "condition": "Ungraded",
+   "url": "https://www.ebay.com/itm/188752904835",
+   "image": "https://i.ebayimg.com/images/g/7REAAeSwMyRqdLGt/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/7REAAeSwMyRqdLGt/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/zhgAAeSwg5hqdLGt/s-l1600.jpg"
+   ],
+   "description": "Japanese Pipipi fortune card, condition as is as seen in front and back photos. If any questions please ask. \n\n100% feedback, free shipping.",
+   "listedAt": "2026-08-06T16:09:59.000Z",
+   "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
+   "aspects": {
+    "Game": "Pokémon TCG",
+    "Character": "Charmander, Pikachu",
+    "Language": "Japanese",
+    "Card Name": "Pikachu",
+    "Year Manufactured": "1999",
+    "Card Type": "Pokémon",
+    "Country of Origin": "Japan"
+   }
+  },
+  {
+   "id": "188752941714",
+   "title": "Japanese Pokemon 1999 Ciao Pipipi Adventure Fortune Card Charmander Blue B",
+   "ebayPrice": 85,
+   "currency": "USD",
+   "condition": "Ungraded",
+   "url": "https://www.ebay.com/itm/188752941714",
+   "image": "https://i.ebayimg.com/images/g/-W8AAeSwbjtqdLMR/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/-W8AAeSwbjtqdLMR/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/-k8AAeSwpAlqdLMR/s-l1600.jpg"
+   ],
+   "description": "Japanese Pipipi fortune card, condition as is as seen in front and back photos. If any questions please ask. \n\n100% feedback, free shipping.",
+   "listedAt": "2026-08-06T16:15:52.000Z",
+   "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
+   "aspects": {
+    "Attribute/MTG:Color": "Blue",
+    "Attribute/MTG:Colour": "Blue",
+    "Game": "Pokémon TCG",
+    "Character": "Charmander",
+    "Language": "Japanese",
+    "Year Manufactured": "1999",
+    "Card Type": "Pokémon",
+    "Country of Origin": "Japan"
+   }
+  },
+  {
    "id": "840065962910",
    "title": "Pokémon Pikachu Sticker Calendar 1998 Corocoro Kagemaru Himeno Japanese - March",
    "ebayPrice": 20,
@@ -1113,41 +1113,6 @@ window.LISTINGS = {
    ],
    "description": "Individual Calendar sticker illustrated by Kagemaru Himeno.",
    "listedAt": "2026-10-27T16:45:37.000Z",
-   "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
-   "aspects": {
-    "Card Size": "Japanese",
-    "Autographed": "No",
-    "Set": "Promo",
-    "Character": "Pikachu",
-    "Custom Bundle": "No",
-    "Year Manufactured": "1998",
-    "Material": "Paper",
-    "Age Level": "4+",
-    "Modified Item": "No",
-    "Rarity": "Rare",
-    "Game": "Pokémon TCG",
-    "Language": "Japanese",
-    "Illustrator": "Kagemaru Himeno",
-    "Manufacturer": "Nintendo",
-    "Features": "Promo",
-    "Card Type": "Pokémon",
-    "Country of Origin": "Japan",
-    "Character Family": "Pokemon"
-   }
-  },
-  {
-   "id": "840065987373",
-   "title": "Pokémon Pikachu Sticker Calendar 1998 Corocoro Kagemaru Himeno Japanese- October",
-   "ebayPrice": 20,
-   "currency": "USD",
-   "condition": "Ungraded",
-   "url": "https://www.ebay.com/itm/840065987373",
-   "image": "https://i.ebayimg.com/images/g/4icAAeSwhe5q4Na2/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/4icAAeSwhe5q4Na2/s-l1600.jpg"
-   ],
-   "description": "Individual Calendar sticker illustrated by Kagemaru Himeno.",
-   "listedAt": "2026-10-27T16:52:41.000Z",
    "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
    "aspects": {
     "Card Size": "Japanese",
@@ -1200,6 +1165,41 @@ window.LISTINGS = {
     "Age Level": "4+",
     "Character Family": "Pokemon",
     "Country of Origin": "Japan"
+   }
+  },
+  {
+   "id": "840065987373",
+   "title": "Pokémon Pikachu Sticker Calendar 1998 Corocoro Kagemaru Himeno Japanese- October",
+   "ebayPrice": 20,
+   "currency": "USD",
+   "condition": "Ungraded",
+   "url": "https://www.ebay.com/itm/840065987373",
+   "image": "https://i.ebayimg.com/images/g/4icAAeSwhe5q4Na2/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/4icAAeSwhe5q4Na2/s-l1600.jpg"
+   ],
+   "description": "Individual Calendar sticker illustrated by Kagemaru Himeno.",
+   "listedAt": "2026-10-27T16:52:41.000Z",
+   "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
+   "aspects": {
+    "Card Size": "Japanese",
+    "Autographed": "No",
+    "Set": "Promo",
+    "Character": "Pikachu",
+    "Custom Bundle": "No",
+    "Year Manufactured": "1998",
+    "Material": "Paper",
+    "Age Level": "4+",
+    "Modified Item": "No",
+    "Rarity": "Rare",
+    "Game": "Pokémon TCG",
+    "Language": "Japanese",
+    "Illustrator": "Kagemaru Himeno",
+    "Manufacturer": "Nintendo",
+    "Features": "Promo",
+    "Card Type": "Pokémon",
+    "Country of Origin": "Japan",
+    "Character Family": "Pokemon"
    }
   },
   {
@@ -1375,6 +1375,50 @@ window.LISTINGS = {
    }
   },
   {
+   "id": "187378342401",
+   "title": "Nintendo DS Pokewalker neck strap Ho-oh Poke Walker Pokemon Heart Gold Soul ",
+   "ebayPrice": 85,
+   "currency": "USD",
+   "condition": "New",
+   "url": "https://www.ebay.com/itm/187378342401",
+   "image": "https://i.ebayimg.com/images/g/CCsAAeSwS8ZoY1K2/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/CCsAAeSwS8ZoY1K2/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/BlwAAeSwk7xoY1K2/s-l1600.jpg"
+   ],
+   "description": "Brand new never used ho-oh heart gold promo strap. Any questions please ask, 100% feedback, free shipping.",
+   "listedAt": "2025-07-01T03:16:22.000Z",
+   "category": "Video Games & Consoles|Video Game Merchandise",
+   "aspects": {
+    "Country of Origin": "Japan",
+    "Brand": "Nintendo DS"
+   }
+  },
+  {
+   "id": "188237828069",
+   "title": "Family Mart Donkey Kong Bonanza Fabric Banner Store Display Ad",
+   "ebayPrice": 115,
+   "currency": "USD",
+   "condition": "New",
+   "url": "https://www.ebay.com/itm/188237828069?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FOT26D%2BCD6e6L5occ6xKmYc6BAv3kGzNerNx88SBItzpoVBbHexOxS4PMVX60L2oIkgthvMUou%2BVId0nS3BrAOXreE%2BTRR%2B5jh1qwoRYE%2BDeF2JAY90iQYCCLcKQ6dtrvE6Zr%2FHxVRZ32kKMUdILzryP%2BVc7YeKJMAJ%2Bx7%2BiKdQECacL5xQI13jSfMaK8Ttxc%3D",
+   "image": "https://i.ebayimg.com/images/g/xwkAAeSw0OtpzsXN/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/xwkAAeSw0OtpzsXN/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/mEsAAeSwi5ZpzsW4/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/9bUAAeSw16ZpzsW5/s-l1600.jpg"
+   ],
+   "description": "This is an unused store banner for Family Mart in Japan for the promotion of Donkey Kong Bonanza.\n\nWill be folded and shipped in a waterproof mailer.",
+   "listedAt": "2026-04-02T19:41:51.000Z",
+   "category": "Video Games & Consoles|Video Game Merchandise",
+   "aspects": {
+    "Brand": "Nintendo",
+    "Type": "banner",
+    "Character": "donkey kong",
+    "Video Game Series": "Donkey Kong",
+    "Country of Origin": "Japan"
+   }
+  },
+  {
    "id": "187810074633",
    "title": "Nintendo 3DS LL XL Pocket Monsters Pokemon Ruby & Sapphire Groudon Kyogre Mudkip",
    "ebayPrice": 55,
@@ -1398,50 +1442,6 @@ window.LISTINGS = {
     "Material": "Plastic",
     "Compatible Product": "Console, Games & Accessories",
     "Country of Origin": "Japan"
-   }
-  },
-  {
-   "id": "188237828069",
-   "title": "Family Mart Donkey Kong Bonanza Fabric Banner Store Display Ad",
-   "ebayPrice": 115,
-   "currency": "USD",
-   "condition": "New",
-   "url": "https://www.ebay.com/itm/188237828069?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FOT26D%2BCD6e6L5occ6xKmYc6BAv3kGzNerNx88SBItzhld2HexYnzetxtsX18GGuiuivTow6kj2XGKXcb7pJvBKgYJLvCyCd1FwjMde7OvDLVTctwniTwuiNbX6%2BBnYPrOs7uXcAuqGccIehR0dIUe9WU6JVkH1UDi2D7T%2BbfjBXOTXBpkDjU%2FoqKfQZNTGBM%3D",
-   "image": "https://i.ebayimg.com/images/g/xwkAAeSw0OtpzsXN/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/xwkAAeSw0OtpzsXN/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/mEsAAeSwi5ZpzsW4/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/9bUAAeSw16ZpzsW5/s-l1600.jpg"
-   ],
-   "description": "This is an unused store banner for Family Mart in Japan for the promotion of Donkey Kong Bonanza.\n\nWill be folded and shipped in a waterproof mailer.",
-   "listedAt": "2026-04-02T19:41:51.000Z",
-   "category": "Video Games & Consoles|Video Game Merchandise",
-   "aspects": {
-    "Brand": "Nintendo",
-    "Type": "banner",
-    "Character": "donkey kong",
-    "Video Game Series": "Donkey Kong",
-    "Country of Origin": "Japan"
-   }
-  },
-  {
-   "id": "187378342401",
-   "title": "Nintendo DS Pokewalker neck strap Ho-oh Poke Walker Pokemon Heart Gold Soul ",
-   "ebayPrice": 85,
-   "currency": "USD",
-   "condition": "New",
-   "url": "https://www.ebay.com/itm/187378342401",
-   "image": "https://i.ebayimg.com/images/g/CCsAAeSwS8ZoY1K2/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/CCsAAeSwS8ZoY1K2/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/BlwAAeSwk7xoY1K2/s-l1600.jpg"
-   ],
-   "description": "Brand new never used ho-oh heart gold promo strap. Any questions please ask, 100% feedback, free shipping.",
-   "listedAt": "2025-07-01T03:16:22.000Z",
-   "category": "Video Games & Consoles|Video Game Merchandise",
-   "aspects": {
-    "Country of Origin": "Japan",
-    "Brand": "Nintendo DS"
    }
   },
   {
