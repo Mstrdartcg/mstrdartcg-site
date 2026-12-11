@@ -1,6 +1,6 @@
 // Generated automatically from eBay. Do not edit by hand.
 window.LISTINGS = {
- "updatedAt": "2026-12-11T13:07:46.474Z",
+ "updatedAt": "2026-12-11T17:09:59.667Z",
  "seller": "mstrdartcg",
  "items": [
   {
@@ -9,7 +9,7 @@ window.LISTINGS = {
    "ebayPrice": 40,
    "currency": "USD",
    "condition": "New",
-   "url": "https://www.ebay.com/itm/188667005850?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FsG2%2FgbDMzLAz63RKNfulbwwHL5slkeN7OiRVq3BBlBYsH1i%2ByvFcN8udcUrfvCXB7ShvwS3DsnvTCFbGPk79211pCPApAe0rcm8LvvOvH2E16uCvG4eiodMxa8uLCKLDlUEhpNrVqDoqRIjL2%2FrpEuBYKqq%2Br4IYKRpTYIRRgpSWTZONKRJGa3kCWaFNawP4%3D",
+   "url": "https://www.ebay.com/itm/188667005850?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FsG2%2FgbDMzLAz63RKNfulbwwHL5slkeN7OiRVq3BBlBdHQxl4mPasjLRQQ7WD%2FeKhKTyjlY4pFbpAJ%2F4lDmsopKTFTfjjHJ4xKpA%2B%2B9tBbcMrWFDXW8wBb3SZLTPVaWBax%2FKCuJ22bxPRp53T7rLnxKrD2zjqLdeX6FFAQbR0xoFW905i1y%2Fx9fm4pWZcPcsI%3D",
    "image": "https://i.ebayimg.com/images/g/1yUAAeSw7dlqXUoh/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/1yUAAeSw7dlqXUoh/s-l1600.jpg",
@@ -159,49 +159,6 @@ window.LISTINGS = {
     "Publisher": "Nintendo",
     "Genre": "Role Playing",
     "Game Name": "Pokémon"
-   }
-  },
-  {
-   "id": "188299580779",
-   "title": "Takara Tomy Arts 2014 Pokemon Tretta Eevee Box with shrink Japanese",
-   "ebayPrice": 125,
-   "currency": "USD",
-   "condition": "New",
-   "url": "https://www.ebay.com/itm/188299580779",
-   "image": "https://i.ebayimg.com/images/g/BBwAAeSwLSlp5uQY/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/BBwAAeSwLSlp5uQY/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/nOAAAeSwwSZp5uQZ/s-l1600.jpg"
-   ],
-   "description": "Brand new, factory sealed. Any questions please ask.",
-   "listedAt": "2026-04-21T02:43:44.000Z",
-   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
-   "aspects": {
-    "Convention/Event": "NA",
-    "Signed By": "NA",
-    "Year Manufactured": "2014",
-    "MPN": "NA",
-    "Item Length": "NA",
-    "TV Show": "Pokémon",
-    "Unit Type": "NA",
-    "Language": "Japanese",
-    "Item Height": "NA",
-    "Features": "NA",
-    "Unit Quantity": "NA",
-    "Item Width": "NA",
-    "Animation Studio": "NA",
-    "Movie": "NA",
-    "Character": "Pokemon",
-    "Signed": "NA",
-    "Color": "Multicolor",
-    "Material": "NA",
-    "Franchise": "Pokemon",
-    "California Prop 65 Warning": "NA",
-    "Brand": "TAKARA TOMY ARTS",
-    "Type": "Pokemon Tretta",
-    "Theme": "Anime & Manga",
-    "Country of Origin": "Japan",
-    "Item Weight": "NA"
    }
   },
   {
@@ -1400,7 +1357,7 @@ window.LISTINGS = {
    "ebayPrice": 115,
    "currency": "USD",
    "condition": "New",
-   "url": "https://www.ebay.com/itm/188237828069?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FOT26D%2BCD6e6L5occ6xKmYc6BAv3kGzNerNx88SBItzhXy%2BUzba%2BAyLbZTOYjGXoCXZdT%2FOHCVGi45BvhQBmSvJ%2BlPHhxED8PaVQxUu4ofXwcG947B%2F2hZ0bEiCQLfS6VSkDRLWt1rti2%2FNOxYNv4NclbXh6tfTuErxerL1jIwn7jzu5NtIzXrLuyi8cs%2BHCw%3D",
+   "url": "https://www.ebay.com/itm/188237828069?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FOT26D%2BCD6e6L5occ6xKmYc6BAv3kGzNerNx88SBItzhy9jnPLcMaLElUbWqZltaEXW%2FRrosZpP55CDcKKeIC%2Bp%2Bg8Ll605oX5RcEnxSvWCOoNKPc8wiBzPHyt3jm%2BnIUtbHiJsMRcg2u8PJ2cEaJtyf%2Bgb8GPOyIAUj6BWO%2BTraCmWOK0DHvcqFjnFo9yexs%3D",
    "image": "https://i.ebayimg.com/images/g/xwkAAeSw0OtpzsXN/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/xwkAAeSw0OtpzsXN/s-l1600.jpg",
