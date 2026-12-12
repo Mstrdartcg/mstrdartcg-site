@@ -7,7 +7,6 @@ window.ITEM_TAGS = {
   "840024626386": ["deoxys", "rayquaza", "pikachu"],
   "840062780696": ["celebi", "pikachu", "cyndaquil", "bulbasaur", "suicune"],
   "840206304020": ["celebi", "suicune", "pikachu", "kecleon", "azurill", "wailmer"],
-  "188299580779": ["eevee", "vaporeon", "jolteon", "flareon", "espeon", "umbreon", "leafeon", "glaceon", "sylveon", "eeveelutions"],
   "188840279033": ["rayquaza", "mega rayquaza", "hoopa"],
   "188122278918": ["rayquaza"],
   "188507649105": ["giratina", "shaymin", "pikachu", "piplup", "chimchar"],
