@@ -1,6 +1,6 @@
 // Generated automatically from eBay. Do not edit by hand.
 window.LISTINGS = {
- "updatedAt": "2026-12-12T05:07:33.157Z",
+ "updatedAt": "2026-12-12T09:09:56.793Z",
  "seller": "mstrdartcg",
  "items": [
   {
@@ -9,7 +9,7 @@ window.LISTINGS = {
    "ebayPrice": 40,
    "currency": "USD",
    "condition": "New",
-   "url": "https://www.ebay.com/itm/188667005850?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FsG2%2FgbDMzLAz63RKNfulbwwHL5slkeN7OiRVq3BBlBX1SuzDsn3QPAR59wq8HWWgPPTZyIvwUFWwDnb6pJslfYJD%2BlVhwQR90XWur2WrBMHer2A49daZeFU9CL3ABNSybOxC4OwyL%2FQuGmxZK%2F0q9h5JWMnVtfGqYsL6VoFgJ2ZMOlaUJYVctJA98b%2FOIvCs%3D",
+   "url": "https://www.ebay.com/itm/188667005850?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FsG2%2FgbDMzLAz63RKNfulbwwHL5slkeN7OiRVq3BBlBabSDlkKB3%2F5mO1eBCMXtxFSaBrqbSOHPZhT3xCvmYhcdmuljJcSN61%2Fdm2kV7b4hM2qt7Oqj3qKRpzLuhSVhDQpZV3tbkE1JYhyvVjOiBq4122LfnI7pRIvfkFCRev71qPmwlnR2wLItoh4kKh7Jg4%3D",
    "image": "https://i.ebayimg.com/images/g/1yUAAeSw7dlqXUoh/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/1yUAAeSw7dlqXUoh/s-l1600.jpg",
@@ -135,34 +135,6 @@ window.LISTINGS = {
    }
   },
   {
-   "id": "188507649105",
-   "title": "Japanese Pokémon: Giratina and the Sky Warrior Fabric 7 Eleven Banner Pair",
-   "ebayPrice": 700,
-   "currency": "USD",
-   "condition": "Used",
-   "url": "https://www.ebay.com/itm/188507649105",
-   "image": "https://i.ebayimg.com/images/g/aicAAeSwOgVqLbTB/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/aicAAeSwOgVqLbTB/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/yowAAeSwyadqLbTB/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/kMIAAeSwM8pqLbTC/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/yYMAAeSwURVqLbTC/s-l1600.jpg"
-   ],
-   "description": "Japanese Pokémon fabric banner pair advertised at 7 eleven stores. Condition and sizing can be seen in photos provided.\n\nAny questions please ask.",
-   "listedAt": "2026-06-13T19:53:36.000Z",
-   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
-   "aspects": {
-    "Brand": "Nintendo",
-    "Movie": "Pokémon: Giratina and the Sky Warrior",
-    "Language": "Japanese",
-    "Theme": "Anime & Manga",
-    "Material": "Fabric",
-    "Franchise": "Pokémon",
-    "TV Show": "Pokémon",
-    "Country of Origin": "Japan"
-   }
-  },
-  {
    "id": "188840279033",
    "title": "SEALED Black Mega Rayquaza Kellogg Sticker Japan Pokemon 2015 Hoopa Movie US",
    "ebayPrice": 150,
@@ -194,30 +166,31 @@ window.LISTINGS = {
    }
   },
   {
-   "id": "840206304020",
-   "title": "Nintendo Pokemon Crystal Game Boy Advance Japanese Advertisement Flyer",
-   "ebayPrice": 50,
+   "id": "188507649105",
+   "title": "Japanese Pokémon: Giratina and the Sky Warrior Fabric 7 Eleven Banner Pair",
+   "ebayPrice": 700,
    "currency": "USD",
    "condition": "Used",
-   "url": "https://www.ebay.com/itm/840206304020",
-   "image": "https://i.ebayimg.com/images/g/MgcAAeSwTVBrGXxV/s-l1600.jpg",
+   "url": "https://www.ebay.com/itm/188507649105",
+   "image": "https://i.ebayimg.com/images/g/aicAAeSwOgVqLbTB/s-l1600.jpg",
    "images": [
-    "https://i.ebayimg.com/images/g/MgcAAeSwTVBrGXxV/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/fOQAAeSw6IFrGXxV/s-l1600.jpg"
+    "https://i.ebayimg.com/images/g/aicAAeSwOgVqLbTB/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/yowAAeSwyadqLbTB/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/kMIAAeSwM8pqLbTC/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/yYMAAeSwURVqLbTC/s-l1600.jpg"
    ],
-   "description": "Japanese magazine advertisement for the special edition Pokemon Crystal Game Boy Advance.",
-   "listedAt": "2026-12-09T16:09:23.000Z",
-   "category": "Collectibles|Advertising|Other Collectible Ads",
+   "description": "Japanese Pokémon fabric banner pair advertised at 7 eleven stores. Condition and sizing can be seen in photos provided.\n\nAny questions please ask.",
+   "listedAt": "2026-06-13T19:53:36.000Z",
+   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
    "aspects": {
-    "Brand": "pokemon",
-    "Region Code": "NTSC-J (Japan)",
-    "Platform": "Nintendo Game Boy Advance",
-    "Video Game Series": "Pokemon",
-    "Original/Reproduction": "Original",
-    "Features": "Manual Included",
-    "Publisher": "Nintendo",
-    "Genre": "Role Playing",
-    "Game Name": "Pokémon"
+    "Brand": "Nintendo",
+    "Movie": "Pokémon: Giratina and the Sky Warrior",
+    "Language": "Japanese",
+    "Theme": "Anime & Manga",
+    "Material": "Fabric",
+    "Franchise": "Pokémon",
+    "TV Show": "Pokémon",
+    "Country of Origin": "Japan"
    }
   },
   {
@@ -272,6 +245,33 @@ window.LISTINGS = {
     "Franchise": "Pokémon",
     "TV Show": "Pokémon",
     "Country of Origin": "China"
+   }
+  },
+  {
+   "id": "840206304020",
+   "title": "Nintendo Pokemon Crystal Game Boy Advance Japanese Advertisement Flyer",
+   "ebayPrice": 50,
+   "currency": "USD",
+   "condition": "Used",
+   "url": "https://www.ebay.com/itm/840206304020",
+   "image": "https://i.ebayimg.com/images/g/MgcAAeSwTVBrGXxV/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/MgcAAeSwTVBrGXxV/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/fOQAAeSw6IFrGXxV/s-l1600.jpg"
+   ],
+   "description": "Japanese magazine advertisement for the special edition Pokemon Crystal Game Boy Advance.",
+   "listedAt": "2026-12-09T16:09:23.000Z",
+   "category": "Collectibles|Advertising|Other Collectible Ads",
+   "aspects": {
+    "Brand": "pokemon",
+    "Region Code": "NTSC-J (Japan)",
+    "Platform": "Nintendo Game Boy Advance",
+    "Video Game Series": "Pokemon",
+    "Original/Reproduction": "Original",
+    "Features": "Manual Included",
+    "Publisher": "Nintendo",
+    "Genre": "Role Playing",
+    "Game Name": "Pokémon"
    }
   },
   {
@@ -1357,7 +1357,7 @@ window.LISTINGS = {
    "ebayPrice": 115,
    "currency": "USD",
    "condition": "New",
-   "url": "https://www.ebay.com/itm/188237828069?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FOT26D%2BCD6e6L5occ6xKmYc6BAv3kGzNerNx88SBItzi3dkCJfZ9g2GfYM64qw%2BM6kOXVmJ8RuqfHRuze3fiQeMxtx9hxUBL6RXz1dNMfNfy%2BjDxt97ZKMrBd4geZyqOeLblBIeo3zxGUmFPkREA5La%2FmbmQn4DkT2EI%2FV9PVVJ1EAHXkoEpWsv78dQKBN8eQ%3D",
+   "url": "https://www.ebay.com/itm/188237828069?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FOT26D%2BCD6e6L5occ6xKmYc6BAv3kGzNerNx88SBItzp1uZ6E4FWzsZlhspFSanjLRRVqjTeniC7GZhNca4uFbs75pB2oHlBjgAmSvm98CoISYTjDQPsfVGG1x27at%2FV3G6KBZpDcXZjZETbMbquThWFjASHSyxedxSiQXmMoH4GBtV2bMkZ302Wlm5ckktok%3D",
    "image": "https://i.ebayimg.com/images/g/xwkAAeSw0OtpzsXN/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/xwkAAeSw0OtpzsXN/s-l1600.jpg",
@@ -1402,6 +1402,32 @@ window.LISTINGS = {
    }
   },
   {
+   "id": "187810074633",
+   "title": "Nintendo 3DS LL XL Pocket Monsters Pokemon Ruby & Sapphire Groudon Kyogre Mudkip",
+   "ebayPrice": 55,
+   "currency": "USD",
+   "condition": "New",
+   "url": "https://www.ebay.com/itm/187810074633",
+   "image": "https://i.ebayimg.com/images/g/gWMAAeSwNDppMgQ8/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/gWMAAeSwNDppMgQ8/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/FaMAAeSwDu9pMgQ9/s-l1600.jpg"
+   ],
+   "description": "Brand new sealed in box. Featuring kyogre, groudon, treeko, torchic, and mudkip\n\nAny questions please ask. 100% feedback",
+   "listedAt": "2025-12-04T22:00:59.000Z",
+   "category": "Video Games & Consoles|Video Game Accessories|Faceplates, Decals & Stickers",
+   "aspects": {
+    "Brand": "Nintendo",
+    "Type": "Game Case",
+    "Platform": "Nintendo 3DS",
+    "Color": "Clear",
+    "Model": "Nintendo 3DS LL XL",
+    "Material": "Plastic",
+    "Compatible Product": "Console, Games & Accessories",
+    "Country of Origin": "Japan"
+   }
+  },
+  {
    "id": "187378345889",
    "title": "US Seller Pokemon XY Fokko Harimaron Hard Cover Shell Nintendo 3ds LL XL JAPAN",
    "ebayPrice": 40,
@@ -1426,32 +1452,6 @@ window.LISTINGS = {
     "Compatible Model": "For Nintendo 3DS",
     "Material": "Hard Shell",
     "Compatible Product": "Console, Games & Accessories"
-   }
-  },
-  {
-   "id": "187810074633",
-   "title": "Nintendo 3DS LL XL Pocket Monsters Pokemon Ruby & Sapphire Groudon Kyogre Mudkip",
-   "ebayPrice": 55,
-   "currency": "USD",
-   "condition": "New",
-   "url": "https://www.ebay.com/itm/187810074633",
-   "image": "https://i.ebayimg.com/images/g/gWMAAeSwNDppMgQ8/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/gWMAAeSwNDppMgQ8/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/FaMAAeSwDu9pMgQ9/s-l1600.jpg"
-   ],
-   "description": "Brand new sealed in box. Featuring kyogre, groudon, treeko, torchic, and mudkip\n\nAny questions please ask. 100% feedback",
-   "listedAt": "2025-12-04T22:00:59.000Z",
-   "category": "Video Games & Consoles|Video Game Accessories|Faceplates, Decals & Stickers",
-   "aspects": {
-    "Brand": "Nintendo",
-    "Type": "Game Case",
-    "Platform": "Nintendo 3DS",
-    "Color": "Clear",
-    "Model": "Nintendo 3DS LL XL",
-    "Material": "Plastic",
-    "Compatible Product": "Console, Games & Accessories",
-    "Country of Origin": "Japan"
    }
   },
   {
