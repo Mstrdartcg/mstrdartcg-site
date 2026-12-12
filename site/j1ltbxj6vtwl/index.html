@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="icon" type="image/png" href="/favicon.png">
+<title>GET card kiosk timeline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14120a);--ink:light-dark(#1a1608,#f4efdc);--mute:light-dark(#5c5640,#b9b197);--y:light-dark(#ffcc00,#e9b800);--yink:#1a1608;--acc:light-dark(#e2470f,#ff7a3d);--line:light-dark(#e8e1c6,#3a3522);--card:light-dark(#fffaf0,#1d1a10);--dark:light-dark(#1a1608,#0b0a05)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"M PLUS Rounded 1c","Noto Sans JP",system-ui,sans-serif;line-height:1.1;margin:0}
+h2{font-size:clamp(26px,4vw,38px)}h3{font-size:19px}
+a{color:var(--acc)}img{max-width:100%;display:block}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+#hero{background:var(--y);color:var(--yink)}
+#hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,48px);align-items:center}
+#hero h1{font-size:clamp(32px,5vw,52px);font-weight:800}
+#hero p{max-width:60ch;margin:14px 0 0}
+.figs{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:22px}
+.figs div{font-size:14px;line-height:1.3;max-width:12em}
+.figs b{display:block;white-space:nowrap;font:800 clamp(28px,4vw,40px)/1 "M PLUS Rounded 1c",sans-serif}
+.heroimg{margin:0;cursor:zoom-in}
+.heroimg img{width:100%;border-radius:14px;box-shadow:0 18px 0 -6px #1a160822;border:3px solid #1a1608}
+.heroimg figcaption{font-size:13px;margin-top:8px}
+@media(max-width:760px){#hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header id="hero" class="band"><div class="wrap">
+ <div>
+  <h1>The GET card lived on a chain at about 530 store stands</h1>
+  <p>Pokémon Pinball: Ruby &amp; Sapphire card 09-A002, 「特別出演GETカード」, was not sold or given away. From September 2003, Nintendo kept it at Card e-Reader+ play stands in Japanese stores, and players borrowed it from staff to read into their own game. A magazine from November 2003 pictures it as one of three store-only cards. This is the evidence, in date order.</p>
+  <div class="figs">
+   <div><b>~530</b>stores with a stand, per Nintendo</div>
+   <div><b>3 kinds</b>of store-only card, pictured in Nov 2003</div>
+   <div><b>Sep 2003</b>stands launch; still promoted in 2004</div>
+   <div><b>3</b>copies compared</div>
+  </div>
+ </div>
+ <figure class="heroimg" tabindex="0" data-full="img/hero.jpg" data-cap="A real stand, photographed for Nintendo Online Magazine No.67 (February 2004). A ball chain runs from the link-cable plug to a card on the counter.">
+  <img src="img/hero.jpg" alt="Card e-Reader+ demo stand in a Japanese store, with a pink Game Boy Advance and a yellow instruction sign">
+  <figcaption>A Card e-Reader+ stand in a store, from Nintendo Online Magazine, February 2004</figcaption>
+ </figure>
+</div></header>
+
+<style>
+#nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px dotted var(--acc)}
+#nav .scroll{display:flex;gap:4px;padding:6px max(5vw,16px);max-width:1240px;margin:0 auto}
+#nav a{flex:none;padding:10px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px}
+#nav a:hover,#nav a:focus-visible{background:var(--y);color:var(--yink)}
+@media(max-width:900px){#nav{position:static}}
+</style>
+<nav id="nav"><div class="scroll">
+ <a href="#find">Key find</a><a href="#timeline">Timeline</a><a href="#stores">The stores</a><a href="#list">Store list</a><a href="#cards">The surviving copies</a><a href="#status">Proven and open</a><a href="#sources">Sources</a>
+</div></nav>
+
+<style>
+#find{background:var(--card)}
+#find .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center}
+#find figure{margin:0;cursor:zoom-in}
+#find img{width:100%;border-radius:12px;border:3px solid var(--ink)}
+#find figcaption{font-size:13px;margin-top:8px;color:var(--mute)}
+#find h2{margin-bottom:12px}#find p{margin:10px 0 0;max-width:62ch}
+#find .k{display:inline-block;font-weight:700;font-size:14px;padding:2px 10px;border-radius:999px;background:var(--acc);color:#fff;margin-bottom:10px}
+#find figure.full{grid-column:1/-1}
+#find figure.full img{border-width:2px}
+@media(max-width:760px){#find .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="find" class="band"><div class="wrap">
+ <div>
+  <span class="k">Key find</span>
+  <h2>November 2003: Nintendo Dream pictures the GET card as one of three store-only cards</h2>
+  <p>Printed page 120 of the November 6, 2003 issue runs a news item on the Card e-Reader+ store trial campaign at 530 stores. It says there are 「設置店にしかない3種類の特製カードe+」, three kinds of special Card e+ that only the stand stores have, and tells readers to borrow them from staff and try them on the spot.</p>
+  <p>It pictures all three: the Mario Advance 4 course card (adds a course you've never seen), the Pinball GET card (brings Pokémon that normally never appear on the table), and the Battle-e card with trainer Kanou. That matches the three kiosk cards collectors know today.</p>
+  <p class="note"><a href="https://archive.org/details/nintendo-dream-2003-11-06-vol-100-600dpi-ozidual/page/n123/mode/1up">Open the scanned page</a></p>
+ </div>
+ <figure tabindex="0" data-full="img/nd-cards.jpg" data-cap="Nintendo Dream, Nov 6, 2003, printed page 120: the three store-only cards. Top: Super Mario Advance 4. Right: Pokémon Pinball, 特別出演GETカード. Bottom: Pokémon Battle Card e+, Elite Trainer Kanou.">
+  <img src="img/nd-cards.jpg" alt="Magazine photo of three Card e+ cards: Super Mario Advance 4, the Pokémon Pinball GET Special Guests Card, and a Pokémon Battle Card e+">
+  <figcaption>Nintendo Dream, Nov 6, 2003, page 120. The Pinball GET card is on the right.</figcaption>
+ </figure>
+ <figure class="full" tabindex="0" data-full="img/nd-item-full.jpg" data-cap="Nintendo Dream, Nov 6, 2003, printed page 120: the full news item 「コネクティビティを気軽に体験しよう 『カードeリーダー+』店頭お試しキャンペーン中」, with the 530-store banner, the play stand, the store poster, and the three store-only cards.">
+  <img src="img/nd-item-full.jpg" alt="The full Nintendo Dream news item on the Card e-Reader+ in-store trial campaign: headline, 530-store banner, photo of the play stand, the store poster, a list of what to bring, and the three store-only cards">
+  <figcaption>The whole news item from page 120: the 530-store banner, the play stand, the poster that marks stand stores, and the three store-only cards. Tap to enlarge.</figcaption>
+ </figure>
+</div></section>
+
+<style>
+#timeline .top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:24px}
+.filt{display:flex;flex-wrap:wrap;gap:8px}
+.filt button{font:700 15px "Noto Sans JP",sans-serif;min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.filt button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.filt button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.era{display:grid;grid-template-columns:9.5em 1fr;gap:0 22px;margin-top:34px}
+.era h3{grid-column:2;font-size:clamp(20px,2.6vw,26px);padding-bottom:6px}
+.era .sub{grid-column:2;color:var(--mute);margin:0 0 10px}
+.ev{display:grid;grid-template-columns:9.5em 1fr;gap:0 22px}
+.ev .d{font:800 17px/1.25 "M PLUS Rounded 1c",sans-serif;text-align:right;padding-top:16px}
+.ev .b{border-left:3px solid var(--y);padding:12px 0 18px 22px;position:relative}
+.ev .b::before{content:"";position:absolute;left:-10px;top:20px;width:17px;height:17px;border-radius:50%;background:var(--bg);border:4px solid var(--acc)}
+.ev[data-k=nintendo] .b::before{background:var(--acc)}
+.ev h4{margin:0;font:700 18px/1.3 "M PLUS Rounded 1c","Noto Sans JP",sans-serif}
+.ev p{margin:6px 0 0;max-width:68ch}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 9px;border-radius:999px;margin-bottom:4px;background:var(--line);color:var(--ink)}
+.tag.nintendo{background:var(--acc);color:#fff}.tag.copy{background:var(--y);color:var(--yink)}
+.note{font-size:14px;color:var(--mute)}
+.src{font-size:14px;margin-top:6px;color:var(--mute)}
+.shots{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.shots figure{margin:0;width:150px;cursor:zoom-in}
+.shots img{width:150px;height:150px;object-fit:cover;object-position:top;border-radius:8px;border:2px solid var(--line)}
+.shots figcaption{font-size:13px;line-height:1.35;margin-top:4px;color:var(--mute)}
+.shots figure:focus-visible img{outline:3px solid var(--acc)}
+.hide{display:none}
+@media(max-width:640px){.era,.ev{grid-template-columns:minmax(0,1fr)}.era h3,.era .sub{grid-column:1}.ev .d{text-align:left;padding:14px 0 0 25px}.ev .b{padding-top:4px}.ev .b::before{top:-16px}.shots figure,.shots img{width:130px}.shots img{height:130px}}
+</style>
+<section id="timeline" class="band"><div class="wrap">
+ <div class="top">
+  <h2>Timeline</h2>
+  <div class="filt" role="group" aria-label="Filter by kind of evidence">
+   <button id="f-all" data-f="all" aria-pressed="true">All</button>
+   <button id="f-nintendo" data-f="nintendo" aria-pressed="false">Nintendo</button>
+   <button id="f-then" data-f="then" aria-pressed="false">From 2003–04</button>
+   <button id="f-later" data-f="later" aria-pressed="false">Later write-ups</button>
+   <button id="f-copy" data-f="copy" aria-pressed="false">The cards</button>
+  </div>
+ </div>
+ <p class="note">Tap any screenshot to enlarge it. Solid orange dots are Nintendo's own material.</p>
+ <div id="tl"></div>
+</div></section>
+
+<style>
+#stores{background:var(--dark);color:#f4efdc}
+#stores h2{color:var(--y)}
+#stores .grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:20px}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:22px;border-radius:6px;background:var(--y)}
+.bar b{font:800 17px "M PLUS Rounded 1c",sans-serif;text-align:right}
+#stores p,#stores li{color:#e6dfc7}
+#stores ul{padding-left:1.2em;margin:8px 0}
+#stores .shots figcaption{color:#cfc7ab}
+#stores .shots img{border-color:#3a3522}
+@media(max-width:760px){#stores .grid{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:7.5em minmax(0,1fr) 3em;font-size:14px}}
+</style>
+<section id="stores" class="band"><div class="wrap">
+ <h2>502 stores in Nintendo's 2004 lists</h2>
+ <div class="grid">
+  <div>
+   <div class="bars" id="bars"></div>
+   <p class="note" style="color:#cfc7ab">From PDFs of Nintendo's nine regional lists, saved from Wayback captures dated June 3 to August 4, 2004, in the original Japanese. Nintendo said "about 530" when the stands launched in September 2003.</p>
+   <h3>What changed since 2003</h3>
+   <ul>
+    <li>Earlier captures (Sep 2003 to Apr 2004) list 523 stores; the untranslated Hokkaido, Kanto, Tokai and Chūgoku pages match those counts exactly (31, 142, 46 and 68). Matching them row by row against the 2004 lists accounts for every store: 523 − 23 dropped + 2 added = 502.</li>
+    <li>Added by 2004: Pokémon Center Tokyo and Pokémon Center Nagoya, matching the 2004 guidebook.</li>
+    <li>Dropped, 23 stores: 18 in Kanto (10 Ito-Yokado toy departments, 3 Disk Union Pyu, 2 Softland Bunbun, Yamadaya Iwase, Media Power Kitakoshigaya and Famicom House Shin-Koiwa), 2 in Hokkaido, Ito-Yokado Numazu in Tokai, and 2 Furuhon Ichiba stores in Okayama. Kanto went from 142 to 125. <a href="#list">See them in the store list</a>.</li>
+   </ul>
+  </div>
+  <div>
+   <h3>Who ran the stands in 2004</h3>
+   <ul>
+    <li>Furuhon Ichiba (古本市場), 79</li>
+    <li>Hello Mac (ハローマック) toy stores, 77</li>
+    <li>Jusco (ジャスコ), 30</li>
+    <li>Ito-Yokado (イトーヨーカドー) toy departments, 28</li>
+    <li>Joshin and pit ONE (上新電機), 24</li>
+    <li>Pokémon Centers: Tokyo, Nagoya, Osaka and Fukuoka</li>
+   </ul>
+   <p>About one stand in six was in a Furuhon Ichiba, a chain that buys and sells used games and cards. That's one possible route for store cards to reach collectors, but it's unproven. Ito-Yokado and Jusco stores are listed without phone numbers.</p>
+   <div class="shots" id="storeshots"></div>
+  </div>
+ </div>
+</div></section>
+
+<style>
+#list .tools{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;margin:16px 0}
+#list label{display:grid;gap:4px;font-size:14px;font-weight:700}
+#list input,#list select{font:16px "Noto Sans JP",sans-serif;min-height:44px;padding:8px 12px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink)}
+#list input{width:min(26em,80vw)}
+#list input:focus-visible,#list select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#cnt{font-weight:700;padding-bottom:10px}
+#list .scroll{max-height:70vh;overflow:auto;border:2px solid var(--line);border-radius:12px}
+#list table{width:100%;border-collapse:collapse;font-size:15px}
+#list th{text-align:left;background:var(--y);color:var(--yink);padding:8px 10px;position:sticky;top:0}
+#list td{padding:7px 10px;border-top:1px solid var(--line);vertical-align:top}
+#list td:nth-child(3){white-space:nowrap}
+#list tr.dropped,#list tr.dropped td{background:light-dark(#fff1ea,#2a1810)}
+#list tr.added,#list tr.added td{background:light-dark(#fff8d6,#2a2410)}
+#list .pill{display:inline-block;font-size:13px;font-weight:700;padding:1px 9px;border-radius:999px;white-space:nowrap}
+#list .pill.dropped{background:var(--acc);color:#fff}#list .pill.added{background:var(--y);color:var(--yink)}
+#list .when{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+@media(max-width:600px){#list table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding:10px}#list .stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start;white-space:normal!important}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;font-weight:700}.stack tr+tr{border-top:1px solid var(--line)}}
+</style>
+<section id="list" class="band"><div class="wrap">
+ <h2>Every store in the lists, 2003–2004</h2>
+ <p>All 525 stores that appear in either set of captures, in Nintendo's original Japanese. 502 come from the 2004 lists. The 23 dropped stores come from the untranslated 2003–04 captures: Hokkaido and Kanto from Sep 19, 2003, Tokai from Oct 9, 2003 and Chūgoku from Apr 21, 2004.</p>
+ <div class="tools">
+  <label for="q">Search<input id="q" type="search" placeholder="Store, city or chain, e.g. ハローマック or 大阪市"></label>
+  <label for="reg">Region<select id="reg"><option value="">All regions</option></select></label>
+  <label for="st">Status<select id="st"><option value="">All 525</option><option value="listed">On both lists</option><option value="dropped">Dropped by 2004</option><option value="added">Added by 2004</option></select></label>
+  <span id="cnt" aria-live="polite">Loading the list…</span>
+ </div>
+ <div class="scroll"><table class="stack" id="tbl"><thead><tr><th>Store</th><th>Address</th><th>Phone</th><th>Region</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<style>
+#cards .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+#cards figure{margin:0;cursor:zoom-in}
+#cards .trio img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:2px solid var(--line);background:var(--card)}
+#cards figcaption{font-size:14px;line-height:1.45;margin-top:8px}
+#cards figcaption b{display:block;font:700 17px "M PLUS Rounded 1c",sans-serif}
+#cards .wide{margin-top:26px}
+#cards .wide img{width:100%;border-radius:10px;border:2px solid var(--line)}
+.verdict{margin-top:22px;padding:18px 20px;border-radius:12px;background:var(--y);color:var(--yink);max-width:75ch}
+.verdict p{margin:0}
+@media(max-width:700px){#cards .trio{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="cards" class="band"><div class="wrap">
+ <h2>The surviving copies: three cards, three different holes</h2>
+ <div class="trio" id="trio"></div>
+ <figure class="wide" data-full="img/eyelet-compare.jpg" data-cap="Eyelet positions measured from the photos at the same scale (blue line = card edge), about ±0.5 mm, assuming an 88 × 63 mm card.">
+  <img src="img/eyelet-compare.jpg" alt="Side-by-side comparison of eyelet positions on three copies of the card">
+  <figcaption>The same region of each card at the same scale. The eyelets sit about 4.5 mm apart across the card and about 2 mm apart top to bottom.</figcaption>
+ </figure>
+ <div class="verdict"><p><b>What the copies suggest:</b> the eyelets differ in position and in which side faces out, and one copy has none. They were fitted by hand after printing, not at the factory. A Kanou store card from the same seller as the eyeleted copy has an eyelet at the same short edge with the crimped side out, but about 6 mm in and centered, close to the scanned copy's spot, so two different store cards were fitted the same way, by hand. Nintendo told players to borrow the cards from staff, which points to each store fitting its own. A hand-fitting kit packer isn't ruled out. This is an inference, not documented.</p></div>
+</div></section>
+
+<style>
+#status .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,36px);margin-top:20px}
+#status .col{border-top:6px solid var(--acc);padding-top:14px}
+#status .col.open{border-color:var(--y)}
+#status li{margin-bottom:10px}
+#status ul{padding-left:1.2em;margin:10px 0 0}
+#status .why{color:var(--mute);font-size:14px}
+@media(max-width:700px){#status .cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="status" class="band"><div class="wrap">
+ <h2>What's proven, and what's still open</h2>
+ <div class="cols">
+  <div class="col"><h3>Shown by the sources</h3><ul>
+   <li>Nintendo put Card e-Reader+ play stands in about 530 Japanese stores from September 2003. <span class="why">Nintendo's page, Game Watch, Inside Games</span></li>
+   <li>The stands had special cards that only those stores had, borrowed from staff and read on the spot. <span class="why">Nintendo's page, Game Watch, Nintendo Online Magazine</span></li>
+   <li>Stand cards were tied to the stand by a ball chain and read while still chained. <span class="why">Nintendo Online Magazine photos, Feb 2004</span></li>
+   <li>The GET card was the only one of the five Pinball promos meant for stand stores; the others came from the Pokémon Festa 2003 venue or Pokémon Center Online orders. A collector who had the other four didn't have it. <span class="why">Fan Card e+ checklist, captured 2004–05</span></li>
+   <li>There were three kinds of store-only cards, and the GET card was one of them. <span class="why">Nintendo Dream, Nov 6, 2003, which pictures all three; also Yakkun (2003), Suruga-ya, e-Reader Encyclopedia, Bulbapedia</span></li>
+   <li>Nintendo was still promoting the stands in February 2004 and in a 2004 guidebook. <span class="why">Nintendo Online Magazine No.67, Card e+ Perfect Guidebook</span></li>
+  </ul></div>
+  <div class="col open"><h3>Still open</h3><ul>
+   <li>Who fitted the eyelets: Nintendo, a kit packer, or each store. The variation points to stores, and the eyeleted Kanou card from the same seller shows it wasn't only the Pinball card.</li>
+   <li>How many GET cards each store got. At least one each would mean 500 to 530; one seller in Nara having two GET cards, one punched and one not, suggests some stores had more.</li>
+   <li>A photo of the Pinball card on a stand's chain. The magazine pictures the card itself with no hole, but publicity photos normally use clean cards, so that doesn't say who punched them. The chained card in Nintendo's 2004 photos is a yellow Mario Advance 4 card, probably the store-only one.</li>
+   <li>How the cards left the stores when the stands came down.</li>
+  </ul></div>
+ </div>
+</div></section>
+
+
+
+<style>
+#sources ul{columns:2 320px;column-gap:36px;padding-left:1.2em;margin:16px 0 0}
+#sources li{break-inside:avoid;margin-bottom:8px;font-size:15px}
+</style>
+<section id="sources" class="band"><div class="wrap">
+ <h2>Sources</h2>
+ <ul id="srclist"></ul>
+</div></section>
+
+<style>
+#lb{border:0;padding:0;background:transparent;max-width:min(96vw,1100px);max-height:94vh}
+#lb::backdrop{background:#000c}
+#lb figure{margin:0;display:grid;gap:8px}
+#lb img{max-height:82vh;width:auto;max-width:100%;margin:0 auto;border-radius:8px;background:#fff}
+#lb figcaption{color:#fff;font-size:15px;text-align:center;max-width:70ch;margin:0 auto}
+#lb button{justify-self:center;min-height:44px;padding:8px 20px;border-radius:999px;border:0;background:var(--y);color:var(--yink);font:700 15px "Noto Sans JP",sans-serif;cursor:pointer}
+</style>
+<dialog id="lb"><figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption><button id="lb-close">Close</button></figure></dialog>
+
+<script>
+{
+const S={
+ bulbaSW:['Bulbapedia: Sample Set (Space World 2001 demo cards)','https://bulbapedia.bulbagarden.net/wiki/Sample_Set_(TCG)'],
+ bulbaPichu:['Bulbapedia: Pichu, US kiosk demo cards','https://bulbapedia.bulbagarden.net/wiki/Pichu_(Expedition_22)'],
+ jawiki:['Japanese Wikipedia: カードe','https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%BC%E3%83%89e'],
+ ig0916:['Inside Games, Sep 16, 2003','https://www.inside-games.jp/article/2003/09/16/11640.html'],
+ gw:['Game Watch, Sep 17, 2003','https://game.watch.impress.co.jp/docs/20030917/carde.htm'],
+ playdai:['Nintendo play-stand page (Wayback)','https://web.archive.org/web/2003/http://www.nintendo.co.jp/n08/hardware/card_e_p/playdai/index.html'],
+ nd100:['Nintendo Dream vol.100, Nov 6, 2003, printed page 120 (Internet Archive)','https://archive.org/details/nintendo-dream-2003-11-06-vol-100-600dpi-ozidual/page/n123/mode/1up'],
+ nom:['Nintendo Online Magazine No.67, Feb 2004 (Wayback)','https://web.archive.org/web/2004/http://www.nintendo.co.jp/nom/0402/index.html'],
+ nom22:['NOM No.67 section 2-2 (Wayback, Dec 5, 2004 capture)','https://web.archive.org/web/20041205022112/http://nintendo.co.jp/nom/0402/22/index.html'],
+ nom23:['NOM No.67 section 2-3 (Wayback)','https://web.archive.org/web/2004/http://www.nintendo.co.jp/nom/0402/23/index.html'],
+ guide:['Card e+ Perfect Guidebook, 2004 (Internet Archive)','https://archive.org/details/e-Reader-Perfect-Guidebook'],
+ wazap:['Wazap, Mario Advance 4 card thread (post of Apr 11, 2004)','https://wazap.com/cheat/%E3%82%AB%E3%83%BC%E3%83%89e%2B%E3%81%A7%E5%87%BA%E3%82%8B%E3%82%B3%E3%83%BC%E3%82%B9/45207/'],
+ excite:['ExciteArtStream on X, Apr 7, 2018','https://twitter.com/exciteyukko/status/982826984731389952'],
+ kameb:['Fan Card e+ checklist, Pokémon Pinball page (Wayback, Feb 1, 2005)','https://web.archive.org/web/20050201141332/http://www.f3.dion.ne.jp/~kameb/card_ep/ce_pmpb.htm'],
+ kamebi:['Fan Card e+ checklist, index (Wayback, Dec 9, 2004)','https://web.archive.org/web/20041209034331/http://www.f3.dion.ne.jp/~kameb/card_ep/card_e.htm'],
+ m6362:['Marketplace photos from a seller in Nara (Mar 24 and Apr 5, 2025)',''],
+ m9864:['Marketplace photos of the unpunched GET card, same seller (Apr 8, 2025)',''],
+ ebayc:['eBay 116582835456, "custom" Pinball e-Reader+ promos','https://www.ebay.com/itm/116582835456'],
+ sunm:['SUN MIGUERE (FC2), all five Pinball promo cards','http://sunmiguere.web.fc2.com/pokemon_pinball_card.html'],
+ nantoka:['なんとかゲーム, Pinball R&S character list','https://nantoka-game.com/pokemon-pinball-character-list-strategy/'],
+ pcoset:['Yahoo! Flea z277332292, sealed Pokémon Center Online promo set','https://paypayfleamarket.yahoo.co.jp/item/z277332292'],
+ yflea4:['Yahoo! Flea w1067003913, four Pinball promos without the GET card','https://paypayfleamarket.yahoo.co.jp/item/w1067003913'],
+ kakeru:['Mario Advance 4 card checklist (2021)','http://www2u.biglobe.ne.jp/kakeru/old/gb/mariocard.htm'],
+ enc:['e-Reader Encyclopedia (No-Intro), 09-A002','https://ereader.no-intro.org/checklists.php?sys=JpnList&search_set=%E3%83%9D%E3%82%B1%E3%83%A2%E3%83%B3%E3%83%94%E3%83%B3%E3%83%9C%E3%83%BC%E3%83%AB%E3%80%80%E3%83%AB%E3%83%93%E3%83%BC%EF%BC%86%E3%82%B5%E3%83%95%E3%82%A1%E3%82%A4%E3%82%A2%E3%82%AB%E3%83%BC%E3%83%89%EF%BD%85%EF%BC%8B&card_no=2290'],
+ atwiki:['Game Catalog @Wiki: Pokémon Pinball R&S','https://w.atwiki.jp/gcmatome/pages/2862.html'],
+ ig0730:['Inside Games, Jul 30, 2003 (Pokémon Center Online campaign)','https://www.inside-games.jp/article/2003/07/30/11231.html'],
+ serebii:['Serebii.net news archive, Sep 27, 2003 entry','https://serebii.net/archive/September-2003.shtml'],
+ suruga:['Suruga-ya catalog, item GG306171 (09-A002)','https://www.suruga-ya.jp/product/detail/GG306171'],
+ suruga2:['Suruga-ya catalog, item GG306161','https://www.suruga-ya.jp/product/detail/GG306161'],
+ yakkun:['Yakkun, Pokémon Pinball strategy page (updated Dec 26, 2003)','https://yakkun.com/rs/pinball.htm'],
+ pr:['ぽけっとろーど (pr.rse.jp), corrected Apr 17, 2004','https://pr.rse.jp/capture/pinball/rs/pokemon.html'],
+ chie:['Yahoo! Chiebukuro answer, 2007','https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q1412337584'],
+ zig:['zigsow review, May 3, 2012','https://zigsow.jp/item/244170/review/196765'],
+ e4:['Elite Fourum, "Complete Pokemon Battle e Emerald Map Set!" post #47 (May 9, 2025)','https://www.elitefourum.com/t/complete-pokemon-battle-e-emerald-map-set/41232/47'],
+ bulbaCard:['Bulbapedia, Pokémon Pinball: Ruby & Sapphire, e-Reader Room','https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Pinball:_Ruby_%26_Sapphire#e-Reader_Room']
+};
+const K={nintendo:'Nintendo',then:'From 2003–04',later:'Later write-up',copy:'The cards'};
+const E=[
+ {era:'Before the stands',sub:'Nintendo had already chained its e-Reader demo cards twice.'},
+ {d:'2001',k:'later',t:'Space World 2001: demo cards on chains',x:'At Nintendo Space World 2001 in Japan, the e-Reader demo cards were hole-punched and kept on chains at the kiosks.',s:['bulbaSW']},
+ {d:'2002',k:'later',t:'US store kiosks: Pichu, Hoppip and Manhole on a cable',x:'Before the e-Reader launched in the US, store kiosks used three glossy demo cards, each hole-punched so a cable could hold it to the unit while still letting it be swiped.',s:['bulbaPichu']},
+ {era:'Launch, summer 2003',sub:'The reader and the first Pinball promos arrive.'},
+ {d:'Jun 27, 2003',k:'later',t:'Card e-Reader+ goes on sale in Japan',x:'The link-cable version of the reader is what made e+ data cards like 09-A002 possible.',s:['jawiki']},
+ {d:'Summer 2003',k:'later',t:'First Pinball promo: Bonus Stage card (09-A001)',x:'Handed out at Pokémon Scoop Summer 2003 and Pokémon Festa 2003.',s:['bulbaCard']},
+ {d:'Aug 1, 2003',k:'then',t:'Three more Pinball promos by mail order',x:'Pokémon Center Online\'s 「楽しさプラス! カードe+キャンペーン」 sent 09-A003 Ruins Area, 09-A004 DX Mode and 09-A005 Encounter Rate UP as a set (10,000 sets), also at the Tokyo, Osaka, Nagoya and Sapporo Pokémon Centers. 09-A002 was not among them.',s:['ig0730']},
+ {d:'Sep 1, 2003',k:'later',t:'Collector catalog date for the GET card',x:'Suruga-ya files 09-A002 under 2003/09/01 with the note 店舗限定データ配布 (store-only data distribution). The Battle-e Cooltrainer Mattego demo card (08-P008) carries the same note. A catalog date, not a confirmed release date.',s:['suruga','suruga2']},
+ {era:'The stands, September 2003 to spring 2004',sub:'Nintendo sends players into stores, where the special cards stay behind the counter.'},
+ {d:'Sep 16–17, 2003',k:'then',t:'Press: stands in about 530 stores',x:'Inside Games reports the reader can be tried at 530 game shops. Game Watch adds that special Card e+ cards are available only at those stores, and that players should ask staff to use them.',s:['ig0916','gw']},
+ {d:'Sep 19, 2003',k:'nintendo',t:'Nintendo\'s play-stand page goes up',x:'First Wayback capture of 「カードeリーダー+ プレイ台設置店情報」. The banner says about 530 stores, and the page tells players: 「設置店にしかない特製カードｅ＋もあるから、お店の人に借りてみよう」, meaning some special cards exist only at the stand stores, so ask the staff to lend you one. Nine regional store lists follow.',s:['playdai'],i:[['playdai-page.jpg','Nintendo\'s play-stand page, first captured Sep 19, 2003'],['playdai-stand.jpg','Nintendo\'s promo photo of the stand'],['playdai-poster.jpg','「このポスターが目じるし!!」: look for this poster']]},
+ {d:'Sep 27, 2003',k:'then',t:'Serebii reports a new Pinball e-card in Japan',x:'Probably the GET card, since the other four Pinball promos were already out. That link is an inference.',s:['serebii']},
+ {d:'Nov 6, 2003',k:'then',t:'Nintendo Dream pictures all three store-only cards',x:'The news section (printed page 120) covers the store trial campaign at 530 stores, shows the stand and the poster, and pictures the three special cards that only stand stores had, the Pinball GET card among them. Readers are told to borrow them from staff and try them in the store. <a href="#find">See the cards</a>.',s:['nd100'],i:[['nd-item-full.jpg','The news item on printed page 120'],['nd-text.jpg','Close-up: stand, poster and the store-only card text'],['nd-page.jpg','The full page']]},
+ {d:'Dec 26, 2003',k:'then',t:'Strategy site: the card lives at the trial stands',x:'Yakkun\'s Pinball page describes the GET card as a special trial card kept at stores\' お試し台 (trial stands). The tip is credited to a reader.',s:['yakkun']},
+ {d:'Feb 2004',k:'nintendo',t:'Nintendo Online Magazine visits a stand',x:'Feature 2, section 2-3 says some cards can only be read at the stands (「そこでしかリードできないカードや体験カード」). The editor brings a Game Boy Advance and Mario Advance 4, asks staff, and reads a card that adds a stage, then another. The photos show a card lying on the counter on a ball chain, attached at its left edge and read while still chained. That card is yellow, the color of Mario Advance 4 promo cards, so it isn\'t the Pinball card. Section 2-2 of the same feature shows a CoroCoro bonus Mario card, 「チャレンジ!! トゲトゲとりで」, in the same yellow-orange design. So the chained card is a Mario card: the store-only one is the likeliest on a stand, but the photo can\'t tell them apart. Section 2-2 itself covers only CoroCoro bonus cards (Mario, F-Zero, Mega Man), not the store cards.',s:['nom','nom23','nom22'],i:[['nom-index.jpg','Issue No.67 contents: Feature 2 is about Card e+'],['nom-23.jpg','Section 2-3, original Japanese'],['nom-chain-closeup.jpg','Enlarged: the chained card on the counter and in the reader'],['stand-chain-closeup.jpg','Enlarged: ball chain from the plug to the card'],['nom-22-mario.jpg','Section 2-2: a CoroCoro bonus Mario card in the same yellow design']]},
+ {d:'2004',k:'nintendo',t:'Card e+ Perfect Guidebook prints the store list',x:'A Nintendo-credited 2004 guidebook lists play-stand stores by prefecture on pages 24–25 and sends readers to Nintendo\'s site for details. Its list opens with four Pokémon Centers: Tokyo, Osaka, Nagoya and Fukuoka. Nintendo\'s earliest web lists had only Osaka and Fukuoka; Tokyo and Nagoya appear on the web lists by June 2004, so the printed list matches the later version. No photos of the stand or cards.',s:['guide'],i:[['guide-list.jpg','Guidebook page 24: the play-stand store list'],['guide-pc.jpg','Top of the list: four Pokémon Centers']]},
+ {d:'Apr 2004',k:'then',t:'Still running in spring',x:'The store lists are still online in captures from Apr 8 and Apr 21, 2004. On Apr 11, 2004 a player on Wazap says the only promo course they own is the store-only Mario card 「Bダッシュでかけぬけろ!」. ぽけっとろーど (corrected Apr 17, 2004) tells players to borrow the GET card from staff at a stand store.',s:['wazap','pr']},
+ {d:'Jun–Aug 2004',k:'nintendo',t:'The store lists are still up: 502 stores',x:'Wayback captures of all nine lists, dated June 3 to August 4, 2004, show 502 stores. Pokémon Center Tokyo and Nagoya have been added, and 23 stores from the 2003–04 captures are gone, 10 of them Ito-Yokado toy departments in Kanto. <a href="#list">Search every store</a>.',s:['playdai'],i:[['stores2004-kanto.jpg','Kanto list, captured Jun 12, 2004, with Pokémon Center Tokyo']]},
+ {d:'Feb 2005',k:'then',t:'A fan\'s checklist: the GET card was for stand stores',x:'A Japanese collector\'s Card e+ checklist lists all five Pinball promos and how each was given out. 09-A001 was handed out at the Pokémon Festa 2003 venue, and A003 to A005 were bonuses for buying the game from Pokémon Center Online. The GET card, A002, is marked 「カードeリーダー+設置店用」, for stores with a Card e-Reader+ stand. The collector owned the other four (○) but marked the GET card ×, not owned. The site\'s index dates its Pinball list Sep 21, 2003, a few days after the stands opened; the capture showing this table is from Feb 1, 2005.',s:['kameb','kamebi'],i:[['checklist-pinball.jpg','The checklist\'s Pinball promo table: A002 is × and marked for stand stores']]},
+ {era:'Afterlife, 2007 onward',sub:'The stand cards turn up as collectibles.'},
+ {d:'2007',k:'later',t:'Remembered as worn store copies',x:'A Yahoo! Chiebukuro answer recalls borrowing the card from staff, and that store copies were worn (ヨレヨレ).',s:['chie']},
+ {d:'2012–2021',k:'later',t:'The Mario sister card\'s trail',x:'A 2012 collector review covers the store-only Mario card. In 2018 an X account posted it with a photo, calling it a demo-stand card no one could get. A 2021 collector checklist marks it as store-campaign only.',s:['zig','excite','kakeru'],i:[['mario-2018.jpg','The store-only Mario card in the 2018 photo: yellow, like the chained card in Nintendo\'s 2004 photos']]},
+ {d:'~May 2025',k:'later',t:'A collector describes the kiosk kits',x:'A collector on Elite Fourum writes that Nintendo sent kiosk kits to retailers, that retailers chained the sample cards, and that the three kiosk cards (Pinball GET, Battle-e Mattego demo, Mario 「Bダッシュでかけぬけろ!」) only came out through store leaks.',s:['e4']},
+ {d:'Reference',k:'later',t:'Catalogs agree it was a stand card',x:'The e-Reader Encyclopedia notes 「カードｅリーダー＋設置店用」 (for stand stores). Bulbapedia calls it a demo card for select stores in September 2003, not for distribution. A Japanese game wiki says it was limited to the in-store trial stands.',s:['enc','atwiki']},
+ {d:'Reference',k:'later',t:'How the other four Pinball promos went out',x:'Marketplace listings and a Japanese game wiki say A003 to A005 came as a sealed set to the first 10,000 Pokémon Center Online buyers, and A001 was handed out at Pokémon Festa 2003. The GET card is the one described as going to the roughly 530 stand stores. A Yahoo! Flea listing shows all four public Pinball promos together, without the GET card.',s:['nantoka','pcoset','yflea4']},
+ {d:'Reference',k:'later',t:'Other copies online, and reprints',x:'A Japanese collector site (SUN MIGUERE, FC2) shows all five Pinball promos; its watermarked GET card shows no eyelet. An eBay seller offers "custom" reprints of all five (09-A001 to A005), so photos of loose copies online need care.',s:['sunm','ebayc']},
+ {d:'Mar–Apr 2025',k:'copy',t:'Two GET cards turn up in Nara, beside an eyeleted Kanou card',x:'A seller in Nara photographs an eyeleted GET card on Mar 24, 2025. On Apr 5 the same seller adds photos of the store-only Battle-e card エリートトレーナーのカノウ (08-P008) and the Mario card 「Bダッシュでかけぬけろ!」. The Kanou card has a brass eyelet at its left short edge, crimped side out like the GET card. The Mario photo is on a different background and shows no eyelet. On Apr 8 the same seller photographs a second GET card with no hole at all.',s:['m6362','m9864'],i:[['seller-eyelets.jpg','Two store cards from the same seller, both with an eyelet at the left short edge, crimped side out']]},
+ {era:'Today',sub:'Three copies, compared below.'},
+ {d:'Today',k:'copy',t:'Three copies, three different holes',x:'One copy has an eyelet with the crimped side out. A scanned copy online has its eyelet reversed and about 4.5 mm further left. A third copy, from the same Nara seller as the first, has no hole at all. That seller\'s Kanou store card has an eyelet too. <a href="#cards">See the comparison</a>.'}
+];
+const fig=(f,c)=>`<figure tabindex="0" data-full="img/${f}" data-cap="${c.replace(/"/g,'&quot;')}"><img src="img/${f}" alt="${c.replace(/"/g,'&quot;')}"><figcaption>${c}</figcaption></figure>`;
+const src=s=>s.map(k=>S[k][1]?`<a href="${S[k][1]}" target="_blank" rel="noopener">${S[k][0]}</a>`:S[k][0]).join(' · ');
+document.getElementById('tl').innerHTML=E.map(e=>e.era?`<div class="era"><h3>${e.era}</h3><p class="sub">${e.sub}</p></div>`:
+ `<div class="ev" data-k="${e.k}"><div class="d">${e.d}</div><div class="b"><span class="tag ${e.k}">${K[e.k]}</span><h4>${e.t}</h4><p>${e.x}</p>${e.i?`<div class="shots">${e.i.map(a=>fig(a[0],a[1])).join('')}</div>`:''}${e.s?`<div class="src">Source: ${src(e.s)}</div>`:''}</div></div>`).join('');
+
+const R=[['Hokkaido',29],['Tohoku',33],['Kanto',125],["Shin'etsu/Hokuriku",21],['Tokai',46],['Kinki',139],['Chūgoku',66],['Shikoku',13],['Kyushu/Okinawa',30]];
+document.getElementById('bars').innerHTML=R.map(r=>`<div class="bar"><span>${r[0]}</span><i style="width:${(r[1]/139*100).toFixed(1)}%"></i><b>${r[1]}${r[2]||''}</b></div>`).join('');
+document.getElementById('storeshots').innerHTML=fig('stores2004-hokkaido.jpg','Hokkaido list, captured Jun 3, 2004')+fig('stores2004-kanto.jpg','Kanto list, captured Jun 12, 2004, with Pokémon Center Tokyo')+fig('stores2004-tokai.jpg','Tokai list, captured Jul 3, 2004, with Pokémon Center Nagoya');
+
+const C=[['card-eyeleted.jpg','Eyeleted copy','From a seller in Nara. Brass eyelet, crimped side facing out. Centre about 10.7 mm from the left edge and 33.7 mm from the top.'],['card-scan.jpg','Scanned copy online','Eyelet reversed, smooth flange facing out, worn. Centre about 5.9 mm from the left and 31.2 mm from the top; flange about 7.7 mm, hole about 4 mm.'],['card-unpunched.jpg','Unpunched copy','From the same Nara seller as the eyeleted copy. No hole or eyelet, and its printing lines up with the eyeleted copy.']];
+document.getElementById('trio').innerHTML=C.map(c=>`<figure tabindex="0" data-full="img/${c[0]}" data-cap="${c[1]}: ${c[2]}"><img src="img/${c[0]}" alt="${c[1]}"><figcaption><b>${c[1]}</b>${c[2]}</figcaption></figure>`).join('');
+
+const used=new Set(E.flatMap(e=>e.s||[]));
+document.getElementById('srclist').innerHTML=Object.keys(S).filter(k=>used.has(k)||k==='bulbaCard').map(k=>`<li>${S[k][1]?`<a href="${S[k][1]}" target="_blank" rel="noopener">${S[k][0]}</a>`:S[k][0]}</li>`).join('');
+
+const lb=document.getElementById('lb'),li=document.getElementById('lb-img'),lc=document.getElementById('lb-cap');
+const open=el=>{li.src=el.dataset.full;li.alt=el.dataset.cap;lc.textContent=el.dataset.cap;try{lb.showModal()}catch(e){lb.setAttribute('open','')}};
+document.addEventListener('click',ev=>{const f=ev.target.closest('figure[data-full]');if(f&&!lb.contains(f))open(f)});
+document.addEventListener('keydown',ev=>{if((ev.key==='Enter'||ev.key===' ')&&ev.target.matches&&ev.target.matches('figure[data-full]')){ev.preventDefault();open(ev.target)}});
+document.getElementById('lb-close').addEventListener('click',()=>lb.close());
+lb.addEventListener('click',ev=>{if(ev.target===lb)lb.close()});
+
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tb=document.querySelector('#tbl tbody'),qi=document.getElementById('q'),rs=document.getElementById('reg'),cnt=document.getElementById('cnt');
+let rows=[];
+const ss=document.getElementById('st');let cap={},early={};
+const stat=r=>r[4]==='dropped'?`<span class="pill dropped">Dropped</span><span class="when">In ${esc(early[r[0]]||'2003')} capture, gone by ${esc(cap[r[0]]||'2004')}</span>`:r[4]==='added'?`<span class="pill added">Added</span><span class="when">New by ${esc(cap[r[0]]||'2004')}</span>`:'On both lists';
+const draw=()=>{const q=qi.value.trim().toLowerCase(),rg=rs.value,sv=ss.value;
+ const f=rows.filter(r=>(!rg||r[0]===rg)&&(!sv||r[4]===sv)&&(!q||(r[1]+' '+r[2]+' '+r[0]+' '+r[3]).toLowerCase().includes(q)));
+ tb.innerHTML=f.map(r=>`<tr class="${esc(r[4])}"><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc(r[0])}</td><td>${stat(r)}</td></tr>`).join('');
+ cnt.textContent=f.length+(f.length===1?' store':' stores');};
+const fmt=t=>{const m=String(t).match(/^(\d{4})(\d\d)(\d\d)/);return m?new Date(Date.UTC(+m[1],+m[2]-1,+m[3])).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}):t};
+fetch('stores.json').then(r=>r.json()).then(j=>{rows=j.rows;early=j.earlier||{};for(const k in j.captured)cap[k]=fmt(j.captured[k]);
+ [...new Set(rows.map(r=>r[0]))].forEach(g=>{const o=document.createElement('option');o.value=g;o.textContent=g;rs.appendChild(o)});draw()})
+ .catch(()=>{cnt.textContent='The store list could not load.'});
+qi.addEventListener('input',draw);rs.addEventListener('change',draw);ss.addEventListener('change',draw);
+const btns=[...document.querySelectorAll('.filt button')];
+btns.forEach(b=>b.addEventListener('click',()=>{const f=b.dataset.f;btns.forEach(x=>x.setAttribute('aria-pressed',x===b));
+ document.querySelectorAll('.ev').forEach(r=>r.classList.toggle('hide',f!=='all'&&r.dataset.k!==f));
+ document.querySelectorAll('.era').forEach(h=>{let n=h.nextElementSibling,any=false;while(n&&!n.classList.contains('era')){if(!n.classList.contains('hide'))any=true;n=n.nextElementSibling}h.classList.toggle('hide',!any)})}));
+}
+</script>
+</body>
+</html>
