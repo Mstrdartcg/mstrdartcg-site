@@ -1,6 +1,6 @@
 // Generated automatically from eBay. Do not edit by hand.
 window.LISTINGS = {
- "updatedAt": "2026-12-14T17:22:46.427Z",
+ "updatedAt": "2026-12-14T21:03:43.983Z",
  "seller": "mstrdartcg",
  "items": [
   {
@@ -9,7 +9,7 @@ window.LISTINGS = {
    "ebayPrice": 40,
    "currency": "USD",
    "condition": "New",
-   "url": "https://www.ebay.com/itm/188667005850?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FsG2%2FgbDMzLAz63RKNfulbwwHL5slkeN7OiRVq3BBlBZFOXUKuH6EFHVjeB1WosGOsZI8Uemx4CL0j5HvmUG4FMauC%2FjT4MhIrosXEjV8d%2FiLLPnFmh20Qwq4RlxDRLQzkRkntw7XU7k%2Ft9ZGUTiF8S1HFyKB5PtCsMM%2FQ3txuvBPYLM7mgPFcl8gFwVPZ12U%3D",
+   "url": "https://www.ebay.com/itm/188667005850?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FsG2%2FgbDMzLAz63RKNfulbwwHL5slkeN7OiRVq3BBlBZvNrnvipPguI6h4Jnr4%2FAT7F2sHZqEa4vDCZlVEsm%2BH34IMTezg%2BfzH5yxW9sYQU7qhp6Awvk1rHvkL83a1ar2pr2PBSBQPpE1om2UHvSNwihI75zLhiri9VszY5RCYUK2PeVCKIW3vWcZ15SFWYKc%3D",
    "image": "https://i.ebayimg.com/images/g/1yUAAeSw7dlqXUoh/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/1yUAAeSw7dlqXUoh/s-l1600.jpg",
@@ -230,33 +230,6 @@ window.LISTINGS = {
    }
   },
   {
-   "id": "188122278918",
-   "title": "Sealed Rayquaza Pokemon Get Coin TOMY 2004 Limited Not for Sale Nintendo ADV",
-   "ebayPrice": 50,
-   "currency": "USD",
-   "condition": "New",
-   "url": "https://www.ebay.com/itm/188122278918",
-   "image": "https://i.ebayimg.com/images/g/RpEAAeSwVeRpdkOW/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/RpEAAeSwVeRpdkOW/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/Rs0AAeSwzrZpdkLr/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/kjgAAeSwHOBpdkMT/s-l1600.jpg"
-   ],
-   "description": "US Based, free shipping 100% feedback. Any questions please ask.\n\nSealed Rayquaza Pokemon Get Coin TOMY 2004 Limited Not for Sale Nintendo ADV",
-   "listedAt": "2026-03-05T06:27:27.000Z",
-   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
-   "aspects": {
-    "Brand": "TOMY",
-    "Character": "Rayquaza",
-    "Color": "Gold",
-    "Material": "Metal",
-    "Year Manufactured": "2004",
-    "Franchise": "Pokémon",
-    "TV Show": "Pokémon",
-    "Country of Origin": "China"
-   }
-  },
-  {
    "id": "840206304020",
    "title": "Nintendo Pokemon Crystal Game Boy Advance Japanese Advertisement Flyer",
    "ebayPrice": 50,
@@ -281,6 +254,33 @@ window.LISTINGS = {
     "Publisher": "Nintendo",
     "Genre": "Role Playing",
     "Game Name": "Pokémon"
+   }
+  },
+  {
+   "id": "188122278918",
+   "title": "Sealed Rayquaza Pokemon Get Coin TOMY 2004 Limited Not for Sale Nintendo ADV",
+   "ebayPrice": 50,
+   "currency": "USD",
+   "condition": "New",
+   "url": "https://www.ebay.com/itm/188122278918",
+   "image": "https://i.ebayimg.com/images/g/RpEAAeSwVeRpdkOW/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/RpEAAeSwVeRpdkOW/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/Rs0AAeSwzrZpdkLr/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/kjgAAeSwHOBpdkMT/s-l1600.jpg"
+   ],
+   "description": "US Based, free shipping 100% feedback. Any questions please ask.\n\nSealed Rayquaza Pokemon Get Coin TOMY 2004 Limited Not for Sale Nintendo ADV",
+   "listedAt": "2026-03-05T06:27:27.000Z",
+   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
+   "aspects": {
+    "Brand": "TOMY",
+    "Character": "Rayquaza",
+    "Color": "Gold",
+    "Material": "Metal",
+    "Year Manufactured": "2004",
+    "Franchise": "Pokémon",
+    "TV Show": "Pokémon",
+    "Country of Origin": "China"
    }
   },
   {
@@ -448,34 +448,6 @@ window.LISTINGS = {
    }
   },
   {
-   "id": "188507707455",
-   "title": "Japanese Pokémon Pokopia Promotional Family Mart Fabric Banner ",
-   "ebayPrice": 125,
-   "currency": "USD",
-   "condition": "Used",
-   "url": "https://www.ebay.com/itm/188507707455",
-   "image": "https://i.ebayimg.com/images/g/n1kAAeSwHJ5qLbn-/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/n1kAAeSwHJ5qLbn-/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/ioAAAeSw6tJqLbn-/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/khEAAeSwE2hqLbn~/s-l1600.jpg"
-   ],
-   "description": "Japanese Pokémon fabric banner. Condition and sizing can be seen in photos provided.\n\nAny questions please ask.",
-   "listedAt": "2026-06-13T20:14:34.000Z",
-   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
-   "aspects": {
-    "Brand": "Nintendo",
-    "Language": "Japanese",
-    "Color": "White",
-    "Theme": "Anime & Manga",
-    "Year Manufactured": "2025",
-    "Material": "Fabric",
-    "Franchise": "Pokémon",
-    "TV Show": "Pokémon",
-    "Country of Origin": "Japan"
-   }
-  },
-  {
    "id": "188020762138",
    "title": "NEW Vintage Pikachu Shop-Pro Ceramic Coin Bank Pokemon Japanese ",
    "ebayPrice": 45,
@@ -556,6 +528,35 @@ window.LISTINGS = {
    }
   },
   {
+   "id": "188507663522",
+   "title": "Japanese Pokémon The Rise of Darkrai Dialga, Palkia Fabric 7 Eleven Banner Pair",
+   "ebayPrice": 600,
+   "currency": "USD",
+   "condition": "Used",
+   "url": "https://www.ebay.com/itm/188507663522",
+   "image": "https://i.ebayimg.com/images/g/0UgAAeSwag5qLbd5/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/0UgAAeSwag5qLbd5/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/bzsAAeSwMHJqLbd4/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/0r0AAeSw77hqLbd5/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/h9IAAeSwxiZqLbd5/s-l1600.jpg"
+   ],
+   "description": "Japanese Pokémon fabric banner pair advertised at 7 eleven stores. Condition and sizing can be seen in photos provided.\n\nAny questions please ask.",
+   "listedAt": "2026-06-13T20:04:55.000Z",
+   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
+   "aspects": {
+    "Brand": "Nintendo",
+    "Movie": "The Rise of Darkrai (Dialga, Palkia, and Darkrai)",
+    "Language": "Japanese",
+    "Color": "White",
+    "Theme": "Anime & Manga",
+    "Material": "Fabric",
+    "Franchise": "Pokémon",
+    "TV Show": "Pokémon",
+    "Country of Origin": "Japan"
+   }
+  },
+  {
    "id": "188507661210",
    "title": "Japanese Pokémon Zoroark: Master of Illusions Fabric 7 Eleven Banner Pair",
    "ebayPrice": 700,
@@ -584,28 +585,27 @@ window.LISTINGS = {
    }
   },
   {
-   "id": "188507663522",
-   "title": "Japanese Pokémon The Rise of Darkrai Dialga, Palkia Fabric 7 Eleven Banner Pair",
-   "ebayPrice": 600,
+   "id": "188507707455",
+   "title": "Japanese Pokémon Pokopia Promotional Family Mart Fabric Banner ",
+   "ebayPrice": 125,
    "currency": "USD",
    "condition": "Used",
-   "url": "https://www.ebay.com/itm/188507663522",
-   "image": "https://i.ebayimg.com/images/g/0UgAAeSwag5qLbd5/s-l1600.jpg",
+   "url": "https://www.ebay.com/itm/188507707455",
+   "image": "https://i.ebayimg.com/images/g/n1kAAeSwHJ5qLbn-/s-l1600.jpg",
    "images": [
-    "https://i.ebayimg.com/images/g/0UgAAeSwag5qLbd5/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/bzsAAeSwMHJqLbd4/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/0r0AAeSw77hqLbd5/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/h9IAAeSwxiZqLbd5/s-l1600.jpg"
+    "https://i.ebayimg.com/images/g/n1kAAeSwHJ5qLbn-/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/ioAAAeSw6tJqLbn-/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/khEAAeSwE2hqLbn~/s-l1600.jpg"
    ],
-   "description": "Japanese Pokémon fabric banner pair advertised at 7 eleven stores. Condition and sizing can be seen in photos provided.\n\nAny questions please ask.",
-   "listedAt": "2026-06-13T20:04:55.000Z",
+   "description": "Japanese Pokémon fabric banner. Condition and sizing can be seen in photos provided.\n\nAny questions please ask.",
+   "listedAt": "2026-06-13T20:14:34.000Z",
    "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
    "aspects": {
     "Brand": "Nintendo",
-    "Movie": "The Rise of Darkrai (Dialga, Palkia, and Darkrai)",
     "Language": "Japanese",
     "Color": "White",
     "Theme": "Anime & Manga",
+    "Year Manufactured": "2025",
     "Material": "Fabric",
     "Franchise": "Pokémon",
     "TV Show": "Pokémon",
@@ -656,34 +656,6 @@ window.LISTINGS = {
    "aspects": {
     "Game": "pokemon",
     "Character": "Tyranitar"
-   }
-  },
-  {
-   "id": "188122277676",
-   "title": "US Seller Sealed 2004 Winter Pokemon Japanese SCOOP Magazine w/all Promos.",
-   "ebayPrice": 125,
-   "currency": "USD",
-   "condition": "Ungraded",
-   "url": "https://www.ebay.com/itm/188122277676",
-   "image": "https://i.ebayimg.com/images/g/bQgAAeSwTCpoLiX0/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/bQgAAeSwTCpoLiX0/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/gzEAAeSw44RoLiX~/s-l1600.jpg"
-   ],
-   "description": "Brand new and Unopened Pokemon Scoop Magazine with all promotional items including berry fix cards. \n\nA fire red and leaf green gem for Charizard and Venusaur fans!\n\nFree shipping, 100% feedback, Any questions please ask!",
-   "listedAt": "2026-03-05T06:26:26.000Z",
-   "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
-   "aspects": {
-    "Rarity": "Rare",
-    "Game": "Pokémon TCG",
-    "Character": "Charizard, Venusaur",
-    "Language": "Japanese",
-    "Creature/Monster Type": "Fire Dragon",
-    "Card Name": "Charizard",
-    "Manufacturer": "Nintendo",
-    "Year Manufactured": "2004",
-    "Features": "Promo",
-    "Card Type": "Pokémon"
    }
   },
   {
@@ -814,6 +786,34 @@ window.LISTINGS = {
     "Card Type": "Pokémon",
     "Country of Origin": "Japan",
     "Character Family": "Pokemon"
+   }
+  },
+  {
+   "id": "188122277676",
+   "title": "US Seller Sealed 2004 Winter Pokemon Japanese SCOOP Magazine w/all Promos.",
+   "ebayPrice": 125,
+   "currency": "USD",
+   "condition": "Ungraded",
+   "url": "https://www.ebay.com/itm/188122277676",
+   "image": "https://i.ebayimg.com/images/g/bQgAAeSwTCpoLiX0/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/bQgAAeSwTCpoLiX0/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/gzEAAeSw44RoLiX~/s-l1600.jpg"
+   ],
+   "description": "Brand new and Unopened Pokemon Scoop Magazine with all promotional items including berry fix cards. \n\nA fire red and leaf green gem for Charizard and Venusaur fans!\n\nFree shipping, 100% feedback, Any questions please ask!",
+   "listedAt": "2026-03-05T06:26:26.000Z",
+   "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
+   "aspects": {
+    "Rarity": "Rare",
+    "Game": "Pokémon TCG",
+    "Character": "Charizard, Venusaur",
+    "Language": "Japanese",
+    "Creature/Monster Type": "Fire Dragon",
+    "Card Name": "Charizard",
+    "Manufacturer": "Nintendo",
+    "Year Manufactured": "2004",
+    "Features": "Promo",
+    "Card Type": "Pokémon"
    }
   },
   {
@@ -1363,7 +1363,7 @@ window.LISTINGS = {
    "ebayPrice": 115,
    "currency": "USD",
    "condition": "New",
-   "url": "https://www.ebay.com/itm/188237828069?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FOT26D%2BCD6e6L5occ6xKmYc6BAv3kGzNerNx88SBItzn4Je6hX4lfUFNRknI%2FayJdaZKeRQMUNh9s3flDEdpnFE4jT61uKmn3EFEZmjvtwKloSV6ugX7cH6%2BARpAmBIv5yB1t3w6HPSAdhLgwh2VwRxfC6uGLKRclWwnGbnd9v40UnPwwyHteSisBAhhKqhIA%3D",
+   "url": "https://www.ebay.com/itm/188237828069?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FOT26D%2BCD6e6L5occ6xKmYc6BAv3kGzNerNx88SBItzi0iOETXItH2DsQO44UcKzBnvWjKrE1F3TtLogWtYKfW97PMmaYX5r3rWLJqSIeNv%2FTZqGrOXJu1aVNGR8wiwp97vtP0ysMKN9xovsWPEGj6z%2F63uRh2MHr4hIFgQWgrddeJwi6ghf3eJcaoO%2BIXQ5k%3D",
    "image": "https://i.ebayimg.com/images/g/xwkAAeSw0OtpzsXN/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/xwkAAeSw0OtpzsXN/s-l1600.jpg",
