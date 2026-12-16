@@ -8,10 +8,10 @@ window.INSTAGRAM_POSTS = [
   "prunedCaption": "Vintage pack appreciation post. These 4 sets are my favotites out of the sealed WOTC pack collection.",
   "sizes": {
    "medium": {
-    "mediaUrl": "https://behold.pictures/8138ece3ed15e27a83e9cc4ab13d3ebefcd3c31f617c4d3ef21bc43702f79443/eyJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODM4NjAzNTk4MTIzMjAxOSIsImgiOiIxdDk5ZmE2In0.jpg?class=originalMedium"
+    "mediaUrl": "https://behold.pictures/3d312940ad9c7b5f45d6596a7b51838f3b690d87ab0a3f6bcc6d2c9ed53c91dc/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODM4NjAzNTk4MTIzMjAxOSIsImgiOiIxdDk5ZmE2In0.jpg?class=originalMedium"
    },
    "large": {
-    "mediaUrl": "https://behold.pictures/8138ece3ed15e27a83e9cc4ab13d3ebefcd3c31f617c4d3ef21bc43702f79443/eyJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODM4NjAzNTk4MTIzMjAxOSIsImgiOiIxdDk5ZmE2In0.jpg?class=originalLarge"
+    "mediaUrl": "https://behold.pictures/3d312940ad9c7b5f45d6596a7b51838f3b690d87ab0a3f6bcc6d2c9ed53c91dc/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODM4NjAzNTk4MTIzMjAxOSIsImgiOiIxdDk5ZmE2In0.jpg?class=originalLarge"
    }
   }
  },
@@ -23,10 +23,10 @@ window.INSTAGRAM_POSTS = [
   "prunedCaption": "Sequential trio? 🤯😤 Shout out to those of you who I sold clean pack fresh sets to before these guys went crazy!\n\n@gem.mint.guards for the sick guard options 🧡",
   "sizes": {
    "medium": {
-    "mediaUrl": "https://behold.pictures/3df74d83d36f1bcf80c5735d3e3ceffac470d63b5084c6aa44ae50c711d61558/eyJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODEyMDA3MzE5MjgwMzc3MiIsImgiOiJoNXFxeGoifQ.jpg?class=originalMedium"
+    "mediaUrl": "https://behold.pictures/61fba0eea4cef79bd9308e3338338514c0e39bb535a28b6dc36956caca23fe2e/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODEyMDA3MzE5MjgwMzc3MiIsImgiOiJoNXFxeGoifQ.jpg?class=originalMedium"
    },
    "large": {
-    "mediaUrl": "https://behold.pictures/3df74d83d36f1bcf80c5735d3e3ceffac470d63b5084c6aa44ae50c711d61558/eyJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODEyMDA3MzE5MjgwMzc3MiIsImgiOiJoNXFxeGoifQ.jpg?class=originalLarge"
+    "mediaUrl": "https://behold.pictures/61fba0eea4cef79bd9308e3338338514c0e39bb535a28b6dc36956caca23fe2e/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODEyMDA3MzE5MjgwMzc3MiIsImgiOiJoNXFxeGoifQ.jpg?class=originalLarge"
    }
   }
  },
@@ -38,10 +38,10 @@ window.INSTAGRAM_POSTS = [
   "prunedCaption": "Did you know there was a virtual Pokémon Center to explore in late 1999?\n\nWith this AOL trial disc, users were given 100 free hours to access AOL Japan and got access to the Pokémon Center Online! There were multiple floors to explore including an event area, game center, shopping floor and a tutorial. The disc also included a fun bonus videos for users to watch.\n\nWould you enjoy waiting in today's PC queues in a virtual store?",
   "sizes": {
    "medium": {
-    "mediaUrl": "https://behold.pictures/f69fa55b9af3237519f18df8f6123e23e101a3a4a6ab3fad86b9dfbf17302186/eyJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODEyMDQ1NTM0ODAwNjY4MSIsImgiOiJydjZwenIifQ.jpg?class=originalMedium"
+    "mediaUrl": "https://behold.pictures/3596e3805b4fc7233248f245aff67f547e88e5a0bea9d7a4a29889773c5ce896/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODEyMDQ1NTM0ODAwNjY4MSIsImgiOiJydjZwenIifQ.jpg?class=originalMedium"
    },
    "large": {
-    "mediaUrl": "https://behold.pictures/f69fa55b9af3237519f18df8f6123e23e101a3a4a6ab3fad86b9dfbf17302186/eyJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODEyMDQ1NTM0ODAwNjY4MSIsImgiOiJydjZwenIifQ.jpg?class=originalLarge"
+    "mediaUrl": "https://behold.pictures/3596e3805b4fc7233248f245aff67f547e88e5a0bea9d7a4a29889773c5ce896/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODEyMDQ1NTM0ODAwNjY4MSIsImgiOiJydjZwenIifQ.jpg?class=originalLarge"
    }
   }
  },
@@ -53,10 +53,10 @@ window.INSTAGRAM_POSTS = [
   "prunedCaption": "First up is a promotional flyer from the Pokémon Center Hiroshima, distributed during a special 6-month continuous Pokémon distribution campaign in 2016 for a shiny Rayquaza.\n\nSecond up is the flag for the \"Rayquaza and the Sky Pillar Campaign\" (レックウザとそらのはしらキャンペーン), which ran at Japanese Pokémon Centers in July and August 2016.\n\nAs part of the celebration for the Pokémon Omega Ruby and Alpha Sapphire era, Pokémon Centers hosted the \"Pokémon Center Battle Championship Match\" (ポケモンセンターバトル チャンピオン決定戦).\n\nHow the Flag Was Used\n\nAccording to official event protocols from the Pokémon Center staff blog:\n• The \"Champion's Seat\" Indicator: These flags were placed directly on the battle tables at the Pokémon Center tournament areas.\n• The Challenge Mechanic: The player currently on a winning streak would hold the table with this flag. Subsequent challengers would step up to try and defeat the \"Champion\" to take over the table and the flag.\n• Distribution: Because they were functional tournament equipment rather than retail items, they were strictly marked \"Not for Sale\" (非売品) and only made their way to the secondary market via tournament organizers, store staff, or specialized prize distribution.\n\nDo you know what Pokémon made it onto the matching flag for a similar campaign?",
   "sizes": {
    "medium": {
-    "mediaUrl": "https://behold.pictures/eed8e33600a1091747371ededd2aa5cee92cbe03a4d4e422d0fda8503694eb03/eyJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxNzk5ODQ0MzE3NzEwNDQzMCIsImgiOiIxMDN3YzVuIn0.jpg?class=originalMedium"
+    "mediaUrl": "https://behold.pictures/1fb0aaf2cc29f0c29948442f7e6584bfaa57a85cce2bf051da2e2327d17f59b8/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxNzk5ODQ0MzE3NzEwNDQzMCIsImgiOiIxMDN3YzVuIn0.jpg?class=originalMedium"
    },
    "large": {
-    "mediaUrl": "https://behold.pictures/eed8e33600a1091747371ededd2aa5cee92cbe03a4d4e422d0fda8503694eb03/eyJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxNzk5ODQ0MzE3NzEwNDQzMCIsImgiOiIxMDN3YzVuIn0.jpg?class=originalLarge"
+    "mediaUrl": "https://behold.pictures/1fb0aaf2cc29f0c29948442f7e6584bfaa57a85cce2bf051da2e2327d17f59b8/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxNzk5ODQ0MzE3NzEwNDQzMCIsImgiOiIxMDN3YzVuIn0.jpg?class=originalLarge"
    }
   }
  },
@@ -68,10 +68,10 @@ window.INSTAGRAM_POSTS = [
   "prunedCaption": "If I had a nickel for every really cool JR Rally promotion, I'd have a lot of nickels. But that's besides the point. Have you seen cooler promos than these? 😍 Bonus points if you know where the 7th bonus card comes from with alternate artwork of Pikachu....\n\nHappy Adventure Rally 2002 (ポケモン ハッピー アドベンチャー ラリー 2002)\n* Host: JR East (Japan Railways East)\n* Location/Route: Operated along the JR Yamanote Line and select train stations in Tokyo.\n* Dates: August 3 to August 18, 2002.\n* How It Worked: Participants visited specific train station checkpoints to collect a set of six exclusive promotional Pokémon e-Reader cards.",
   "sizes": {
    "medium": {
-    "mediaUrl": "https://behold.pictures/78ec07e52ac1462a5a8d4debf9e3cd8ba990d279b6b84d533ee5f1921083a304/eyJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODA2MjI4NTg4NTU0MzExOSIsImgiOiIxYmR5aHExIn0.jpg?class=originalMedium"
+    "mediaUrl": "https://behold.pictures/fc21dbb814f711ac629893e1f7b7a7e43ebdd0011d0178c8ac8ba41903393d08/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODA2MjI4NTg4NTU0MzExOSIsImgiOiIxYmR5aHExIn0.jpg?class=originalMedium"
    },
    "large": {
-    "mediaUrl": "https://behold.pictures/78ec07e52ac1462a5a8d4debf9e3cd8ba990d279b6b84d533ee5f1921083a304/eyJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODA2MjI4NTg4NTU0MzExOSIsImgiOiIxYmR5aHExIn0.jpg?class=originalLarge"
+    "mediaUrl": "https://behold.pictures/fc21dbb814f711ac629893e1f7b7a7e43ebdd0011d0178c8ac8ba41903393d08/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODA2MjI4NTg4NTU0MzExOSIsImgiOiIxYmR5aHExIn0.jpg?class=originalLarge"
    }
   }
  },
@@ -83,10 +83,10 @@ window.INSTAGRAM_POSTS = [
   "prunedCaption": "Shadow Lugia appreciation post!\n\nI have collected Shadow Lugia whenever it has come up over the last few years.\n\nThis year I sent off my famitsu lenticular (back in March) and recently just got it back. Shoutout to @forge.acrylics and @gem.mint.guards for the acrylic case and guard for such an amazing piece.\n\nThe gamecube lenticular preorder bonus I sent in 2 years back and was fortunate enough to hit the 10 on 🙌\n\nThe shikishi artboard was a really cool pickup I got from Mercari Japan a few years ago from an artist selling their works. Wish I could link their stuff, but can't find it anymore :(",
   "sizes": {
    "medium": {
-    "mediaUrl": "https://behold.pictures/3e13721eea070377aff873f678a36e5f23657ae3d4658902c4272988b4b10342/eyJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxNzk3MTU2MDEzMjE4ODc2MCIsImgiOiIxZDI0MTh1In0.jpg?class=originalMedium"
+    "mediaUrl": "https://behold.pictures/932bc0f0c63eb7e944f131f0ccd4e714924cef6effe24935389859570afe7413/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxNzk3MTU2MDEzMjE4ODc2MCIsImgiOiIxZDI0MTh1In0.jpg?class=originalMedium"
    },
    "large": {
-    "mediaUrl": "https://behold.pictures/3e13721eea070377aff873f678a36e5f23657ae3d4658902c4272988b4b10342/eyJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxNzk3MTU2MDEzMjE4ODc2MCIsImgiOiIxZDI0MTh1In0.jpg?class=originalLarge"
+    "mediaUrl": "https://behold.pictures/932bc0f0c63eb7e944f131f0ccd4e714924cef6effe24935389859570afe7413/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxNzk3MTU2MDEzMjE4ODc2MCIsImgiOiIxZDI0MTh1In0.jpg?class=originalLarge"
    }
   }
  }
