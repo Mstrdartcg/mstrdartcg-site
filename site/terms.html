@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Terms of sale — MSTRDARTCG</title>
+  <meta name="description" content="How ordering, payment, shipping and returns work when you buy directly from MSTRDARTCG." />
+  <link rel="canonical" href="https://www.mstrdartcg.com/terms.html" />
+  <meta name="theme-color" content="#35745F" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=83" />
+  <script src="config.js?v=83"></script>
+  <script src="ig-note.js?v=83" defer></script>
+  <script src="analytics.js?v=83" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="./"><span>MSTRDARTCG</span></a>
+      <nav class="links"><a class="pill" href="./" style="display:inline-block">← Back to shop</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap legal">
+    <h1 class="section-title">Terms of sale</h1>
+    <p class="legal-date">Last updated December 15, 2026</p>
+
+    <p>MSTRDARTCG is a small trading-card shop run by one person. These terms cover orders placed directly with me, through this website or by message. Items bought on eBay follow eBay's checkout and eBay's own rules instead. If anything here is unclear, <a href="https://ig.me/m/mstrdartcg" target="_blank" rel="noopener">message me</a> before you order.</p>
+
+    <h2>Items and availability</h2>
+    <ul>
+      <li>Most items are one of a kind. Every individual item is also listed on eBay, so it can sell there first.</li>
+      <li>Sending an order request doesn't reserve or buy an item. Your order is only confirmed when I reply to say the items are available, with the total.</li>
+      <li>Items are shown with photos of the actual item and described as accurately as I can. Ask me about anything you're unsure of before you pay.</li>
+      <li>Stock Drop items are first come, first served, and may already be sold.</li>
+    </ul>
+
+    <h2>Prices</h2>
+    <ul>
+      <li>Prices are in US dollars. The website price is <span class="t-pct">15%</span> off the item's eBay price, rounded up to the nearest whole dollar.</li>
+      <li>Prices can change until I confirm your order. The total I confirm in my reply, including shipping, is the price you pay.</li>
+      <li>Bundles and further discounts may be offered on larger orders by message.</li>
+    </ul>
+
+    <h2>Payment</h2>
+    <ul>
+      <li>I accept <span id="t-pay">PayPal, Venmo, Zelle, Cash App and Wise</span> for direct orders.</li>
+      <li>You only pay after I confirm your items and the shipping total. This website never takes payments or asks for card or bank details.</li>
+      <li>Orders ship once payment has arrived.</li>
+    </ul>
+
+    <h2>Shipping</h2>
+    <ul>
+      <li>I ship worldwide. Within the US, shipping is typically $6 unless it's a larger shipment. International shipping is quoted for your exact address with the carrier of your choice (DHL, FedEx, UPS or USPS).</li>
+      <li>Customs duties and import fees on international orders are paid by the buyer.</li>
+      <li>Every order gets tracking. Orders usually ship, and tracking is sent, within 1–2 business days after payment. If I'm away, a notice on the home page shows when I'll be back.</li>
+    </ul>
+
+    <h2>Damaged or lost shipments</h2>
+    <ul>
+      <li>If a shipment arrives damaged or is lost in transit, an insurance claim is filed with the shipping provider.</li>
+      <li>Larger orders can add extra insurance on top of the carrier's standard coverage. Ask before you pay.</li>
+    </ul>
+
+    <h2>Returns</h2>
+    <ul>
+      <li>Returns are accepted within one week of receiving your order if an item doesn't match what we discussed or what was described in the listing.</li>
+      <li>Please <a href="https://ig.me/m/mstrdartcg" target="_blank" rel="noopener">contact me</a> about any issue before sending anything back.</li>
+    </ul>
+
+    <h2>Trades and selling to me</h2>
+    <p>Trades and purchases of your items are agreed one by one by message. Nothing is final until we've both confirmed the details.</p>
+
+    <h2>Trademarks</h2>
+    <p>Pokémon and all related names, characters and images are trademarks of Nintendo, Creatures Inc. and GAME FREAK inc. MSTRDARTCG is an independent seller of collectible items and is not affiliated with, sponsored by or endorsed by Nintendo, The Pokémon Company, Creatures Inc. or GAME FREAK inc. Item names are used only to describe the products for sale.</p>
+
+    <h2>Your information</h2>
+    <p>How I handle the details you send me is explained in the <a href="privacy.html">privacy notice</a>.</p>
+
+    <h2>Changes</h2>
+    <p>If these terms change, the updated version will be posted here with a new date. The terms shown when I confirm your order are the ones that apply to it.</p>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p><a href="./">MSTRDARTCG Home</a> · <a href="drop.html">Stock Drop</a> · <a href="about.html">About</a> · <a href="faq.html">FAQ</a> · <a href="privacy.html">Privacy Notice</a></p>
+      <p class="foot-tm">Pokémon and related names are trademarks of Nintendo, Creatures Inc. and GAME FREAK inc. MSTRDARTCG is an independent seller and is not affiliated with or endorsed by them.</p>
+    </div>
+  </footer>
+  <script>
+    // keep the discount and payment list in sync with config.js
+    (function () {
+      var c = window.SITE_CONFIG || {};
+      if (c.discountPercent) document.querySelectorAll(".t-pct").forEach(function (el) { el.textContent = c.discountPercent + "%"; });
+      var p = c.paymentMethods;
+      if (p && p.length) document.getElementById("t-pay").textContent = p.length > 1 ? p.slice(0, -1).join(", ") + " and " + p[p.length - 1] : p[0];
+    })();
+  </script>
+</body>
+</html>

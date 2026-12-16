@@ -131,7 +131,8 @@ export function renderItemPage(it, cfg, version) {
   <footer class="foot">
     <div class="wrap">
       <p>Items are also listed on eBay and may sell there first. Message me to confirm availability.</p>
-      <p><a href="/">${esc(name)} Home</a> · <a href="/drop.html">Stock Drop</a> · <a href="/about.html">About</a> · <a href="/faq.html">FAQ</a> · <a href="/privacy.html">Privacy Notice</a></p>
+      <p><a href="/">${esc(name)} Home</a> · <a href="/drop.html">Stock Drop</a> · <a href="/about.html">About</a> · <a href="/faq.html">FAQ</a> · <a href="/privacy.html">Privacy Notice</a> · <a href="/terms.html">Terms of Sale</a></p>
+      <p class="foot-tm">Pok&eacute;mon and related names are trademarks of Nintendo, Creatures Inc. and GAME FREAK inc. ${esc(name)} is an independent seller and is not affiliated with or endorsed by them.</p>
     </div>
   </footer>
 </body>
@@ -152,6 +153,7 @@ ${[
     entry(SITE + "/about.html", "monthly", "0.5"),
     entry(SITE + "/faq.html", "monthly", "0.5"),
     entry(SITE + "/privacy.html", "yearly", "0.2"),
+    entry(SITE + "/terms.html", "yearly", "0.2"),
     ...items.map((it) => entry(SITE + itemPath(it), "weekly", "0.7", day(it.listedAt))),
   ].join("\n")}
 </urlset>
