@@ -8,6 +8,11 @@ window.SITE_CONFIG = {
   // Website price = eBay price minus this percent.
   discountPercent: 15,
 
+  // Standing shop rule: website prices are rounded UP to the next whole
+  // dollar after the discount (e.g. $50 on eBay -> $42.50 -> $43.00).
+  // A price never ends up above the eBay price. Keep this true.
+  roundUpToDollar: true,
+
   // Your handles / links
   instagramHandle: "mstrdartcg",
   ebaySeller: "mstrdartcg",

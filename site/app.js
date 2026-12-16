@@ -26,7 +26,12 @@
 
   // ---------- pricing ----------
   const factor = 1 - cfg.discountPercent / 100;
-  const sitePrice = (it) => Math.round(it.ebayPrice * factor * 100) / 100;
+  // Rule (config roundUpToDollar): round UP to the next whole dollar, but
+  // never above the eBay price. Keep in step with scripts/item-page.mjs.
+  const sitePrice = (it) => {
+    const p = Math.round(it.ebayPrice * factor * 100) / 100;
+    return cfg.roundUpToDollar === false ? p : Math.min(Math.ceil(p), it.ebayPrice);
+  };
   // "NEW" tag: listed within the last few days (set in config.js)
   const NEW_MS = (cfg.newDays || 7) * 24 * 60 * 60 * 1000;
   const isNew = (it) => {

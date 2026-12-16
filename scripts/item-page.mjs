@@ -9,8 +9,11 @@ const esc = (s) => String(s ?? "")
 
 export const itemPath = (it) => `/item/${encodeURIComponent(String(it.id))}.html`;
 
+// Rule (config roundUpToDollar): round UP to the next whole dollar, but
+// never above the eBay price. Keep in step with sitePrice in site/app.js.
 export function sitePrice(it, cfg) {
-  return Math.round(it.ebayPrice * (1 - cfg.discountPercent / 100) * 100) / 100;
+  const p = Math.round(it.ebayPrice * (1 - cfg.discountPercent / 100) * 100) / 100;
+  return cfg.roundUpToDollar === false ? p : Math.min(Math.ceil(p), it.ebayPrice);
 }
 
 const money = (n, cur) =>
