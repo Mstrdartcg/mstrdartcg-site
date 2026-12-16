@@ -874,6 +874,22 @@ dialog::backdrop { background: radial-gradient(circle at 50% 40%, rgba(0,0,0,.55
   .card:hover, .card:focus-within { transform: translateY(-4px); }
 }
 
+/* ---- small motion touches ---- */
+/* Photos fade in over their dark box once loaded; the blurred fill waits too. */
+.fade-img { opacity: 0; transition: opacity .35s ease-out; }
+.fade-img.loaded { opacity: 1; }
+.ph-wait::before { opacity: 0; transition: opacity .35s ease-out; }
+.ph-wait.ph-ready::before { opacity: 1; }
+/* Add to cart: the ✓ pops, then the header cart count bumps. */
+.just-added .cart-ico { animation: added-pop .38s cubic-bezier(.3,1.6,.5,1); }
+@keyframes added-pop { 0% { transform: scale(.6) rotate(-12deg); } 60% { transform: scale(1.3); } 100% { transform: none; } }
+.cart-count.bump { animation: bump .45s cubic-bezier(.3,1.6,.5,1); }
+@keyframes bump { 0% { transform: scale(1); } 35% { transform: scale(1.5); background: var(--yellow); color: var(--ink); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .fade-img, .ph-wait::before { transition: none; }
+  .just-added .cart-ico, .cart-count.bump { animation: none; }
+}
+
 /* =====================================================================
    STOCK DROP (drop.html + the home page section)
    ===================================================================== */

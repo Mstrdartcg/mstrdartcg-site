@@ -44,6 +44,16 @@
     el.classList.add("ph-fill");
     if (src) el.style.setProperty("--ph", `url("${String(src).replace(/["\\\n]/g, encodeURIComponent)}")`);
   }
+  // Photo fades in over its dark box once loaded (box + blurred fill together).
+  // Call after img.src is set. Already-cached photos show straight away.
+  function fadeIn(img, box) {
+    const done = () => { img.classList.add("loaded"); if (box) box.classList.add("ph-ready"); };
+    if (img.complete && img.naturalWidth) { done(); return; }
+    img.classList.add("fade-img");
+    if (box) box.classList.add("ph-wait");
+    img.addEventListener("load", done, { once: true });
+    img.addEventListener("error", done, { once: true });
+  }
   const money = (n, cur) =>
     new Intl.NumberFormat("en-US", { style: "currency", currency: cur || "USD" }).format(n);
 
@@ -89,6 +99,7 @@
       im.src = p.thumb || p.src;
       im.alt = "";
       im.loading = "lazy";
+      fadeIn(im, a);
       a.append(im);
       strip.append(a);
     });
@@ -206,13 +217,24 @@
   function save() { try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {} }
   const inCart = (id) => cart.includes(String(id));
 
-  function addToCart(it) {
+  function addToCart(it, btn) {
     if (inCart(it.id)) { toast("Already in your cart"); return; }
     cart.push(String(it.id));
     save();
     track("cart", it.id, true);
     refreshCartUI();
     toast("Added to cart ✓");
+    // the button's ✓ pops, then the cart count in the header bumps
+    replay(btn, "just-added");
+    setTimeout(() => replay($("cart-count"), "bump"), 180);
+  }
+  // restart a one-off CSS animation class
+  function replay(el, cls) {
+    if (!el) return;
+    el.classList.remove(cls);
+    void el.offsetWidth;
+    el.classList.add(cls);
+    el.addEventListener("animationend", () => el.classList.remove(cls), { once: true });
   }
   function removeFromCart(id) {
     cart = cart.filter((x) => x !== String(id));
@@ -496,10 +518,11 @@
       img.src = it.image || "";
       img.alt = "";
       img.loading = "lazy";
+      fadeIn(img);
       const price = document.createElement("span");
       price.textContent = money(sitePrice(it), it.currency);
       b.append(img, price);
-      b.addEventListener("click", () => openItem(it));
+      b.addEventListener("click", () => openItem(it, img));
       return b;
     }));
   }
@@ -536,6 +559,7 @@
     img.src = it.image || "";
     img.alt = it.title;
     img.loading = "lazy";
+    fadeIn(img, imgWrap);
     imgWrap.appendChild(img);
     if (isNew(it)) {
       const tag = document.createElement("span");
@@ -547,7 +571,7 @@
     t.className = "title";
     t.textContent = it.title;
     open.append(imgWrap, t);
-    open.addEventListener("click", () => openItem(it));
+    open.addEventListener("click", () => openItem(it, imgWrap));
 
     const body = document.createElement("div");
     body.className = "body";
@@ -573,7 +597,7 @@
     add.dataset.short = "1";
     add.setAttribute("aria-label", `Add ${it.title} to cart`);
     setAddButton(add, inCart(it.id));
-    add.addEventListener("click", () => (inCart(it.id) ? openCart() : addToCart(it)));
+    add.addEventListener("click", () => (inCart(it.id) ? openCart() : addToCart(it, add)));
 
     row.append(prices, add);
     body.append(saveTag, row);
@@ -880,7 +904,29 @@
     if (e.key === "Enter") openZoom(photoIdx);
   });
 
-  function openItem(it) {
+  // The item popup grows out of the photo that was tapped (or just fades up
+  // when opened from a link). Opening only; closing stays instant so the Back
+  // button and Esc behave exactly as before.
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  function growFrom(dlg, from) {
+    if (calm.matches || !dlg.animate) return;
+    const ease = "cubic-bezier(.2,.8,.25,1)";
+    const d = dlg.getBoundingClientRect();
+    let start = "translateY(14px) scale(.97)";
+    const r = from && from.isConnected ? from.getBoundingClientRect() : null;
+    if (r && r.width && d.width) {
+      const k = Math.min(1, Math.max(.15, r.width / d.width));
+      const dx = r.left + r.width / 2 - (d.left + d.width / 2);
+      const dy = r.top + r.height / 2 - (d.top + d.height / 2);
+      start = `translate(${dx}px, ${dy}px) scale(${k})`;
+    }
+    dlg.animate([{ transform: start, opacity: 0 }, { transform: "none", opacity: 1, offset: 1 }],
+      { duration: r ? 320 : 220, easing: ease });
+    try { dlg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: "ease-out", pseudoElement: "::backdrop" }); } catch (e) {}
+  }
+
+  function openItem(it, from) {
+    const wasOpen = $("modal").open;
     current = it;
     photos = (it.images && it.images.length ? it.images : [it.image]).filter(Boolean);
     if (!photos.length) photos = [""];
@@ -893,6 +939,7 @@
       img.alt = photos.length > 1 ? `${it.title} — photo ${i + 1} of ${photos.length}` : it.title;
       img.draggable = false;
       if (i > 0) img.loading = "lazy";
+      fadeIn(img, slide);
       img.addEventListener("click", () => openZoom(i));
       slide.appendChild(img);
       return slide;
@@ -936,6 +983,7 @@
     $("m-desc-more").hidden = true;
     navOpen(itemHash(it.id));
     if (!$("modal").open) $("modal").showModal();
+    if (!wasOpen) growFrom($("modal"), from);
     $("modal").scrollTop = 0;
     showPhoto(0, false);
     // long description: show the first few lines + "Read more"
@@ -1104,7 +1152,7 @@
   $("m-add").addEventListener("click", () => {
     if (!current) return;
     if (inCart(current.id)) { openCart(); $("modal").close(); }
-    else addToCart(current);
+    else addToCart(current, $("m-add"));
   });
   // Share: phone share sheet where available, otherwise copy the link
   $("m-share").addEventListener("click", async () => {
@@ -1269,8 +1317,8 @@
       if (!c || e.pointerType !== "mouse") return;
       const r = c.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      c.style.setProperty("--ry", ((x - 0.5) * 5).toFixed(2) + "deg"); // at most ~2.5° each way
-      c.style.setProperty("--rx", ((0.5 - y) * 5).toFixed(2) + "deg");
+      c.style.setProperty("--ry", ((x - 0.5) * 2).toFixed(2) + "deg"); // at most 1° each way (was 2.5°)
+      c.style.setProperty("--rx", ((0.5 - y) * 2).toFixed(2) + "deg");
       c.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
       c.style.setProperty("--my", (y * 100).toFixed(1) + "%");
       c.style.setProperty("--fx", (x * 100).toFixed(1) + "%");
