@@ -50,6 +50,43 @@ const KINDS = new Set(["open", "circle", "ask", "share", "view", "fav", "cart", 
 const SITES = ["https://www.mstrdartcg.com", "https://mstrdartcg.com"];
 const allowed = (o) => SITES.includes(o) || /^http:\/\/localhost(:\d+)?$/.test(o);
 
+// Wrong-password lockout for the stats page. After 5 wrong tries within 15 minutes from
+// one device, that device is locked out for an hour (even with the right password).
+// After 50 wrong tries in an hour from everywhere combined, password checks stop for
+// everyone for an hour. The device is stored only as a salted hash, never the IP itself,
+// and rows are deleted once they expire.
+const LOCK = { tries: 5, window: 15 * 60e3, device: 60 * 60e3, allTries: 50, all: 60 * 60e3 };
+const sha = async (s) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)))].map((b) => b.toString(16).padStart(2, "0")).join("");
+async function checkPassword(req, env) {
+  if (!env.STATS_PASSWORD) return { ok: false, status: 401, error: "Wrong password" };
+  const now = Date.now();
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS fails (who TEXT PRIMARY KEY, n INTEGER NOT NULL, first INTEGER NOT NULL, until INTEGER NOT NULL DEFAULT 0)").run();
+  await env.DB.prepare("DELETE FROM fails WHERE until < ?1 AND first < ?2").bind(now, now - LOCK.all).run();
+  const who = (await sha("mstrdartcg-lock|" + env.STATS_PASSWORD + "|" + (req.headers.get("CF-Connecting-IP") || "unknown"))).slice(0, 32);
+  const rows = (await env.DB.prepare("SELECT who, n, first, until FROM fails WHERE who IN (?1, 'all')").bind(who).all()).results;
+  const me = rows.find((r) => r.who === who), all = rows.find((r) => r.who === "all");
+  const wait = (t) => Math.max(1, Math.ceil((t - now) / 60e3));
+  if (all && all.until > now) return { ok: false, status: 429, error: `Too many wrong passwords from different places. Sign-in is paused for ${wait(all.until)} more minutes.` };
+  if (me && me.until > now) return { ok: false, status: 429, error: `Too many wrong passwords. Try again in ${wait(me.until)} minutes.` };
+  const given = (req.headers.get("Authorization") || "").replace(/^Bearer /, "");
+  const same = (await sha("a|" + given)) === (await sha("a|" + env.STATS_PASSWORD));
+  if (same) {
+    if (me) await env.DB.prepare("DELETE FROM fails WHERE who = ?1").bind(who).run();
+    return { ok: true };
+  }
+  const bump = async (id, r, limit, windowMs, lockMs) => {
+    const fresh = !r || now - r.first > windowMs;
+    const n = fresh ? 1 : r.n + 1;
+    const until = n >= limit ? now + lockMs : 0;
+    await env.DB.prepare("INSERT OR REPLACE INTO fails (who, n, first, until) VALUES (?1, ?2, ?3, ?4)").bind(id, n, fresh ? now : r.first, until).run();
+    return until;
+  };
+  const myLock = await bump(who, me, LOCK.tries, LOCK.window, LOCK.device);
+  await bump("all", all, LOCK.allTries, LOCK.all, LOCK.all);
+  if (myLock) return { ok: false, status: 429, error: `Too many wrong passwords. Try again in ${wait(myLock)} minutes.` };
+  return { ok: false, status: 401, error: "Wrong password" };
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
@@ -80,8 +117,8 @@ export default {
 
     // the private stats page asks for one drop's counts (password required)
     if (url.pathname === "/stats" && req.method === "GET") {
-      const given = (req.headers.get("Authorization") || "").replace(/^Bearer /, "");
-      if (!env.STATS_PASSWORD || given !== env.STATS_PASSWORD) return json({ error: "Wrong password" }, 401);
+      const pw = await checkPassword(req, env);
+      if (!pw.ok) return json({ error: pw.error }, pw.status);
       const d = url.searchParams.get("d") || "";
       const { results } = await env.DB.prepare("SELECT photo_id, kind, n FROM counts WHERE drop_id = ?1").bind(d).all();
       return json({ rows: results });
@@ -89,8 +126,8 @@ export default {
 
     // the private stats page asks for whole-site visitor numbers from Cloudflare Web Analytics
     if (url.pathname === "/site" && req.method === "GET") {
-      const given = (req.headers.get("Authorization") || "").replace(/^Bearer /, "");
-      if (!env.STATS_PASSWORD || given !== env.STATS_PASSWORD) return json({ error: "Wrong password" }, 401);
+      const pw = await checkPassword(req, env);
+      if (!pw.ok) return json({ error: pw.error }, pw.status);
       if (!env.CF_API_TOKEN) return json({ error: "The CF_API_TOKEN secret is missing" }, 500);
       const days = Math.min(Math.max(parseInt(url.searchParams.get("days"), 10) || 7, 1), 31);
       const to = new Date();
@@ -118,8 +155,8 @@ export default {
 
     // the private stats page asks for Google Search numbers from Search Console
     if (url.pathname === "/gsc" && req.method === "GET") {
-      const given = (req.headers.get("Authorization") || "").replace(/^Bearer /, "");
-      if (!env.STATS_PASSWORD || given !== env.STATS_PASSWORD) return json({ error: "Wrong password" }, 401);
+      const pw = await checkPassword(req, env);
+      if (!pw.ok) return json({ error: pw.error }, pw.status);
       if (!env.GSC_KEY) return json({ error: "The GSC_KEY secret is missing" }, 500);
       const days = Math.min(Math.max(parseInt(url.searchParams.get("days"), 10) || 28, 1), 480);
       const type = url.searchParams.get("type") === "image" ? "image" : "web";
@@ -154,8 +191,8 @@ export default {
     // in D1 for a day; each call checks at most 20 pages (the free plan allows 50 outside
     // requests per call), so the stats page calls again while "pending" is above 0.
     if (url.pathname === "/gsc-index" && req.method === "GET") {
-      const given = (req.headers.get("Authorization") || "").replace(/^Bearer /, "");
-      if (!env.STATS_PASSWORD || given !== env.STATS_PASSWORD) return json({ error: "Wrong password" }, 401);
+      const pw = await checkPassword(req, env);
+      if (!pw.ok) return json({ error: pw.error }, pw.status);
       if (!env.GSC_KEY) return json({ error: "The GSC_KEY secret is missing" }, 500);
       try {
         await env.DB.prepare("CREATE TABLE IF NOT EXISTS idx (url TEXT PRIMARY KEY, verdict TEXT, state TEXT, crawled TEXT, checked INTEGER)").run();
@@ -224,8 +261,8 @@ export default {
         return new Response(JSON.stringify(out), { headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "public, max-age=60" } });
       }
       if (req.method === "POST") {
-        const given = (req.headers.get("Authorization") || "").replace(/^Bearer /, "");
-        if (!env.STATS_PASSWORD || given !== env.STATS_PASSWORD) return json({ error: "Wrong password" }, 401);
+        const pw = await checkPassword(req, env);
+        if (!pw.ok) return json({ error: pw.error }, pw.status);
         let b;
         try { b = JSON.parse((await req.text()).slice(0, 4000)); } catch (e) { return json({ error: "Bad request" }, 400); }
         await env.DB.prepare("CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT)").run();

@@ -71,6 +71,7 @@ export function renderItemPage(it, cfg, version) {
 <html lang="en">
 <head>
   <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://www.mstrdartcg.com data: https://i.ebayimg.com https://behold.pictures https://lh3.googleusercontent.com; connect-src 'self' https://www.mstrdartcg.com https://mstrdartcg-stats.mstrdartcg.workers.dev https://cloudflareinsights.com; form-action 'self' https://formsubmit.co; frame-src 'none'; object-src 'none'; base-uri 'self'; manifest-src 'self'; upgrade-insecure-requests" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>${esc(it.title)} — ${esc(name)}</title>
   <meta name="description" content="${esc(metaDesc)}" />

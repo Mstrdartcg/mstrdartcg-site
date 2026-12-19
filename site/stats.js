@@ -24,6 +24,7 @@
   const forget = () => { try { localStorage.removeItem(PW); sessionStorage.removeItem(PW); } catch (e) {} };
   const get = (path, pw) => fetch(statsUrl + path, { headers: { Authorization: "Bearer " + pw }, cache: "no-store" });
 
+  let lockMsg = "";
   function showLogin(msg) {
     const err = $("st-error");
     err.textContent = msg || "";
@@ -168,6 +169,7 @@
     }
     $("site-out").classList.remove("loading");
     if (res && res.status === 401) return "auth";
+    if (res && res.status === 429) { lockMsg = (j && j.error) || "Too many wrong passwords. Try again later."; return "locked"; }
     if (!res || !res.ok) {
       err.textContent = "Couldn't load the site numbers" + (j && j.error ? `: ${j.error}` : ". Try again in a minute.");
       err.hidden = false;
@@ -211,6 +213,7 @@
     }
     $("gsc-out").classList.remove("loading");
     if (res && res.status === 401) return "auth";
+    if (res && res.status === 429) { lockMsg = (j && j.error) || "Too many wrong passwords. Try again later."; return "locked"; }
     if (!res || !res.ok) {
       err.textContent = "Couldn't load the Google numbers" + (j && j.error ? `: ${j.error}` : ". Try again in a minute.");
       err.hidden = false;
@@ -447,6 +450,7 @@
       const r = await fetch(statsUrl + "/away", { method: "POST", headers: { Authorization: "Bearer " + saved(), "Content-Type": "application/json" }, body: JSON.stringify({ kind: "notice", ...body }) });
       const j = await r.json().catch(() => ({}));
       if (r.status === 401) { forget(); showLogin("That password didn't work."); return; }
+      if (r.status === 429) { showLogin(j.error || "Too many wrong passwords. Try again later."); return; }
       if (!r.ok) { noticeError(j.error || "Couldn't save. Try again in a minute."); return; }
       showNoticeStatus(j.notice);
       if (!j.notice) { $("notice-text-in").value = ""; $("notice-from").value = ""; $("notice-until").value = ""; noticeCount(); }
@@ -467,6 +471,7 @@
       const r = await fetch(statsUrl + "/away", { method: "POST", headers: { Authorization: "Bearer " + saved(), "Content-Type": "application/json" }, body: JSON.stringify(body) });
       const j = await r.json().catch(() => ({}));
       if (r.status === 401) { forget(); showLogin("That password didn't work."); return; }
+      if (r.status === 429) { showLogin(j.error || "Too many wrong passwords. Try again later."); return; }
       if (!r.ok) { awayError(j.error || "Couldn't save. Try again in a minute."); return; }
       showAwayStatus(j.away);
       if (!j.away) { $("away-from").value = ""; $("away-back").value = ""; }
@@ -485,6 +490,7 @@
     if (!pw) { showLogin(""); return false; }
     const s = await loadSite(pw);
     if (s === "auth") { forget(); showLogin("That password didn't work."); return false; }
+    if (s === "locked") { showLogin(lockMsg); return false; }
     if (s === "error") { showLogin("Couldn't reach the stats counter. Try again in a minute."); return false; }
     $("st-login").hidden = true;
     $("st-out").hidden = false;
@@ -515,7 +521,9 @@
       b.addEventListener("click", async () => {
         pick(b.dataset.type || Number(b.dataset.days));
         btns.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-        if ((await reload(saved())) === "auth") { forget(); showLogin("That password didn't work."); }
+        const rs = await reload(saved());
+        if (rs === "auth") { forget(); showLogin("That password didn't work."); }
+        else if (rs === "locked") showLogin(lockMsg);
       });
     });
   }
