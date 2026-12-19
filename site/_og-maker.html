@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Share image maker — local only</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@600;800&display=swap" rel="stylesheet" />
+<style>body{margin:0;background:#222}canvas{display:block;max-width:100%}</style>
+</head>
+<body>
+<canvas id="c" width="1200" height="630"></canvas>
+<script>
+(async () => {
+  await document.fonts.load('120px "Bebas Neue"'); await document.fonts.load('800 30px Inter'); await document.fonts.load('600 30px Inter');
+  const logo = new Image(); logo.src = "logo-art.png"; await logo.decode();
+  const c = document.getElementById("c"), x = c.getContext("2d"), W = 1200, H = 630;
+  const INK = "#111113", YEL = "#ffe866";
+  // hero background: green with the soft centre glow and fine diagonal lines the site uses
+  let g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#3d8571"); g.addColorStop(.45, "#367665"); g.addColorStop(1, "#2c6253");
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  let rg = x.createRadialGradient(330, 290, 0, 330, 290, 380); rg.addColorStop(0, "rgba(255,255,255,.16)"); rg.addColorStop(1, "rgba(255,255,255,0)");
+  x.fillStyle = rg; x.fillRect(0, 0, W, H);
+  x.save(); x.strokeStyle = "rgba(0,0,0,.05)"; x.lineWidth = 2;
+  for (let i = -H; i < W + H; i += 9) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i + H, H); x.stroke(); }
+  x.restore();
+  // logo (its artwork sits in the top ~85% of the square)
+  x.save(); x.shadowColor = "rgba(0,0,0,.35)"; x.shadowBlur = 18; x.shadowOffsetY = 6;
+  x.drawImage(logo, 30, 45, 560, 560); x.restore();
+  // headline: yellow Bebas with a stepped ink drop, like the site's headings on dark
+  const head = (t, y) => {
+    x.font = '96px "Bebas Neue"'; x.letterSpacing = "3px"; x.textBaseline = "alphabetic";
+    for (let d = 6; d > 0; d--) { x.fillStyle = INK; x.fillText(t, 640, y + d); }
+    x.lineWidth = 6; x.strokeStyle = INK; x.lineJoin = "round"; x.strokeText(t, 640, y);
+    x.fillStyle = YEL; x.fillText(t, 640, y);
+  };
+  head("RARE POKÉMON", 196); head("CARDS & MERCH", 288);
+  x.letterSpacing = "0px";
+  x.font = '600 27px Inter'; x.fillStyle = "#fff"; x.shadowColor = "rgba(0,0,0,.35)"; x.shadowBlur = 8; x.shadowOffsetY = 2;
+  x.fillText("Sourced from Japan · Buy · Sell · Trade", 642, 346); x.shadowColor = "transparent";
+  // yellow pill, bevelled, ink outline and drop
+  const px = 640, py = 392, pw = 470, ph = 74, r = ph / 2;
+  const pill = (yy) => { x.beginPath(); x.roundRect(px, yy, pw, ph, r); };
+  x.fillStyle = INK; pill(py + 5); x.fill();
+  const pg = x.createLinearGradient(0, py, 0, py + ph); pg.addColorStop(0, "#fff6b0"); pg.addColorStop(.45, YEL); pg.addColorStop(1, "#f2d23e");
+  x.fillStyle = pg; pill(py); x.fill(); x.lineWidth = 4; x.strokeStyle = INK; x.stroke();
+  x.font = '800 32px Inter'; x.fillStyle = INK; x.textAlign = "center"; x.fillText("Every item 15% off eBay", px + pw / 2, py + 48); x.textAlign = "left";
+  x.font = '800 30px Inter'; x.fillStyle = YEL; x.fillText("www.mstrdartcg.com", 642, 530);
+  // 8px ink edge at the bottom, like the site's section rules
+  x.fillStyle = INK; x.fillRect(0, H - 8, W, 8);
+  window.ogReady = true;
+})();
+</script>
+</body>
+</html>

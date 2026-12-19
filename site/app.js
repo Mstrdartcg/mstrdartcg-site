@@ -63,7 +63,17 @@
   const dmUrl = `https://ig.me/m/${cfg.instagramHandle}`;
   $("brand-name").textContent = cfg.siteName;
   $("tagline").textContent = cfg.tagline;
-  $("discount-badge").textContent = `Every item ${cfg.discountPercent}% off eBay`;
+  // hero call to action: on phones the shop starts below the first screen, so the
+  // yellow pill scrolls down to it
+  const cta = $("discount-badge");
+  cta.textContent = `Shop all items · ${cfg.discountPercent}% off eBay`;
+  cta.insertAdjacentHTML("beforeend", '<span class="cta-arrow" aria-hidden="true">↓</span>');
+  cta.addEventListener("click", (e) => {
+    e.preventDefault();
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    $("shop").scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+    $("shop").focus({ preventScroll: true });
+  });
   // eBay trust badge (hero)
   const fb = cfg.ebayFeedback;
   if (fb) {

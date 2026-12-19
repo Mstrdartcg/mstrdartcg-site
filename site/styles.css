@@ -778,6 +778,16 @@ body {
   background: linear-gradient(180deg, #fff6b0 0%, var(--yellow) 45%, #f2d23e 100%);
   box-shadow: inset 0 2px 0 rgba(255,255,255,.7), inset 0 -3px 0 rgba(0,0,0,.12), 0 4px 0 var(--ink), 0 10px 18px rgba(0,0,0,.3);
 }
+/* the hero pill doubles as the "shop" button: press like other buttons */
+.shop-cta { text-decoration: none; cursor: pointer; transition: transform .08s, box-shadow .08s; }
+.shop-cta:hover { outline: 3px solid var(--yellow); outline-offset: 3px; }
+.shop-cta:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.shop-cta:active { transform: translateY(3px); box-shadow: inset 0 2px 0 rgba(255,255,255,.7), inset 0 -3px 0 rgba(0,0,0,.12), 0 1px 0 var(--ink); }
+.cta-arrow { display: inline-block; margin-left: 8px; animation: cta-nudge 1.6s ease-in-out 1s 2; }
+@keyframes cta-nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+@media (prefers-reduced-motion: reduce) { .cta-arrow { animation: none; } .shop-cta { transition: none; } }
+#shop { scroll-margin-top: 72px; }
+#shop:focus { outline: none; }
 .trust {
   background: linear-gradient(180deg, #2f6a57, #1f4639);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 3px 0 var(--ink), 0 8px 14px rgba(0,0,0,.3);
