@@ -75,7 +75,10 @@
     $("shop").focus({ preventScroll: true });
   });
   // eBay trust badge (hero)
-  const fb = cfg.ebayFeedback;
+  // Numbers come from the eBay sync (listings.js, every 4 hours); config.js
+  // ebayFeedback is the fallback, and setting it to null hides the badge.
+  const synced = (window.LISTINGS || {}).feedback;
+  const fb = cfg.ebayFeedback === null ? null : (synced && synced.ratings ? synced : cfg.ebayFeedback);
   if (fb) {
     const fbUrl = `https://www.ebay.com/fdbk/feedback_profile/${cfg.ebaySeller}`;
     const n = (x) => Number(x).toLocaleString("en-US");

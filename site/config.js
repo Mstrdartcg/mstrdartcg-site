@@ -37,8 +37,9 @@ window.SITE_CONFIG = {
   // Payment methods you accept (shown in the cart and the order steps).
   paymentMethods: ["PayPal", "Venmo", "Zelle", "Cash App", "Wise"],
 
-  // eBay reputation shown as a trust badge (copied from your eBay profile —
-  // update these numbers now and then). Set ebayFeedback: null to hide it.
+  // eBay reputation shown as a trust badge. The eBay sync updates it every 4 hours
+  // (listings.js "feedback"); these numbers are only used if that's missing.
+  // Set ebayFeedback: null to hide the badge.
   ebayFeedback: { percent: 100, ratings: 633 },
 
   // How many items show before the "Show more" button.

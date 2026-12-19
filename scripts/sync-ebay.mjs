@@ -131,7 +131,18 @@ async function main() {
     });
   }
 
-  const out = { updatedAt: new Date().toISOString(), seller: SELLER, items };
+  // The seller's eBay feedback comes with every search result: keep the highest score
+  // seen (all results should agree). The home page trust badge reads this.
+  let feedback = null;
+  for (const s of summaries.values()) {
+    const score = Number(s.seller?.feedbackScore), pct = Number(s.seller?.feedbackPercentage);
+    if (Number.isFinite(score) && score > 0 && Number.isFinite(pct) && (!feedback || score > feedback.ratings)) {
+      feedback = { percent: Math.round(pct * 10) / 10, ratings: score };
+    }
+  }
+  console.log(feedback ? `eBay feedback: ${feedback.percent}% positive, score ${feedback.ratings}.` : "No eBay feedback numbers in the results.");
+
+  const out = { updatedAt: new Date().toISOString(), seller: SELLER, feedback, items };
   await writeFile(OUT, "// Generated automatically from eBay. Do not edit by hand.\nwindow.LISTINGS = " + JSON.stringify(out, null, 1) + ";\n");
   console.log(`Wrote ${items.length} items to site/listings.js`);
 }
