@@ -46,16 +46,23 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=86" />
+  <link rel="stylesheet" href="styles.css?v=87" />
+  <!-- Start loading the page scripts (at the end of <body>) right away, so the feedback badge,
+       stock drop and Instagram sections appear together instead of pushing the shop down on
+       slow phone connections. -->
+  <link rel="preload" href="app.js?v=87" as="script" />
+  <link rel="preload" href="instagram-feed.js?v=87" as="script" />
+  <link rel="preload" href="instagram.js?v=87" as="script" />
+  <link rel="preconnect" href="https://i.ebayimg.com" />
   <!-- items.html is a copy of this page (made when the site is built): there it shows
        only the shop, without the logo banner, stock drop and Instagram sections -->
-  <script src="view-mode.js?v=86"></script>
-  <script src="config.js?v=86"></script>
-  <script src="ig-note.js?v=86" defer></script>
-  <script src="listings.js?v=86"></script>
-  <script src="tags.js?v=86"></script>
-  <script src="drop-feed.js?v=86"></script>
-  <script src="analytics.js?v=86" defer></script>
+  <script src="view-mode.js?v=87"></script>
+  <script src="config.js?v=87"></script>
+  <script src="ig-note.js?v=87" defer></script>
+  <script src="listings.js?v=87"></script>
+  <script src="tags.js?v=87"></script>
+  <script src="drop-feed.js?v=87"></script>
+  <script src="analytics.js?v=87" defer></script>
 </head>
 <body>
   <header class="top">
@@ -112,8 +119,8 @@
         <!-- the SELL card slowly fades to the banner green and back -->
         <span class="sell-fade" aria-hidden="true"></span>
       </div>
-      <p class="tagline" id="tagline"></p>
-      <a class="badge shop-cta" id="discount-badge" href="#shop"></a>
+      <p class="tagline" id="tagline">Unique and rare Pokémon cards and merchandise</p>
+      <a class="badge shop-cta" id="discount-badge" href="#shop">Shop all items · 15% off eBay<span class="cta-arrow" aria-hidden="true">↓</span></a>
       <a class="trust" id="trust" target="_blank" rel="noopener" hidden></a>
     </div>
   </section>
@@ -401,8 +408,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="app.js?v=86"></script>
-  <script src="instagram-feed.js?v=86"></script>
-  <script src="instagram.js?v=86"></script>
+  <script src="app.js?v=87"></script>
+  <script src="instagram-feed.js?v=87"></script>
+  <script src="instagram.js?v=87"></script>
 </body>
 </html>

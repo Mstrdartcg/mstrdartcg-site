@@ -159,9 +159,10 @@
     // the blurred fill behind the photo uses the same file, set only once the photo has
     // loaded: a CSS background would otherwise download all thumbnails at once
     img.addEventListener("load", () => ph.style.setProperty("--ph", `url("${String(img.currentSrc || img.src).replace(/["\\\n]/g, encodeURIComponent)}")`), { once: true });
+    // loading has to be set before the address, or every photo downloads straight away
+    img.loading = i < 6 ? "eager" : "lazy";
     img.src = p.thumb || p.src;
     img.alt = `${D.title || "Stock drop"}, photo ${i + 1}`;
-    img.loading = i < 6 ? "eager" : "lazy";
     img.decoding = "async";
     ph.append(img);
     const label = el("span", "drop-num", `Photo ${i + 1}`);

@@ -32,6 +32,21 @@
     const p = Math.round(it.ebayPrice * factor * 100) / 100;
     return cfg.roundUpToDollar === false ? p : Math.min(Math.ceil(p), it.ebayPrice);
   };
+  // Smaller eBay photos (WebP, a fraction of the 1600px file) for cards and thumbnails.
+  // The item window still shows the full-size photos.
+  const isEbayImg = (u) => /^https:\/\/i\.ebayimg\.com\/.*\/s-l\d+\.(jpe?g|png|webp)$/i.test(u || "");
+  const ebayImg = (u, px) => (isEbayImg(u) ? u.replace(/\/s-l\d+\.\w+$/, `/s-l${px}.webp`) : u || "");
+  const smallImg = (u) => ebayImg(u, 500);
+  // Card photo: the browser picks 500px or 960px to suit the card width and screen sharpness.
+  // loading="lazy" has to be set before the address, or the photo downloads straight away.
+  function setCardImg(img, u) {
+    img.loading = "lazy";
+    if (isEbayImg(u)) {
+      img.sizes = "(max-width: 600px) calc(100vw - 32px), 280px";
+      img.srcset = `${ebayImg(u, 500)} 500w, ${ebayImg(u, 960)} 960w`;
+    }
+    img.src = smallImg(u);
+  }
   // "NEW" tag: listed within the last few days (set in config.js)
   const NEW_MS = (cfg.newDays || 7) * 24 * 60 * 60 * 1000;
   const isNew = (it) => {
@@ -46,11 +61,20 @@
   }
   // Photo fades in over its dark box once loaded (box + blurred fill together).
   // Call after img.src is set. Already-cached photos show straight away.
+  // The blurred fill waits for the photo and then reuses the same downloaded file, so
+  // photos further down the page aren't fetched early through the fill.
+  const cssUrl = (u) => `url("${String(u).replace(/["\\\n]/g, encodeURIComponent)}")`;
   function fadeIn(img, box) {
-    const done = () => { img.classList.add("loaded"); if (box) box.classList.add("ph-ready"); };
+    const done = () => {
+      img.classList.add("loaded");
+      if (box) {
+        if (img.currentSrc && box.classList.contains("ph-fill")) box.style.setProperty("--ph", cssUrl(img.currentSrc));
+        box.classList.add("ph-ready");
+      }
+    };
     if (img.complete && img.naturalWidth) { done(); return; }
     img.classList.add("fade-img");
-    if (box) box.classList.add("ph-wait");
+    if (box) { box.classList.add("ph-wait"); box.style.removeProperty("--ph"); }
     img.addEventListener("load", done, { once: true });
     img.addEventListener("error", done, { once: true });
   }
@@ -109,9 +133,9 @@
       a.setAttribute("aria-label", `Stock drop photo ${i + 1}`);
       blurFill(a, p.thumb || p.src);
       const im = document.createElement("img");
+      im.loading = "lazy";
       im.src = p.thumb || p.src;
       im.alt = "";
-      im.loading = "lazy";
       fadeIn(im, a);
       a.append(im);
       strip.append(a);
@@ -278,7 +302,7 @@
       const li = document.createElement("li");
       li.className = "cart-item";
       const img = document.createElement("img");
-      img.src = it.image || "";
+      img.src = smallImg(it.image);
       img.alt = "";
       const info = document.createElement("div");
       info.className = "ci-info";
@@ -528,9 +552,9 @@
       b.setAttribute("aria-label", `View ${it.title}`);
       b.title = it.title;
       const img = document.createElement("img");
-      img.src = it.image || "";
-      img.alt = "";
       img.loading = "lazy";
+      img.src = smallImg(it.image);
+      img.alt = "";
       fadeIn(img);
       const price = document.createElement("span");
       price.textContent = money(sitePrice(it), it.currency);
@@ -567,11 +591,10 @@
     open.setAttribute("aria-label", `View ${it.title}`);
     const imgWrap = document.createElement("div");
     imgWrap.className = "img";
-    blurFill(imgWrap, it.image);
+    blurFill(imgWrap, smallImg(it.image));
     const img = document.createElement("img");
-    img.src = it.image || "";
+    setCardImg(img, it.image);
     img.alt = it.title;
-    img.loading = "lazy";
     fadeIn(img, imgWrap);
     imgWrap.appendChild(img);
     if (isNew(it)) {

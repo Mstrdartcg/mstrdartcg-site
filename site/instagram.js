@@ -32,9 +32,9 @@
     const ph = document.createElement("div");
     ph.className = "ph";
     const img = document.createElement("img");
+    img.loading = "lazy";
     img.src = imageFor(p);
     img.alt = (p.prunedCaption || p.caption || "Instagram post").slice(0, 120);
-    img.loading = "lazy";
     ph.appendChild(img);
     if (p.mediaType === "VIDEO") {
       const tag = document.createElement("span");
