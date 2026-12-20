@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "0 */4 * * *"   # every 4 hours
   workflow_dispatch:         # lets you click "Run workflow" any time
+    inputs:
+      allow_big_drop:
+        description: "Publish even if the listing count fell by half or more (after ending many eBay listings on purpose)"
+        type: boolean
+        default: false
   push:
     branches: [main]
 
@@ -52,6 +57,16 @@ jobs:
       # Rebuilt every run (not saved in the repo), so sold items drop off.
       - name: Build item pages for Google
         run: node scripts/build-item-pages.mjs
+
+      # Checks the built site (scripts/site-checks.mjs). If anything visitors would see is
+      # broken (no listings, a sudden drop in listings, prices breaking the price rule, a page
+      # missing its security policy, a script with a typo, a link to a missing file...), the
+      # steps below are skipped: nothing is saved or published and the live site stays as it was.
+      # GitHub emails the repo owner when a run fails. Warnings show on the run page.
+      - name: Check the site before publishing
+        env:
+          ALLOW_BIG_DROP: ${{ inputs.allow_big_drop }}
+        run: node scripts/check-site.mjs
 
       # Saving the fresh listings back to the repo keeps a history and keeps
       # GitHub from pausing the schedule for inactivity.
