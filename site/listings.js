@@ -1,6 +1,6 @@
 // Generated automatically from eBay. Do not edit by hand.
 window.LISTINGS = {
- "updatedAt": "2026-12-20T06:44:21.254Z",
+ "updatedAt": "2026-12-20T07:05:04.422Z",
  "seller": "mstrdartcg",
  "feedback": {
   "percent": 100,
@@ -13,7 +13,7 @@ window.LISTINGS = {
    "ebayPrice": 40,
    "currency": "USD",
    "condition": "New",
-   "url": "https://www.ebay.com/itm/188667005850?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FsG2%2FgbDMzLAz63RKNfulbwwHL5slkeN7OiRVq3BBlBdotJffGkHPvmNpNRMmRTEpBSudYdkx0njmX2KjBx3G5esqzCfH%2BaMwe1tazao35WIcMTdrsRkEQ2J780guQipS1DT%2FOvHr3P6hCYtVAuqBUm9Zo50Qow1H4sBypuUTkb0SOgM313%2FDVorEiKdbez1U%3D",
+   "url": "https://www.ebay.com/itm/188667005850?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FsG2%2FgbDMzLAz63RKNfulbwwHL5slkeN7OiRVq3BBlBS53MYpAZ1GvrvQvro4p2ct9yyvSzCnbP3NBHUb%2F5EO2maOBRy8y8n4%2BTlWbKQi7QBkgGlQ5dPUmJdewWYtRLlKXNFlohtGu2%2F3EZ08s8yTWO7%2F8tPPJXKCt9jgBAgugef3iOA26tCyjioivgl3RwLc%3D",
    "image": "https://i.ebayimg.com/images/g/1yUAAeSw7dlqXUoh/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/1yUAAeSw7dlqXUoh/s-l1600.jpg",
@@ -64,7 +64,7 @@ window.LISTINGS = {
    "ebayPrice": 80,
    "currency": "USD",
    "condition": "Used",
-   "url": "https://www.ebay.com/itm/840233171843?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde96i278drz0Un4SKoXKXoW4uK1fqIUTPgX3iFXS3Ing4fDWjmRAWVqn%2FNa1RdnxkzCNikdFUA1BHy%2B1IC84J9I1MCZ3p%2Bs1SJMOUycGqK5xxTI416ck7SfDZD6n%2BDt8BShgOCfCQt8l7%2FIFGepdQBcCMHMrDI4QrkxDQF13vwE9pRK6PU9AaqAUsVrvNzZqOjg%3D",
+   "url": "https://www.ebay.com/itm/840233171843?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde96i278drz0Un4SKoXKXoW4uK1fqIUTPgX3iFXS3Ing4WqaSggvJ6usJsJKt5f08szduCvr%2B3xowEnplWbmlqxSMTJVw9JVmcvl7UxjvhBt%2BQUys28c6pDa8kS%2F1Fw1levrHkv5YuTVm4Xo8tTxMr5BqXP4h7Q0MvG7NTjcgRr%2BF1rqlExow7sVwPbNUGb3jSY%3D",
    "image": "https://i.ebayimg.com/images/g/XTcAAeSwyq5rJgQO/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/XTcAAeSwyq5rJgQO/s-l1600.jpg",
@@ -89,7 +89,7 @@ window.LISTINGS = {
    "ebayPrice": 300,
    "currency": "USD",
    "condition": "Used",
-   "url": "https://www.ebay.com/itm/840223796575?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde9GYoOphdRPyGqBf2oOSVMCfujlpHDS13%2BYujy%2B0%2Fw7k%2B6dUJ%2BqaLsqNWlKWXWFYwa0WibhBbtviAYA2om%2B4wGEgrDJSEyF0VEIi8KSvCe6CavEj0lN5xeWIPhISbUh81CZVvHhZu3bk%2BpSdueO37CSGtutGqLe8z83t%2Bn83Qg5gB647RQ3Qtje2tT6H21%2FCu8%3D",
+   "url": "https://www.ebay.com/itm/840223796575?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde9GYoOphdRPyGqBf2oOSVMCfujlpHDS13%2BYujy%2B0%2Fw7k3UEBkO4lu9FiXo69vXyD4gFH93iFDMztNOw6pKQlcEAJ8GRQqF%2Ba5qH%2Bw2j6c%2BKlucl%2BcTKsK%2BtPnD295RwRtjgzw9aBH%2B9o55VrKr0%2BvgCTLsVjKLN%2FV2KClpWhUWC40lTn42GBEBZP72d%2FuglJuY%3D",
    "image": "https://i.ebayimg.com/images/g/1YkAAeSwJF9rIZAm/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/1YkAAeSwJF9rIZAm/s-l1600.jpg",
@@ -122,7 +122,7 @@ window.LISTINGS = {
    "ebayPrice": 250,
    "currency": "USD",
    "condition": "Used",
-   "url": "https://www.ebay.com/itm/840233234050?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde9vKmP6GQ%2Fm1gaq7tQ0ZtnDj1urg1g2nJnBIfQ04SkaUvnJrm9FXbk%2BQeHoq2wG8%2B0CuCYlfbu1A1UtV9lMMJ%2F7JeCldPnF5BzbO%2BO7Z0HWPDkUbTQVCbouuEagTTO8LLXwIpBdVXfckh1VCMyHDBHfBZ51vnrLKNVHu%2F0Pi6ooiOr%2B7oULI6NTd94ft%2FNKKuo%3D",
+   "url": "https://www.ebay.com/itm/840233234050?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde9vKmP6GQ%2Fm1gaq7tQ0ZtnDj1urg1g2nJnBIfQ04SkaUlOJWLV%2BqpUB8675RWXQKSkP7Xr6UMPEJ%2FPyUEZy%2BGvgblHrie6SwmUDdKAOp3XV4zefLRjtHZiYzQ5%2BQJy0CRuSO070zftFoN35clX6aM8DvaVC7V6nFKEMYQMBX2yhDhMJxx5%2FAKO8bH3FvBHwtd0%3D",
    "image": "https://i.ebayimg.com/images/g/mqwAAeSw7DtrJg1B/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/mqwAAeSw7DtrJg1B/s-l1600.jpg",
@@ -148,7 +148,7 @@ window.LISTINGS = {
    "ebayPrice": 210,
    "currency": "USD",
    "condition": "New",
-   "url": "https://www.ebay.com/itm/840233137532?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde8NhHQzTGAQB%2BnrkewtCI1QU0Aul%2FssJSV8XqwewwATTkG8hmlOLnLp4lS6oQeVkceZCCRSG7qmP3Zg4dU7dfC6uGHLR%2FxoInU0kGjUZHiTkEdgz2u0%2FfbysgMmAxHQvLSsCjn%2FeDXEXUV%2BO%2FCUliqjXhFla1TiU2vYBgdhbRYOZ5zBcwAgOS3skZZ1PUbjjEA%3D",
+   "url": "https://www.ebay.com/itm/840233137532?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde8NhHQzTGAQB%2BnrkewtCI1QU0Aul%2FssJSV8XqwewwATTizoj82fXYXYQ4b0%2BdnuCHz7m7vPj%2BK67J9%2F4dxQ3EVBStgQXVDdsuCOOE1djCkzX9VppvhxKT1udb7Uq8pOuc%2FpTcISawOL28iLeTUhffU6bXTXCIKZD%2BILtQwW%2FrX9pWAKeieYwxaqiznNUuAmuVs%3D",
    "image": "https://i.ebayimg.com/images/g/YHQAAeSwqpNrJf~C/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/YHQAAeSwqpNrJf~C/s-l1600.jpg",
@@ -176,7 +176,7 @@ window.LISTINGS = {
    "ebayPrice": 450,
    "currency": "USD",
    "condition": "Used",
-   "url": "https://www.ebay.com/itm/840223759736?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde9ONUPxFIJmf1hH5TgTrMgV24nObJroSyCkViRVL55qt8dRXKVpixxSIstYc54n%2Fv0anG6fwBOralevO0r%2Bo3C7LocJeMS37w%2FitkeoNjin66o2Uw71A5oQQESivoj2XpIOCB9o1fWhJKSV%2F%2B%2BPB%2Br12ODcjH7urzqt7nByP%2Bopf0RSzl2QeryqPVC9rxcbzG4%3D",
+   "url": "https://www.ebay.com/itm/840223759736?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde9ONUPxFIJmf1hH5TgTrMgV24nObJroSyCkViRVL55qt1klOMJNFGdvhjsAU%2BeQnlP%2FC0XNcvbIp6vhciNBHLNXVGyw3HX6OBeqDnwteMJf9bamBEYRTBiANqr%2F9yB0b9fl6MJO5GY8NxlDIHmLCgtvjrfbQdrc6Isg7kjfxB%2F20ma2fx2vzfSxQQGr1XRqEq4%3D",
    "image": "https://i.ebayimg.com/images/g/sxsAAeSwJOdrIYvP/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/sxsAAeSwJOdrIYvP/s-l1600.jpg",
@@ -201,7 +201,7 @@ window.LISTINGS = {
    "ebayPrice": 650,
    "currency": "USD",
    "condition": "New",
-   "url": "https://www.ebay.com/itm/840233149143?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde89%2F5mojqo7MZBg2CbO%2FGDhpYBs3knd0QpIjRcf9C0dvgN6i%2FiVPQuS0mjUxB3E7Mf%2FsCxBZNpCUBBSaE8ILhDvJXQVQSouXPXrqfv4gYpuHFADcBzr6FfI7Rf%2FWULh%2F8psyFPCZSRQpSqBzgvCMvb4dgmHZEyi%2BaJFBqhBH46wxYHmI9538CO4sa1ebeudn%2Fg%3D",
+   "url": "https://www.ebay.com/itm/840233149143?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde89%2F5mojqo7MZBg2CbO%2FGDhpYBs3knd0QpIjRcf9C0dvl0GLX%2BwaJtihdYS7m4cLlGuSdnXwlrvt0RvkOiXBOvdS5aGAV5r7Hhav1ps%2FNuFICVrasLgNU22ZYtHzDtRPAU4GMAjYWjQF1eAOtXPNgvFvkub7FAGJdeNSAeRx0mcTnaz88cHnw05tU4YRpIRiKI%3D",
    "image": "https://i.ebayimg.com/images/g/ZdQAAeSwQQBrJgDA/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/ZdQAAeSwQQBrJgDA/s-l1600.jpg",
@@ -237,45 +237,12 @@ window.LISTINGS = {
    }
   },
   {
-   "id": "840233166058",
-   "title": "1999 Pokémon Card Trainers Vol. 4 Sealed Japanese Murkrow Dark Energy Promos",
-   "ebayPrice": 200,
-   "currency": "USD",
-   "condition": "New",
-   "url": "https://www.ebay.com/itm/840233166058?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde8rDOeudOlVBYm8fjP8VWPMMLA5VjHnDcv97ynwKbeZu5rAGZlVPtRjXLPZFmbXZ%2FmvM%2F9316JNqOSzSR3k2w0T5N55hbEw4mPx8KHiS828Q790Aj0lokWOAmWCzlU%2F1nirGShZIq%2Fm5vC2%2F9NT2gTsaEvp%2Bqn4TaGFx2Xm3Ess5BqgVcenOieu3tqyhxeq0UY%3D",
-   "image": "https://i.ebayimg.com/images/g/VhQAAeSweyprJgIR/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/VhQAAeSweyprJgIR/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/Z~MAAeSwxbdrJgIR/s-l1600.jpg"
-   ],
-   "description": "Sealed Japanese Pokemon Trainers Magazine Volume 4. Includes both promo cards.",
-   "listedAt": "2026-12-19T04:04:24.000Z",
-   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
-   "aspects": {
-    "Attribute/MTG:Color": "Colorless",
-    "Card Size": "Standard",
-    "Set": "Neo",
-    "Character": "murkrow",
-    "Year Manufactured": "1999",
-    "Material": "Paper",
-    "Age Level": "6+",
-    "Vintage": "Yes",
-    "Brand": "Pokémon",
-    "Game": "Pokémon Trading Card Game",
-    "Language": "Japanese",
-    "Manufacturer": "Media Factory",
-    "Features": "Sealed",
-    "Finish": "Regular",
-    "Country of Origin": "Japan"
-   }
-  },
-  {
    "id": "840223637536",
    "title": "Japanese 2004 Summer Pokemon Scoop Magazine Deoxys Promo CD-ROM Rayquaza Sealed",
    "ebayPrice": 375,
    "currency": "USD",
    "condition": "New",
-   "url": "https://www.ebay.com/itm/840223637536?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde8qvR2o5OMURo9HixgwJGZEEics5pzj%2BgndVHCecPbUJ0uW8mutekZMru478u%2FMPfm5g9FTy%2BiRLaur%2B%2BY8JDt7%2BSfMJHoX3j%2FbfKQfNgBJsJWdmJhIsvl%2FzCIieRp4np1ck8QyAiBdXTDoZI1C0Jrxv4PhV%2FgXY6ddbVwhXDV6ZJuWm1PQTQDWRnXiXsyusQA%3D",
+   "url": "https://www.ebay.com/itm/840223637536?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde8qvR2o5OMURo9HixgwJGZEEics5pzj%2BgndVHCecPbUJ7cKHv%2F9wfozEEoxbnYUmol9uuEDJfwbYd1UDLOj%2BFugYnbxecqaMw3Aj72ruloHuKlQarNgnkleavFWDYa1u0t6GLQtVvvdy1mZkAyCJt0uwKWtXLH3rbiHE6uzOj8z7HWIUgwfR5%2BIftABinBSbfE%3D",
    "image": "https://i.ebayimg.com/images/g/kJIAAeSwuhJrIXkQ/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/kJIAAeSwuhJrIXkQ/s-l1600.jpg",
@@ -310,12 +277,45 @@ window.LISTINGS = {
    }
   },
   {
+   "id": "840233166058",
+   "title": "1999 Pokémon Card Trainers Vol. 4 Sealed Japanese Murkrow Dark Energy Promos",
+   "ebayPrice": 200,
+   "currency": "USD",
+   "condition": "New",
+   "url": "https://www.ebay.com/itm/840233166058?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde8rDOeudOlVBYm8fjP8VWPMMLA5VjHnDcv97ynwKbeZu8IwZAchuJ4hosuKJi9x5IJGk8bPScNJq9dXEJZkcWuJ%2B3pqy7fZC6%2F2zSfn6RN%2BE13Nx60lBZIeLa6K3H8yYDkIMzKo6oCwVJJHKMqML71DlaqFxQb%2BJjZs4L%2BNQTFFzLea%2BGLDQ7ld%2FGYhmrnKUwQ%3D",
+   "image": "https://i.ebayimg.com/images/g/VhQAAeSweyprJgIR/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/VhQAAeSweyprJgIR/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/Z~MAAeSwxbdrJgIR/s-l1600.jpg"
+   ],
+   "description": "Sealed Japanese Pokemon Trainers Magazine Volume 4. Includes both promo cards.",
+   "listedAt": "2026-12-19T04:04:24.000Z",
+   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
+   "aspects": {
+    "Attribute/MTG:Color": "Colorless",
+    "Card Size": "Standard",
+    "Set": "Neo",
+    "Character": "murkrow",
+    "Year Manufactured": "1999",
+    "Material": "Paper",
+    "Age Level": "6+",
+    "Vintage": "Yes",
+    "Brand": "Pokémon",
+    "Game": "Pokémon Trading Card Game",
+    "Language": "Japanese",
+    "Manufacturer": "Media Factory",
+    "Features": "Sealed",
+    "Finish": "Regular",
+    "Country of Origin": "Japan"
+   }
+  },
+  {
    "id": "840223666935",
    "title": "Pokemon Card Trainers Magazine Vol.16 Booklet Only No Cards Bayleef, Quilava",
    "ebayPrice": 250,
    "currency": "USD",
    "condition": "Used",
-   "url": "https://www.ebay.com/itm/840223666935?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde8pHx4FPMIjB7PFPefCdDxGFdZotT17Vy0wCgMDrqy2yEFvVHr32Y37ydynwYzgSc1qVGMNfcYIfQKmDEWAD60%2B7hy89bbmTtNcuBXywAk%2BpjVWxhB%2BCi2F4iLijQv3vbSv8A73Hq9s%2FB7UdorASbIqKJIv5pnC0dtXzCIaSpqXGLuZ8LOFkf3zj5fCEM3MFuE%3D",
+   "url": "https://www.ebay.com/itm/840223666935?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde8pHx4FPMIjB7PFPefCdDxGFdZotT17Vy0wCgMDrqy2yN7egdDTG7FwrDMJTNOe3xMXtUCROxnW7Jcx3sxzIx8CM0PYJFTpMVxHZ0UwqASbehzKovaDlCQhyHSQDQyfNTb7lu1ryM6Y%2FUw%2BYD5Pi1rp%2FfE7NPdGjC2I4eZJutwbfSvMmo2aYCNTu5%2F5sxjzX48%3D",
    "image": "https://i.ebayimg.com/images/g/rZYAAeSwFytrIX6i/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/rZYAAeSwFytrIX6i/s-l1600.jpg",
@@ -340,7 +340,7 @@ window.LISTINGS = {
    "ebayPrice": 400,
    "currency": "USD",
    "condition": "Used",
-   "url": "https://www.ebay.com/itm/840223646155?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2BlrOJrmFwdDjWoU1I3ixgPzvJko3%2FtEWwDJpmaio0CkAncZfayuEiXyDThBb%2BA1BaosW3KdCmJM2NMg0fpSbmllm8StsOeITchcBvOmgcavu36Me%2F3SAC0EtsxfiGDdk7lP%2FeZsDw6Vu5unKMlN4CMcgU0p5xTvZyKMrB3a5Gh13fZOy%2Fk19I%2FgVTMdsSWTL4%3D",
+   "url": "https://www.ebay.com/itm/840223646155?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2BlrOJrmFwdDjWoU1I3ixgPzvJko3%2FtEWwDJpmaio0CkILV0RqCH9li4zZtr2DjnbHdddUktmlVR1Qw5uamCGZ2wyvWAtxW5pvxcUKOAKdT%2BtnlcpKam%2FRyF249ahPdss0hN3KqG26Bc2RbTjL41NiC1%2Bp2NhK7pDD2i7C6LAp3NTQdcaK%2BMWGdq8S1tQkNEaI%3D",
    "image": "https://i.ebayimg.com/images/g/bTEAAeSwD5RrIXqt/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/bTEAAeSwD5RrIXqt/s-l1600.jpg",
@@ -366,7 +366,7 @@ window.LISTINGS = {
    "ebayPrice": 550,
    "currency": "USD",
    "condition": "Used",
-   "url": "https://www.ebay.com/itm/840223762908?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde829CYl4HyvYzsWyM4BO5i0lz9tfYIxBZDfGlTndcj3EodJH0hUM9XpoCsvFHDrbmhKYieG47Iigct5DePgnha3HxidGAGCJqvdsB3NW8kwqgCtxe%2BYjdOwuhIqp420np0BTcfROKLcIYr%2BJ0Wklq7WNK6GgVHcZuK03yPubaFZj0aYkiVS1tqrIbcLVSfjs9E%3D",
+   "url": "https://www.ebay.com/itm/840223762908?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde829CYl4HyvYzsWyM4BO5i0lz9tfYIxBZDfGlTndcj3Es%2FESwCXDHGKeWC0y03eMkY6jMnQ93kur9gzJxqOZ4JHCLT57%2FQ4QN1YytNe5alpEiR0Bkbsn1PAurFlhuhpW%2BuPmqGHLdnUyAH3h4PdVPSXj0lpvi%2BpImKKeB18YNsWkVt6N9%2B%2BDTOl4ZZfzhjc8eg%3D",
    "image": "https://i.ebayimg.com/images/g/u~MAAeSwl~RrIYy~/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/u~MAAeSwl~RrIYy~/s-l1600.jpg",
@@ -391,7 +391,7 @@ window.LISTINGS = {
    "ebayPrice": 300,
    "currency": "USD",
    "condition": "Used",
-   "url": "https://www.ebay.com/itm/840223794377?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2BFWVlySaYv9VEutd9XTyQEmdMoVjjFjaBxPoLd0YoXroNKM%2BOAyb62MxgTq%2Byd9nTjxm3ZDZ2JXwDEveZXtJfgtEYFV8AJcrA17yTQr7CfMZxmsGJss3d0fA39xNsPNiIBLiCc9p%2BF%2Bu26rML9PebURi78GY1Mp3V%2FD0Lkw3myl%2B2sQdopKTFHt9I8zJrEwzU%3D",
+   "url": "https://www.ebay.com/itm/840223794377?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2BFWVlySaYv9VEutd9XTyQEmdMoVjjFjaBxPoLd0YoXrgIV3K5HXvkC0Q1%2BWLxsJRbt7J2J4KDZYGzDy8oTrM4hdngo7SAaYhUk6KnASG4LjUOFwYhGfwxTTe6S1tzZ7T0l%2FGkpFNqsCHbnG8wqpc6jbef0hLWe7jHgtG7kKp5lJGTUFiWKFhlGtNGSZGlRfu4%3D",
    "image": "https://i.ebayimg.com/images/g/B3gAAeSwAIlrIY93/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/B3gAAeSwAIlrIY93/s-l1600.jpg",
@@ -425,7 +425,7 @@ window.LISTINGS = {
    "ebayPrice": 200,
    "currency": "USD",
    "condition": "Used",
-   "url": "https://www.ebay.com/itm/840233238888?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2BBjw0VzFbmXFMVdJO6FBX4G2YLFj23WHks5VyEILAviMt85wV%2FN7KQ2Qz5VcEnHfUJHrGh4PbwECr59GZLOe4lj55B%2BBgPFDOMYDWL6uHu5NSRKPoKR7b2cHdUd0qdLdkh3%2BmEW3EQROaiFTSgUqwRbu2PRuojYo%2Fg2NmlE%2FK%2B%2FrbiZpfXZl1NAXQrVQmfRys%3D",
+   "url": "https://www.ebay.com/itm/840233238888?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2BBjw0VzFbmXFMVdJO6FBX4G2YLFj23WHks5VyEILAviC2DUlBhMSLQazn5hz6oBkkmJF09lfwSmwrn2JflxKWa0xrHPQFFw1%2BFTckCK1Q9iVVRtxtQiIygl2zIjjb0opkOC8mad37%2BbaNmtJMeJurg5MtQSMqeaRgQKP%2BCqj%2F%2BV0HCs75n5hACXZ4CXe56QO0%3D",
    "image": "https://i.ebayimg.com/images/g/oW8AAeSw2BprJg6c/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/oW8AAeSw2BprJg6c/s-l1600.jpg",
@@ -446,12 +446,38 @@ window.LISTINGS = {
    }
   },
   {
+   "id": "840233236048",
+   "title": "Pokemon Card Trainers Magazine Vol.2 1999 Magazine No Card",
+   "ebayPrice": 175,
+   "currency": "USD",
+   "condition": "Used",
+   "url": "https://www.ebay.com/itm/840233236048?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2F2Ya1t7mj13tyMmkf09vJA9rl8hZ9LX0bHlkbnhFEZY5nD8GtxH5yZDwlX7YjCu5Z9wqaHHIkKCkrER5Ps7%2B67ZtA1DeRzO4%2Bag56qIKnTPe0H8dRtwgzZVI9AQRdqJlCF4x3nlDvlMw4GYkKMM4tLmuCrPewdJgQy64FYBLuw4Ka%2FspJts4A24voqkwDND4g%3D",
+   "image": "https://i.ebayimg.com/images/g/iAUAAeSw4NtrJg3e/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/iAUAAeSw4NtrJg3e/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/nOsAAeSwEgprJg3e/s-l1600.jpg"
+   ],
+   "description": "No card attached, booklet only.",
+   "listedAt": "2026-12-19T04:54:27.000Z",
+   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
+   "aspects": {
+    "Brand": "pokemon",
+    "Language": "NA",
+    "Character": "pikachu",
+    "Book Title": "Pokemon Card Trainers 1999 Vol.1",
+    "Author": "NA",
+    "Material": "Paper",
+    "Franchise": "Pokémon",
+    "Country of Origin": "Japan"
+   }
+  },
+  {
    "id": "840223773559",
    "title": "Pokémon Card Challenge Passport Battle Road 2002",
    "ebayPrice": 75,
    "currency": "USD",
    "condition": "Used",
-   "url": "https://www.ebay.com/itm/840223773559?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2BCieH0TRYDvglvh1GOyRu68PB%2FMuckRVPI3HM8rUQY9ip6LV8ydk5Awi2iwGUgqBr111IiTRPqNUpIUo7H93HJBW8QfyhDxPX3QRmoFJfmstXvF%2BFv8JBohlle%2FcCM0k4LvU95JRRGzmuwLwSwXEzOhkNM%2Fq4T7dFxVOwrl2fyrLZFdnxrMUmQe%2BcbZFdNyaE%3D",
+   "url": "https://www.ebay.com/itm/840223773559?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2BCieH0TRYDvglvh1GOyRu68PB%2FMuckRVPI3HM8rUQY9hgH6IekB8I2i8ab%2FK4jNJKmUjiKQqVA%2BUUW%2FIuUmn1rpvZVtfMIzo9x1JVv4z9DYqXg7euvC7%2FMCEGN5mglmx7cxxPi4wcCASw4JyzylOQ2yCQTqNKW02rxHWRh9%2BJ%2BntM4hDKx3kh1GXCQvqe9%2Fcs%3D",
    "image": "https://i.ebayimg.com/images/g/2PkAAeSw3bZrIY2y/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/2PkAAeSw3bZrIY2y/s-l1600.jpg",
@@ -479,38 +505,12 @@ window.LISTINGS = {
    }
   },
   {
-   "id": "840233236048",
-   "title": "Pokemon Card Trainers Magazine Vol.2 1999 Magazine No Card",
-   "ebayPrice": 175,
-   "currency": "USD",
-   "condition": "Used",
-   "url": "https://www.ebay.com/itm/840233236048?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2F2Ya1t7mj13tyMmkf09vJA9rl8hZ9LX0bHlkbnhFEZY6B9czk3ecC5GmHHTU40kHMn38oziydgVDstR2SQSVyLvInpveCapvEBuyGfxIZ65dcZGOkOyw7EZFu5FeNg8sDCLWVM6C56dPKUGmWctbTBp4RYyJ%2B%2BeF%2BfeD2LhzgLXwiybtcB9wrykqqSqwJe9Bc%3D",
-   "image": "https://i.ebayimg.com/images/g/iAUAAeSw4NtrJg3e/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/iAUAAeSw4NtrJg3e/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/nOsAAeSwEgprJg3e/s-l1600.jpg"
-   ],
-   "description": "No card attached, booklet only.",
-   "listedAt": "2026-12-19T04:54:27.000Z",
-   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
-   "aspects": {
-    "Brand": "pokemon",
-    "Language": "NA",
-    "Character": "pikachu",
-    "Book Title": "Pokemon Card Trainers 1999 Vol.1",
-    "Author": "NA",
-    "Material": "Paper",
-    "Franchise": "Pokémon",
-    "Country of Origin": "Japan"
-   }
-  },
-  {
    "id": "840223533844",
    "title": "Pokémon Charizard Garchomp Dialga 2009 Official Art Print",
    "ebayPrice": 50,
    "currency": "USD",
    "condition": "New",
-   "url": "https://www.ebay.com/itm/840223533844?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2F9LNEvpquVz9FrtawXxSl0LoNbjiPJMTg0r69Lu9%2BTbQxSZOC8qKHNAt2sY0b9k%2FfEecDzQBUjJO02xdLHgHCSYOLrE7DTJHSotoPP8TyelnGaxbH5T7QD%2FV%2B9imFeaM1YADKCgF0fkM8v9sy6%2B8IeCqltsArbaJudJBMcrOKqRlbT3cYAOpHBHNvhdXmIyJU%3D",
+   "url": "https://www.ebay.com/itm/840223533844?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2F9LNEvpquVz9FrtawXxSl0LoNbjiPJMTg0r69Lu9%2BTbcUij8fOQstmZrRQc1HskijevhP9k1zWCeHG8dRkVy6H7QCGs43j%2F3Jxxe9YhA2QConm1oqbuWtVqQ5C3FDajuArKOQPhaR4Mc3MNpVm%2F9ja0nDnCSRp0QKrdKx5FG9pVh%2FmX4bKeyVxhGrlOmJ%2BMLY%3D",
    "image": "https://i.ebayimg.com/images/g/kzMAAeSw0khrIWrP/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/kzMAAeSw0khrIWrP/s-l1600.jpg",
@@ -720,7 +720,7 @@ window.LISTINGS = {
    "ebayPrice": 350,
    "currency": "USD",
    "condition": "New",
-   "url": "https://www.ebay.com/itm/840223566059?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde9EzGakPBEXpVHYzUHyBvKBtrjBXnp5tIbe3X01fajpwMMnKR%2BFPskYa0nkA73O1M8b11gWzeI4RR%2FDdqEtP6tGoDWvns2rhLtGuDTuJyGz32MqIsJT0sVOe5krGJmTI5wn8ghkg7JJt63cd66o8x5wanlPpQ0%2BDe%2BZ%2F9qSbg2oK1OyadJ%2Bl0rorHcCb8QIUbI%3D",
+   "url": "https://www.ebay.com/itm/840223566059?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde9EzGakPBEXpVHYzUHyBvKBtrjBXnp5tIbe3X01fajpwEcDkkJV69Fez3Llrg02SsjhIUdm0NNBa0YZYlALAsKmGxJTyLIdy2etpKno64mHTAcX82QfmId86wfH2WH%2BXL%2FfVyLOJKSNZ2d5LZ55FWAcZ0WoiCk%2Ba6mjvluZFWDaS4D%2FC6Ax3PGixWkec0nOvS4%3D",
    "image": "https://i.ebayimg.com/images/g/zLsAAeSwoydrIWwX/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/zLsAAeSwoydrIWwX/s-l1600.jpg",
@@ -811,7 +811,7 @@ window.LISTINGS = {
    "ebayPrice": 2000,
    "currency": "USD",
    "condition": "New",
-   "url": "https://www.ebay.com/itm/840233190716?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde8u35kmoWZ8uDbV6BHCChrYFjysr1Og876V5sntm0BZJK%2FooeTr9Ptv%2BHBvAS69oyHqi68MxND%2BdiLtWfx23dozRg%2FBk4thO4Z7ticleiTmncf4GD%2BclwsMxR1FbljDj0nXEAMEMCgSICYHzF2S3aiDpprlqraNwsNrtmxXKvhSlUjz8Z%2BxRXFh9sglvT4nWCc%3D",
+   "url": "https://www.ebay.com/itm/840233190716?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde8u35kmoWZ8uDbV6BHCChrYFjysr1Og876V5sntm0BZJErPIM%2BD%2FPrF%2FGxc%2BFdOLe4Q5qdGT7f6iR%2F6qcxa2Ar80EJGPqe09%2B6kq2sAsk47W%2BcapFmHVZtp%2FhrY%2FwDQ7e7CuIsIcjKFPIbGMCcd--cwl4cY4aFYiOxB8tS5%2FZttrSmnVQxka8tL51q8HQLB1Pk%3D",
    "image": "https://i.ebayimg.com/images/g/g3oAAeSwZXZrJgbc/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/g3oAAeSwZXZrJgbc/s-l1600.jpg",
@@ -841,7 +841,7 @@ window.LISTINGS = {
    "ebayPrice": 450,
    "currency": "USD",
    "condition": "Used",
-   "url": "https://www.ebay.com/itm/840223660211?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde95R5K4cFFcs4pRgHrJM4eRJYlCbzBl2%2B%2B5LEZr24HGE%2BU1tWv3NUCUze15ThPf361qPLnLKGdWUPWW%2BRDVbaBWCMe5nkZRI2hq3TuXQSS9QdwdAgVPW5LkMmaLaQgQI6olFYbvM5xlSzIQXIrfRG%2B9kSA%2FQCFqFnJTjDfYD7FHX9fYIEKFYs%2BS2fxnpMdJjik%3D",
+   "url": "https://www.ebay.com/itm/840223660211?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde95R5K4cFFcs4pRgHrJM4eRJYlCbzBl2%2B%2B5LEZr24HGE5KXIQn8wQbrtD5K2qKlRYbfaUITorlEu4d9PP5qqaYw8OG%2FZi%2BkllQZcqY%2B%2BELPG1mREpVH8gE%2BaMvQ3KcbHh6PRAt8hWZyI4%2F3tg8T%2FCuN0FOaOe%2FXu9PcPjpTjDEY7qqUJGYuSXvbLYWhbGVrcAk%3D",
    "image": "https://i.ebayimg.com/images/g/U34AAeSwiAtrIX3X/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/U34AAeSwiAtrIX3X/s-l1600.jpg",
@@ -931,7 +931,7 @@ window.LISTINGS = {
    "ebayPrice": 50,
    "currency": "USD",
    "condition": "Used",
-   "url": "https://www.ebay.com/itm/840206304020?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FAUL9tNRR53jkkRzcQo5B0cETUOpkmQc8MToiUEBdeokPkojRGSonLxgtgeqFgaDXiuX0Dq7yQyu6sPxoB%2F4q8Z4KmoEO1N%2BvAgQp%2F3K2Va0YyKoYUy0GKGGpnZVOpXeEEfziLVUXeAlYCR6VuwyG0c%2FbAGaKEIkhLlCmC5%2Bk09BnlyHTOCUJhzHMdU%2FDosQk%3D",
+   "url": "https://www.ebay.com/itm/840206304020?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FAUL9tNRR53jkkRzcQo5B0cETUOpkmQc8MToiUEBdeooBzMbKzfIbWcfeCsEpZhe6KMTY7%2BIhtERCjDOKoq2pr7ZkwL28WcAqs8e3A1VdWCWx1FOFgsjf1BuBFWankPTRMxwqaUTXSPCbk96f1E84phEwaM8u7GIVg8c0lP2kJW7khRz%2FlF%2B299Y8X%2BQUre9A%3D",
    "image": "https://i.ebayimg.com/images/g/MgcAAeSwTVBrGXxV/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/MgcAAeSwTVBrGXxV/s-l1600.jpg",
@@ -995,7 +995,7 @@ window.LISTINGS = {
    "ebayPrice": 50,
    "currency": "USD",
    "condition": "New",
-   "url": "https://www.ebay.com/itm/840223515984?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde8lYdAdtWL%2B7jPVU5mKMLtypoDWxUlnkRw8MsZdRG3tAx9Y31tInoBELNkNCaZixXMbACVnvTE56m%2Fe3cVMFBFq1SaDVtOejB5GGk099DWxQlW4swOrl9KAY6basTY52sfhPhkBHv2lzkoY6CQBHo%2F%2BJCR%2BNU04ZdT49phX3r%2F174KacqpHfIJa6HWnh2EhqxI%3D",
+   "url": "https://www.ebay.com/itm/840223515984?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde8lYdAdtWL%2B7jPVU5mKMLtypoDWxUlnkRw8MsZdRG3tA6HFFZlnII3DWMeW62z%2FdlJKbjH5vMn3yHvNK--1PXo7CoWbBMgOIs9QmlKyERm1K4Q7CaNhsYFQNi1Cf5Lc5LNhWoALbR1UpCmMiMqgL%2BSHyuwVQxWF644%2FZkQJk0q%2FqiwMvQ7lWTm7zDdNwapmfQg%3D",
    "image": "https://i.ebayimg.com/images/g/8TIAAeSwvlRrIWlv/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/8TIAAeSwvlRrIWlv/s-l1600.jpg",
@@ -1018,7 +1018,7 @@ window.LISTINGS = {
    "ebayPrice": 350,
    "currency": "USD",
    "condition": "Used",
-   "url": "https://www.ebay.com/itm/840223790733?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde9jfNPnfFjtuLiyCPM6l6khEsfW%2FUB46gdW2JIX9fRb3Dor5IJYj7yxJ707WqFCL%2BSMIHpbIZRazUXwcY442Xg5SIaitwljUQnQJcErEOyQOW6j%2B%2BIdSCPbcHkX8%2FKN2Q9mZpXK8auIMELx8Bv%2B461rAqG8D9GlsOWPhXB9M7Fk1PztW3z%2BD%2Bj4JizTuiErIVw%3D",
+   "url": "https://www.ebay.com/itm/840223790733?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde9jfNPnfFjtuLiyCPM6l6khEsfW%2FUB46gdW2JIX9fRb3NMf%2BXnpfuuEUiM3xXGOTf6UoDCGBe43vmq5o4gBZ5G0ADynRwZ2H5BKCmO0Q49NFJJdxyVD4tVU3OCbJBb0qfqj4DtEACQp7BIBrF786BDIOPC3oWb69e%2BA56cJrgTroD9HXti5VNvI2PLvCMD5Tk0%3D",
    "image": "https://i.ebayimg.com/images/g/5BMAAeSwv9hrIY6p/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/5BMAAeSwv9hrIY6p/s-l1600.jpg",
@@ -1407,7 +1407,7 @@ window.LISTINGS = {
    "ebayPrice": 550,
    "currency": "USD",
    "condition": "Graded",
-   "url": "https://www.ebay.com/itm/840233217197?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde9gFCMUlOYNmIzpUN9LL%2B7NvdT4AAMfs3On7auO3cj96TJjdB%2BXvX9MnG7S9rxBrQxyd6w4FMfmiKl7zR%2BcbeNt3M60PsXb7Tw5S6%2B1Rk7bl6IdsoRk1V9ZcXNbkPeuuoiuV%2BV2ThLYr0yJw4%2B5nFHKFNGCl8%2FVxfkldmFqW87%2FRzcEvmqKuOnwtxO8xuW4B%2FE%3D",
+   "url": "https://www.ebay.com/itm/840233217197?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde9gFCMUlOYNmIzpUN9LL%2B7NvdT4AAMfs3On7auO3cj96aobn7sj2v0MLi6oBDRDtPj7ID44kEaeKQ%2BaJZF8zOdzx3MUvdLlp2ec%2BGimJxa0vQMqi7IeRTorRQRiXPZVn29mVDQmAEL%2B3MT2xJPA%2FBNeim5rEKmJnlEDSDCJgdarRy2oiVeTS0i2qGeqRoDYPLA%3D",
    "image": "https://i.ebayimg.com/images/g/deIAAeSw9aZrJglz/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/deIAAeSw9aZrJglz/s-l1600.jpg",
@@ -1431,7 +1431,7 @@ window.LISTINGS = {
    "ebayPrice": 325,
    "currency": "USD",
    "condition": "New",
-   "url": "https://www.ebay.com/itm/840232372724?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde8MXajmpyGY96kMCnMSzmWea8CGc6z5FYiW%2BvC9r2NdZoyP00zGyRqaJCDOdp1s2rWQUvxLwKgOKhUDRM%2BaMGNEA6f8PJGnnItRpe1QkQBwDD%2FnoChWf3t0uxQxF19vEOo7tmSOfIsfM%2FHpe2SbxYrSyHfh0Q3HlSo5lcx44uatzAzgycWc4MIybxiJ8ReYRGU%3D",
+   "url": "https://www.ebay.com/itm/840232372724?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde8MXajmpyGY96kMCnMSzmWea8CGc6z5FYiW%2BvC9r2NdZk79B0rzR0FAHwyzjvRPBHXxqBPXyFebzHtTp3xCu237SaLsdlBQ18RRJMnUu%2B4tP5XPtfhFU1x9l3DnauEh1o5%2F%2Bi8bwOWtvBCCvL4irJphobuOXTh9eXY2FXU%2FhoUB79vTm%2Frr78YlIQQWvL4p%2BCY%3D",
    "image": "https://i.ebayimg.com/images/g/YuEAAeSw~5VrJah1/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/YuEAAeSw~5VrJah1/s-l1600.jpg",
@@ -1457,7 +1457,7 @@ window.LISTINGS = {
    "ebayPrice": 500,
    "currency": "USD",
    "condition": "Ungraded",
-   "url": "https://www.ebay.com/itm/840232379945?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde8IPTJ7gjpHPPesRbWih22UuMviT8sLxSbVFVJDEnyfD226wku15lCa%2F9Qxcy%2BHb15N%2BkNNxydt%2Blqv6AKz%2FvUdFa56%2BF0YWUtm%2F7qEYgdOMqqjS61PwPHfjV6ar2eJ6vlySXX07XKlrxiryw8DJBQWqcNRiNzN8V%2FZw7Olvy7kSA%2BRef7DqgdaDNU1uQQufDk%3D",
+   "url": "https://www.ebay.com/itm/840232379945?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde8IPTJ7gjpHPPesRbWih22UuMviT8sLxSbVFVJDEnyfDwp45GioGKbH%2FVyUgmvqfS9CTbbXT1CSx76ADdQiwH3o4In%2B1FVEsdwLqMoHH8Kl04%2BKwTvayVFMd%2FGMILa2tXkab2MtBHZWjjRYX7xpS%2Bap8R1QqrmpFWtt7VDDW18IsxirKWyzbpaauEQcyvBJQV0%3D",
    "image": "https://i.ebayimg.com/images/g/VMIAAeSwtsZrJao8/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/VMIAAeSwtsZrJao8/s-l1600.jpg",
@@ -1705,7 +1705,7 @@ window.LISTINGS = {
    "ebayPrice": 3500,
    "currency": "USD",
    "condition": "Used",
-   "url": "https://www.ebay.com/itm/840232678320?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2F8xmvj3od%2FnpPpcSoYBIqQ6my5CjsCI7u3W7Y9Cf4mLKZe%2F6Vh4GwdtHLsqk9kMpWx5Gdtvl9vrfb1gq8GxFBiKQj1Fl4ggwmKrldidwrJhxmI%2FytnClbN7V1BBAWAcoiCyjZ48sjOyUMRzxQHz%2FQH%2BARIdYl8i1hXSOpTa2eqig0nKbgaCkUBw%2FfqxfM5tlk%3D",
+   "url": "https://www.ebay.com/itm/840232678320?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2F8xmvj3od%2FnpPpcSoYBIqQ6my5CjsCI7u3W7Y9Cf4mLFvAdro49FJ%2F7xnSIkC2HoI%2Bcv89Lh07ayrrVGA7Fk1bWLYHsRFu0b%2FUBdQRW9c7cBCz6bdDb%2FeTxuw%2BXSzU2pN87UyC4HrcNDx62rZh1cGAV4ZeF%2BaHLqsvm1CVlEXmuSwh6Rg8kQF1u2myvdNsqSc%3D",
    "image": "https://i.ebayimg.com/images/g/WBYAAeSwiMdrJci9/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/WBYAAeSwiMdrJci9/s-l1600.jpg",
@@ -1772,7 +1772,7 @@ window.LISTINGS = {
    "ebayPrice": 750000,
    "currency": "USD",
    "condition": "New/Factory Sealed",
-   "url": "https://www.ebay.com/itm/840031727872?amdata=enc%3AAQALAAAAsCHNgUiiE%2FjQhlDTaMiAde9RUp%2Frl7vvxIwJcyxE7G9%2BDC%2Fjlh2B1hGgVaoZ%2B204jjFBuuWgMc8gikA74GXRzaFZxb6zF%2FjCZzEgdqGEKx6pao1vRUN7jd%2BrlVHBVr2eCNQNzT0VEWWjuuBXvXD%2B2dbQA7TSfGS%2BhDwAjoU5az5f75Fq1czWGqFTQSb9tB1kt7xmuTMfuPOVrhICXIjIWuBxA46lMqq4szEXVgf1d%2FVu",
+   "url": "https://www.ebay.com/itm/840031727872?amdata=enc%3AAQALAAAAsCHNgUiiE%2FjQhlDTaMiAde9RUp%2Frl7vvxIwJcyxE7G9%2BDC%2Fjlh2B1hGgVaoZ%2B204jtqbTZF1PPfMyBAc302oZjyjAeBfZnqxu0bOmChgUQ20%2FQzPvfZNAGTxTiQAY9LX1VOfULhOTLdICCOG%2FHQ9sUsbc0hYDhJOfPv67IfIHutk94V8eKsFcuqGldRswtxlFgmnn0F39W5WFm14z%2FmZ7rxSy%2BxZ%2BZ860lFISwhF6UBG",
    "image": "https://i.ebayimg.com/images/g/onMAAeSwBxNq0962/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/onMAAeSwBxNq0962/s-l1600.jpg",
@@ -2289,7 +2289,7 @@ window.LISTINGS = {
    "ebayPrice": 115,
    "currency": "USD",
    "condition": "New",
-   "url": "https://www.ebay.com/itm/188237828069?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FOT26D%2BCD6e6L5occ6xKmYc6BAv3kGzNerNx88SBItzlKr8nhPo0VH3eJhuVQ1qgCMubas5nATQrhX%2BYDHUCn%2BkGmZdBsSHmX0xoteFl09GDdXB0fnNNllWHYo1KHBwMhCoH6oTsgrfsk6kCOmdufGuskT537aYPVaKtiH%2BaRoyt1rhAZ5SsA1eKMZ8kWw7eg%3D",
+   "url": "https://www.ebay.com/itm/188237828069?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FOT26D%2BCD6e6L5occ6xKmYc6BAv3kGzNerNx88SBItzlBL061SYsDTuKWrKuPwsKoIGo%2BNH6aYBA1KpkbW9zjIcZCbhnXu3x%2BYROZ8n3rnmzZ4J9L4T8C6W0f%2BN75sGf7Y6TOllEHSK4X4KunB%2F8ddCXerpaEn3PMFaFPVtWiC4PRb1H%2Byl%2FidVA8TLwN5O3E%3D",
    "image": "https://i.ebayimg.com/images/g/xwkAAeSw0OtpzsXN/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/xwkAAeSw0OtpzsXN/s-l1600.jpg",
