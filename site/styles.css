@@ -165,12 +165,18 @@ a { color: inherit; }
 }
 .nav.prev { left: -14px; }
 .nav.next { right: -14px; }
-.dots { display: flex; justify-content: center; gap: 8px; margin-top: 8px; }
+/* Each dot is a 24px tap area (easy to hit on a phone) with the small dot drawn in its middle. */
+.dots { display: flex; justify-content: center; gap: 0; margin-top: 2px; }
 .dots button {
-  width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--ink); background: var(--charcoal);
-  padding: 0; cursor: pointer;
+  width: 24px; height: 24px; border: 0; background: none; padding: 0; cursor: pointer;
+  display: grid; place-items: center;
 }
-.dots button.on { background: var(--yellow); }
+.dots button::before {
+  content: ""; width: 11px; height: 11px; box-sizing: border-box; border-radius: 50%;
+  border: 2px solid var(--ink); background: var(--charcoal);
+}
+.dots button.on::before { background: var(--yellow); }
+.dots button:focus-visible { outline: 3px solid var(--yellow); outline-offset: -3px; border-radius: 50%; }
 @media (max-width: 900px) { .slide { flex-basis: calc((100% - 18px) / 2); } }
 @media (max-width: 560px) {
   .slide { flex-basis: 82%; }

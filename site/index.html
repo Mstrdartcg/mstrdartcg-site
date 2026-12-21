@@ -46,23 +46,25 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=87" />
+  <link rel="stylesheet" href="styles.css?v=88" />
   <!-- Start loading the page scripts (at the end of <body>) right away, so the feedback badge,
        stock drop and Instagram sections appear together instead of pushing the shop down on
        slow phone connections. -->
-  <link rel="preload" href="app.js?v=87" as="script" />
-  <link rel="preload" href="instagram-feed.js?v=87" as="script" />
-  <link rel="preload" href="instagram.js?v=87" as="script" />
+  <link rel="preload" href="app.js?v=88" as="script" />
+  <link rel="preload" href="instagram-feed.js?v=88" as="script" />
+  <link rel="preload" href="instagram.js?v=88" as="script" />
   <link rel="preconnect" href="https://i.ebayimg.com" />
+  <!-- The banner logo is the biggest thing on the first screen: fetch it first. -->
+  <link rel="preload" href="logo-art.png" as="image" fetchpriority="high" />
   <!-- items.html is a copy of this page (made when the site is built): there it shows
        only the shop, without the logo banner, stock drop and Instagram sections -->
-  <script src="view-mode.js?v=87"></script>
-  <script src="config.js?v=87"></script>
-  <script src="ig-note.js?v=87" defer></script>
-  <script src="listings.js?v=87"></script>
-  <script src="tags.js?v=87"></script>
-  <script src="drop-feed.js?v=87"></script>
-  <script src="analytics.js?v=87" defer></script>
+  <script src="view-mode.js?v=88"></script>
+  <script src="config.js?v=88"></script>
+  <script src="ig-note.js?v=88" defer></script>
+  <script src="listings.js?v=88"></script>
+  <script src="tags.js?v=88"></script>
+  <script src="drop-feed.js?v=88"></script>
+  <script src="analytics.js?v=88" defer></script>
 </head>
 <body>
   <header class="top">
@@ -115,7 +117,7 @@
     <div class="wrap hero-inner">
       <h1 class="sr-only">MSTRDARTCG — Buy, Sell, Trade</h1>
       <div class="hero-logo-wrap">
-        <img class="hero-logo" src="logo-art.png" alt="MSTRDARTCG logo — Buy, Sell, Trade" width="600" height="600" />
+        <img class="hero-logo" src="logo-art.png" alt="MSTRDARTCG logo — Buy, Sell, Trade" width="600" height="600" fetchpriority="high" />
         <!-- the SELL card slowly fades to the banner green and back -->
         <span class="sell-fade" aria-hidden="true"></span>
       </div>
@@ -408,8 +410,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="app.js?v=87"></script>
-  <script src="instagram-feed.js?v=87"></script>
-  <script src="instagram.js?v=87"></script>
+  <script src="app.js?v=88"></script>
+  <script src="instagram-feed.js?v=88"></script>
+  <script src="instagram.js?v=88"></script>
 </body>
 </html>

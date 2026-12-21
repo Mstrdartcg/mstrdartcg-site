@@ -971,10 +971,18 @@
       slide.className = "slide-ph";
       blurFill(slide, src);
       const img = document.createElement("img");
-      img.src = src;
+      // lazy first, then sizes/srcset, then src (see setCardImg). The window shows a 960px
+      // photo on most screens; the full 1600px one only on big, sharp screens and in the zoom.
+      if (i > 0) img.loading = "lazy";
+      if (isEbayImg(src)) {
+        img.sizes = "(max-width: 720px) 100vw, 480px";
+        img.srcset = `${ebayImg(src, 500)} 500w, ${ebayImg(src, 960)} 960w, ${src} 1600w`;
+        img.src = ebayImg(src, 960);
+      } else {
+        img.src = src;
+      }
       img.alt = photos.length > 1 ? `${it.title} — photo ${i + 1} of ${photos.length}` : it.title;
       img.draggable = false;
-      if (i > 0) img.loading = "lazy";
       fadeIn(img, slide);
       img.addEventListener("click", () => openZoom(i));
       slide.appendChild(img);
@@ -985,9 +993,9 @@
     if (photos.length > 1) {
       photos.forEach((src, i) => {
         const th = document.createElement("img");
-        th.src = src;
-        th.alt = "";
         th.loading = "lazy";
+        th.src = smallImg(src);
+        th.alt = "";
         th.addEventListener("click", () => showPhoto(i));
         thumbs.appendChild(th);
       });
