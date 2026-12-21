@@ -45,6 +45,7 @@ try {
 const { errors, warnings, notes } = runChecks(files, {
   previousListings,
   nonPokemon,
+  expectPins: process.env.GITHUB_ACTIONS === "true",
   allowBigDrop: process.env.ALLOW_BIG_DROP === "true",
 });
 

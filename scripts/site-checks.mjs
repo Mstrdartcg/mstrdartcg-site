@@ -7,6 +7,7 @@
 //   options.previousListings: the text of listings.js as it was before this run (or "")
 //   options.allowBigDrop: true to let a large fall in the listing count through
 //   options.nonPokemon: stock drop search words that need no box (scripts/drop-tag-nonpokemon.txt)
+//   options.expectPins: true on GitHub, where build-pins.mjs should have made the Pinterest feeds
 //
 // errors   = something visitors would see broken: publishing stops and the live site stays as it is.
 // warnings = worth a look, but the site still publishes.
@@ -189,6 +190,11 @@ export function runChecks(files, options = {}) {
     if (gaps.length) warnings.push(`${gaps.length} stock drop photo${gaps.length === 1 ? " has" : "s have"} a search tag with no box, so a search won't highlight it: ${gaps.slice(0, 10).join("; ")}${gaps.length > 10 ? "; ..." : ""}. Box it, remove the tag, or (only if it is not a Pokémon) add it to scripts/drop-tag-nonpokemon.txt.`);
     if (!nonPokemon.size) warnings.push("scripts/drop-tag-nonpokemon.txt couldn't be read, so every unboxed stock drop tag counts as missing a box.");
   }
+
+  // ---- 8. Pinterest feeds (scripts/build-pins.mjs; not built when checks run outside GitHub) ----
+  const pinFeeds = Object.keys(files).filter((f) => /^pins\/feed-[a-z]+\.xml$/.test(f));
+  if (options.expectPins && !pinFeeds.length) warnings.push("The Pinterest feeds weren't built this run (see the \"Build Pinterest pins and feeds\" step), so Pinterest gets no new pins until a run builds them.");
+  else if (pinFeeds.length) notes.push(`Pinterest: ${Object.keys(files).filter((f) => /^pins\/[^/]+\.jpg$/.test(f)).length} pin images in ${pinFeeds.length} feeds.`);
 
   return { errors, warnings, notes };
 }
