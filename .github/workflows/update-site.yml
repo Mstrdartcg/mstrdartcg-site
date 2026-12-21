@@ -78,19 +78,19 @@ jobs:
           git commit -m "Update listings and Instagram posts" || echo "No changes"
           git push || echo "Push skipped"
 
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: site
 
       # GitHub sometimes can't find the just-uploaded site for a few seconds
       # ("No artifacts named github-pages were found"). Wait and retry.
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
         continue-on-error: true
       - name: Wait before retrying publish
         if: steps.deploy.outcome == 'failure'
         run: sleep 30
       - id: deploy-retry
         if: steps.deploy.outcome == 'failure'
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
