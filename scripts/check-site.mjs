@@ -16,10 +16,17 @@ for (const name of await readdir(site)) {
   if (/\.(html|js|xml)$/.test(name)) files[name] = await readFile(new URL(name, site), "utf8");
   else if (/\.\w+$/.test(name)) files[name] = ""; // images etc.: only need to know they exist
 }
-for (const dir of ["item", "drop"]) {
-  let names = [];
-  try { names = await readdir(new URL(dir + "/", site)); } catch (e) { /* folder not built this run */ }
-  for (const name of names) files[`${dir}/${name}`] = dir === "item" ? await readFile(new URL(`${dir}/${name}`, site), "utf8") : "";
+// Every file in every folder (fonts/, drop/, item/ ...) counts for "does this link exist".
+// Only the item pages are read, because they are checked like the other pages.
+async function addFolder(dir) {
+  for (const ent of await readdir(new URL(dir, site), { withFileTypes: true })) {
+    const path = dir + ent.name;
+    if (ent.isDirectory()) await addFolder(path + "/");
+    else files[path] = /^item\/[^/]+\.html$/.test(path) ? await readFile(new URL(path, site), "utf8") : "";
+  }
+}
+for (const ent of await readdir(site, { withFileTypes: true })) {
+  if (ent.isDirectory()) await addFolder(ent.name + "/");
 }
 
 // listings.js as it was before this run's eBay sync (the last saved copy)

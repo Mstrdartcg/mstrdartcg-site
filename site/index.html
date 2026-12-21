@@ -43,27 +43,27 @@
 
   <!-- Link preview when the site is shared in texts / DMs / social -->
 
-  <link rel="stylesheet" href="styles.css?v=89" />
+  <link rel="stylesheet" href="styles.css?v=90" />
   <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/bebas-neue-latin.woff2" as="font" type="font/woff2" crossorigin />
   <!-- Start loading the page scripts (at the end of <body>) right away, so the feedback badge,
        stock drop and Instagram sections appear together instead of pushing the shop down on
        slow phone connections. -->
-  <link rel="preload" href="app.js?v=89" as="script" />
-  <link rel="preload" href="instagram-feed.js?v=89" as="script" />
-  <link rel="preload" href="instagram.js?v=89" as="script" />
+  <link rel="preload" href="app.js?v=90" as="script" />
+  <link rel="preload" href="instagram-feed.js?v=90" as="script" />
+  <link rel="preload" href="instagram.js?v=90" as="script" />
   <link rel="preconnect" href="https://i.ebayimg.com" />
   <!-- The banner logo is the biggest thing on the first screen: fetch it first. -->
   <link rel="preload" href="logo-art.png" as="image" fetchpriority="high" />
   <!-- items.html is a copy of this page (made when the site is built): there it shows
        only the shop, without the logo banner, stock drop and Instagram sections -->
-  <script src="view-mode.js?v=89"></script>
-  <script src="config.js?v=89"></script>
-  <script src="ig-note.js?v=89" defer></script>
-  <script src="listings.js?v=89"></script>
-  <script src="tags.js?v=89"></script>
-  <script src="drop-feed.js?v=89"></script>
-  <script src="analytics.js?v=89" defer></script>
+  <script src="view-mode.js?v=90"></script>
+  <script src="config.js?v=90"></script>
+  <script src="ig-note.js?v=90" defer></script>
+  <script src="listings.js?v=90"></script>
+  <script src="tags.js?v=90"></script>
+  <script src="drop-feed.js?v=90"></script>
+  <script src="analytics.js?v=90" defer></script>
 </head>
 <body>
   <header class="top">
@@ -285,14 +285,19 @@
     </div>
     <p class="cart-notice" id="cart-notice" hidden></p>
     <ul class="cart-items" id="cart-items"></ul>
-    <p class="cart-empty" id="cart-empty">Your cart is empty.</p>
+    <div class="cart-empty" id="cart-empty">
+      <p class="cart-empty-title">Your cart is empty.</p>
+      <p>Tap <strong>Add to cart</strong> on anything you like, then send me one order request for all of it. Nothing is charged on this site.</p>
+      <button class="btn" id="cart-browse" type="button">Browse items</button>
+    </div>
     <div class="cart-foot" id="cart-foot" hidden>
       <div class="cart-row"><span>Subtotal</span><strong id="cart-subtotal"></strong></div>
       <div class="cart-row save-row"><span>You save vs. eBay</span><span id="cart-savings"></span></div>
       <p class="cart-note">Nothing is charged here. Send me your order request, I'll confirm availability and shipping, then you pay with:</p>
       <ul class="pay-list" id="cart-pay" aria-label="Accepted payment methods"></ul>
       <button class="btn" id="cart-send" type="button">Send order request →</button>
-      <button class="btn ghost" id="cart-clear" type="button">Clear cart</button>
+      <!-- kept small and away from the order button; clearing can be undone -->
+      <button class="link-btn cart-clear" id="cart-clear" type="button">Clear cart</button>
     </div>
   </aside>
 
@@ -409,8 +414,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="app.js?v=89"></script>
-  <script src="instagram-feed.js?v=89"></script>
-  <script src="instagram.js?v=89"></script>
+  <script src="app.js?v=90"></script>
+  <script src="instagram-feed.js?v=90"></script>
+  <script src="instagram.js?v=90"></script>
 </body>
 </html>

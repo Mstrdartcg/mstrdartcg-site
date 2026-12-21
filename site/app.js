@@ -202,16 +202,27 @@
 
   // ---------- small helpers ----------
   let toastTimer;
-  function toast(text) {
+  // toast(text, undo): with an undo function the message gets an "Undo" button and stays longer.
+  function hideToast() {
+    const t = $("toast");
+    t.classList.remove("show");
+    setTimeout(() => { if (!t.classList.contains("show")) t.hidden = true; }, 250);
+  }
+  function toast(text, undo) {
     const t = $("toast");
     t.textContent = text;
+    if (undo) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "toast-undo";
+      b.textContent = "Undo";
+      b.addEventListener("click", () => { clearTimeout(toastTimer); hideToast(); undo(); }, { once: true });
+      t.appendChild(b);
+    }
     t.hidden = false;
     t.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      t.classList.remove("show");
-      setTimeout(() => (t.hidden = true), 250);
-    }, 2200);
+    toastTimer = setTimeout(hideToast, undo ? 6000 : 2200);
   }
   const copy = (text) => navigator.clipboard && navigator.clipboard.writeText(text).catch(() => {});
 
@@ -274,9 +285,11 @@
     el.addEventListener("animationend", () => el.classList.remove(cls), { once: true });
   }
   function removeFromCart(id) {
+    const before = cart.slice();
     cart = cart.filter((x) => x !== String(id));
     save();
     refreshCartUI();
+    if (cart.length < before.length) toast("Removed from cart", () => { cart = before; save(); refreshCartUI(); });
   }
 
   function orderMessage() {
@@ -391,7 +404,19 @@
   $("cart-toggle").addEventListener("click", () => openCart());
   $("cart-close").addEventListener("click", () => closeCart());
   $("cart-backdrop").addEventListener("click", () => closeCart());
-  $("cart-clear").addEventListener("click", () => { cart = []; save(); refreshCartUI(); });
+  $("cart-clear").addEventListener("click", () => {
+    const before = cart.slice();
+    cart = []; save(); refreshCartUI();
+    toast("Cart cleared", () => { cart = before; save(); refreshCartUI(); });
+  });
+  $("cart-browse").addEventListener("click", () => {
+    closeCart();
+    setTimeout(() => {
+      const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      $("shop").scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+      $("shop").focus({ preventScroll: true });
+    }, 280);
+  });
   // =====================================================================
   //  SEND-YOUR-ORDER STEPS  (pick payment → copy message → paste in DM)
   // =====================================================================
@@ -564,9 +589,11 @@
     }));
   }
   $("recent-clear").addEventListener("click", () => {
+    const before = recent.slice();
     recent = [];
     storeIds(RECENT_KEY, recent);
     renderRecent();
+    toast("Recently viewed cleared", () => { recent = before; storeIds(RECENT_KEY, recent); renderRecent(); });
   });
 
   // =====================================================================

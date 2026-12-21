@@ -625,7 +625,14 @@ dialog.zoom::backdrop { background: #0b0c0d; }
   font: inherit; font-size: .75rem; font-weight: 700; padding: 4px 10px; cursor: pointer; flex: none;
 }
 .ci-remove:hover { border-color: var(--red); color: #fff; background: var(--red); }
-.cart-empty { color: var(--muted); text-align: center; padding: 30px 18px; margin: 0; }
+.cart-empty { color: var(--muted); text-align: center; padding: 30px 24px; margin: 0; }
+.cart-empty p { margin: 0 0 12px; font-size: .9rem; line-height: 1.5; }
+.cart-empty strong { color: var(--text); }
+.cart-empty .cart-empty-title { color: var(--text); font-weight: 800; font-size: 1.05rem; margin-bottom: 8px; }
+.cart-empty .btn { margin-top: 6px; }
+.cart-empty[hidden] { display: none; }
+.cart-items:empty { flex: 0; padding: 0; } /* empty cart: the message sits at the top */
+.cart-clear { display: block; margin: 18px auto 0; color: var(--muted); font-weight: 600; }
 .cart-foot { padding: 14px 18px 18px; border-top: 4px solid var(--ink); background: #232627; }
 .cart-row { display: flex; justify-content: space-between; margin-bottom: 4px; }
 .cart-row strong { font-size: 1.3rem; color: var(--yellow); }
@@ -723,6 +730,10 @@ dialog#order { width: min(560px, 94vw); }
   opacity: 0; transition: opacity .2s, transform .2s; max-width: 92vw; text-align: center;
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
+.toast-undo {
+  margin-left: 12px; padding: 2px 10px; border: 2px solid var(--ink); border-radius: 999px;
+  background: var(--ink); color: var(--yellow); font: inherit; font-size: .85rem; cursor: pointer;
+}
 
 @media (max-width: 720px) {
   .modal-body { grid-template-columns: 1fr; }
