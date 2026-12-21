@@ -39,6 +39,9 @@ const itemsPage = index
   .replace(/(<link rel="canonical" href=")[^"]*(")/, "$1https://www.mstrdartcg.com/items.html$2")
   .replace(/(<meta property="og:url" content=")[^"]*(")/, "$1https://www.mstrdartcg.com/items.html$2")
   .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${itemsTitle}$2`)
+  // one main heading per page: here it's the shop heading, not the (hidden) banner's
+  .replace(/<h1 class="sr-only">([^<]*)<\/h1>/, '<p class="sr-only">$1</p>')
+  .replace('<h2 class="section-title">Individual Items</h2>', '<h1 class="section-title">Individual Items</h1>')
   // no logo banner on this page, so don't fetch its picture early
   .replace(/\s*<!-- The banner logo[^>]*-->\s*<link rel="preload" href="logo-art\.png"[^>]*>/, "");
 await writeFile(new URL("items.html", site), itemsPage);
