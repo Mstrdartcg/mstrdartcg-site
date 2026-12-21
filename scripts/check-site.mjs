@@ -35,8 +35,16 @@ try {
   previousListings = execFileSync("git", ["show", "HEAD:site/listings.js"], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024, stdio: ["ignore", "pipe", "ignore"] });
 } catch (e) { /* no git history: skip the comparison */ }
 
+// stock drop words that are not Pokémon (one per line, # = comment)
+let nonPokemon = [];
+try {
+  nonPokemon = (await readFile(new URL("drop-tag-nonpokemon.txt", import.meta.url), "utf8"))
+    .split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith("#"));
+} catch (e) { /* missing: runChecks warns */ }
+
 const { errors, warnings, notes } = runChecks(files, {
   previousListings,
+  nonPokemon,
   allowBigDrop: process.env.ALLOW_BIG_DROP === "true",
 });
 

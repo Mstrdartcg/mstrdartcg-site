@@ -6,6 +6,7 @@
 //          (paths relative to site/)
 //   options.previousListings: the text of listings.js as it was before this run (or "")
 //   options.allowBigDrop: true to let a large fall in the listing count through
+//   options.nonPokemon: stock drop search words that need no box (scripts/drop-tag-nonpokemon.txt)
 //
 // errors   = something visitors would see broken: publishing stops and the live site stays as it is.
 // warnings = worth a look, but the site still publishes.
@@ -174,10 +175,19 @@ export function runChecks(files, options = {}) {
     notes.push(`Stock drop "${drop.title}": ${drop.photos.length} photos.`);
     const tags = "drop-tags.js" in files ? read("drop-tags.js", "DROP_TAGS") || {} : {};
     const spots = "drop-spots.js" in files ? read("drop-spots.js", "DROP_SPOTS") || {} : {};
-    // Single tags without a box are often fine (search words like "psa", or "lugia" when the box is
-    // under "shadow lugia"), so only photos with tags but no boxes at all are reported.
-    const noBoxes = drop.photos.filter((p) => (tags[p.id] || []).length && !Object.keys(spots[p.id] || {}).length);
-    if (noBoxes.length) warnings.push(`${noBoxes.length} stock drop photo${noBoxes.length === 1 ? " has" : "s have"} search tags but no boxes, so a search won't highlight anything on ${noBoxes.length === 1 ? "it" : "them"} (fine if ${noBoxes.length === 1 ? "it shows" : "they show"} no Pokémon).`);
+    // Same rule as the tagging task's gap check: every tag needs a box, unless it is on the
+    // non-Pokémon word list (scripts/drop-tag-nonpokemon.txt: "banner", "seven eleven", "ash"...).
+    // A form box covers its base name ("mega charizard" covers "charizard"; "ho-oh" covers "hooh").
+    const nonPokemon = new Set((options.nonPokemon || []).map((w) => String(w).toLowerCase()));
+    const gaps = [];
+    drop.photos.forEach((p, i) => {
+      const boxes = Object.keys(spots[p.id] || {}).map((b) => b.toLowerCase());
+      const covered = (t) => nonPokemon.has(t) || boxes.some((b) => b === t || b.endsWith(" " + t) || (t === "hooh" && b === "ho-oh"));
+      const open = (tags[p.id] || []).map((t) => String(t).toLowerCase()).filter((t) => !covered(t));
+      if (open.length) gaps.push(`photo ${i + 1} (${open.join(", ")})`);
+    });
+    if (gaps.length) warnings.push(`${gaps.length} stock drop photo${gaps.length === 1 ? " has" : "s have"} a search tag with no box, so a search won't highlight it: ${gaps.slice(0, 10).join("; ")}${gaps.length > 10 ? "; ..." : ""}. Box it, remove the tag, or (only if it is not a Pokémon) add it to scripts/drop-tag-nonpokemon.txt.`);
+    if (!nonPokemon.size) warnings.push("scripts/drop-tag-nonpokemon.txt couldn't be read, so every unboxed stock drop tag counts as missing a box.");
   }
 
   return { errors, warnings, notes };

@@ -1,0 +1,155 @@
+# Stock drop search words that are NOT Pokémon, so they may stay without a highlight box.
+# Used by the site check (scripts/site-checks.mjs) and the tagging task's gap check
+# (OneDrive tools\drop-tag-gaps.ps1). One word or phrase per line, lowercase. Lines starting with # are ignored.
+# Add a word here only when it is truly not a Pokémon (a person, brand, place, item type, game, show...).
+# Never add a Pokémon name to hide a gap: box it or remove the tag instead.
+
+# item types
+banner
+poster
+movie poster
+clear file
+file
+sticker
+pin
+badge
+gym badge
+towel
+bandana
+handkerchief
+plush
+figure
+keychain
+strap
+bag
+pouch
+notebook
+pencil board
+postcard
+flyer
+magazine
+newspaper
+calendar
+catalog
+guide book
+book
+booklet
+comic
+memo
+coaster
+stamp
+ticket
+shikishi
+stationery
+checklist
+card list
+cards
+coin
+coin case
+medal
+tin
+patch
+frame
+binder
+mouse pad
+watch
+poncho
+sleeves
+pogs
+hanafuda
+promo
+psa
+graded
+pokedex
+pokeball
+poke ball
+master ball
+
+# words for forms and kinds (the Pokémon itself gets its own tag and box)
+mega
+primal
+shiny
+sky forme
+hooh
+
+# people and teams
+ash
+brock
+misty
+may
+dawn
+iris
+cilan
+lillie
+liko
+roy
+max
+n
+koko
+giovanni
+professor oak
+team rocket
+team flare
+team plasma
+team galactic
+team aqua
+team magma
+
+# brands, shops, places
+seven eleven
+family mart
+hitachi
+suntory
+suntory boss
+boss
+mcdonalds
+dominos
+tsutaya
+pokemon center
+pokemon cafe
+tokyo
+nintendo dream
+famitsu
+jack walker
+pracoro
+yu nagaba
+
+# games, sets, shows, other series
+pokemon sleep
+pokemon ranger
+pokemon go
+pokemon go plus
+pokemon kids
+pokemon dolls
+pokemon x y
+pokemon sun moon
+scarlet violet
+legends z-a
+brilliant diamond
+shining pearl
+dp
+neo
+base set
+millennium
+30th anniversary
+tcg pocket
+pokopia
+pokken
+pokewalker
+pinball
+battrio
+tretta
+community day
+secrets of the jungle
+movie
+nintendo switch
+nintendo 64
+nintendo 3ds
+3ds
+game boy
+game boy advance
+yugioh
+kirby
+mario
+donkey kong
+zelda
