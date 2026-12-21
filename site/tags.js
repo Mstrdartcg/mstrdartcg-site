@@ -81,7 +81,6 @@ window.ITEM_TAGS = {
   "840233217197": ["porygon-z", "porygonz"],
   "840232372724": ["rayquaza"],
   "840232379945": ["charizard", "pidgeot"],
-  "840233220784": ["pikachu"],
   "840233227713": ["pikachu"],
   "840232678320": ["slowpoke", "slowbro", "slowking"],
 };
