@@ -1,3 +1,14 @@
+/* Site fonts, hosted here (Latin letters only; both SIL Open Font License). Inter is one
+   variable file that covers every weight. Other characters (e.g. Japanese) use the phone's font. */
+@font-face {
+  font-family: "Bebas Neue"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("fonts/bebas-neue-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("fonts/inter-latin.woff2") format("woff2");
+}
+
 /* Colors taken from the MSTRDARTCG logo */
 :root {
   --green: #367665;       /* logo background (exact match) */

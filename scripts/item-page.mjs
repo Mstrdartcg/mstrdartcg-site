@@ -71,7 +71,7 @@ export function renderItemPage(it, cfg, version) {
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://www.mstrdartcg.com data: https://i.ebayimg.com https://behold.pictures https://lh3.googleusercontent.com; connect-src 'self' https://www.mstrdartcg.com https://mstrdartcg-stats.mstrdartcg.workers.dev https://cloudflareinsights.com; form-action 'self' https://formsubmit.co; frame-src 'none'; object-src 'none'; base-uri 'self'; manifest-src 'self'; upgrade-insecure-requests" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' https://www.mstrdartcg.com data: https://i.ebayimg.com https://behold.pictures https://lh3.googleusercontent.com; connect-src 'self' https://www.mstrdartcg.com https://mstrdartcg-stats.mstrdartcg.workers.dev https://cloudflareinsights.com; form-action 'self' https://formsubmit.co; frame-src 'none'; object-src 'none'; base-uri 'self'; manifest-src 'self'; upgrade-insecure-requests" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>${esc(it.title)} — ${esc(name)}</title>
   <meta name="description" content="${esc(metaDesc)}" />
@@ -87,10 +87,9 @@ export function renderItemPage(it, cfg, version) {
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/icon-192.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css${v}" />
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/bebas-neue-latin.woff2" as="font" type="font/woff2" crossorigin />
   <script src="/config.js${v}"></script>
   <script src="/ig-note.js${v}" defer></script>
   <script src="/analytics.js${v}" defer></script>
