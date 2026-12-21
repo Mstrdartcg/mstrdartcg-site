@@ -54,7 +54,16 @@ export function releaseTimes(items) {
   const out = new Map();
   const backlog = items.filter((it) => !(Date.parse(it.listedAt) >= start))
     .sort((a, b) => String(b.listedAt).localeCompare(String(a.listedAt)));
-  backlog.forEach((it, k) => out.set(String(it.id), start + Math.floor(k / BACKLOG_PER_DAY) * DAY));
+  // Each board's newest backlog item comes out on day one, so no feed starts empty
+  // (Pinterest won't connect an empty feed). The rest follow BACKLOG_PER_DAY a day.
+  const seeded = new Set();
+  const rest = [];
+  for (const it of backlog) {
+    const b = boardFor(it);
+    if (seeded.has(b)) rest.push(it);
+    else { seeded.add(b); out.set(String(it.id), start); }
+  }
+  rest.forEach((it, k) => out.set(String(it.id), start + Math.floor(k / BACKLOG_PER_DAY) * DAY));
   for (const it of items) if (!out.has(String(it.id))) out.set(String(it.id), Date.parse(it.listedAt));
   return out;
 }
