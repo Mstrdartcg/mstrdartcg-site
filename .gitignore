@@ -5,3 +5,5 @@ site/drop/
 site/drop-feed.js
 # Individual Items page (copied from index.html on GitHub each run)
 site/items.html
+# archive pages (built from archive/*.json on GitHub each run; the scans in site/archive/img/ are saved)
+site/archive/*.html

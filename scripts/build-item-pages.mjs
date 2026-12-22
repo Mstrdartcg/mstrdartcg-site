@@ -4,9 +4,10 @@
 // The pages are rebuilt every run and not saved in the repo, so sold
 // items' pages simply disappear.
 
-import { readFile, writeFile, mkdir, rm } from "node:fs/promises";
+import { readFile, readdir, writeFile, mkdir, rm } from "node:fs/promises";
 import vm from "node:vm";
 import { renderItemPage, renderSitemap } from "./item-page.mjs";
+import { archivePath, entryProblems, renderArchiveIndex, renderArchivePage } from "./archive-page.mjs";
 
 const site = new URL("../site/", import.meta.url);
 
@@ -29,7 +30,34 @@ await mkdir(dir, { recursive: true });
 for (const it of items) {
   await writeFile(new URL(`${encodeURIComponent(String(it.id))}.html`, dir), renderItemPage(it, cfg, version));
 }
-await writeFile(new URL("sitemap.xml", site), renderSitemap(items));
+
+// The archive (old flyers with translations): one page per archive/<slug>.json, plus a front page.
+// Nothing is written while there are no finished entries. A bad entry stops the run.
+const entriesDir = new URL("../archive/", import.meta.url);
+const entries = [];
+for (const f of (await readdir(entriesDir).catch(() => [])).filter((n) => n.endsWith(".json"))) {
+  const e = JSON.parse(await readFile(new URL(f, entriesDir), "utf8"));
+  if (e.draft) { console.log(`Archive: ${f} is a draft, skipped.`); continue; }
+  const problems = entryProblems(e);
+  if (f !== `${e.slug}.json`) problems.push("the file name and slug differ");
+  if (problems.length) throw new Error(`archive/${f}: ${problems.join(", ")}`);
+  entries.push(e);
+}
+entries.sort((a, b) => b.added.localeCompare(a.added) || a.slug.localeCompare(b.slug));
+if (entries.length) {
+  const out = new URL("archive/", site);
+  await mkdir(out, { recursive: true });
+  const csp = index.match(/<meta http-equiv="Content-Security-Policy" content="([^"]*)"/)[1];
+  const opts = { cfg, version, csp };
+  for (const e of entries) await writeFile(new URL(`${e.slug}.html`, out), renderArchivePage(e, items, opts));
+  await writeFile(new URL("index.html", out), renderArchiveIndex(entries, opts));
+}
+console.log(`Archive: ${entries.length} pages`);
+
+await writeFile(new URL("sitemap.xml", site), renderSitemap(items, entries.length ? [
+  { path: "/archive/", freq: "weekly", pri: "0.8", lastmod: entries[0].added },
+  ...entries.map((e) => ({ path: archivePath(e), freq: "monthly", pri: "0.7", lastmod: e.updated || e.added })),
+] : []));
 
 // The "Individual Items" page is a copy of the home page: a script in its <head> sees the
 // items.html address and shows only the shop. Only the title and address tags differ here.

@@ -140,7 +140,8 @@ export function renderItemPage(it, cfg, version) {
 `;
 }
 
-export function renderSitemap(items) {
+// extra: [{ path, freq, pri, lastmod }] for the archive pages
+export function renderSitemap(items, extra = []) {
   const day = (s) => (s ? String(s).slice(0, 10) : "");
   const entry = (loc, freq, pri, lastmod) =>
     `  <url>\n    <loc>${esc(loc)}</loc>\n${lastmod ? `    <lastmod>${lastmod}</lastmod>\n` : ""}    <changefreq>${freq}</changefreq>\n    <priority>${pri}</priority>\n  </url>`;
@@ -154,6 +155,7 @@ ${[
     entry(SITE + "/faq.html", "monthly", "0.5"),
     entry(SITE + "/privacy.html", "yearly", "0.2"),
     entry(SITE + "/terms.html", "yearly", "0.2"),
+    ...extra.map((x) => entry(SITE + x.path, x.freq, x.pri, day(x.lastmod))),
     ...items.map((it) => entry(SITE + itemPath(it), "weekly", "0.7", day(it.listedAt))),
   ].join("\n")}
 </urlset>

@@ -196,5 +196,12 @@ export function runChecks(files, options = {}) {
   if (options.expectPins && !pinFeeds.length) warnings.push("The Pinterest feeds weren't built this run (see the \"Build Pinterest pins and feeds\" step), so Pinterest gets no new pins until a run builds them.");
   else if (pinFeeds.length) notes.push(`Pinterest: ${Object.keys(files).filter((f) => /^pins\/[^/]+\.jpg$/.test(f)).length} pin images in ${pinFeeds.length} feeds.`);
 
+  // ---- 9. Archive pages (archive/*.json -> site/archive/): section 4 already checks their links and scans ----
+  const arc = Object.keys(files).filter((f) => /^archive\/[^/]+\.html$/.test(f) && f !== "archive/index.html");
+  if (arc.length) {
+    notes.push(`Archive: ${arc.length} pages.`);
+    for (const f of arc) if (!sitemap.includes(`/${f}</loc>`)) errors.push(`sitemap.xml is missing ${f}.`);
+  }
+
   return { errors, warnings, notes };
 }

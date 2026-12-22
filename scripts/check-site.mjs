@@ -17,12 +17,12 @@ for (const name of await readdir(site)) {
   else if (/\.\w+$/.test(name)) files[name] = ""; // images etc.: only need to know they exist
 }
 // Every file in every folder (fonts/, drop/, item/ ...) counts for "does this link exist".
-// Only the item pages are read, because they are checked like the other pages.
+// Only the item and archive pages are read, because they are checked like the other pages.
 async function addFolder(dir) {
   for (const ent of await readdir(new URL(dir, site), { withFileTypes: true })) {
     const path = dir + ent.name;
     if (ent.isDirectory()) await addFolder(path + "/");
-    else files[path] = /^item\/[^/]+\.html$/.test(path) ? await readFile(new URL(path, site), "utf8") : "";
+    else files[path] = /^(item|archive)\/[^/]+\.html$/.test(path) ? await readFile(new URL(path, site), "utf8") : "";
   }
 }
 for (const ent of await readdir(site, { withFileTypes: true })) {

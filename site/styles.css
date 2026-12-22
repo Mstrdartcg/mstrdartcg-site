@@ -1264,3 +1264,40 @@ a.stats-li-name:hover { color: var(--yellow); }
   .drop-strip a { width: 170px; }
   .drop-home-actions .btn { width: 100%; }
 }
+
+/* ---------- archive: old flyers with translations (scripts/archive-page.mjs) ---------- */
+.arc-page { margin-top: 30px; }
+.arc-crumb { margin: 0 0 8px; font-weight: 700; }
+.arc-crumb a { color: var(--yellow); }
+.arc-title { font-family: var(--display); font-weight: 400; font-size: 2.3rem; letter-spacing: 1.2px; line-height: 1.05; margin: 0 0 6px; color: var(--yellow); }
+.arc-ja-title { margin: 0 0 18px; color: var(--muted); font-size: 1.05rem; }
+.arc-intro { max-width: 70ch; margin: 0 0 22px; line-height: 1.6; color: #dfe3df; }
+.arc-grid {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 28px; align-items: start;
+  background: var(--panel); border: 4px solid var(--ink); border-radius: 18px; padding: 24px; box-shadow: 0 6px 0 var(--ink);
+}
+.arc-scans { display: grid; gap: 14px; }
+.arc-scans a { display: block; border: 3px solid var(--ink); border-radius: 12px; overflow: hidden; background: #1d2021; }
+.arc-scans img { display: block; width: 100%; height: auto; }
+.arc-body p { line-height: 1.6; color: #dfe3df; margin: 0 0 12px; overflow-wrap: anywhere; }
+.arc-facts { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 0 0 18px; }
+.arc-facts dt { color: var(--muted); font-size: .82rem; }
+.arc-facts dd { margin: 0; font-weight: 700; }
+.arc-text { padding: 14px 0 4px; border-top: 2px solid var(--panel2); }
+.arc-text h3 { margin: 0 0 8px; font-size: 1.02rem; }
+.arc-body .arc-ja { color: var(--muted); white-space: pre-line; line-height: 1.8; }
+.arc-body .arc-en { color: var(--text); white-space: pre-line; }
+.arc-body .arc-unsure { font-size: .88rem; color: var(--yellow); }
+.arc-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
+.arc-list a {
+  display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 12px; text-decoration: none; color: var(--text);
+  background: var(--panel); border: 4px solid var(--ink); border-radius: var(--radius); box-shadow: 0 4px 0 var(--ink);
+}
+.arc-list a:hover, .arc-list a:focus-visible { outline: 3px solid var(--yellow); }
+.arc-list img { width: 100%; aspect-ratio: 1; object-fit: contain; background: #1d2021; border-radius: 8px; }
+.arc-date { color: var(--yellow); font-weight: 700; font-size: .88rem; }
+.arc-sum { color: var(--muted); font-size: .9rem; line-height: 1.5; }
+@media (max-width: 760px) {
+  .arc-grid { grid-template-columns: 1fr; padding: 16px; }
+  .arc-title { font-size: 1.8rem; }
+}
