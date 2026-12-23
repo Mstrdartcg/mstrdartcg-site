@@ -1,23 +1,30 @@
-// Builds the HTML for the archive: old Japanese flyers with translations and notes
-// (site/archive/<slug>.html) and its front page (site/archive/index.html).
+// Builds the HTML for the archive: old Japanese flyers, each side shown next to its English
+// translation (site/archive/<slug>.html), and its front page (site/archive/index.html).
 // No Node-only code here, so it can also be tried in a browser.
 //
-// One flyer = one file, archive/<slug>.json, with its scans in site/archive/img/:
+// One document = one file, archive/<slug>.json (all its scans together on one page):
 // {
-//   "slug": "1999-example-flyer",         lowercase letters, numbers and dashes
+//   "slug": "example-flyer-1999",         lowercase letters, numbers and dashes
 //   "draft": true,                        optional: true = not published
-//   "title": "English title",             becomes the page heading and Google title
+//   "title": "English title",             the page heading and Google title
 //   "titleJa": "Japanese title as printed",
-//   "type": "Promo flyer",
+//   "type": "Event flyer",
 //   "date": "July 1999",                  as sure as we can be; say "about 1999" if estimated
-//   "source": "Who issued it",
-//   "added": "2026-12-22",
-//   "summary": "One or two sentences, used for Google and on the front page.",
-//   "images": [{ "src": "1999-example-flyer-1.jpg", "alt": "What it shows", "width": 1000, "height": 1400 }],
-//   "about": ["Paragraph in our own words", "..."],
-//   "text": [{ "heading": "Optional", "ja": "Original", "en": "Translation", "unsure": "Optional note" }],
-//   "related": ["trainers magazine", "..."]   words to look for in listing titles
+//   "sort": "1999-07",                    for the order on the front page (newest first)
+//   "source": "Optional: who issued it",
+//   "added": "2026-12-23",  "updated": optional, when it was last changed
+//   "card": "One sentence, used on the front page and for Google.",
+//   "lead": "The introduction at the top of the page.",
+//   "pages": [{ "name": "Front", "summary": "What this side says",
+//               "width": 1400, "height": 1932, "altJa": "...", "altEn": "...",
+//               "text": [{ "heading": "...", "ja": "Original", "en": "Translation", "note": "Optional: unsure bits" }] }],
+//   "related": ["840223773559"],          item numbers to show first, while they are for sale
+//   "relatedWords": ["battle road"]       words to look for in listing titles when those have sold
 // }
+// Scans in site/archive/img/, 1400 px wide with an 800 px copy for small screens:
+//   <slug>-<page>-japanese.jpg, <slug>-<page>-japanese-800.jpg, the same for -english, and <slug>-thumb.jpg
+// (<page> is the page name in lowercase with dashes: front, inside-1, back).
+// All of these are made by tools\export-site.ps1 in the archive-mockup folder in OneDrive.
 
 import { SITE, itemPath, sitePrice } from "./item-page.mjs";
 
@@ -28,24 +35,38 @@ const plain = (s) => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g
 const short = (s, max) => s.length > max ? s.slice(0, max - 1).replace(/\s+\S*$/, "") + "…" : s;
 
 export const archivePath = (e) => `/archive/${e.slug}.html`;
-const imgPath = (im) => `/archive/img/${encodeURIComponent(im.src)}`;
+const pageId = (p) => p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+const scan = (e, p, lang, small) => `/archive/img/${e.slug}-${pageId(p)}-${lang}${small ? "-800" : ""}.jpg`;
+const thumb = (e) => `/archive/img/${e.slug}-thumb.jpg`;
+
+// Every scan of a document, for the page's data block and the sitemap
+export const archiveImages = (e) => e.pages.flatMap((p) => ["japanese", "english"].map((lang) => ({
+  path: scan(e, p, lang), lang: lang === "japanese" ? "ja" : "en", width: p.width, height: p.height,
+  caption: `${e.title}, ${p.name.toLowerCase()}, ${lang === "japanese" ? "original Japanese" : "English translation"}`,
+})));
 
 // Lists what is wrong with an entry (empty = fine)
 export function entryProblems(e) {
   const out = [];
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(e?.slug || "") || e.slug === "index") out.push("bad slug");
-  for (const k of ["title", "date", "added", "summary"]) if (!e?.[k]) out.push(`no ${k}`);
-  if (!e?.images?.length) out.push("no images");
-  for (const im of e?.images || []) if (!im.src || !im.alt || !(im.width > 0) || !(im.height > 0)) out.push("an image needs src, alt, width and height");
-  if (!e?.about?.length) out.push("no write-up (about)");
-  for (const t of e?.text || []) if (!t.ja || !t.en) out.push("a text block needs both ja and en");
+  for (const k of ["title", "date", "sort", "added", "card", "lead"]) if (!e?.[k]) out.push(`no ${k}`);
+  if (!e?.pages?.length) out.push("no pages");
+  for (const p of e?.pages || []) {
+    const at = p.name || "a page";
+    if (!p.name || !p.summary || !p.altJa || !p.altEn) out.push(`${at} needs name, summary, altJa and altEn`);
+    if (!(p.width > 0) || !(p.height > 0)) out.push(`${at} needs width and height`);
+    if (!p.text?.length) out.push(`${at} has no text`);
+    for (const t of p.text || []) if (!t.ja || !t.en) out.push(`${at}: "${t.heading || "a text block"}" needs both ja and en`);
+  }
   return out;
 }
 
-// Items for sale whose title contains one of the entry's "related" phrases (up to 4)
+// Up to 3 items for sale: the chosen ones first, then listings whose title has one of the words
 export function relatedItems(e, items) {
-  const words = (e.related || []).map(plain).filter(Boolean);
-  return items.filter((it) => words.some((w) => plain(it.title).includes(w))).slice(0, 4);
+  const words = (e.relatedWords || []).map(plain).filter(Boolean);
+  const picked = (e.related || []).map((id) => items.find((it) => String(it.id) === String(id))).filter(Boolean);
+  const byWord = words.flatMap((w) => items.filter((it) => plain(it.title).includes(w)));
+  return [...new Set([...picked, ...byWord])].slice(0, 3);
 }
 
 function shell({ title, desc, path, image, type, ld, body, cfg, version, csp }) {
@@ -101,50 +122,68 @@ ${body}
 `;
 }
 
+const NUMBER = { 1: "one", 2: "two", 3: "three", 4: "four" };
+function pageCount(e) {
+  const inside = e.pages.filter((p) => /^inside/i.test(p.name)).length;
+  if (e.pages.length === 1) return "1";
+  return `${e.pages.length} (${inside ? `front, ${NUMBER[inside] || inside} inside page${inside === 1 ? "" : "s"} and back` : "front and back"})`;
+}
+
 export function renderArchivePage(e, items, opts) {
   const { cfg } = opts;
   const money = (n, cur) => new Intl.NumberFormat("en-US", { style: "currency", currency: cur || "USD" }).format(n);
-  const facts = [["Type", e.type], ["Date", e.date], ["Issued by", e.source]].filter(([, x]) => x);
+  const facts = [["Type", e.type], ["Date", e.date], ["Issued by", e.source], ["Pages", pageCount(e)]].filter(([, x]) => x);
   const related = relatedItems(e, items);
+  const title = `${e.title} (Japan), Translated`;
+  const desc = `${e.card} With English translation.`;
   const org = { "@type": "Organization", name: cfg.siteName || "MSTRDARTCG", url: SITE + "/" };
   const ld = {
     "@context": "https://schema.org", "@type": "Article",
-    headline: e.title, description: e.summary, inLanguage: "en",
-    image: e.images.map((im) => SITE + imgPath(im)),
+    headline: title, description: desc, inLanguage: "en",
     datePublished: e.added, dateModified: e.updated || e.added,
     author: org, publisher: org, mainEntityOfPage: SITE + archivePath(e),
+    image: archiveImages(e).map((im) => ({
+      "@type": "ImageObject", contentUrl: SITE + im.path, caption: im.caption, inLanguage: im.lang, width: im.width, height: im.height,
+    })),
+  };
+  const figure = (p, lang, first) => {
+    const ja = lang === "japanese";
+    return `<figure>
+          <figcaption>${ja ? "Original Japanese<span>Tap to enlarge</span>" : "English translation<span>Translation placed over the scan</span>"}</figcaption>
+          <a href="${scan(e, p, lang)}"><img src="${scan(e, p, lang)}" srcset="${scan(e, p, lang, true)} 800w, ${scan(e, p, lang)} 1400w" sizes="(max-width: 760px) 90vw, 540px" width="${p.width}" height="${p.height}"${first ? "" : ' loading="lazy"'} alt="${esc(ja ? p.altJa : p.altEn)}" /></a>
+        </figure>`;
   };
   const body = `  <main class="wrap arc-page">
-    <p class="arc-crumb"><a href="/archive/">Archive</a></p>
+    <p class="arc-crumb"><a href="/archive/">← All archive documents</a></p>
     <h1 class="arc-title">${esc(e.title)}</h1>
     ${e.titleJa ? `<p class="arc-ja-title" lang="ja">${esc(e.titleJa)}</p>` : ""}
-    <div class="arc-grid">
-      <div class="arc-scans">
-        ${e.images.map((im, i) => `<a href="${esc(imgPath(im))}"><img src="${esc(imgPath(im))}" alt="${esc(im.alt)}" width="${im.width}" height="${im.height}"${i ? ' loading="lazy"' : ""} /></a>`).join("\n        ")}
+    <p class="arc-lead">${esc(e.lead)}</p>
+    <dl class="arc-facts">${facts.map(([k, x]) => `<div><dt>${k}</dt><dd>${esc(x)}</dd></div>`).join("")}</dl>
+    <nav class="arc-jump" aria-label="Pages in this document">${e.pages.map((p) => `<a href="#${pageId(p)}">${esc(p.name)}</a>`).join("")}</nav>
+${e.pages.map((p, i) => `
+    <section class="arc-sheet" id="${pageId(p)}">
+      <h2>${esc(p.name)}</h2>
+      <div class="arc-pair">
+        ${figure(p, "japanese", !i)}
+        ${figure(p, "english", !i)}
       </div>
-      <div class="arc-body">
-        <dl class="arc-facts">${facts.map(([k, x]) => `<div><dt>${k}</dt><dd>${esc(x)}</dd></div>`).join("")}</dl>
-        <h2 class="about-sub">About this piece</h2>
-        ${e.about.map((p) => `<p>${esc(p)}</p>`).join("\n        ")}
-        ${e.text?.length ? `<h2 class="about-sub">Original text and translation</h2>
-        ${e.text.map((t) => `<section class="arc-text">
-          ${t.heading ? `<h3>${esc(t.heading)}</h3>` : ""}
-          <p class="arc-ja" lang="ja">${esc(t.ja)}</p>
-          <p class="arc-en">${esc(t.en)}</p>
-          ${t.unsure ? `<p class="arc-unsure">Translation note: ${esc(t.unsure)}</p>` : ""}
-        </section>`).join("\n        ")}` : ""}
-      </div>
-    </div>
-    ${related.length ? `<h2 class="about-sub">Related items in the shop</h2>
+      <p>${esc(p.summary)}</p>
+      <details>
+        <summary>Read the full text in Japanese and English</summary>
+        ${p.text.map((t) => `<div class="arc-row">${t.heading ? `<h3>${esc(t.heading)}</h3>` : ""}<p lang="ja">${esc(t.ja)}</p><p>${esc(t.en)}</p>${t.note ? `<p class="arc-unsure">Translation note: ${esc(t.note)}</p>` : ""}</div>`).join("\n        ")}
+      </details>
+    </section>`).join("\n")}
+    ${related.length ? `
+    <h2 class="about-sub">Related items in the shop</h2>
     <ul class="arc-list">${related.map((it) => `
       <li><a href="${esc(itemPath(it))}">${it.image ? `<img src="${esc(it.image)}" alt="" loading="lazy" />` : ""}<strong>${esc(it.title)}</strong><span class="price">${esc(money(sitePrice(it, cfg), it.currency))}</span></a></li>`).join("")}
     </ul>` : ""}
   </main>`;
-  return shell({ ...opts, title: e.title, desc: e.summary, path: archivePath(e), image: imgPath(e.images[0]), type: "article", ld, body });
+  return shell({ ...opts, title, desc, path: archivePath(e), image: scan(e, e.pages[0], "japanese"), type: "article", ld, body });
 }
 
 export function renderArchiveIndex(entries, opts) {
-  const desc = "Scans of vintage Japanese Pokémon flyers with English translations and notes on what they are, when they came out and the cards they show.";
+  const desc = "Scans of vintage Japanese Pokémon flyers and Players News issues, with English translations beside the originals.";
   const title = "Japanese Pokémon Flyer Archive";
   const ld = {
     "@context": "https://schema.org", "@type": "CollectionPage", name: title, description: desc, url: SITE + "/archive/",
@@ -152,10 +191,10 @@ export function renderArchiveIndex(entries, opts) {
   };
   const body = `  <main class="wrap arc-page">
     <h1 class="arc-title">${title}</h1>
-    <p class="arc-intro">Original Japanese Pokémon flyers from my collection, scanned and translated into English, with notes on what each one is and the cards or events it covers.</p>
+    <p class="arc-intro">Original Japanese Pokémon flyers from my collection, scanned and translated into English. Each document has its own page, with every side shown next to its translation.</p>
     <ul class="arc-list">${entries.map((e) => `
-      <li><a href="${esc(archivePath(e))}"><img src="${esc(imgPath(e.images[0]))}" alt="${esc(e.images[0].alt)}" loading="lazy" /><strong>${esc(e.title)}</strong><span class="arc-date">${esc(e.date)}</span><span class="arc-sum">${esc(e.summary)}</span></a></li>`).join("")}
+      <li><a href="${archivePath(e)}"><img src="${thumb(e)}" alt="${esc(`Front of ${e.title}`)}" loading="lazy" /><span class="arc-count">${e.pages.length} page${e.pages.length === 1 ? "" : "s"}</span><strong>${esc(e.title)}</strong><span class="arc-date">${esc(e.date)}</span><span class="arc-sum">${esc(e.card)}</span></a></li>`).join("")}
     </ul>
   </main>`;
-  return shell({ ...opts, title, desc, path: "/archive/", image: "/og-image.jpg", type: "website", ld, body });
+  return shell({ ...opts, title: `${title}, Translated`, desc, path: "/archive/", image: "/og-image.jpg", type: "website", ld, body });
 }

@@ -1,0 +1,45 @@
+{
+  "slug": "pokemon-jungle-tours-2006-flyer",
+  "title": "Pokémon Jungle Tours 2006 Flyer",
+  "titleJa": "ポケモンジャングルツアーズ 〜ダイヤモンド＆パールの伝説〜",
+  "type": "Event flyer",
+  "date": "Summer 2006",
+  "sort": "2006-07",
+  "source": "TV Tokyo",
+  "added": "2026-12-23",
+  "card": "Four-city event with seven attractions and an early try of Pokémon Diamond and Pearl.",
+  "lead": "A two-sided Japanese flyer for Pokémon Jungle Tours: The Legend of Diamond & Pearl, a walk-through event that visited four cities in summer 2006. Visitors could play Pokémon Diamond and Pearl before the games went on sale.",
+  "related": ["840062780696", "840206304020", "188507663522"],
+  "relatedWords": ["advertisement", "diamond", "banner"],
+  "pages": [
+    { "name": "Front", "width": 1400, "height": 1932,
+      "summary": "The front announces the event and its tour dates: Nagoya, Osaka, Yokohama and Makuhari, from July 20 to September 3. It promises a giant indoor jungle with seven attractions, and a free corner to try Pokémon Diamond and Pearl on the Nintendo DS.",
+      "altJa": "Front of the Japanese Pokémon Jungle Tours 2006 flyer: Pikachu with an explorer's hat in a jungle, surrounded by Pokémon including Lucario, Celebi and Munchlax",
+      "altEn": "Front of the Pokémon Jungle Tours 2006 flyer with the event dates, venues and slogans translated into English",
+      "text": [
+      { "heading": "Slogan", "ja": "さぁ、モンスターボールを持って、ポケモンの住むジャングルへ冒険の旅に出よう!!\nこの夏、新しいポケモンイベントがやって来る。ポケモンと出会う7つのアトラクションを体験しよう。", "en": "Grab a Poké Ball and set off on an adventure to the jungle where Pokémon live!!\nThis summer, a new Pokémon event is coming. Experience 7 attractions where you'll meet Pokémon." },
+      { "heading": "Highlights", "ja": "ニンテンドーDSソフト『ポケットモンスター ダイヤモンド・パール』を体験できる無料コーナーもあるぞ!\n巨大なジャングルが会場に出現!!", "en": "There's also a free corner where you can try the Nintendo DS games Pokémon Diamond and Pearl!\nA giant jungle appears at the venue!!" },
+      { "heading": "Dates and venues", "ja": "7.20（木）-7.23（日） ポートメッセなごや 3号館\n8.3（木）-8.7（月） 京セラドーム大阪\n8.11（金）-8.20（日） パシフィコ横浜\n8.29（火）-9.3（日） 幕張メッセ", "en": "July 20 (Thu) – July 23 (Sun): Port Messe Nagoya, Hall 3\nAugust 3 (Thu) – August 7 (Mon): Kyocera Dome Osaka\nAugust 11 (Fri) – August 20 (Sun): Pacifico Yokohama\nAugust 29 (Tue) – September 3 (Sun): Makuhari Messe" },
+      { "heading": "Hours and organizers", "ja": "時間:9:00〜17:00 ※最終受付16:30予定\n主催:テレビ東京　後援:株式会社ポケモン　協賛:株式会社バンダイ、株式会社タカラトミー、株式会社スクウェア・エニックス", "en": "Hours: 9:00–17:00 (last entry planned for 16:30)\nOrganizer: TV Tokyo. Support: The Pokémon Company. Sponsors: Bandai, Takara Tomy, Square Enix." }
+      ] },
+    { "name": "Back", "width": 1400, "height": 1932,
+      "summary": "The back is a guide to the venue. It covers seven paid attractions, from Lucario's volcano to Jirachi's night sky, and a free zone with a stage, a Pokémon Center shop and a Celebi giveaway for Game Boy Advance games. The advance set ticket came with a Poké Ball holder and one of two jumbo cards: Tyranitar ex or Gardevoir ex. An ad for the movie Pokémon Ranger and the Temple of the Sea runs along the bottom.",
+      "altJa": "Back of the Japanese Pokémon Jungle Tours 2006 flyer: venue map, seven attractions, Celebi giveaway, ticket prices and an ad for the 2006 Pokémon Ranger movie",
+      "altEn": "Back of the Pokémon Jungle Tours 2006 flyer translated into English, showing the attractions, free zone, Celebi giveaway and ticket prices",
+      "text": [
+      { "heading": "Jungle Zone (paid)", "ja": "7つの体験型アトラクションで、ワクワクドキドキ夏の大冒険!\n入り口で貸し出されるモンスターボールに出会ったポケモンが記憶されるよ。出会ったポケモンは会場出口で、シールプリントしてプレゼントするよ（モンスターボールは出口で回収します）。\n※1アトラクション500〜700円", "en": "7 hands-on attractions for a thrilling summer adventure!\nThe Pokémon you meet are recorded in a Poké Ball you borrow at the entrance. At the exit they're printed on stickers for you to keep (the ball is collected at the exit).\nEach attraction costs ¥500–700." },
+      { "heading": "A. Lucario", "ja": "波導の洞窟ゾーン ルカリオ 波導の火山\n地底探検へ出発!無事に帰ってこられるか!?ルカリオと力を合わせて乗り越えろ!", "en": "Aura Cavern Zone, Lucario: Volcano of Aura\nSet off on an underground expedition! Can you make it back safely? Team up with Lucario to get through!" },
+      { "heading": "B. Slowking", "ja": "静寂の滝ゾーン ヤドキング なみだの滝\nみんなの力を合わせると、本物の巨大な滝が現れる!水辺のポケモンたちに会いにきてね!", "en": "Silent Waterfall Zone, Slowking: Waterfall of Tears\nWhen everyone works together, a real, giant waterfall appears! Come and meet the waterside Pokémon!" },
+      { "heading": "C. Pikachu", "ja": "幻の神殿ゾーン ピカチュウ 3Dゴーランド!\n魔法のめがねをかけて、目の前に飛び出してくる、ポケモンたちと踊ろう!", "en": "Temple of Illusions Zone, Pikachu 3D Go-Round!\nPut on the magic glasses and dance with Pokémon that leap out in front of you!", "note": "ゴーランド is taken here as short for \"merry-go-round\"." },
+      { "heading": "D. Dugtrio", "ja": "秘宝の砂漠ゾーン ダグトリオの宝探し\n砂漠に埋められてしまった宝物を見つけ出そう!本当の宝物を見つけるのは君だ!", "en": "Hidden Treasure Desert Zone, Dugtrio's Treasure Hunt\nFind the treasure buried in the desert! You're the one who'll find the real treasure!" },
+      { "heading": "E. Articuno", "ja": "氷結の峡谷ゾーン フリーザー 氷の回廊\n氷の世界を体感しよう。雪の降る谷で、ポケモンを見つけられるかな？", "en": "Frozen Canyon Zone, Articuno: Corridor of Ice\nExperience a world of ice. Can you find the Pokémon in the snowy valley?" },
+      { "heading": "F. Torchic", "ja": "憩いの草原ゾーン アチャモの旗あげチャレンジ\n赤あげて、白さげて‥アチャモに負けるな!楽しい旗あげゲーム。", "en": "Restful Grassland Zone, Torchic's Flag-Raising Challenge\nRed flag up, white flag down… Don't lose to Torchic in this fun flag game!" },
+      { "heading": "G. Jirachi", "ja": "天空の星座ゾーン ジラーチ 夢の夜空\n星空にポケモンがいっぱい現れるよ!君はいくつ見つけられるかな？", "en": "Sky Constellation Zone, Jirachi: Night Sky of Dreams\nThe starry sky fills with Pokémon! How many can you find?" },
+      { "heading": "Food corner", "ja": "ピカレー・アチャカレー\nTVチャンピオンカレー王が作る、ここでしか食べられない特製カレーが食べられるぞ!", "en": "Pika Curry and Torchic Curry\nSpecial curry you can only eat here, made by the \"Curry King\" of TV Champion!" },
+      { "heading": "Free Zone", "ja": "ゲームコーナー ダイヤモンド・パールコーナー\n発売前のニンテンドーDSソフト『ポケットモンスター ダイヤモンド・パール』を無料で試遊体験できるコーナー。必ず体験しよう!\nステージ 『ポケットモンスター ダイヤモンド・パール』情報満載のステージ!人気のポケモンも登場!\nポケモンセンター in ジャングルツアーズ オリジナルグッズ販売コーナー\nポケモンセンターオリジナルグッズ、イベントオリジナルグッズを販売。", "en": "Game Corner, Diamond and Pearl corner\nPlay the Nintendo DS games Pokémon Diamond and Pearl for free before they go on sale. Don't miss it!\nStage: packed with Pokémon Diamond and Pearl news! Popular Pokémon appear too!\nPokémon Center in Jungle Tours, original goods shop\nPokémon Center original goods and event goods on sale." },
+      { "heading": "Celebi giveaway", "ja": "「セレビィ」をプレゼント!\nキミのGBA版「ポケットモンスター」シリーズのカートリッジに『セレビィ』をプレゼント!必要な物を持って集まれ!\n必要な物 ●GBA（またはGBA・SP）本体 ●『ポケットモンスター ルビー・サファイア・ファイアレッド・リーフグリーン・エメラルド』のいずれかのカートリッジ", "en": "Celebi giveaway!\nGet Celebi for your GBA Pokémon game! Bring what you need and come along!\nWhat you need: a GBA or GBA SP, and a Ruby, Sapphire, FireRed, LeafGreen or Emerald cartridge." },
+      { "heading": "Tickets", "ja": "前売券 ローソンチケット、ポケモンセンターで販売中 セット料金:3,200円（大人1名入場+子供1名入場+オリジナルモンスターボールホルダー+オリジナルジャンボカード+3アトラクション付）\n当日券 大人:1,300円 子供:800円（1アトラクション付） セット料金:3,400円\n※大人:中学生以上／子供:小学生以下（3歳以下は入場無料）", "en": "Advance: on sale at Lawson Ticket and Pokémon Centers. Set price ¥3,200 (entry for 1 adult and 1 child, original Poké Ball holder, original jumbo card and 3 attractions).\nSame day: adult ¥1,300, child ¥800 (1 attraction included), set ¥3,400.\nAdult: junior high age and up. Child: elementary age and under (3 and under free)." },
+      { "heading": "Movie ad", "ja": "劇場版ポケットモンスター アドバンスジェネレーション ポケモンレンジャーと蒼海の王子 マナフィ\n7月15日（土）全国東宝系ロードショー", "en": "Pokémon the Movie: Advanced Generation, \"Pokémon Ranger and the Temple of the Sea\"\nIn Toho theaters across Japan from Saturday, July 15.", "note": "this uses the movie's official English title. The Japanese title means \"Pokémon Ranger and the Prince of the Sea: Manaphy\"." }
+      ] }
+  ]
+}

@@ -44,27 +44,27 @@
 
   <!-- Link preview when the site is shared in texts / DMs / social -->
 
-  <link rel="stylesheet" href="styles.css?v=90" />
+  <link rel="stylesheet" href="styles.css?v=91" />
   <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/bebas-neue-latin.woff2" as="font" type="font/woff2" crossorigin />
   <!-- Start loading the page scripts (at the end of <body>) right away, so the feedback badge,
        stock drop and Instagram sections appear together instead of pushing the shop down on
        slow phone connections. -->
-  <link rel="preload" href="app.js?v=90" as="script" />
-  <link rel="preload" href="instagram-feed.js?v=90" as="script" />
-  <link rel="preload" href="instagram.js?v=90" as="script" />
+  <link rel="preload" href="app.js?v=91" as="script" />
+  <link rel="preload" href="instagram-feed.js?v=91" as="script" />
+  <link rel="preload" href="instagram.js?v=91" as="script" />
   <link rel="preconnect" href="https://i.ebayimg.com" />
   <!-- The banner logo is the biggest thing on the first screen: fetch it first. -->
   <link rel="preload" href="logo-art.png" as="image" fetchpriority="high" />
   <!-- items.html is a copy of this page (made when the site is built): there it shows
        only the shop, without the logo banner, stock drop and Instagram sections -->
-  <script src="view-mode.js?v=90"></script>
-  <script src="config.js?v=90"></script>
-  <script src="ig-note.js?v=90" defer></script>
-  <script src="listings.js?v=90"></script>
-  <script src="tags.js?v=90"></script>
-  <script src="drop-feed.js?v=90"></script>
-  <script src="analytics.js?v=90" defer></script>
+  <script src="view-mode.js?v=91"></script>
+  <script src="config.js?v=91"></script>
+  <script src="ig-note.js?v=91" defer></script>
+  <script src="listings.js?v=91"></script>
+  <script src="tags.js?v=91"></script>
+  <script src="drop-feed.js?v=91"></script>
+  <script src="analytics.js?v=91" defer></script>
 </head>
 <body>
   <header class="top">
@@ -221,7 +221,7 @@
       </a>
       <p>Items are also listed on eBay and may sell there first. Message me to confirm availability.</p>
       <p id="updated"></p>
-      <p class="foot-links"><a href="drop.html">Stock Drop</a> · <a href="about.html">About</a> · <a href="faq.html">FAQ</a> · <a href="privacy.html">Privacy Notice</a> · <a href="terms.html">Terms of Sale</a></p>
+      <p class="foot-links"><a href="drop.html">Stock Drop</a> · <a href="archive/">Archive</a> · <a href="about.html">About</a> · <a href="faq.html">FAQ</a> · <a href="privacy.html">Privacy Notice</a> · <a href="terms.html">Terms of Sale</a></p>
       <p class="foot-tm">Pok&eacute;mon and related names are trademarks of Nintendo, Creatures Inc. and GAME FREAK inc. MSTRDARTCG is an independent seller and is not affiliated with or endorsed by them.</p>
     </div>
   </footer>
@@ -322,6 +322,9 @@
       <li><a href="drop.html" id="menu-drop">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="9" cy="10" r="2" fill="currentColor"/><path d="M5 17l5-5 3 3 2.5-2.5L19 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>
         Latest Stock Drop <small>Group photos · ask for prices</small></a></li>
+      <li><a href="archive/" id="menu-archive">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8.5L19 8v12.5H6z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M9.5 12h6M9.5 16h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        Flyer Archive <small>Old Japanese flyers, translated</small></a></li>
       <li><button type="button" id="menu-favs">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.3C1.6 7.8 3.9 4.5 7.3 4.5c2 0 3.6 1.1 4.7 2.7 1.1-1.6 2.7-2.7 4.7-2.7 3.4 0 5.7 3.3 4.5 6.7-1.7 4.7-9.2 9.3-9.2 9.3z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>
         Favorites <small>Items you've saved</small></button></li>
@@ -415,8 +418,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="app.js?v=90"></script>
-  <script src="instagram-feed.js?v=90"></script>
-  <script src="instagram.js?v=90"></script>
+  <script src="app.js?v=91"></script>
+  <script src="instagram-feed.js?v=91"></script>
+  <script src="instagram.js?v=91"></script>
 </body>
 </html>

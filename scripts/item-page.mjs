@@ -131,7 +131,7 @@ export function renderItemPage(it, cfg, version) {
   <footer class="foot">
     <div class="wrap">
       <p>Items are also listed on eBay and may sell there first. Message me to confirm availability.</p>
-      <p><a href="/">${esc(name)} Home</a> · <a href="/drop.html">Stock Drop</a> · <a href="/about.html">About</a> · <a href="/faq.html">FAQ</a> · <a href="/privacy.html">Privacy Notice</a> · <a href="/terms.html">Terms of Sale</a></p>
+      <p><a href="/">${esc(name)} Home</a> · <a href="/drop.html">Stock Drop</a> · <a href="/archive/">Archive</a> · <a href="/about.html">About</a> · <a href="/faq.html">FAQ</a> · <a href="/privacy.html">Privacy Notice</a> · <a href="/terms.html">Terms of Sale</a></p>
       <p class="foot-tm">Pok&eacute;mon and related names are trademarks of Nintendo, Creatures Inc. and GAME FREAK inc. ${esc(name)} is an independent seller and is not affiliated with or endorsed by them.</p>
     </div>
   </footer>
@@ -140,13 +140,13 @@ export function renderItemPage(it, cfg, version) {
 `;
 }
 
-// extra: [{ path, freq, pri, lastmod }] for the archive pages
+// extra: [{ path, freq, pri, lastmod, images: [paths] }] for the archive pages; the images help Google Images find the scans
 export function renderSitemap(items, extra = []) {
   const day = (s) => (s ? String(s).slice(0, 10) : "");
-  const entry = (loc, freq, pri, lastmod) =>
-    `  <url>\n    <loc>${esc(loc)}</loc>\n${lastmod ? `    <lastmod>${lastmod}</lastmod>\n` : ""}    <changefreq>${freq}</changefreq>\n    <priority>${pri}</priority>\n  </url>`;
+  const entry = (loc, freq, pri, lastmod, images = []) =>
+    `  <url>\n    <loc>${esc(loc)}</loc>\n${lastmod ? `    <lastmod>${lastmod}</lastmod>\n` : ""}    <changefreq>${freq}</changefreq>\n    <priority>${pri}</priority>\n${images.map((im) => `    <image:image><image:loc>${esc(SITE + im)}</image:loc></image:image>\n`).join("")}  </url>`;
   return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${[
     entry(SITE + "/", "daily", "1.0"),
     entry(SITE + "/items.html", "daily", "0.9"),
@@ -155,7 +155,7 @@ ${[
     entry(SITE + "/faq.html", "monthly", "0.5"),
     entry(SITE + "/privacy.html", "yearly", "0.2"),
     entry(SITE + "/terms.html", "yearly", "0.2"),
-    ...extra.map((x) => entry(SITE + x.path, x.freq, x.pri, day(x.lastmod))),
+    ...extra.map((x) => entry(SITE + x.path, x.freq, x.pri, day(x.lastmod), x.images)),
     ...items.map((it) => entry(SITE + itemPath(it), "weekly", "0.7", day(it.listedAt))),
   ].join("\n")}
 </urlset>

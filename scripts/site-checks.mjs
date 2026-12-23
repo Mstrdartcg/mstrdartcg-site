@@ -196,11 +196,16 @@ export function runChecks(files, options = {}) {
   if (options.expectPins && !pinsBuilt) warnings.push("The Pinterest pin images weren't built this run (see the \"Build Pinterest pins\" step). Pins already scheduled in Pinterest may be missing their picture until a run builds them.");
   else if (pinsBuilt) notes.push(`Pinterest: ${Object.keys(files).filter((f) => /^pins\/[^/]+\.jpg$/.test(f)).length} pin images.`);
 
-  // ---- 9. Archive pages (archive/*.json -> site/archive/): section 4 already checks their links and scans ----
+  // ---- 9. Archive pages (archive/*.json -> site/archive/): section 4 already checks their links ----
   const arc = Object.keys(files).filter((f) => /^archive\/[^/]+\.html$/.test(f) && f !== "archive/index.html");
   if (arc.length) {
     notes.push(`Archive: ${arc.length} pages.`);
-    for (const f of arc) if (!sitemap.includes(`/${f}</loc>`)) errors.push(`sitemap.xml is missing ${f}.`);
+    for (const f of arc) {
+      if (!sitemap.includes(`/${f}</loc>`)) errors.push(`sitemap.xml is missing ${f}.`);
+      for (const [, set] of files[f].matchAll(/\ssrcset="([^"]*)"/g)) {
+        for (const src of set.split(",").map((x) => x.trim().split(" ")[0].replace(/^\//, ""))) if (!(src in files)) errors.push(`${f} uses ${src}, which doesn't exist.`);
+      }
+    }
   }
 
   return { errors, warnings, notes };

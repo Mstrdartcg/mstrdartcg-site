@@ -7,7 +7,7 @@
 import { readFile, readdir, writeFile, mkdir, rm } from "node:fs/promises";
 import vm from "node:vm";
 import { renderItemPage, renderSitemap } from "./item-page.mjs";
-import { archivePath, entryProblems, renderArchiveIndex, renderArchivePage } from "./archive-page.mjs";
+import { archiveImages, archivePath, entryProblems, renderArchiveIndex, renderArchivePage } from "./archive-page.mjs";
 
 const site = new URL("../site/", import.meta.url);
 
@@ -43,7 +43,8 @@ for (const f of (await readdir(entriesDir).catch(() => [])).filter((n) => n.ends
   if (problems.length) throw new Error(`archive/${f}: ${problems.join(", ")}`);
   entries.push(e);
 }
-entries.sort((a, b) => b.added.localeCompare(a.added) || a.slug.localeCompare(b.slug));
+entries.sort((a, b) => b.sort.localeCompare(a.sort) || a.slug.localeCompare(b.slug)); // newest document first
+const lastChange = (e) => e.updated || e.added;
 if (entries.length) {
   const out = new URL("archive/", site);
   await mkdir(out, { recursive: true });
@@ -55,8 +56,8 @@ if (entries.length) {
 console.log(`Archive: ${entries.length} pages`);
 
 await writeFile(new URL("sitemap.xml", site), renderSitemap(items, entries.length ? [
-  { path: "/archive/", freq: "weekly", pri: "0.8", lastmod: entries[0].added },
-  ...entries.map((e) => ({ path: archivePath(e), freq: "monthly", pri: "0.7", lastmod: e.updated || e.added })),
+  { path: "/archive/", freq: "weekly", pri: "0.8", lastmod: entries.map(lastChange).sort().pop() },
+  ...entries.map((e) => ({ path: archivePath(e), freq: "monthly", pri: "0.7", lastmod: lastChange(e), images: archiveImages(e).map((im) => im.path) })),
 ] : []));
 
 // The "Individual Items" page is a copy of the home page: a script in its <head> sees the
