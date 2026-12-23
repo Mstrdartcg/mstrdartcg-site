@@ -7,7 +7,7 @@
 //   options.previousListings: the text of listings.js as it was before this run (or "")
 //   options.allowBigDrop: true to let a large fall in the listing count through
 //   options.nonPokemon: stock drop search words that need no box (scripts/drop-tag-nonpokemon.txt)
-//   options.expectPins: true on GitHub, where build-pins.mjs should have made the Pinterest feeds
+//   options.expectPins: true on GitHub, where build-pins.mjs should have made the Pinterest pins
 //
 // errors   = something visitors would see broken: publishing stops and the live site stays as it is.
 // warnings = worth a look, but the site still publishes.
@@ -191,10 +191,10 @@ export function runChecks(files, options = {}) {
     if (!nonPokemon.size) warnings.push("scripts/drop-tag-nonpokemon.txt couldn't be read, so every unboxed stock drop tag counts as missing a box.");
   }
 
-  // ---- 8. Pinterest feeds (scripts/build-pins.mjs; not built when checks run outside GitHub) ----
-  const pinFeeds = Object.keys(files).filter((f) => /^pins\/feed-[a-z]+\.xml$/.test(f));
-  if (options.expectPins && !pinFeeds.length) warnings.push("The Pinterest feeds weren't built this run (see the \"Build Pinterest pins and feeds\" step), so Pinterest gets no new pins until a run builds them.");
-  else if (pinFeeds.length) notes.push(`Pinterest: ${Object.keys(files).filter((f) => /^pins\/[^/]+\.jpg$/.test(f)).length} pin images in ${pinFeeds.length} feeds.`);
+  // ---- 8. Pinterest pin images (scripts/build-pins.mjs; not built when checks run outside GitHub) ----
+  const pinsBuilt = "pins/pins.json" in files;
+  if (options.expectPins && !pinsBuilt) warnings.push("The Pinterest pin images weren't built this run (see the \"Build Pinterest pins\" step). Pins already scheduled in Pinterest may be missing their picture until a run builds them.");
+  else if (pinsBuilt) notes.push(`Pinterest: ${Object.keys(files).filter((f) => /^pins\/[^/]+\.jpg$/.test(f)).length} pin images.`);
 
   // ---- 9. Archive pages (archive/*.json -> site/archive/): section 4 already checks their links and scans ----
   const arc = Object.keys(files).filter((f) => /^archive\/[^/]+\.html$/.test(f) && f !== "archive/index.html");

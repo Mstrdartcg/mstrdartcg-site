@@ -58,10 +58,10 @@ jobs:
       - name: Build item pages for Google
         run: node scripts/build-item-pages.mjs
 
-      # Pinterest pin images + one RSS feed per board in site/pins/ (scripts/build-pins.mjs).
-      # Pinterest reads the feeds about once a day and pins new items by itself.
-      # A problem here never stops publishing: the site check below warns instead.
-      - name: Build Pinterest pins and feeds
+      # Pinterest pin images + pins.json in site/pins/ (scripts/build-pins.mjs), used by the
+      # CSV files uploaded to Pinterest. A problem here never stops publishing: the site
+      # check below warns instead.
+      - name: Build Pinterest pins
         continue-on-error: true
         run: node scripts/build-pins.mjs
 
