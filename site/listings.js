@@ -1,6 +1,6 @@
 // Generated automatically from eBay. Do not edit by hand.
 window.LISTINGS = {
- "updatedAt": "2026-12-23T04:40:03.171Z",
+ "updatedAt": "2026-12-23T05:17:26.675Z",
  "seller": "mstrdartcg",
  "feedback": {
   "percent": 100,
@@ -13,7 +13,7 @@ window.LISTINGS = {
    "ebayPrice": 40,
    "currency": "USD",
    "condition": "New",
-   "url": "https://www.ebay.com/itm/188667005850?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FsG2%2FgbDMzLAz63RKNfulbwwHL5slkeN7OiRVq3BBlBfu5mcM4d5bSBhilPwyiQwdW4S6%2FsWmJI4W0wpINWaVfco%2BMoe9mg%2BUXFfGhF%2FCk2fDCzhHccd1hUK0HXRLvcYLYlimdba8a6y7mhnPVSrp5Y0KRm%2BSn%2BMYimmysxqPZQab1IpBMd5xH%2Fr9%2BIuJflpU%3D",
+   "url": "https://www.ebay.com/itm/188667005850?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FsG2%2FgbDMzLAz63RKNfulbwwHL5slkeN7OiRVq3BBlBUjKsvdQyU2wcEMMsO%2BLLXBXJirSifh%2F7ZEwZrs10PwC2MKmnoQxCYG9eGEJdng9wA1r8vv9BJIHjYxovBDs5wf2THZ0cWfq3T6%2BaGEyYkeJF1m6MDNv7BzMHY92XcojxTiGlKxWLgfPK3Tp5g6Aw%2FY%3D",
    "image": "https://i.ebayimg.com/images/g/1yUAAeSw7dlqXUoh/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/1yUAAeSw7dlqXUoh/s-l1600.jpg",
@@ -64,7 +64,7 @@ window.LISTINGS = {
    "ebayPrice": 250,
    "currency": "USD",
    "condition": "Used",
-   "url": "https://www.ebay.com/itm/840233234050?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde9vKmP6GQ%2Fm1gaq7tQ0ZtnDj1urg1g2nJnBIfQ04SkaUqFZWtCMBUrzJ2Iq6GIKsUSS1X767xVIayAhgp3Sh2T8EZb3ESaBvdCj7nDsxynbtdlDgsBXFIt2nP3%2FrhmJ0fOA2eLXG3S%2B0VFwnxNrPcRxmjmSuvEPGGtHfHYQyLCqkhx8Fy71C%2BNxYTIM8qNqelQ%3D",
+   "url": "https://www.ebay.com/itm/840233234050?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde9vKmP6GQ%2Fm1gaq7tQ0ZtnDj1urg1g2nJnBIfQ04SkaUt0%2Foiw7BOmxdxrxJWCbSsttysUKCSmdaephy2VVE8nIS71sLbGaxsFS5TyLV71UatUMgoLE%2BhWzAv2rfW1hJJopKxIX%2BV2yXKCYSsTVjQY7JNUR4g3PmE5VzKdeoicwaWoxaipQ0I9I1noKUhmC5z4%3D",
    "image": "https://i.ebayimg.com/images/g/mqwAAeSw7DtrJg1B/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/mqwAAeSw7DtrJg1B/s-l1600.jpg",
@@ -90,7 +90,7 @@ window.LISTINGS = {
    "ebayPrice": 300,
    "currency": "USD",
    "condition": "Used",
-   "url": "https://www.ebay.com/itm/840223796575?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde9GYoOphdRPyGqBf2oOSVMCfujlpHDS13%2BYujy%2B0%2Fw7k4aSQHU3D3j1p%2FyrDKtSVcL8P%2BhVo8LOf8Cxt49n7Fo1QLILPdAgbureTe1Nxsr15bYXvJRsfJ7rIe9eEzMv5HngUrCko%2BjBVWGL3NQeAou8N6SRuEQafEbmtf%2FHUGysKyGmwg2FBZt5HCFbb5FwCio%3D",
+   "url": "https://www.ebay.com/itm/840223796575?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde9GYoOphdRPyGqBf2oOSVMCfujlpHDS13%2BYujy%2B0%2Fw7k3fa59ceGqjFQyN78MKjBAqQNJRwHrtv4pHsaR0UneVmntFxDcP7tF%2BItn1xrYeQrdDidQ9eXIiH3SiaSbs0SBNYKSuerh1Edsww0MGg9ET7%2Bny63nvcj58JuKv81Ur7Zfbimnkq62rkP9%2FpGfw6xoU%3D",
    "image": "https://i.ebayimg.com/images/g/1YkAAeSwJF9rIZAm/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/1YkAAeSwJF9rIZAm/s-l1600.jpg",
@@ -123,7 +123,7 @@ window.LISTINGS = {
    "ebayPrice": 80,
    "currency": "USD",
    "condition": "Used",
-   "url": "https://www.ebay.com/itm/840233171843?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde96i278drz0Un4SKoXKXoW4uK1fqIUTPgX3iFXS3Ing4f95zCr3YK6vcRrZbRj5UNhzqFSZa0kOkTb9%2BsvI8ao6lLbgF%2B%2BOEWdJDdmJse%2FFtnc2K%2FD2lpbkAMu2cHDcRt9sVjY1VRi1MKeW3sKqLtCifhvWWBfnXWdszmpxLtiXhr0UXFHYEMN2f3gmsx2GQS8%3D",
+   "url": "https://www.ebay.com/itm/840233171843?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde96i278drz0Un4SKoXKXoW4uK1fqIUTPgX3iFXS3Ing4cv55GeXBk5QgmtE5qxRwJZL40RGgURCsHQi2ds8AQALdynt2ExnnNRbmOsv0DvOKySlwsRiOQBGzZ6Aq%2Fgpp0WfFuYSByVX9q%2BOf0b6VGmjrX%2Fu0VehuQc%2BFsc81WZkHm7c9T0fKW84Ma0HMQdbWgQ%3D",
    "image": "https://i.ebayimg.com/images/g/XTcAAeSwyq5rJgQO/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/XTcAAeSwyq5rJgQO/s-l1600.jpg",
@@ -148,7 +148,7 @@ window.LISTINGS = {
    "ebayPrice": 300,
    "currency": "USD",
    "condition": "Used",
-   "url": "https://www.ebay.com/itm/840223794377?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2BFWVlySaYv9VEutd9XTyQEmdMoVjjFjaBxPoLd0YoXrqoLwxJNUcqn%2Fi3E5u1UkiFPqt6rbODQT85e7Fd1nqn2Sti0kqHvRfq9wXxXjpCKQxvJ5nspyrL%2BpFVvNVXH7QcBeDYj4F58Z60b0jzS9kCEgn4Y9VImy2bzoaz%2FsOLmNciBulMZ%2BEEn2%2FO18NyEqeI%3D",
+   "url": "https://www.ebay.com/itm/840223794377?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2BFWVlySaYv9VEutd9XTyQEmdMoVjjFjaBxPoLd0YoXrv3rqREEYQZID2VYGIJh3wsvHdWNwgazlx%2F7gwUgmhUJk2nqm25oWMxPEQCK%2BeJG2wJDlHZ%2BBqJmxQ5NnhXimqLtuUc%2FglrQhBcYPztv5qLBe8gvSozjpFeZxuxLuy5d802kS1lzGtuJhIp2Hp1xPWI%3D",
    "image": "https://i.ebayimg.com/images/g/B3gAAeSwAIlrIY93/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/B3gAAeSwAIlrIY93/s-l1600.jpg",
@@ -182,7 +182,7 @@ window.LISTINGS = {
    "ebayPrice": 450,
    "currency": "USD",
    "condition": "Used",
-   "url": "https://www.ebay.com/itm/840223759736?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde9ONUPxFIJmf1hH5TgTrMgV24nObJroSyCkViRVL55qt3Uu0AbyH9pyunO34f%2B0PpCN6AmuULSjlrzLDDXQo6leRnpBigWytpWZPEyNeS51KZb%2FIPatFzREpFVrcJLtHkmW1BqjjOILL7vOn6cRVllUV30RZNypNXq%2BL6tANJfMZWvujeYJKMPQIZz4ssHfCLs%3D",
+   "url": "https://www.ebay.com/itm/840223759736?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde9ONUPxFIJmf1hH5TgTrMgV24nObJroSyCkViRVL55qt5F0r1oEdu6ffYlBNcJjuObjMUE%2FXPjUcsqOtV77lNWXSId%2BDkw21ldBbpZ0CUqIW078n9hBHOxu%2BMX%2B1U0G%2BP2vA9S6ovKviz%2F8nSAXoh0ZvUyrs4nKeO66m%2BOMUAdo4EChy8b6nCePaGbkxFh1dns%3D",
    "image": "https://i.ebayimg.com/images/g/sxsAAeSwJOdrIYvP/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/sxsAAeSwJOdrIYvP/s-l1600.jpg",
@@ -202,12 +202,45 @@ window.LISTINGS = {
    }
   },
   {
+   "id": "840233166058",
+   "title": "1999 Pokémon Card Trainers Vol. 4 Sealed Japanese Murkrow Dark Energy Promos",
+   "ebayPrice": 200,
+   "currency": "USD",
+   "condition": "New",
+   "url": "https://www.ebay.com/itm/840233166058?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde8rDOeudOlVBYm8fjP8VWPMMLA5VjHnDcv97ynwKbeZu8NyKO6ehO6HJFdTZ371G3zGnobPzlv2ses0A4OgvWR4dvwPmDVpPI%2BTeKIc3mG%2FCGAI7vxhBkqtE5mRRxR7uiSszJ%2Bcanws4bnRmwRmbEdqFFHYGVagmOgeTXYxyN%2Fi5%2FmuemWBalNJkx6EZbE1rMw%3D",
+   "image": "https://i.ebayimg.com/images/g/VhQAAeSweyprJgIR/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/VhQAAeSweyprJgIR/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/Z~MAAeSwxbdrJgIR/s-l1600.jpg"
+   ],
+   "description": "Sealed Japanese Pokemon Trainers Magazine Volume 4. Includes both promo cards.",
+   "listedAt": "2026-12-19T04:04:24.000Z",
+   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
+   "aspects": {
+    "Attribute/MTG:Color": "Colorless",
+    "Card Size": "Standard",
+    "Set": "Neo",
+    "Character": "murkrow",
+    "Year Manufactured": "1999",
+    "Material": "Paper",
+    "Age Level": "6+",
+    "Vintage": "Yes",
+    "Brand": "Pokémon",
+    "Game": "Pokémon Trading Card Game",
+    "Language": "Japanese",
+    "Manufacturer": "Media Factory",
+    "Features": "Sealed",
+    "Finish": "Regular",
+    "Country of Origin": "Japan"
+   }
+  },
+  {
    "id": "840233149143",
    "title": "Psyduck Pokemon Card Fan Club Vol.1 Promo Sealed Old Back Vintage 1997 Japan",
    "ebayPrice": 650,
    "currency": "USD",
    "condition": "New",
-   "url": "https://www.ebay.com/itm/840233149143?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde89%2F5mojqo7MZBg2CbO%2FGDhpYBs3knd0QpIjRcf9C0dvsIrHaZOxtA8pB%2BekZVzdRTXG172DPndCyqxHv0OgE%2FE%2B3ec2ED0npIqzCnVueKd3NlGTz2ElH%2F1kKeyFPs1GiasCR4I5I4SYjrf4IDX9OuI7prQNw41RBAWL7Qtf3Qj06L%2FUcAr%2Fjou1QyfECa2p3c%3D",
+   "url": "https://www.ebay.com/itm/840233149143?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde89%2F5mojqo7MZBg2CbO%2FGDhpYBs3knd0QpIjRcf9C0dviWYt96YqvmF5hwdyPvA7bp7UoAlKPU%2BIazt2JjSbXbLXf51clmffwkzegM82CvPaKVbFHpj%2B%2BmBvKWwW%2BmP1rLAZ4VDzfkxPsK6yVwaeF5W4hHw69WaKR%2BrM6%2BYoRlu%2FRMfyXdQgINQsv3rxKhSabs%3D",
    "image": "https://i.ebayimg.com/images/g/ZdQAAeSwQQBrJgDA/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/ZdQAAeSwQQBrJgDA/s-l1600.jpg",
@@ -248,7 +281,7 @@ window.LISTINGS = {
    "ebayPrice": 250,
    "currency": "USD",
    "condition": "Used",
-   "url": "https://www.ebay.com/itm/840223666935?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde8pHx4FPMIjB7PFPefCdDxGFdZotT17Vy0wCgMDrqy2yHelcAvqmgUImWp6AZYGyh0EMmhBUIpB4jGl5wM1G4Z24Lapy6R6oaSpHxhIeYq5Ab0u0i5eDfq8742p7Hd1gBwzGxPpGLypBW03UdzK8RsjMPIHko2XeBNmPFcX7twLWq3SMLiJXF718I40WaPYEpQ%3D",
+   "url": "https://www.ebay.com/itm/840223666935?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde8pHx4FPMIjB7PFPefCdDxGFdZotT17Vy0wCgMDrqy2yP0EUw0cwMHxa%2FBPyfcV4b5xLBBP4onSFYmiI5dOWpad%2F3QASrKtOvxs0cAJfsDwbDRemlR%2BHswVnub8DwfdC6jpiNHMoBnk6MFSqJYLcIO%2BuHfI7swx64Xxp5LADQLF%2FPEhzzkzZikLTwRLmJa5IAc%3D",
    "image": "https://i.ebayimg.com/images/g/rZYAAeSwFytrIX6i/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/rZYAAeSwFytrIX6i/s-l1600.jpg",
@@ -273,7 +306,7 @@ window.LISTINGS = {
    "ebayPrice": 350,
    "currency": "USD",
    "condition": "Used",
-   "url": "https://www.ebay.com/itm/840223790733?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde9jfNPnfFjtuLiyCPM6l6khEsfW%2FUB46gdW2JIX9fRb3B%2Bk%2BwEOzM2ttbTSnIQId9mcSzOzmu%2FXOknDgExZSp%2FuqdT0%2FnC8iQWk4OBAPVAZL5xd23wPvvKQk7laWGE43UT6v6kxuoadp%2BVbLkQ1Yuse%2FpKwsrypHeqJfEgXAZN7%2F9k4bk56dS9xD9CHZqTkpkY%3D",
+   "url": "https://www.ebay.com/itm/840223790733?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde9jfNPnfFjtuLiyCPM6l6khEsfW%2FUB46gdW2JIX9fRb3LHTxP5vgbtz%2B%2Fmm4G0ruMGRXvdv4ZbaB1qgQ72a6Nxwhjq2mWVqRwD2EUODuqD%2FuNdCV0Dtv5pWwONqE3PgRnH2gZ7NKjnssTfff8PoRTxkD2AJ8UF5Fm%2Fv3t1gM5%2F3ei%2FjXdGhJAkFauF2NKqb3nw%3D",
    "image": "https://i.ebayimg.com/images/g/5BMAAeSwv9hrIY6p/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/5BMAAeSwv9hrIY6p/s-l1600.jpg",
@@ -308,7 +341,7 @@ window.LISTINGS = {
    "ebayPrice": 400,
    "currency": "USD",
    "condition": "Used",
-   "url": "https://www.ebay.com/itm/840223646155?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2BlrOJrmFwdDjWoU1I3ixgPzvJko3%2FtEWwDJpmaio0CkHnWcWq%2BgjLWI8%2Bh8rzELlyiYmj9YDR8SyPXuYMltBxgHf20rC40Bz7AehhgAJzjGugUevFUplYWQgL8SyqLGIPiPaFu1qJKO9iKquQhUi2ewP8qN4CqSha6S5PAQxel6qZiF5IidRLQoG9x69ur%2BOo%3D",
+   "url": "https://www.ebay.com/itm/840223646155?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2BlrOJrmFwdDjWoU1I3ixgPzvJko3%2FtEWwDJpmaio0CkKUfvNjlJE9vNUexJTpVgfwCfxzExO2K1KgI7XXnyCXdK6jns4Qcdf8uEbspDwkcyLC7tMYpoqpZ2JVSrl5I7%2B%2FTkVtwPYuPIOPyraisAovNDRfyl5V2GCoMOW0UiQEruJYu6Nr9nHmWcOyLCM0c1Mo%3D",
    "image": "https://i.ebayimg.com/images/g/bTEAAeSwD5RrIXqt/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/bTEAAeSwD5RrIXqt/s-l1600.jpg",
@@ -329,45 +362,12 @@ window.LISTINGS = {
    }
   },
   {
-   "id": "840233166058",
-   "title": "1999 Pokémon Card Trainers Vol. 4 Sealed Japanese Murkrow Dark Energy Promos",
-   "ebayPrice": 200,
-   "currency": "USD",
-   "condition": "New",
-   "url": "https://www.ebay.com/itm/840233166058?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde8rDOeudOlVBYm8fjP8VWPMMLA5VjHnDcv97ynwKbeZu9i4%2B8chtX3jj7xDI%2FeG52GFQMW09LAU1YdOVEZzSx0nbN0ewIa4EuwbmYwgFw149Q%2FIvVBMJX5pEV4jUeZbnh8383tDUI8QYepN1CcQmfZKyZVAsO0f8xA97NsnCcPOvVlUIRCE4BLU49d63FiuY%2BQ%3D",
-   "image": "https://i.ebayimg.com/images/g/VhQAAeSweyprJgIR/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/VhQAAeSweyprJgIR/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/Z~MAAeSwxbdrJgIR/s-l1600.jpg"
-   ],
-   "description": "Sealed Japanese Pokemon Trainers Magazine Volume 4. Includes both promo cards.",
-   "listedAt": "2026-12-19T04:04:24.000Z",
-   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
-   "aspects": {
-    "Attribute/MTG:Color": "Colorless",
-    "Card Size": "Standard",
-    "Set": "Neo",
-    "Character": "murkrow",
-    "Year Manufactured": "1999",
-    "Material": "Paper",
-    "Age Level": "6+",
-    "Vintage": "Yes",
-    "Brand": "Pokémon",
-    "Game": "Pokémon Trading Card Game",
-    "Language": "Japanese",
-    "Manufacturer": "Media Factory",
-    "Features": "Sealed",
-    "Finish": "Regular",
-    "Country of Origin": "Japan"
-   }
-  },
-  {
    "id": "840233137532",
    "title": "Sealed 1999 Japanese Pokemon Trainer Fan Club Magazine Vol. 4 Raichu Promo Deck",
    "ebayPrice": 210,
    "currency": "USD",
    "condition": "New",
-   "url": "https://www.ebay.com/itm/840233137532?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde8NhHQzTGAQB%2BnrkewtCI1QU0Aul%2FssJSV8XqwewwATTj0yeiyw947wGY1oxdaAG7nX0Vb6DZbn3aF%2FcPVmZsF7eDKl6SVKL6FQWDZsKqeFY4VACrJdcnn20%2BGETlFsjGPOjuSQFthqObtK%2FOprSaq4xaXuKvaxS%2BeQ2Ka8wfE8fIdebnGLGQcOrIIO2WgCXmI%3D",
+   "url": "https://www.ebay.com/itm/840233137532?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde8NhHQzTGAQB%2BnrkewtCI1QU0Aul%2FssJSV8XqwewwATTkMtgdRjrOuVjNCbV3AvVH9apFEHBCdLUGjyD7scCjGYCbKvYGfaaduyuQUrImIp3gJW0BCBg%2F%2BF5PuNyb99bPa3cFaQVxgROy4aIQQ4qX2D7cZ5EuxWuB49fZiLFxpoJ2Y7VFr7V5dLWkkGIobpRyY%3D",
    "image": "https://i.ebayimg.com/images/g/YHQAAeSwqpNrJf~C/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/YHQAAeSwqpNrJf~C/s-l1600.jpg",
@@ -395,7 +395,7 @@ window.LISTINGS = {
    "ebayPrice": 550,
    "currency": "USD",
    "condition": "Used",
-   "url": "https://www.ebay.com/itm/840223762908?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde829CYl4HyvYzsWyM4BO5i0lz9tfYIxBZDfGlTndcj3Er7JVCkiawe%2FqL2LNnBMxx1I%2BEg9w4Sh0b4cNrrJPqFT01kI5SiwsNt3qzRF%2FUcKPZOi%2BAR9A0xhneBeqHLcSsgg2R8BJfF2VDhX7Jdu9a3d1jcJusDyvVwpyUaVKeBi5uV%2FSMQ2JjgNH1j0qIF%2BGuw%3D",
+   "url": "https://www.ebay.com/itm/840223762908?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde829CYl4HyvYzsWyM4BO5i0lz9tfYIxBZDfGlTndcj3Ernk7HjCKmYpkNziloJHO%2BoxiqsYkv5UkrtarKzRD5L9qgNt3T%2BdmL5VATfU9OKnj%2FeeTysVaZ0HWhckqFy1xKVgtVeBKNHa%2Bve02exH%2FqN%2B%2BzVCsWJwbUWr26DzwTmn13tcX9oxfFDZLPNkzDqVwhI%3D",
    "image": "https://i.ebayimg.com/images/g/u~MAAeSwl~RrIYy~/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/u~MAAeSwl~RrIYy~/s-l1600.jpg",
@@ -412,6 +412,163 @@ window.LISTINGS = {
     "Author": "NA",
     "Franchise": "Pokémon",
     "Country of Origin": "Japan"
+   }
+  },
+  {
+   "id": "840233238888",
+   "title": "Pokemon Card Trainers Magazine Vol.3 1999 Magazine No Card",
+   "ebayPrice": 200,
+   "currency": "USD",
+   "condition": "Used",
+   "url": "https://www.ebay.com/itm/840233238888?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2BBjw0VzFbmXFMVdJO6FBX4G2YLFj23WHks5VyEILAviKwWgFPWmQhICe%2BlxGAWzN%2FlISNinYwS7rG9lr18AfBetMMBt1cZyr62OCVu%2Flw1IrGmFy%2BsrVYUUiloiahbj7Cn0%2BsWVestsyq0DG%2BcssD02iqi%2BIn0pIkBN6Vmu2LpfMFFI%2FHKEiS1GNPaX2vy92I%3D",
+   "image": "https://i.ebayimg.com/images/g/oW8AAeSw2BprJg6c/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/oW8AAeSw2BprJg6c/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/iysAAeSwqqxrJg6c/s-l1600.jpg"
+   ],
+   "description": "No card attached, booklet only.",
+   "listedAt": "2026-12-19T04:57:35.000Z",
+   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
+   "aspects": {
+    "Brand": "pokemon",
+    "Language": "NA",
+    "Character": "pikachu",
+    "Book Title": "Pokemon Card Trainers 1999 Vol.1",
+    "Author": "NA",
+    "Material": "Paper",
+    "Franchise": "Pokémon",
+    "Country of Origin": "Japan"
+   }
+  },
+  {
+   "id": "840223773559",
+   "title": "Pokémon Card Challenge Passport Battle Road 2002",
+   "ebayPrice": 75,
+   "currency": "USD",
+   "condition": "Used",
+   "url": "https://www.ebay.com/itm/840223773559?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2BCieH0TRYDvglvh1GOyRu68PB%2FMuckRVPI3HM8rUQY9ha3nOWLuqY0bHWpiNimFPIDZRPXhbfjSyP70l9jTZmlSjUz--FASGTKv7%2FDJRKrXVieENpRpo%2F%2B7K5OivuxQzTJuwMyadCRvQFRKuJZxT%2F2ZgWsP4p4%2Fcgm6C400DRnB1cz%2FeOnLKXpHjzjzBOcwcM%3D",
+   "image": "https://i.ebayimg.com/images/g/2PkAAeSw3bZrIY2y/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/2PkAAeSw3bZrIY2y/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/sp8AAeSw9SBrIY2y/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/78EAAeSw-YlrIY2z/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/5pEAAeSw~htrIY20/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/01wAAeSwgeNrIY21/s-l1600.jpg"
+   ],
+   "description": "Unused Japanese Challenge Passport, published 2002.",
+   "listedAt": "2026-12-15T18:58:37.000Z",
+   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
+   "aspects": {
+    "Convention/Event": "Battle Road 2002",
+    "Signed": "No",
+    "Color": "Silver",
+    "Material": "Paper",
+    "Year Manufactured": "2002",
+    "Franchise": "Pokémon",
+    "Brand": "Pokémon",
+    "Type": "Challenge Passport",
+    "Unit Type": "Unit",
+    "Language": "Japanese",
+    "Theme": "Video Games",
+    "Unit Quantity": "1"
+   }
+  },
+  {
+   "id": "840233236048",
+   "title": "Pokemon Card Trainers Magazine Vol.2 1999 Magazine No Card",
+   "ebayPrice": 175,
+   "currency": "USD",
+   "condition": "Used",
+   "url": "https://www.ebay.com/itm/840233236048?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2F2Ya1t7mj13tyMmkf09vJA9rl8hZ9LX0bHlkbnhFEZY0DLfZ%2BE0qMndJHcfKuErk%2B8%2FAvhQemhchw06ZdWqcpsUmfwhSaUA5zI9YUu1fl1ErLYalbhoEW5lFKfU99Xe7JpOwhuw%2Fdfyj%2BW9YnoxNhiKlSt9nnYd%2F2EB6ZT41UmVbO09Kjyx6qk3iKiiIEDehM%3D",
+   "image": "https://i.ebayimg.com/images/g/iAUAAeSw4NtrJg3e/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/iAUAAeSw4NtrJg3e/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/nOsAAeSwEgprJg3e/s-l1600.jpg"
+   ],
+   "description": "No card attached, booklet only.",
+   "listedAt": "2026-12-19T04:54:27.000Z",
+   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
+   "aspects": {
+    "Brand": "pokemon",
+    "Language": "NA",
+    "Character": "pikachu",
+    "Book Title": "Pokemon Card Trainers 1999 Vol.1",
+    "Author": "NA",
+    "Material": "Paper",
+    "Franchise": "Pokémon",
+    "Country of Origin": "Japan"
+   }
+  },
+  {
+   "id": "840223533844",
+   "title": "Pokémon Charizard Garchomp Dialga 2009 Official Art Print",
+   "ebayPrice": 50,
+   "currency": "USD",
+   "condition": "New",
+   "url": "https://www.ebay.com/itm/840223533844?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2F9LNEvpquVz9FrtawXxSl0LoNbjiPJMTg0r69Lu9%2BTbWRE2kzHtIhCGIkoI7PcgyGB2wSmc4%2B278LWIAWAwMa7Zj%2BtaRF%2F2CQW8JKE%2B3LQK4n%2BDYbIaDY3WvgS8DAYwvlX5IC%2FI335kO1ca97O4b22kBQLbvSkzYBH2XjqHc8kh29qgeAujtAMy9FYf100qKw%3D",
+   "image": "https://i.ebayimg.com/images/g/kzMAAeSw0khrIWrP/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/kzMAAeSw0khrIWrP/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/HUsAAeSwo-trIWrG/s-l1600.jpg"
+   ],
+   "description": "Officially licensed Pokémon art print of Charizard, Garchomp and Dialga",
+   "listedAt": "2026-12-15T16:34:04.000Z",
+   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
+   "aspects": {
+    "Card Size": "Standard",
+    "Type": "art print",
+    "Character": "Charizard, Garchomp, Dialga",
+    "Language": "English",
+    "Manufacturer": "Nintendo/Creatures Inc./GAME FREAK Inc.",
+    "Year Manufactured": "2009",
+    "Genre": "Fantasy",
+    "Franchise": "Pokémon"
+   }
+  },
+  {
+   "id": "840233261534",
+   "title": "Pokemon Card Trainers Vol.6 Appendix Volume 1 Neo",
+   "ebayPrice": 100,
+   "currency": "USD",
+   "condition": "Used",
+   "url": "https://www.ebay.com/itm/840233261534",
+   "image": "https://i.ebayimg.com/images/g/jrIAAeSw~59rJg-d/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/jrIAAeSw~59rJg-d/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/jPwAAeSwd0NrJg-c/s-l1600.jpg"
+   ],
+   "description": "Pokemon Card Trainers Magazine Appendix Volume 1 Neo",
+   "listedAt": "2026-12-19T05:02:24.000Z",
+   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
+   "aspects": {
+    "Convention/Event": "NA",
+    "Card Size": "NA",
+    "Attribute/MTG:Color": "NA",
+    "Creature/Monster Type": "NA",
+    "Certification Number": "NA",
+    "HP": "NA",
+    "Cost": "NA",
+    "TV Show": "Pokémon",
+    "Graded": "NA",
+    "Language": "English",
+    "Card Name": "NA",
+    "Manufacturer": "NA",
+    "Features": "NA",
+    "Finish": "NA",
+    "Card Condition": "Very Good",
+    "Grade": "NA",
+    "Material": "Not Specified",
+    "Age Level": "NA",
+    "Defense/Toughness": "NA",
+    "Franchise": "NA",
+    "Brand": "pokemon",
+    "Attack/Power": "NA",
+    "Rarity": "NA",
+    "Game": "pokemon",
+    "Customized": "NA",
+    "Illustrator": "NA",
+    "Professional Grader": "NA",
+    "Card Number": "NA"
    }
   },
   {
@@ -459,91 +616,6 @@ window.LISTINGS = {
    }
   },
   {
-   "id": "840223773559",
-   "title": "Pokémon Card Challenge Passport Battle Road 2002",
-   "ebayPrice": 75,
-   "currency": "USD",
-   "condition": "Used",
-   "url": "https://www.ebay.com/itm/840223773559?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2BCieH0TRYDvglvh1GOyRu68PB%2FMuckRVPI3HM8rUQY9jrwP6Iycnj3Tu%2Bp0O5Jv6Aq5ie7gxD9tQD7MgcZrj%2FyELhShN6VADDFEA6FBwOmjL8UnB3PhtrIOpwIcHcNDdopO8ivqjrRjpr3%2By2wDaDlJ3Pu%2BC2whh6VhpIZ5h8V3jKwIy8Tzj0ckcPZh54qjYw%3D",
-   "image": "https://i.ebayimg.com/images/g/2PkAAeSw3bZrIY2y/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/2PkAAeSw3bZrIY2y/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/sp8AAeSw9SBrIY2y/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/78EAAeSw-YlrIY2z/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/5pEAAeSw~htrIY20/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/01wAAeSwgeNrIY21/s-l1600.jpg"
-   ],
-   "description": "Unused Japanese Challenge Passport, published 2002.",
-   "listedAt": "2026-12-15T18:58:37.000Z",
-   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
-   "aspects": {
-    "Convention/Event": "Battle Road 2002",
-    "Signed": "No",
-    "Color": "Silver",
-    "Material": "Paper",
-    "Year Manufactured": "2002",
-    "Franchise": "Pokémon",
-    "Brand": "Pokémon",
-    "Type": "Challenge Passport",
-    "Unit Type": "Unit",
-    "Language": "Japanese",
-    "Theme": "Video Games",
-    "Unit Quantity": "1"
-   }
-  },
-  {
-   "id": "840233238888",
-   "title": "Pokemon Card Trainers Magazine Vol.3 1999 Magazine No Card",
-   "ebayPrice": 200,
-   "currency": "USD",
-   "condition": "Used",
-   "url": "https://www.ebay.com/itm/840233238888?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2BBjw0VzFbmXFMVdJO6FBX4G2YLFj23WHks5VyEILAviHcB4B5niO0wHCEdIaljhCwHmCM5Ml8wZt4iwxs4Db12nTY%2Bk4TKIU9a20t%2Biz04gDpf%2FyGIt1RPqVNXYI%2B3BQhkvNKi%2BZ5szubqOCw0tAPIjQL350szi%2FsTsMF4Rcu%2BOc5dpBXFwH4xU%2BMpfYWpOzQ%3D",
-   "image": "https://i.ebayimg.com/images/g/oW8AAeSw2BprJg6c/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/oW8AAeSw2BprJg6c/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/iysAAeSwqqxrJg6c/s-l1600.jpg"
-   ],
-   "description": "No card attached, booklet only.",
-   "listedAt": "2026-12-19T04:57:35.000Z",
-   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
-   "aspects": {
-    "Brand": "pokemon",
-    "Language": "NA",
-    "Character": "pikachu",
-    "Book Title": "Pokemon Card Trainers 1999 Vol.1",
-    "Author": "NA",
-    "Material": "Paper",
-    "Franchise": "Pokémon",
-    "Country of Origin": "Japan"
-   }
-  },
-  {
-   "id": "840233236048",
-   "title": "Pokemon Card Trainers Magazine Vol.2 1999 Magazine No Card",
-   "ebayPrice": 175,
-   "currency": "USD",
-   "condition": "Used",
-   "url": "https://www.ebay.com/itm/840233236048?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2F2Ya1t7mj13tyMmkf09vJA9rl8hZ9LX0bHlkbnhFEZY0anLgn1y2AP0C2MwtcKFMCGpagEsJtLW176OK1SndpwP%2B0yV%2BBYtMbWwbAWmOCO%2F8d6gi9Fvx8GQNKXLfsicJx6Fz1ZOKy5NGwSV59cSnLz03d2YuwDoy%2F2yDqG0Zt84W9PdJPl2atm%2F6oaofdFh0g%3D",
-   "image": "https://i.ebayimg.com/images/g/iAUAAeSw4NtrJg3e/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/iAUAAeSw4NtrJg3e/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/nOsAAeSwEgprJg3e/s-l1600.jpg"
-   ],
-   "description": "No card attached, booklet only.",
-   "listedAt": "2026-12-19T04:54:27.000Z",
-   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
-   "aspects": {
-    "Brand": "pokemon",
-    "Language": "NA",
-    "Character": "pikachu",
-    "Book Title": "Pokemon Card Trainers 1999 Vol.1",
-    "Author": "NA",
-    "Material": "Paper",
-    "Franchise": "Pokémon",
-    "Country of Origin": "Japan"
-   }
-  },
-  {
    "id": "840062780696",
    "title": "Pokemon Center News Celebi Gameboy Advance Advertisement Near Mint US Seller ",
    "ebayPrice": 175,
@@ -580,12 +652,49 @@ window.LISTINGS = {
    }
   },
   {
+   "id": "188873045046",
+   "title": "Pokémon Heart Gold Soul Silver Legend Suicune Entei Raikou 2009 A3 Poster FREAK",
+   "ebayPrice": 250,
+   "currency": "USD",
+   "condition": "New",
+   "url": "https://www.ebay.com/itm/188873045046",
+   "image": "https://i.ebayimg.com/images/g/ICsAAeSwc8Fql2cp/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/ICsAAeSwc8Fql2cp/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/44EAAeSwjU9ql2cp/s-l1600.jpg"
+   ],
+   "description": "New and unused heart gold soul silver poster. Item as seen in photos.",
+   "listedAt": "2026-09-02T00:02:01.000Z",
+   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
+   "aspects": {
+    "Animation Studio": "Nintendo",
+    "Movie": "Pokémon",
+    "Character": "Suicune, Entei, Raikou",
+    "Signed": "No",
+    "Color": "Multicolor",
+    "Material": "Paper",
+    "Year Manufactured": "2009",
+    "Franchise": "Pokémon Heart Gold Soul Silver",
+    "TV Show": "Pokémon",
+    "Brand": "Nintendo",
+    "Type": "Poster",
+    "Unit Type": "Unit",
+    "Language": "Japanese",
+    "Item Height": "41.6 cm",
+    "Theme": "Anime & Manga, Video Games",
+    "Features": "Limited Edition",
+    "Unit Quantity": "1",
+    "Country of Origin": "Japan",
+    "Item Width": "59 cm"
+   }
+  },
+  {
    "id": "840223637536",
    "title": "Japanese 2004 Summer Pokemon Scoop Magazine Deoxys Promo CD-ROM Rayquaza Sealed",
    "ebayPrice": 375,
    "currency": "USD",
    "condition": "New",
-   "url": "https://www.ebay.com/itm/840223637536?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde8qvR2o5OMURo9HixgwJGZEEics5pzj%2BgndVHCecPbUJ1ctaGhe8LzbJQBgOYVFfOehfRzLmcgbCzWPm0MlB7kqmG1Bqj2GaHDmJ4BQPQDR7k1FIQoG8o1u1opbfeVhwo%2F3%2FVCdOsM8NnF%2B5n8lgDXwE7m1qbxeT8z69ypW0t6TV5Pr0XrQaoRcwhpLtOKykR0%3D",
+   "url": "https://www.ebay.com/itm/840223637536?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde8qvR2o5OMURo9HixgwJGZEEics5pzj%2BgndVHCecPbUJz8lUcM4sGFZ%2FL--K3CrvSHd8NE%2B%2F3FYswd1mwXxzy4ufAtV4bDr4xoDikI1g4v7Mw4G3mVV6NeIW%2BYrOyFXmylWIdXGw%2BnDwqQsNp6PMWvrmUBbqBGr1xDwPmfGCKAru8DGGYe0rfwqYLtJ500w6q0%3D",
    "image": "https://i.ebayimg.com/images/g/kJIAAeSwuhJrIXkQ/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/kJIAAeSwuhJrIXkQ/s-l1600.jpg",
@@ -647,49 +756,12 @@ window.LISTINGS = {
    }
   },
   {
-   "id": "188873045046",
-   "title": "Pokémon Heart Gold Soul Silver Legend Suicune Entei Raikou 2009 A3 Poster FREAK",
-   "ebayPrice": 250,
-   "currency": "USD",
-   "condition": "New",
-   "url": "https://www.ebay.com/itm/188873045046",
-   "image": "https://i.ebayimg.com/images/g/ICsAAeSwc8Fql2cp/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/ICsAAeSwc8Fql2cp/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/44EAAeSwjU9ql2cp/s-l1600.jpg"
-   ],
-   "description": "New and unused heart gold soul silver poster. Item as seen in photos.",
-   "listedAt": "2026-09-02T00:02:01.000Z",
-   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
-   "aspects": {
-    "Animation Studio": "Nintendo",
-    "Movie": "Pokémon",
-    "Character": "Suicune, Entei, Raikou",
-    "Signed": "No",
-    "Color": "Multicolor",
-    "Material": "Paper",
-    "Year Manufactured": "2009",
-    "Franchise": "Pokémon Heart Gold Soul Silver",
-    "TV Show": "Pokémon",
-    "Brand": "Nintendo",
-    "Type": "Poster",
-    "Unit Type": "Unit",
-    "Language": "Japanese",
-    "Item Height": "41.6 cm",
-    "Theme": "Anime & Manga, Video Games",
-    "Features": "Limited Edition",
-    "Unit Quantity": "1",
-    "Country of Origin": "Japan",
-    "Item Width": "59 cm"
-   }
-  },
-  {
    "id": "840206304020",
    "title": "Nintendo Pokemon Crystal Game Boy Advance Japanese Advertisement Flyer",
    "ebayPrice": 50,
    "currency": "USD",
    "condition": "Used",
-   "url": "https://www.ebay.com/itm/840206304020?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FAUL9tNRR53jkkRzcQo5B0cETUOpkmQc8MToiUEBdeomlqXJtJdzNAo4n71Cq3ah%2FXPxqySBWktzORfrICdczniiLA4DRsdtCym926%2FkWamwXjLgaZx9wL60l5PRKKTSO4yFmoifP791lC31VHpc1SyOua3vKxHBqe8AhIQ46EM%2B9NwjvKXkPfl9AQvj0xrnk%3D",
+   "url": "https://www.ebay.com/itm/840206304020?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FAUL9tNRR53jkkRzcQo5B0cETUOpkmQc8MToiUEBdeooUoeIy%2FDyKmk5EOM8eXNXzlLyvHy9JHwBv4DBHloaJNd7UKt0Mt3A8nppwTvIOOcKPQglBkCqYqdwdWZw1LX%2Btk8eJ0%2Bicb3KjwAizJXJDNl%2BIhayhboOdUBWKVJYpEkp%2BVWk6BCUr2qayscvtllPU%3D",
    "image": "https://i.ebayimg.com/images/g/MgcAAeSwTVBrGXxV/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/MgcAAeSwTVBrGXxV/s-l1600.jpg",
@@ -716,7 +788,7 @@ window.LISTINGS = {
    "ebayPrice": 350,
    "currency": "USD",
    "condition": "New",
-   "url": "https://www.ebay.com/itm/840223566059?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde9EzGakPBEXpVHYzUHyBvKBtrjBXnp5tIbe3X01fajpwD3LEHzw0oLKxNXv%2Fre%2Bwer%2FQNqDC8d0r7uA08fKAmEw6QFpH8Y4i8yBTOVBrT%2Fer7hDp5wHtx%2B%2FgKGJVhAJhI0Pg0Pj7zw9UaQ2PM5ydFNxh8%2FoW1dJzk3ZUnoDX%2BD3xL0OBqLy8r3PpXNc5I4sSaA%3D",
+   "url": "https://www.ebay.com/itm/840223566059?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde9EzGakPBEXpVHYzUHyBvKBtrjBXnp5tIbe3X01fajpwC8tgJsiNWMvPynrFYbpG4Npn0Bvt3IR8xjVcVDlPhj40QCKClYnCWqv2%2BynydTCgTsXVKCMfvXcuGkqMo%2FzxlYTI0ZedshBip5AN%2BxSdIXwuOHixozGpERMcc3CJeG1PDL9Ctv4X0lhEi7J3kxtiC0%3D",
    "image": "https://i.ebayimg.com/images/g/zLsAAeSwoydrIWwX/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/zLsAAeSwoydrIWwX/s-l1600.jpg",
@@ -736,52 +808,6 @@ window.LISTINGS = {
     "Year Manufactured": "2014",
     "Franchise": "Pokémon",
     "TV Show": "Pokémon"
-   }
-  },
-  {
-   "id": "840233261534",
-   "title": "Pokemon Card Trainers Vol.6 Appendix Volume 1 Neo",
-   "ebayPrice": 100,
-   "currency": "USD",
-   "condition": "Used",
-   "url": "https://www.ebay.com/itm/840233261534",
-   "image": "https://i.ebayimg.com/images/g/jrIAAeSw~59rJg-d/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/jrIAAeSw~59rJg-d/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/jPwAAeSwd0NrJg-c/s-l1600.jpg"
-   ],
-   "description": "Pokemon Card Trainers Magazine Appendix Volume 1 Neo",
-   "listedAt": "2026-12-19T05:02:24.000Z",
-   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
-   "aspects": {
-    "Convention/Event": "NA",
-    "Card Size": "NA",
-    "Attribute/MTG:Color": "NA",
-    "Creature/Monster Type": "NA",
-    "Certification Number": "NA",
-    "HP": "NA",
-    "Cost": "NA",
-    "TV Show": "Pokémon",
-    "Graded": "NA",
-    "Language": "English",
-    "Card Name": "NA",
-    "Manufacturer": "NA",
-    "Features": "NA",
-    "Finish": "NA",
-    "Card Condition": "Very Good",
-    "Grade": "NA",
-    "Material": "Not Specified",
-    "Age Level": "NA",
-    "Defense/Toughness": "NA",
-    "Franchise": "NA",
-    "Brand": "pokemon",
-    "Attack/Power": "NA",
-    "Rarity": "NA",
-    "Game": "pokemon",
-    "Customized": "NA",
-    "Illustrator": "NA",
-    "Professional Grader": "NA",
-    "Card Number": "NA"
    }
   },
   {
@@ -907,6 +933,87 @@ window.LISTINGS = {
    }
   },
   {
+   "id": "188507704828",
+   "title": "Japanese Pokémon Sleep Promotional Family Mart Fabric Banner ",
+   "ebayPrice": 150,
+   "currency": "USD",
+   "condition": "Used",
+   "url": "https://www.ebay.com/itm/188507704828",
+   "image": "https://i.ebayimg.com/images/g/vF8AAeSwmOFqLbkw/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/vF8AAeSwmOFqLbkw/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/rvAAAeSwK3ZqLbkw/s-l1600.jpg"
+   ],
+   "description": "Japanese Pokémon fabric banner. Condition and sizing can be seen in photos provided.\n\nAny questions please ask.",
+   "listedAt": "2026-06-13T20:11:23.000Z",
+   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
+   "aspects": {
+    "Brand": "Nintendo",
+    "Language": "Japanese",
+    "Color": "White",
+    "Theme": "Anime & Manga",
+    "Year Manufactured": "2025",
+    "Material": "Fabric",
+    "Franchise": "Pokémon",
+    "TV Show": "Pokémon",
+    "Country of Origin": "Japan"
+   }
+  },
+  {
+   "id": "840223515984",
+   "title": "Pokémon Rayquaza 2009 Official Art Print",
+   "ebayPrice": 50,
+   "currency": "USD",
+   "condition": "New",
+   "url": "https://www.ebay.com/itm/840223515984?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde8lYdAdtWL%2B7jPVU5mKMLtypoDWxUlnkRw8MsZdRG3tA4MHMfqPe1gqg9amC8ORUBfmKQGkC9FRBXuRAKkRvX%2Foe5r5wKrsIsVCjftsg%2BU3dGJWFeMBGSVuydJddEgAy%2BpHmNHnucNW1I5w74RIvy0urhP7aEC4ykQFflrvIKNvbfXWAEgaUMVMbqZjY1M0zEo%3D",
+   "image": "https://i.ebayimg.com/images/g/8TIAAeSwvlRrIWlv/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/8TIAAeSwvlRrIWlv/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/DKwAAeSwzAdrIWlq/s-l1600.jpg"
+   ],
+   "description": "Officially licensed 2009 Rayquaza art print.",
+   "listedAt": "2026-12-15T16:28:33.000Z",
+   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
+   "aspects": {
+    "Character": "Rayquaza",
+    "Card Name": "Rayquaza",
+    "Manufacturer": "Nintendo Creatures Inc./GAME FREAK Inc.",
+    "Year Manufactured": "2009",
+    "Franchise": "Pokémon"
+   }
+  },
+  {
+   "id": "840223660211",
+   "title": "Pokemon Card Trainers Magazine Vol.17 Booklet Only No Cards Charmeleon Wartortle",
+   "ebayPrice": 450,
+   "currency": "USD",
+   "condition": "Used",
+   "url": "https://www.ebay.com/itm/840223660211?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde95R5K4cFFcs4pRgHrJM4eRJYlCbzBl2%2B%2B5LEZr24HGE5wOb%2Bi7TY60TqWaUTwnOg3Qju5QfR5yDp5yjEJnu3wZjxbSVhKKcWW0GCy5ES8BT04wDU8UDKClhdGyYkVs8g1skqtiuMjLdAEHHLi8IBW9%2Bms07CDc%2BD1Nlz8jvpp94j4yzH3ZTnB0sB5stw5Q9m4%3D",
+   "image": "https://i.ebayimg.com/images/g/U34AAeSwiAtrIX3X/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/U34AAeSwiAtrIX3X/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/WAMAAeSwC-xrIX3X/s-l1600.jpg"
+   ],
+   "description": "Pokemon Trainers Magazine volume 17, published 2002. No cards included.",
+   "listedAt": "2026-12-15T17:52:13.000Z",
+   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
+   "aspects": {
+    "Card Size": "Standard",
+    "Autographed": "Yes",
+    "Set": "Pokemon Trainers Vol.17 Magazine Promo",
+    "Character": "Charmeleon, Ivysaur, Wartortle",
+    "Year Manufactured": "2002",
+    "Material": "Card Stock",
+    "Vintage": "Yes",
+    "Game": "Pokémon TCG",
+    "Language": "Japanese",
+    "Card Name": "Ivysaur, Charmeleon, Wartortle",
+    "Manufacturer": "The Pokémon Company",
+    "Features": "Vintage, With Magazine",
+    "Country of Origin": "Japan"
+   }
+  },
+  {
    "id": "188840279033",
    "title": "SEALED Black Mega Rayquaza Kellogg Sticker Japan Pokemon 2015 Hoopa Movie US",
    "ebayPrice": 150,
@@ -934,113 +1041,6 @@ window.LISTINGS = {
     "Brand": "Pokemon",
     "Type": "Sticker",
     "Language": "Japanese",
-    "Country of Origin": "Japan"
-   }
-  },
-  {
-   "id": "840223533844",
-   "title": "Pokémon Charizard Garchomp Dialga 2009 Official Art Print",
-   "ebayPrice": 50,
-   "currency": "USD",
-   "condition": "New",
-   "url": "https://www.ebay.com/itm/840223533844?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2F9LNEvpquVz9FrtawXxSl0LoNbjiPJMTg0r69Lu9%2BTbe5xpxRpDrBgSo7yuPumEQff5iu24gq42Hk9BnpxD4BydjCfuuxLbOe2FL6fqM9J9yvukwXFO%2FjFfIFd17Mm0snsGiLShS7KzlvAYeeftKHtQZIDaFLx%2BrmYjJAixVfG5HZmf8dk7jQ%2FSIdB9LNxAFo%3D",
-   "image": "https://i.ebayimg.com/images/g/kzMAAeSw0khrIWrP/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/kzMAAeSw0khrIWrP/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/HUsAAeSwo-trIWrG/s-l1600.jpg"
-   ],
-   "description": "Officially licensed Pokémon art print of Charizard, Garchomp and Dialga",
-   "listedAt": "2026-12-15T16:34:04.000Z",
-   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
-   "aspects": {
-    "Card Size": "Standard",
-    "Type": "art print",
-    "Character": "Charizard, Garchomp, Dialga",
-    "Language": "English",
-    "Manufacturer": "Nintendo/Creatures Inc./GAME FREAK Inc.",
-    "Year Manufactured": "2009",
-    "Genre": "Fantasy",
-    "Franchise": "Pokémon"
-   }
-  },
-  {
-   "id": "840223515984",
-   "title": "Pokémon Rayquaza 2009 Official Art Print",
-   "ebayPrice": 50,
-   "currency": "USD",
-   "condition": "New",
-   "url": "https://www.ebay.com/itm/840223515984?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde8lYdAdtWL%2B7jPVU5mKMLtypoDWxUlnkRw8MsZdRG3tAwOlI245Zpc1fTtxLRjDgbMB2pAyxzetP1KtW%2BKFIeNZwxHKZPuC8mHFpp37%2FWLvJh1RqhxkgqbJKesG6lyIkxRKG0E49RIJlvHpCHI6u%2F5Chwqpf6849FkD7jW66MTrqaCJhRrpsewHXCpiy4JxBAM%3D",
-   "image": "https://i.ebayimg.com/images/g/8TIAAeSwvlRrIWlv/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/8TIAAeSwvlRrIWlv/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/DKwAAeSwzAdrIWlq/s-l1600.jpg"
-   ],
-   "description": "Officially licensed 2009 Rayquaza art print.",
-   "listedAt": "2026-12-15T16:28:33.000Z",
-   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
-   "aspects": {
-    "Character": "Rayquaza",
-    "Card Name": "Rayquaza",
-    "Manufacturer": "Nintendo Creatures Inc./GAME FREAK Inc.",
-    "Year Manufactured": "2009",
-    "Franchise": "Pokémon"
-   }
-  },
-  {
-   "id": "840223660211",
-   "title": "Pokemon Card Trainers Magazine Vol.17 Booklet Only No Cards Charmeleon Wartortle",
-   "ebayPrice": 450,
-   "currency": "USD",
-   "condition": "Used",
-   "url": "https://www.ebay.com/itm/840223660211?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde95R5K4cFFcs4pRgHrJM4eRJYlCbzBl2%2B%2B5LEZr24HGE5NDASskeZpXgaBke85HHOUAEgISBccGXefqcEZpQp0S28MqOHRbJG0QfDr%2BUpPZlBNYozfs58emv98AmBwChirh0dnrBUP2h%2BCZd57JhDMTGONiORcpcx4iP1BPX1LTmDuelB43uoOjzHKVuloXTUE%3D",
-   "image": "https://i.ebayimg.com/images/g/U34AAeSwiAtrIX3X/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/U34AAeSwiAtrIX3X/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/WAMAAeSwC-xrIX3X/s-l1600.jpg"
-   ],
-   "description": "Pokemon Trainers Magazine volume 17, published 2002. No cards included.",
-   "listedAt": "2026-12-15T17:52:13.000Z",
-   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
-   "aspects": {
-    "Card Size": "Standard",
-    "Autographed": "Yes",
-    "Set": "Pokemon Trainers Vol.17 Magazine Promo",
-    "Character": "Charmeleon, Ivysaur, Wartortle",
-    "Year Manufactured": "2002",
-    "Material": "Card Stock",
-    "Vintage": "Yes",
-    "Game": "Pokémon TCG",
-    "Language": "Japanese",
-    "Card Name": "Ivysaur, Charmeleon, Wartortle",
-    "Manufacturer": "The Pokémon Company",
-    "Features": "Vintage, With Magazine",
-    "Country of Origin": "Japan"
-   }
-  },
-  {
-   "id": "188507704828",
-   "title": "Japanese Pokémon Sleep Promotional Family Mart Fabric Banner ",
-   "ebayPrice": 150,
-   "currency": "USD",
-   "condition": "Used",
-   "url": "https://www.ebay.com/itm/188507704828",
-   "image": "https://i.ebayimg.com/images/g/vF8AAeSwmOFqLbkw/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/vF8AAeSwmOFqLbkw/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/rvAAAeSwK3ZqLbkw/s-l1600.jpg"
-   ],
-   "description": "Japanese Pokémon fabric banner. Condition and sizing can be seen in photos provided.\n\nAny questions please ask.",
-   "listedAt": "2026-06-13T20:11:23.000Z",
-   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
-   "aspects": {
-    "Brand": "Nintendo",
-    "Language": "Japanese",
-    "Color": "White",
-    "Theme": "Anime & Manga",
-    "Year Manufactured": "2025",
-    "Material": "Fabric",
-    "Franchise": "Pokémon",
-    "TV Show": "Pokémon",
     "Country of Origin": "Japan"
    }
   },
@@ -1077,7 +1077,7 @@ window.LISTINGS = {
    "ebayPrice": 2000,
    "currency": "USD",
    "condition": "New",
-   "url": "https://www.ebay.com/itm/840233190716?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde8u35kmoWZ8uDbV6BHCChrYFjysr1Og876V5sntm0BZJGlcu%2BA8MN%2FoLDChEQKTc%2FLELVJ7M8ARRRWvk3oQ%2FRqFaIfZ2tOYsibTqzvbFIXU5cKlIcuYTygbwzM5RmOhmU1ZhX01MSQYh95%2BbQo4MoPzg0TCAJaOxVzK7WTFPUCHYvU7hNID68Vky3t6rbCCotI%3D",
+   "url": "https://www.ebay.com/itm/840233190716?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde8u35kmoWZ8uDbV6BHCChrYFjysr1Og876V5sntm0BZJE%2FCjQ1LXWfl7iHNFmPgl6ajsLJRZjOjIRO6RU%2F6R5ksG0ALJsqJD2lX8MODLQAxxKaXfSnhhyMJL%2BbUvo69TcBHP8LC%2FVvBWicm%2F4G1bCGGrTsSDUOotmYCQ%2BYKHnZSPCwkobnTNz%2BqcrSOjGj0vW4%3D",
    "image": "https://i.ebayimg.com/images/g/g3oAAeSwZXZrJgbc/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/g3oAAeSwZXZrJgbc/s-l1600.jpg",
@@ -1185,6 +1185,34 @@ window.LISTINGS = {
    }
   },
   {
+   "id": "188507645599",
+   "title": "Japanese Pokémon: Arceus and the Jewel of Life Fabric 7 Eleven Banner Pair",
+   "ebayPrice": 700,
+   "currency": "USD",
+   "condition": "Used",
+   "url": "https://www.ebay.com/itm/188507645599",
+   "image": "https://i.ebayimg.com/images/g/thsAAeSw2bRqLbNj/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/thsAAeSw2bRqLbNj/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/0vUAAeSwuPFqLbNj/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/yXoAAeSwh05qLbNk/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/YR0AAeSw6tJqLbNk/s-l1600.jpg"
+   ],
+   "description": "Japanese Pokémon fabric banner pair advertised at 7 eleven stores. Condition and sizing can be seen in photos provided.\n\nAny questions please ask.",
+   "listedAt": "2026-06-13T19:50:14.000Z",
+   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
+   "aspects": {
+    "Material": "Fabric",
+    "Movie": "Pokémon: Arceus and the Jewel of Life",
+    "Brand": "Nintendo",
+    "Language": "Japanese",
+    "Theme": "Anime & Manga",
+    "Franchise": "Pokémon",
+    "TV Show": "Pokémon",
+    "Country of Origin": "Japan"
+   }
+  },
+  {
    "id": "188020762138",
    "title": "NEW Vintage Pikachu Shop-Pro Ceramic Coin Bank Pokemon Japanese ",
    "ebayPrice": 45,
@@ -1237,34 +1265,6 @@ window.LISTINGS = {
    }
   },
   {
-   "id": "188507645599",
-   "title": "Japanese Pokémon: Arceus and the Jewel of Life Fabric 7 Eleven Banner Pair",
-   "ebayPrice": 700,
-   "currency": "USD",
-   "condition": "Used",
-   "url": "https://www.ebay.com/itm/188507645599",
-   "image": "https://i.ebayimg.com/images/g/thsAAeSw2bRqLbNj/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/thsAAeSw2bRqLbNj/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/0vUAAeSwuPFqLbNj/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/yXoAAeSwh05qLbNk/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/YR0AAeSw6tJqLbNk/s-l1600.jpg"
-   ],
-   "description": "Japanese Pokémon fabric banner pair advertised at 7 eleven stores. Condition and sizing can be seen in photos provided.\n\nAny questions please ask.",
-   "listedAt": "2026-06-13T19:50:14.000Z",
-   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
-   "aspects": {
-    "Material": "Fabric",
-    "Movie": "Pokémon: Arceus and the Jewel of Life",
-    "Brand": "Nintendo",
-    "Language": "Japanese",
-    "Theme": "Anime & Manga",
-    "Franchise": "Pokémon",
-    "TV Show": "Pokémon",
-    "Country of Origin": "Japan"
-   }
-  },
-  {
    "id": "188507663522",
    "title": "Japanese Pokémon The Rise of Darkrai Dialga, Palkia Fabric 7 Eleven Banner Pair",
    "ebayPrice": 600,
@@ -1284,6 +1284,60 @@ window.LISTINGS = {
    "aspects": {
     "Brand": "Nintendo",
     "Movie": "The Rise of Darkrai (Dialga, Palkia, and Darkrai)",
+    "Language": "Japanese",
+    "Color": "White",
+    "Theme": "Anime & Manga",
+    "Material": "Fabric",
+    "Franchise": "Pokémon",
+    "TV Show": "Pokémon",
+    "Country of Origin": "Japan"
+   }
+  },
+  {
+   "id": "188166567770",
+   "title": "2011 Pokemon Gallery Ken Sugimori Collection Pokemon Center File Box Sealed",
+   "ebayPrice": 100,
+   "currency": "USD",
+   "condition": "New",
+   "url": "https://www.ebay.com/itm/188166567770",
+   "image": "https://i.ebayimg.com/images/g/dooAAeSwfbFpty6D/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/dooAAeSwfbFpty6D/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/jyAAAeSwdRtpty6D/s-l1600.jpg"
+   ],
+   "description": "Sealed, pokemon center file box from the Ken Sugimori art collection. A few different art works are currently posted. These are very hard to come by let alone sealed.",
+   "listedAt": "2026-03-15T22:11:53.000Z",
+   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
+   "aspects": {
+    "Brand": "Pokémon Center",
+    "Character": "n, zekrom",
+    "Color": "Blue",
+    "Theme": "Animation, Anime & Manga, Video Games",
+    "Year Manufactured": "2011",
+    "Material": "Paper, Plastic",
+    "Franchise": "Pokémon",
+    "TV Show": "Pokémon"
+   }
+  },
+  {
+   "id": "188507661210",
+   "title": "Japanese Pokémon Zoroark: Master of Illusions Fabric 7 Eleven Banner Pair",
+   "ebayPrice": 700,
+   "currency": "USD",
+   "condition": "Used",
+   "url": "https://www.ebay.com/itm/188507661210",
+   "image": "https://i.ebayimg.com/images/g/ykQAAeSw9tRqLbbY/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/ykQAAeSw9tRqLbbY/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/vNMAAeSw53VqLbbY/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/UacAAeSwp-1qLbba/s-l1600.jpg"
+   ],
+   "description": "Japanese Pokémon fabric banner pair advertised at 7 eleven stores. Condition and sizing can be seen in photos provided.\n\nAny questions please ask.",
+   "listedAt": "2026-06-13T20:02:17.000Z",
+   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
+   "aspects": {
+    "Brand": "Nintendo",
+    "Movie": "Zoroark: Master of Illusions",
     "Language": "Japanese",
     "Color": "White",
     "Theme": "Anime & Manga",
@@ -1322,60 +1376,6 @@ window.LISTINGS = {
    }
   },
   {
-   "id": "188507661210",
-   "title": "Japanese Pokémon Zoroark: Master of Illusions Fabric 7 Eleven Banner Pair",
-   "ebayPrice": 700,
-   "currency": "USD",
-   "condition": "Used",
-   "url": "https://www.ebay.com/itm/188507661210",
-   "image": "https://i.ebayimg.com/images/g/ykQAAeSw9tRqLbbY/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/ykQAAeSw9tRqLbbY/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/vNMAAeSw53VqLbbY/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/UacAAeSwp-1qLbba/s-l1600.jpg"
-   ],
-   "description": "Japanese Pokémon fabric banner pair advertised at 7 eleven stores. Condition and sizing can be seen in photos provided.\n\nAny questions please ask.",
-   "listedAt": "2026-06-13T20:02:17.000Z",
-   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
-   "aspects": {
-    "Brand": "Nintendo",
-    "Movie": "Zoroark: Master of Illusions",
-    "Language": "Japanese",
-    "Color": "White",
-    "Theme": "Anime & Manga",
-    "Material": "Fabric",
-    "Franchise": "Pokémon",
-    "TV Show": "Pokémon",
-    "Country of Origin": "Japan"
-   }
-  },
-  {
-   "id": "188166567770",
-   "title": "2011 Pokemon Gallery Ken Sugimori Collection Pokemon Center File Box Sealed",
-   "ebayPrice": 100,
-   "currency": "USD",
-   "condition": "New",
-   "url": "https://www.ebay.com/itm/188166567770",
-   "image": "https://i.ebayimg.com/images/g/dooAAeSwfbFpty6D/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/dooAAeSwfbFpty6D/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/jyAAAeSwdRtpty6D/s-l1600.jpg"
-   ],
-   "description": "Sealed, pokemon center file box from the Ken Sugimori art collection. A few different art works are currently posted. These are very hard to come by let alone sealed.",
-   "listedAt": "2026-03-15T22:11:53.000Z",
-   "category": "Collectibles|Animation Art & Merchandise|Animation Merchandise|Other Animation Merchandise",
-   "aspects": {
-    "Brand": "Pokémon Center",
-    "Character": "n, zekrom",
-    "Color": "Blue",
-    "Theme": "Animation, Anime & Manga, Video Games",
-    "Year Manufactured": "2011",
-    "Material": "Paper, Plastic",
-    "Franchise": "Pokémon",
-    "TV Show": "Pokémon"
-   }
-  },
-  {
    "id": "188166569296",
    "title": "2011 Pokemon Gallery Ken Sugimori Collection Pokemon Center File Box Sealed",
    "ebayPrice": 100,
@@ -1407,7 +1407,7 @@ window.LISTINGS = {
    "ebayPrice": 550,
    "currency": "USD",
    "condition": "Graded",
-   "url": "https://www.ebay.com/itm/840233217197?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde9gFCMUlOYNmIzpUN9LL%2B7NvdT4AAMfs3On7auO3cj96YP0na--FU%2BQTbOnSjET9lniTq1kPOTJgCaH8BKehwDfcJuz0J1Fx4dNsUEzTSMLuPxJEWiCGGdm5yl7Iv%2BAOfkjQNLHRngMNtzNvPYjY0bEEn%2FJGqjguIAkAxderX3b9D1bT9ceDzs2zFC4c%2BpC1aA%3D",
+   "url": "https://www.ebay.com/itm/840233217197?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde9gFCMUlOYNmIzpUN9LL%2B7NvdT4AAMfs3On7auO3cj96cDeyBmENr3xC61Mg3DbAiMYX5oNG0EXNwERnaF4FwyYFwnd9uVQtRSJr8qqjBOtGpsRGhana8YPMqyn%2B4CJWAqqK9F1DuBGzbeL3C3WXmjoH9zg2GNInjC0qEelzX6qwZztEOEVGmw80EFMjBIJE1s%3D",
    "image": "https://i.ebayimg.com/images/g/deIAAeSw9aZrJglz/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/deIAAeSw9aZrJglz/s-l1600.jpg",
@@ -1431,7 +1431,7 @@ window.LISTINGS = {
    "ebayPrice": 325,
    "currency": "USD",
    "condition": "New",
-   "url": "https://www.ebay.com/itm/840232372724?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde8MXajmpyGY96kMCnMSzmWea8CGc6z5FYiW%2BvC9r2NdZnglZW7OLCAq%2FelknRgWV5bG5P%2FxH0PaAnesy1sKdDpc9JoxVaOKPlzhmsfG3UkI7w6Wb4Y58jgHO0Hr%2BeEwyEK%2BAeJv1gmkVSdBmuqyaNIfwxOnz5uAbyO2iLpYx1522S909oJ4OLdJlE3DjxOQBHg%3D",
+   "url": "https://www.ebay.com/itm/840232372724?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde8MXajmpyGY96kMCnMSzmWea8CGc6z5FYiW%2BvC9r2NdZqcLmzosq0xg6g%2FA4pzcStHIEf5Pd%2BH%2Fk6lnwBVByB%2BGLu%2Fr5rfLTN9NQoXep1z0EzX7WjySFBrqFbBwMNJUZj%2BYkKWqcarIWDzOvoNaCq1CsIerr3qx3VFLVtwrf2%2BY1uIwZLEukaYzuZaaIZi56gc%3D",
    "image": "https://i.ebayimg.com/images/g/YuEAAeSw~5VrJah1/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/YuEAAeSw~5VrJah1/s-l1600.jpg",
@@ -1457,7 +1457,7 @@ window.LISTINGS = {
    "ebayPrice": 500,
    "currency": "USD",
    "condition": "Ungraded",
-   "url": "https://www.ebay.com/itm/840232379945?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde8IPTJ7gjpHPPesRbWih22UuMviT8sLxSbVFVJDEnyfD778lNgh1TGd2C5xSrV%2BM96Tzo26qsHrtEl2E%2Bo1ovt2hnx%2Fnj2ztEyGsF1lZZuEjtZJBvjZo82zoVtYMIwaFG8oxcKpoALwrnwCLWREC%2Fzv96xDplNQl06f7rxk3L20hX8r3V3sEOu2qlGUTgRFhpI%3D",
+   "url": "https://www.ebay.com/itm/840232379945?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde8IPTJ7gjpHPPesRbWih22UuMviT8sLxSbVFVJDEnyfD9rSv%2FcLjAk3mbDI%2BMtyifk%2F1%2FBqOS81D1dF%2BpxcZBt0erPXkKHbLBuhbrvSyaqejUf--4GDP%2Ftu%2FPGpl%2FvpnjME9vvl03GeYy4oiJt17s79T43BdpoXnIoopE%2Fm9v9p5PmRy%2FLiKuiD80DMDhp5s4M%3D",
    "image": "https://i.ebayimg.com/images/g/VMIAAeSwtsZrJao8/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/VMIAAeSwtsZrJao8/s-l1600.jpg",
@@ -1562,38 +1562,6 @@ window.LISTINGS = {
    }
   },
   {
-   "id": "840232678320",
-   "title": "PSA Graded Slowpoke Slowbro Slowking Trainers Magazine Promo Set of 3",
-   "ebayPrice": 3500,
-   "currency": "USD",
-   "condition": "Used",
-   "url": "https://www.ebay.com/itm/840232678320?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2F8xmvj3od%2FnpPpcSoYBIqQ6my5CjsCI7u3W7Y9Cf4mLGHbyxXJc70P3R01Bs4Hxmv14Z58tufTqHOsJ1fHp7q1wcOo3FwgjUVgbnP8MDHQIS9v9dbos9e%2Fsnwfh0J%2FrowbDUnkGplBUGdME%2FY4MYrujabrb4fxv1bIqi3vebchgX2zbAKKwxjtA1eMV5CMKMM%3D",
-   "image": "https://i.ebayimg.com/images/g/WBYAAeSwiMdrJci9/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/WBYAAeSwiMdrJci9/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/VFAAAeSwmwdrJci9/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/cW0AAeSw4aNrJci-/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/WE0AAeSw2VRrJci-/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/cT4AAeSwHxFrJci~/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/cfUAAeSwhHNrJcjA/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/ctkAAeSwHM5rJcjA/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/dcAAAeSwpRtrJcjB/s-l1600.jpg"
-   ],
-   "description": "Graded set of 3, slowpoke psa 10, slowbro psa 9, slowking psa 9",
-   "listedAt": "2026-12-19T00:00:51.000Z",
-   "category": "Toys & Hobbies|Collectible Card Games|CCG Mixed Card Lots",
-   "aspects": {
-    "Game": "Pokémon TCG",
-    "Set": "Trainers Magazine Vol.15 Promo",
-    "Configuration": "Pack",
-    "Language": "Japanese",
-    "Character": "Slowpoke, Slowbro, Slowking",
-    "Customized": "None",
-    "Professional Grader": "PSA",
-    "Country of Origin": "Japan"
-   }
-  },
-  {
    "id": "840065962910",
    "title": "Pokémon Pikachu Sticker Calendar 1998 Corocoro Kagemaru Himeno Japanese - March",
    "ebayPrice": 20,
@@ -1606,41 +1574,6 @@ window.LISTINGS = {
    ],
    "description": "Individual Calendar sticker illustrated by Kagemaru Himeno.",
    "listedAt": "2026-10-27T16:45:37.000Z",
-   "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
-   "aspects": {
-    "Card Size": "Japanese",
-    "Autographed": "No",
-    "Set": "Promo",
-    "Character": "Pikachu",
-    "Custom Bundle": "No",
-    "Year Manufactured": "1998",
-    "Material": "Paper",
-    "Age Level": "4+",
-    "Modified Item": "No",
-    "Rarity": "Rare",
-    "Game": "Pokémon TCG",
-    "Language": "Japanese",
-    "Illustrator": "Kagemaru Himeno",
-    "Manufacturer": "Nintendo",
-    "Features": "Promo",
-    "Card Type": "Pokémon",
-    "Country of Origin": "Japan",
-    "Character Family": "Pokemon"
-   }
-  },
-  {
-   "id": "840065970393",
-   "title": "Pokémon Pikachu Sticker Calendar 1998 Corocoro Kagemaru Himeno Japanese-February",
-   "ebayPrice": 20,
-   "currency": "USD",
-   "condition": "Ungraded",
-   "url": "https://www.ebay.com/itm/840065970393",
-   "image": "https://i.ebayimg.com/images/g/PIgAAeSwsWpq4NWl/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/PIgAAeSwsWpq4NWl/s-l1600.jpg"
-   ],
-   "description": "Individual Calendar sticker illustrated by Kagemaru Himeno.",
-   "listedAt": "2026-10-27T16:48:17.000Z",
    "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
    "aspects": {
     "Card Size": "Japanese",
@@ -1699,34 +1632,34 @@ window.LISTINGS = {
    }
   },
   {
-   "id": "840066013227",
-   "title": "Summer 2002 Pokemon Trainer Magazine Special Near Mint Blank eCard Form Attached",
-   "ebayPrice": 1000,
+   "id": "840232678320",
+   "title": "PSA Graded Slowpoke Slowbro Slowking Trainers Magazine Promo Set of 3",
+   "ebayPrice": 3500,
    "currency": "USD",
-   "condition": "New",
-   "url": "https://www.ebay.com/itm/840066013227",
-   "image": "https://i.ebayimg.com/images/g/IE4AAeSwW-pq4Nl2/s-l1600.jpg",
+   "condition": "Used",
+   "url": "https://www.ebay.com/itm/840232678320?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2F8xmvj3od%2FnpPpcSoYBIqQ6my5CjsCI7u3W7Y9Cf4mLNxCFHHtAYOAIG3j3nq03r%2BzabCIZLbjYQEtefiY1%2Fh5oz9L8wvV2brT7O8rYDCiEOgFZyYcGHt490lpUNf78z58mTgxOdbJd%2F0mjX94YXX%2B09rHrg6OKivfZyUPr%2FZwMgWI%2FfypabIPoDFSdiLIBxI%3D",
+   "image": "https://i.ebayimg.com/images/g/WBYAAeSwiMdrJci9/s-l1600.jpg",
    "images": [
-    "https://i.ebayimg.com/images/g/IE4AAeSwW-pq4Nl2/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/YBcAAeSwRepq4Nl2/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/UpwAAeSw3rBq4Nl3/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/iH8AAeSwUS9q4Nl3/s-l1600.jpg"
+    "https://i.ebayimg.com/images/g/WBYAAeSwiMdrJci9/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/VFAAAeSwmwdrJci9/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/cW0AAeSw4aNrJci-/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/WE0AAeSw2VRrJci-/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/cT4AAeSwHxFrJci~/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/cfUAAeSwhHNrJcjA/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/ctkAAeSwHM5rJcjA/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/dcAAAeSwpRtrJcjB/s-l1600.jpg"
    ],
-   "description": "Near mint Summer 2002 special issue of Pokémon Trainers Magazine. All pages attached, no cosmetic issues. \n\nAny questions, please ask",
-   "listedAt": "2026-10-27T17:04:07.000Z",
-   "category": "Toys & Hobbies|Collectible Card Games|Other CCG Items",
+   "description": "Graded set of 3, slowpoke psa 10, slowbro psa 9, slowking psa 9",
+   "listedAt": "2026-12-19T00:00:51.000Z",
+   "category": "Toys & Hobbies|Collectible Card Games|CCG Mixed Card Lots",
    "aspects": {
-    "Type": "Album",
-    "Set": "Neo Genesis",
     "Game": "Pokémon TCG",
-    "Character": "Ho-Oh",
+    "Set": "Trainers Magazine Vol.15 Promo",
+    "Configuration": "Pack",
     "Language": "Japanese",
-    "Manufacturer": "Nintendo",
-    "Year Manufactured": "1999",
-    "MPN": "104-0061",
-    "Features": "Promo",
-    "Age Level": "4+",
-    "Character Family": "Pokemon",
+    "Character": "Slowpoke, Slowbro, Slowking",
+    "Customized": "None",
+    "Professional Grader": "PSA",
     "Country of Origin": "Japan"
    }
   },
@@ -1755,6 +1688,41 @@ window.LISTINGS = {
     "Year Manufactured": "1999",
     "Card Type": "Pokémon",
     "Country of Origin": "Japan"
+   }
+  },
+  {
+   "id": "840065970393",
+   "title": "Pokémon Pikachu Sticker Calendar 1998 Corocoro Kagemaru Himeno Japanese-February",
+   "ebayPrice": 20,
+   "currency": "USD",
+   "condition": "Ungraded",
+   "url": "https://www.ebay.com/itm/840065970393",
+   "image": "https://i.ebayimg.com/images/g/PIgAAeSwsWpq4NWl/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/PIgAAeSwsWpq4NWl/s-l1600.jpg"
+   ],
+   "description": "Individual Calendar sticker illustrated by Kagemaru Himeno.",
+   "listedAt": "2026-10-27T16:48:17.000Z",
+   "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
+   "aspects": {
+    "Card Size": "Japanese",
+    "Autographed": "No",
+    "Set": "Promo",
+    "Character": "Pikachu",
+    "Custom Bundle": "No",
+    "Year Manufactured": "1998",
+    "Material": "Paper",
+    "Age Level": "4+",
+    "Modified Item": "No",
+    "Rarity": "Rare",
+    "Game": "Pokémon TCG",
+    "Language": "Japanese",
+    "Illustrator": "Kagemaru Himeno",
+    "Manufacturer": "Nintendo",
+    "Features": "Promo",
+    "Card Type": "Pokémon",
+    "Country of Origin": "Japan",
+    "Character Family": "Pokemon"
    }
   },
   {
@@ -1798,7 +1766,7 @@ window.LISTINGS = {
    "ebayPrice": 750000,
    "currency": "USD",
    "condition": "New/Factory Sealed",
-   "url": "https://www.ebay.com/itm/840031727872?amdata=enc%3AAQALAAAAsCHNgUiiE%2FjQhlDTaMiAde9RUp%2Frl7vvxIwJcyxE7G9%2BDC%2Fjlh2B1hGgVaoZ%2B204jlsfDd%2BuT3cRe%2FXUKUNjbpvmwUNHgRzGVkGi2ZiDYsJktTCF9xRVR3tk064D2sWSE6sqIx34d3K%2FcWzkPYuIGInJ%2Bs41lslLS8RiqvLBFEpVIV3K41wkyZ2Xi0eHy7VuYrbpxZODwrUZ7ziBri7jey6hZh%2FBL6SA2sCeCrFivQEY",
+   "url": "https://www.ebay.com/itm/840031727872?amdata=enc%3AAQALAAAAsCHNgUiiE%2FjQhlDTaMiAde9RUp%2Frl7vvxIwJcyxE7G9%2BDC%2Fjlh2B1hGgVaoZ%2B204jkp0qqm17ElpF0OmqMs3wkW3R78F9xq7r9qknL%2F%2BGLccAs55JMKxxqrteu3gl5KGq26SzRjGR0GrAGP2As%2BuyOru8lHDTmYEL3q5aVkXwaoPhxUONp4TDGEWWSKl1aHokJ5dITClO%2FrjR%2BlBc4AIonG%2BwXZneg%2BNaai6xDJV2Aiz",
    "image": "https://i.ebayimg.com/images/g/onMAAeSwBxNq0962/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/onMAAeSwBxNq0962/s-l1600.jpg",
@@ -1818,6 +1786,38 @@ window.LISTINGS = {
     "Configuration": "Box",
     "Year Manufactured": "2005",
     "Vintage": "Yes"
+   }
+  },
+  {
+   "id": "840066013227",
+   "title": "Summer 2002 Pokemon Trainer Magazine Special Near Mint Blank eCard Form Attached",
+   "ebayPrice": 1000,
+   "currency": "USD",
+   "condition": "New",
+   "url": "https://www.ebay.com/itm/840066013227",
+   "image": "https://i.ebayimg.com/images/g/IE4AAeSwW-pq4Nl2/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/IE4AAeSwW-pq4Nl2/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/YBcAAeSwRepq4Nl2/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/UpwAAeSw3rBq4Nl3/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/iH8AAeSwUS9q4Nl3/s-l1600.jpg"
+   ],
+   "description": "Near mint Summer 2002 special issue of Pokémon Trainers Magazine. All pages attached, no cosmetic issues. \n\nAny questions, please ask",
+   "listedAt": "2026-10-27T17:04:07.000Z",
+   "category": "Toys & Hobbies|Collectible Card Games|Other CCG Items",
+   "aspects": {
+    "Type": "Album",
+    "Set": "Neo Genesis",
+    "Game": "Pokémon TCG",
+    "Character": "Ho-Oh",
+    "Language": "Japanese",
+    "Manufacturer": "Nintendo",
+    "Year Manufactured": "1999",
+    "MPN": "104-0061",
+    "Features": "Promo",
+    "Age Level": "4+",
+    "Character Family": "Pokemon",
+    "Country of Origin": "Japan"
    }
   },
   {
@@ -2012,30 +2012,6 @@ window.LISTINGS = {
    }
   },
   {
-   "id": "188752891786",
-   "title": "Japanese Pokemon 1999 Ciao Pipipi Adventure Fortune Card Jigglypuff Pink A",
-   "ebayPrice": 60,
-   "currency": "USD",
-   "condition": "Ungraded",
-   "url": "https://www.ebay.com/itm/188752891786",
-   "image": "https://i.ebayimg.com/images/g/b34AAeSwFN5qdLEh/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/b34AAeSwFN5qdLEh/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/2KAAAeSw-zVqdLEh/s-l1600.jpg"
-   ],
-   "description": "Japanese Pipipi fortune card, condition as is as seen in front and back photos. If any questions please ask. \n\n100% feedback, free shipping.",
-   "listedAt": "2026-08-06T16:07:16.000Z",
-   "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
-   "aspects": {
-    "Game": "Pokémon TCG",
-    "Language": "Japanese",
-    "Card Name": "Jigglypuff",
-    "Year Manufactured": "1999",
-    "Card Type": "Pokémon",
-    "Country of Origin": "Japan"
-   }
-  },
-  {
    "id": "840065986340",
    "title": "Pokémon Pikachu Sticker Calendar 1998 Corocoro Kagemaru Himeno Japanese- August",
    "ebayPrice": 20,
@@ -2068,6 +2044,30 @@ window.LISTINGS = {
     "Card Type": "Pokémon",
     "Country of Origin": "Japan",
     "Character Family": "Pokemon"
+   }
+  },
+  {
+   "id": "188752891786",
+   "title": "Japanese Pokemon 1999 Ciao Pipipi Adventure Fortune Card Jigglypuff Pink A",
+   "ebayPrice": 60,
+   "currency": "USD",
+   "condition": "Ungraded",
+   "url": "https://www.ebay.com/itm/188752891786",
+   "image": "https://i.ebayimg.com/images/g/b34AAeSwFN5qdLEh/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/b34AAeSwFN5qdLEh/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/2KAAAeSw-zVqdLEh/s-l1600.jpg"
+   ],
+   "description": "Japanese Pipipi fortune card, condition as is as seen in front and back photos. If any questions please ask. \n\n100% feedback, free shipping.",
+   "listedAt": "2026-08-06T16:07:16.000Z",
+   "category": "Toys & Hobbies|Collectible Card Games|CCG Individual Cards",
+   "aspects": {
+    "Game": "Pokémon TCG",
+    "Language": "Japanese",
+    "Card Name": "Jigglypuff",
+    "Year Manufactured": "1999",
+    "Card Type": "Pokémon",
+    "Country of Origin": "Japan"
    }
   },
   {
@@ -2161,7 +2161,7 @@ window.LISTINGS = {
    "ebayPrice": 115,
    "currency": "USD",
    "condition": "New",
-   "url": "https://www.ebay.com/itm/188237828069?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FOT26D%2BCD6e6L5occ6xKmYc6BAv3kGzNerNx88SBItzorpNIEadoayQ5urBzQTrIfpwjv%2BiL3QAstrmOBw5ZjC3Kvbwa%2F4WBhu1migZAqyTPIZC1u6zvCUzj8WZQGiPlfu7uh%2FutilOXmalF93jYx3A5%2FE3--Px9RJSX0xobIGnWCSKbDENWaJnDVm%2BSsPrZM%3D",
+   "url": "https://www.ebay.com/itm/188237828069?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2FOT26D%2BCD6e6L5occ6xKmYc6BAv3kGzNerNx88SBItzgBh%2B020op0XP5KK%2FfLsVZFwejd%2FCWwoITDw8mB1EmNxaox6coc3XdT3W4P2D0n5UfP%2BFrVQRfEiPILyy4BAmYZOSwxbgPBJ%2BB9bvT9spkn8spWXhAJ88Dxo9QApoXeumipSu2%2Bcp8aJp6Gst%2Fqwv4s%3D",
    "image": "https://i.ebayimg.com/images/g/xwkAAeSw0OtpzsXN/s-l1600.jpg",
    "images": [
     "https://i.ebayimg.com/images/g/xwkAAeSw0OtpzsXN/s-l1600.jpg",
@@ -2177,6 +2177,26 @@ window.LISTINGS = {
     "Character": "donkey kong",
     "Video Game Series": "Donkey Kong",
     "Country of Origin": "Japan"
+   }
+  },
+  {
+   "id": "187378342401",
+   "title": "Nintendo DS Pokewalker neck strap Ho-oh Poke Walker Pokemon Heart Gold Soul ",
+   "ebayPrice": 85,
+   "currency": "USD",
+   "condition": "New",
+   "url": "https://www.ebay.com/itm/187378342401",
+   "image": "https://i.ebayimg.com/images/g/CCsAAeSwS8ZoY1K2/s-l1600.jpg",
+   "images": [
+    "https://i.ebayimg.com/images/g/CCsAAeSwS8ZoY1K2/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/BlwAAeSwk7xoY1K2/s-l1600.jpg"
+   ],
+   "description": "Brand new never used ho-oh heart gold promo strap. Any questions please ask, 100% feedback, free shipping.",
+   "listedAt": "2025-07-01T03:16:22.000Z",
+   "category": "Video Games & Consoles|Video Game Merchandise",
+   "aspects": {
+    "Country of Origin": "Japan",
+    "Brand": "Nintendo DS"
    }
   },
   {
@@ -2206,23 +2226,30 @@ window.LISTINGS = {
    }
   },
   {
-   "id": "187378342401",
-   "title": "Nintendo DS Pokewalker neck strap Ho-oh Poke Walker Pokemon Heart Gold Soul ",
-   "ebayPrice": 85,
+   "id": "187378345889",
+   "title": "US Seller Pokemon XY Fokko Harimaron Hard Cover Shell Nintendo 3ds LL XL JAPAN",
+   "ebayPrice": 40,
    "currency": "USD",
    "condition": "New",
-   "url": "https://www.ebay.com/itm/187378342401",
-   "image": "https://i.ebayimg.com/images/g/CCsAAeSwS8ZoY1K2/s-l1600.jpg",
+   "url": "https://www.ebay.com/itm/187378345889",
+   "image": "https://i.ebayimg.com/images/g/JkgAAeSwDHxoY1RF/s-l1600.jpg",
    "images": [
-    "https://i.ebayimg.com/images/g/CCsAAeSwS8ZoY1K2/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/BlwAAeSwk7xoY1K2/s-l1600.jpg"
+    "https://i.ebayimg.com/images/g/JkgAAeSwDHxoY1RF/s-l1600.jpg",
+    "https://i.ebayimg.com/images/g/EjwAAeSwK7VoY1RF/s-l1600.jpg"
    ],
-   "description": "Brand new never used ho-oh heart gold promo strap. Any questions please ask, 100% feedback, free shipping.",
-   "listedAt": "2025-07-01T03:16:22.000Z",
-   "category": "Video Games & Consoles|Video Game Merchandise",
+   "description": "Sealed in packaging, brand new. \n\n100% feedback, free shipping. Any questions please ask.",
+   "listedAt": "2025-07-01T03:23:17.000Z",
+   "category": "Video Games & Consoles|Video Game Accessories|Bags, Skins & Travel Cases",
    "aspects": {
     "Country of Origin": "Japan",
-    "Brand": "Nintendo DS"
+    "Brand": "Nintendo",
+    "Type": "Protective Shell/Skin",
+    "Platform": "Nintendo 3DS",
+    "Color": "Clear",
+    "Model": "Nintendo 3ds LL XL",
+    "Compatible Model": "For Nintendo 3DS",
+    "Material": "Hard Shell",
+    "Compatible Product": "Console, Games & Accessories"
    }
   },
   {
@@ -2249,33 +2276,6 @@ window.LISTINGS = {
     "Material": "Plastic",
     "Compatible Product": "Console, Games & Accessories",
     "Country of Origin": "Japan"
-   }
-  },
-  {
-   "id": "187378345889",
-   "title": "US Seller Pokemon XY Fokko Harimaron Hard Cover Shell Nintendo 3ds LL XL JAPAN",
-   "ebayPrice": 40,
-   "currency": "USD",
-   "condition": "New",
-   "url": "https://www.ebay.com/itm/187378345889",
-   "image": "https://i.ebayimg.com/images/g/JkgAAeSwDHxoY1RF/s-l1600.jpg",
-   "images": [
-    "https://i.ebayimg.com/images/g/JkgAAeSwDHxoY1RF/s-l1600.jpg",
-    "https://i.ebayimg.com/images/g/EjwAAeSwK7VoY1RF/s-l1600.jpg"
-   ],
-   "description": "Sealed in packaging, brand new. \n\n100% feedback, free shipping. Any questions please ask.",
-   "listedAt": "2025-07-01T03:23:17.000Z",
-   "category": "Video Games & Consoles|Video Game Accessories|Bags, Skins & Travel Cases",
-   "aspects": {
-    "Country of Origin": "Japan",
-    "Brand": "Nintendo",
-    "Type": "Protective Shell/Skin",
-    "Platform": "Nintendo 3DS",
-    "Color": "Clear",
-    "Model": "Nintendo 3ds LL XL",
-    "Compatible Model": "For Nintendo 3DS",
-    "Material": "Hard Shell",
-    "Compatible Product": "Console, Games & Accessories"
    }
   }
  ]
