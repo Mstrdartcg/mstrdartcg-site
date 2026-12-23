@@ -12,7 +12,8 @@
   "related": ["840062780696", "840206304020", "188507663522"],
   "relatedWords": ["advertisement", "diamond", "banner"],
   "pages": [
-    { "name": "Front", "width": 1400, "height": 1932,
+    { "name": "Front", "width": 800, "height": 1104,
+      "driveJa": "1A-X7StMGNhnZ9b7eGRtNZeYyE8oY9s77", "driveEn": "1q691RHmA-qCnFhJLGHO9WdZVNVndtjrm",
       "summary": "The front announces the event and its tour dates: Nagoya, Osaka, Yokohama and Makuhari, from July 20 to September 3. It promises a giant indoor jungle with seven attractions, and a free corner to try Pokémon Diamond and Pearl on the Nintendo DS.",
       "altJa": "Front of the Japanese Pokémon Jungle Tours 2006 flyer: Pikachu with an explorer's hat in a jungle, surrounded by Pokémon including Lucario, Celebi and Munchlax",
       "altEn": "Front of the Pokémon Jungle Tours 2006 flyer with the event dates, venues and slogans translated into English",
@@ -22,7 +23,8 @@
       { "heading": "Dates and venues", "ja": "7.20（木）-7.23（日） ポートメッセなごや 3号館\n8.3（木）-8.7（月） 京セラドーム大阪\n8.11（金）-8.20（日） パシフィコ横浜\n8.29（火）-9.3（日） 幕張メッセ", "en": "July 20 (Thu) – July 23 (Sun): Port Messe Nagoya, Hall 3\nAugust 3 (Thu) – August 7 (Mon): Kyocera Dome Osaka\nAugust 11 (Fri) – August 20 (Sun): Pacifico Yokohama\nAugust 29 (Tue) – September 3 (Sun): Makuhari Messe" },
       { "heading": "Hours and organizers", "ja": "時間:9:00〜17:00 ※最終受付16:30予定\n主催:テレビ東京　後援:株式会社ポケモン　協賛:株式会社バンダイ、株式会社タカラトミー、株式会社スクウェア・エニックス", "en": "Hours: 9:00–17:00 (last entry planned for 16:30)\nOrganizer: TV Tokyo. Support: The Pokémon Company. Sponsors: Bandai, Takara Tomy, Square Enix." }
       ] },
-    { "name": "Back", "width": 1400, "height": 1932,
+    { "name": "Back", "width": 800, "height": 1104,
+      "driveJa": "1k6wuaEeyDnqendmKStt7csoO_OKm0ErI", "driveEn": "1V12xC0PR5xgTI1krfAMhgDj07u3Lwmnj",
       "summary": "The back is a guide to the venue. It covers seven paid attractions, from Lucario's volcano to Jirachi's night sky, and a free zone with a stage, a Pokémon Center shop and a Celebi giveaway for Game Boy Advance games. The advance set ticket came with a Poké Ball holder and one of two jumbo cards: Tyranitar ex or Gardevoir ex. An ad for the movie Pokémon Ranger and the Temple of the Sea runs along the bottom.",
       "altJa": "Back of the Japanese Pokémon Jungle Tours 2006 flyer: venue map, seven attractions, Celebi giveaway, ticket prices and an ad for the 2006 Pokémon Ranger movie",
       "altEn": "Back of the Pokémon Jungle Tours 2006 flyer translated into English, showing the attractions, free zone, Celebi giveaway and ticket prices",

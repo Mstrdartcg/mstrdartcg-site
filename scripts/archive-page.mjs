@@ -16,14 +16,16 @@
 //   "card": "One sentence, used on the front page and for Google.",
 //   "lead": "The introduction at the top of the page.",
 //   "pages": [{ "name": "Front", "summary": "What this side says",
-//               "width": 1400, "height": 1932, "altJa": "...", "altEn": "...",
+//               "width": 800, "height": 1104, "altJa": "...", "altEn": "...",
+//               "driveJa": "...", "driveEn": "...",   Google Drive ids of the full-size scans (for the downloads)
 //               "text": [{ "heading": "...", "ja": "Original", "en": "Translation", "note": "Optional: unsure bits" }] }],
 //   "related": ["840223773559"],          item numbers to show first, while they are for sale
 //   "relatedWords": ["battle road"]       words to look for in listing titles when those have sold
 // }
-// Scans in site/archive/img/, 1400 px wide with an 800 px copy for small screens:
-//   <slug>-<page>-japanese.jpg, <slug>-<page>-japanese-800.jpg, the same for -english, and <slug>-thumb.jpg
+// Scans in site/archive/img/, 800 px wide: <slug>-<page>-japanese.jpg, the same for -english, and <slug>-thumb.jpg
 // (<page> is the page name in lowercase with dashes: front, inside-1, back).
+// The full-size scans are NOT in this repo (they would fill it up). They are in the public Google Drive folder
+// "MSTRDARTCG Media Archive", with children's names and faces blurred like the ones here.
 // All of these are made by tools\export-site.ps1 in the archive-mockup folder in OneDrive.
 
 import { SITE, itemPath, sitePrice } from "./item-page.mjs";
@@ -36,7 +38,9 @@ const short = (s, max) => s.length > max ? s.slice(0, max - 1).replace(/\s+\S*$/
 
 export const archivePath = (e) => `/archive/${e.slug}.html`;
 const pageId = (p) => p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-const scan = (e, p, lang, small) => `/archive/img/${e.slug}-${pageId(p)}-${lang}${small ? "-800" : ""}.jpg`;
+const scan = (e, p, lang) => `/archive/img/${e.slug}-${pageId(p)}-${lang}.jpg`;
+const driveView = (id) => `https://drive.google.com/file/d/${id}/view`;
+const driveDownload = (id) => `https://drive.google.com/uc?export=download&id=${id}`;
 const thumb = (e) => `/archive/img/${e.slug}-thumb.jpg`;
 
 // Every scan of a document, for the page's data block and the sitemap
@@ -55,6 +59,7 @@ export function entryProblems(e) {
     const at = p.name || "a page";
     if (!p.name || !p.summary || !p.altJa || !p.altEn) out.push(`${at} needs name, summary, altJa and altEn`);
     if (!(p.width > 0) || !(p.height > 0)) out.push(`${at} needs width and height`);
+    for (const k of ["driveJa", "driveEn"]) if (!/^[\w-]{20,}$/.test(p[k] || "")) out.push(`${at} needs ${k} (the Google Drive id of the full-size scan)`);
     if (!p.text?.length) out.push(`${at} has no text`);
     for (const t of p.text || []) if (!t.ja || !t.en) out.push(`${at}: "${t.heading || "a text block"}" needs both ja and en`);
   }
@@ -148,9 +153,12 @@ export function renderArchivePage(e, items, opts) {
   };
   const figure = (p, lang, first) => {
     const ja = lang === "japanese";
+    const id = ja ? p.driveJa : p.driveEn;
+    const which = `${e.title}, ${p.name.toLowerCase()}`;
     return `<figure>
-          <figcaption>${ja ? "Original Japanese<span>Tap to enlarge</span>" : "English translation<span>Translation placed over the scan</span>"}</figcaption>
-          <a href="${scan(e, p, lang)}"><img src="${scan(e, p, lang)}" srcset="${scan(e, p, lang, true)} 800w, ${scan(e, p, lang)} 1400w" sizes="(max-width: 760px) 90vw, 540px" width="${p.width}" height="${p.height}"${first ? "" : ' loading="lazy"'} alt="${esc(ja ? p.altJa : p.altEn)}" /></a>
+          <figcaption>${ja ? "Original Japanese<span>Tap to enlarge</span>" : "English translation<span>Tap to enlarge</span>"}</figcaption>
+          <a href="${driveView(id)}" target="_blank" rel="noopener"><img src="${scan(e, p, lang)}" width="${p.width}" height="${p.height}"${first ? "" : ' loading="lazy"'} alt="${esc(ja ? p.altJa : p.altEn)}" /></a>
+          <a class="btn arc-dl" href="${esc(driveDownload(id))}" rel="noopener" aria-label="${esc(`Download ${ja ? "original" : "English"}: ${which}`)}">Download ${ja ? "original" : "English"}</a>
         </figure>`;
   };
   const body = `  <main class="wrap arc-page">

@@ -1296,9 +1296,10 @@ a.stats-li-name:hover { color: var(--yellow); }
 .arc-sheet h2 { font-family: var(--display); font-weight: 400; letter-spacing: 1px; font-size: 1.7rem; margin: 0 0 14px; color: var(--yellow); }
 .arc-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .arc-pair figure { margin: 0; min-width: 0; }
-.arc-pair a { display: block; border: 3px solid var(--ink); border-radius: 12px; overflow: hidden; background: #1d2021; }
+.arc-pair a:not(.btn) { display: block; border: 3px solid var(--ink); border-radius: 12px; overflow: hidden; background: #1d2021; }
 .arc-pair a:focus-visible, .arc-pair a:hover { outline: 3px solid var(--yellow); }
 .arc-pair img { display: block; width: 100%; height: auto; }
+.arc-pair .arc-dl { width: auto; margin: 12px 0 4px; padding: 10px; }
 .arc-pair figcaption { margin: 0 0 8px; font-weight: 700; }
 .arc-pair figcaption span { display: block; color: var(--muted); font-weight: 400; font-size: .85rem; }
 .arc-sheet > p { line-height: 1.6; color: #dfe3df; max-width: 80ch; margin: 18px 0 14px; }
