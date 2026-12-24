@@ -91,7 +91,9 @@ jobs:
           path: site
 
       # GitHub sometimes can't find the just-uploaded site for a few seconds
-      # ("No artifacts named github-pages were found"). Wait and retry.
+      # ("No artifacts named github-pages were found"). Wait first, and retry once if it still fails.
+      - name: Give GitHub time to register the upload
+        run: sleep 10
       - id: deploy
         uses: actions/deploy-pages@v5
         continue-on-error: true
