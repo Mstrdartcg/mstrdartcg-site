@@ -225,6 +225,11 @@
     toastTimer = setTimeout(hideToast, undo ? 6000 : 2200);
   }
   const copy = (text) => navigator.clipboard && navigator.clipboard.writeText(text).catch(() => {});
+  // Copy a link and say so. If the browser refuses, show the link to copy by hand.
+  async function copyLink(url) {
+    try { await navigator.clipboard.writeText(url); toast("Link copied ✓"); }
+    catch (e) { window.prompt("Copy this link:", url); }
+  }
 
   // ---------- popup addresses + the Back button ----------
   // Each popup gets its own address (#item-123, #cart, #menu, #request).
@@ -253,14 +258,18 @@
   //  listings are typically single cards)
   // =====================================================================
   const CART_KEY = "mstrdartcg-cart";
-  let cart = [];
-  try { cart = JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch (e) { cart = []; }
-
-  // Drop anything that is no longer listed (sold / ended on eBay).
-  const before = cart.length;
-  cart = cart.filter((id) => byId.has(String(id)));
-  const removedOnLoad = before - cart.length;
-  save();
+  // The saved ids, or [] if nothing (or something unreadable) is saved
+  const savedIds = (key) => {
+    try { const v = JSON.parse(localStorage.getItem(key)); return Array.isArray(v) ? [...new Set(v.map(String))] : []; }
+    catch (e) { return []; }
+  };
+  // Drop anything that is no longer listed (sold / ended on eBay). If the listings didn't
+  // load at all (a lost connection), the saved cart is left alone instead of being emptied.
+  const haveListings = items.length > 0;
+  const savedCart = savedIds(CART_KEY);
+  let cart = savedCart.filter((id) => byId.has(id));
+  const removedOnLoad = haveListings ? savedCart.length - cart.length : 0;
+  if (haveListings) save();
 
   function save() { try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {} }
   const inCart = (id) => cart.includes(String(id));
@@ -289,8 +298,11 @@
     cart = cart.filter((x) => x !== String(id));
     save();
     refreshCartUI();
-    if (cart.length < before.length) toast("Removed from cart", () => { cart = before; save(); refreshCartUI(); });
+    if (cart.length < before.length) toast("Removed from cart", () => restoreCart(before));
   }
+
+  // Undo: puts the old list back, keeping anything added since
+  function restoreCart(old) { cart = [...new Set([...old, ...cart])]; save(); refreshCartUI(); }
 
   function orderMessage() {
     const lines = cart.map((id) => byId.get(id)).filter(Boolean)
@@ -382,12 +394,21 @@
   // cart panel open / close
   let lastFocus = null;
   const cartIsOpen = () => $("cart").classList.contains("open");
+  // While the cart or menu is open, the page behind it can't be reached with the Tab key
+  // or a screen reader (the popups are <dialog>s, which do this by themselves).
+  function holdPage() {
+    const on = cartIsOpen() || $("menu").classList.contains("open");
+    for (const el of document.body.children) {
+      if (!el.matches("dialog, .cart, .cart-backdrop, .toast, script")) el.inert = on;
+    }
+  }
   function openCart() {
     navOpen("#cart");
     if (cartIsOpen()) return;
     lastFocus = document.activeElement;
     $("cart").classList.add("open");
     $("cart").setAttribute("aria-hidden", "false");
+    holdPage();
     $("cart-backdrop").hidden = false;
     requestAnimationFrame(() => $("cart-backdrop").classList.add("show"));
     $("cart").focus();
@@ -397,8 +418,9 @@
     if (!cartIsOpen()) return;
     $("cart").classList.remove("open");
     $("cart").setAttribute("aria-hidden", "true");
+    holdPage();
     $("cart-backdrop").classList.remove("show");
-    setTimeout(() => ($("cart-backdrop").hidden = true), 250);
+    setTimeout(() => { if (!cartIsOpen()) $("cart-backdrop").hidden = true; }, 250);
     if (lastFocus) lastFocus.focus();
   }
   $("cart-toggle").addEventListener("click", () => openCart());
@@ -407,7 +429,7 @@
   $("cart-clear").addEventListener("click", () => {
     const before = cart.slice();
     cart = []; save(); refreshCartUI();
-    toast("Cart cleared", () => { cart = before; save(); refreshCartUI(); });
+    toast("Cart cleared", () => restoreCart(before));
   });
   $("cart-browse").addEventListener("click", () => {
     closeCart();
@@ -432,7 +454,6 @@
     const b = document.createElement("button");
     b.type = "button";
     b.className = "pay-opt";
-    b.setAttribute("role", "radio");
     b.textContent = m;
     b.dataset.method = m === "Decide later" ? "" : m;
     b.addEventListener("click", () => { payChoice = b.dataset.method; fillOrder(); });
@@ -457,7 +478,7 @@
     $("order-pay").querySelectorAll(".pay-opt").forEach((b) => {
       const on = b.dataset.method === payChoice;
       b.classList.toggle("on", on);
-      b.setAttribute("aria-checked", on ? "true" : "false");
+      b.setAttribute("aria-pressed", on ? "true" : "false");
     });
     $("order-open").href = byEmail
       ? `mailto:${cfg.contactEmail}?subject=${encodeURIComponent("Order request")}&body=${encodeURIComponent(msg)}`
@@ -517,15 +538,11 @@
   // =====================================================================
   const FAV_KEY = "mstrdartcg-favs";
   const RECENT_KEY = "mstrdartcg-recent";
-  const loadIds = (key) => {
-    try { return (JSON.parse(localStorage.getItem(key)) || []).map(String).filter((id) => byId.has(id)); }
-    catch (e) { return []; }
-  };
+  const loadIds = (key) => savedIds(key).filter((id) => byId.has(id));
   const storeIds = (key, ids) => { try { localStorage.setItem(key, JSON.stringify(ids)); } catch (e) {} };
   let favs = loadIds(FAV_KEY);
   let recent = loadIds(RECENT_KEY);
-  storeIds(FAV_KEY, favs);
-  storeIds(RECENT_KEY, recent);
+  if (haveListings) { storeIds(FAV_KEY, favs); storeIds(RECENT_KEY, recent); }
   let favOnly = false;
   const isFav = (id) => favs.includes(String(id));
 
@@ -594,6 +611,15 @@
     storeIds(RECENT_KEY, recent);
     renderRecent();
     toast("Recently viewed cleared", () => { recent = before; storeIds(RECENT_KEY, recent); renderRecent(); });
+  });
+
+  // The shop is open in a second tab and something changed there: show the same cart,
+  // favorites and recently viewed here, so this tab doesn't save its old copy over them.
+  window.addEventListener("storage", (e) => {
+    if (!haveListings) return;
+    if (e.key === CART_KEY || e.key === null) { cart = loadIds(CART_KEY); refreshCartUI(); }
+    if (e.key === FAV_KEY || e.key === null) { favs = loadIds(FAV_KEY); refreshFavUI(); if (favOnly) render(false); }
+    if (e.key === RECENT_KEY || e.key === null) { recent = loadIds(RECENT_KEY); renderRecent(); }
   });
 
   // =====================================================================
@@ -757,6 +783,7 @@
       const b = document.createElement("button");
       b.type = "button";
       b.className = "cat-chip";
+      b.dataset.cat = key;
       b.setAttribute("aria-pressed", catPick === key ? "true" : "false");
       const s = document.createElement("small");
       s.textContent = n;
@@ -765,6 +792,9 @@
         catPick = catPick === key ? "" : key;
         buildCatRow();
         render();
+        // the row was just rebuilt: keep keyboard focus on the chip that was pressed
+        const again = [...$("cat-row").children].find((x) => x.dataset.cat === key);
+        if (again) again.focus({ preventScroll: true });
       });
       return b;
     };
@@ -877,8 +907,7 @@
     if (navigator.share) {
       try { await navigator.share({ title: `${what} at MSTRDARTCG`, url }); } catch (e) {}
     } else {
-      copy(url);
-      toast("Link copied ✓");
+      copyLink(url);
     }
   });
 
@@ -897,6 +926,8 @@
     topInput.focus();
   }
   function closeSearch() {
+    // the box is about to disappear: put keyboard focus back on the search button
+    if (topSearch.contains(document.activeElement)) $("search-toggle").focus({ preventScroll: true });
     topSearch.hidden = true;
     $("search-toggle").setAttribute("aria-expanded", "false");
     scrolledForSearch = false;
@@ -1236,8 +1267,7 @@
     if (navigator.share) {
       try { await navigator.share({ title: current.title, text: `${current.title} — MSTRDARTCG`, url }); } catch (e) {}
     } else {
-      copy(url);
-      toast("Link copied ✓");
+      copyLink(url);
     }
   });
   $("close").addEventListener("click", () => $("modal").close());
@@ -1258,6 +1288,7 @@
     menuReturn = document.activeElement;
     $("menu").classList.add("open");
     $("menu").setAttribute("aria-hidden", "false");
+    holdPage();
     $("menu-toggle").setAttribute("aria-expanded", "true");
     $("menu-backdrop").hidden = false;
     requestAnimationFrame(() => $("menu-backdrop").classList.add("show"));
@@ -1268,9 +1299,10 @@
     if (!menuIsOpen()) return;
     $("menu").classList.remove("open");
     $("menu").setAttribute("aria-hidden", "true");
+    holdPage();
     $("menu-toggle").setAttribute("aria-expanded", "false");
     $("menu-backdrop").classList.remove("show");
-    setTimeout(() => ($("menu-backdrop").hidden = true), 250);
+    setTimeout(() => { if (!menuIsOpen()) $("menu-backdrop").hidden = true; }, 250);
     if (restoreFocus && menuReturn) menuReturn.focus();
   }
   $("menu-toggle").addEventListener("click", () => openMenu());
@@ -1362,7 +1394,9 @@
     if (h !== "#menu") closeMenu(false);
 
     if (h.startsWith("#item-")) {
-      const it = byId.get(decodeURIComponent(h.slice(6).split("&")[0]));
+      let id = h.slice(6).split("&")[0];
+      try { id = decodeURIComponent(id); } catch (e) {} // a mangled link
+      const it = byId.get(id);
       if (it) {
         if (!current || String(current.id) !== String(it.id)) openItem(it);
         if (h.endsWith("&zoom") && !zoom.open) openZoom(photoIdx); // Forward button

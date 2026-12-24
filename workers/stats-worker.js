@@ -74,15 +74,19 @@ async function checkPassword(req, env) {
     if (me) await env.DB.prepare("DELETE FROM fails WHERE who = ?1").bind(who).run();
     return { ok: true };
   }
-  const bump = async (id, r, limit, windowMs, lockMs) => {
-    const fresh = !r || now - r.first > windowMs;
-    const n = fresh ? 1 : r.n + 1;
-    const until = n >= limit ? now + lockMs : 0;
-    await env.DB.prepare("INSERT OR REPLACE INTO fails (who, n, first, until) VALUES (?1, ?2, ?3, ?4)").bind(id, n, fresh ? now : r.first, until).run();
-    return until;
+  // One database step per wrong try, so many tries sent at the same moment are all counted
+  // (reading the count first and then saving it let them overwrite each other's count).
+  const bump = async (id, limit, windowMs, lockMs) => {
+    const row = await env.DB.prepare(
+      "INSERT INTO fails (who, n, first, until) VALUES (?1, 1, ?2, 0) ON CONFLICT (who) DO UPDATE SET " +
+      "n = CASE WHEN ?2 - first > ?3 THEN 1 ELSE n + 1 END, " +
+      "first = CASE WHEN ?2 - first > ?3 THEN ?2 ELSE first END, " +
+      "until = CASE WHEN ?2 - first <= ?3 AND n + 1 >= ?4 THEN ?2 + ?5 ELSE 0 END RETURNING until"
+    ).bind(id, now, windowMs, limit, lockMs).first();
+    return row ? row.until : 0;
   };
-  const myLock = await bump(who, me, LOCK.tries, LOCK.window, LOCK.device);
-  await bump("all", all, LOCK.allTries, LOCK.all, LOCK.all);
+  const myLock = await bump(who, LOCK.tries, LOCK.window, LOCK.device);
+  await bump("all", LOCK.allTries, LOCK.all, LOCK.all);
   if (myLock) return { ok: false, status: 429, error: `Too many wrong passwords. Try again in ${wait(myLock)} minutes.` };
   return { ok: false, status: 401, error: "Wrong password" };
 }
@@ -105,7 +109,7 @@ export default {
     if (url.pathname === "/e" && req.method === "POST") {
       if (!allowed(origin)) return new Response(null, { status: 403 });
       let b;
-      try { b = JSON.parse((await req.text()).slice(0, 500)); } catch (e) { return new Response(null, { status: 400 }); }
+      try { b = JSON.parse((await req.text()).slice(0, 500)) || {}; } catch (e) { return new Response(null, { status: 400 }); }
       const d = String(b.d || ""), p = String(b.p || ""), k = String(b.k || "");
       if (!KINDS.has(k) || !/^[\w-]{5,80}$/.test(d) || !/^[\w-]{5,80}$/.test(p)) return new Response(null, { status: 400 });
       await env.DB.prepare(
@@ -264,7 +268,7 @@ export default {
         const pw = await checkPassword(req, env);
         if (!pw.ok) return json({ error: pw.error }, pw.status);
         let b;
-        try { b = JSON.parse((await req.text()).slice(0, 4000)); } catch (e) { return json({ error: "Bad request" }, 400); }
+        try { b = JSON.parse((await req.text()).slice(0, 4000)) || {}; } catch (e) { return json({ error: "Bad request" }, 400); }
         await env.DB.prepare("CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT)").run();
         const key = b.kind === "notice" ? "notice" : "away";
         if (b.clear) {

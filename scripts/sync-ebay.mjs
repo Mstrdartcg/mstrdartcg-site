@@ -28,8 +28,20 @@ if (!CLIENT_ID || !CLIENT_SECRET) {
   process.exit(0);
 }
 
+// fetch, but a dropped connection, "slow down" (429) or eBay server error is tried again
+// (4 tries in all): one hiccup used to stop the whole publish run.
+async function fetchRetry(url, options) {
+  for (let attempt = 1; ; attempt++) {
+    let res = null, error = null;
+    try { res = await fetch(url, options); } catch (e) { error = e; }
+    if (res && res.status !== 429 && res.status < 500) return res;
+    if (attempt >= 4) { if (res) return res; throw error; }
+    await new Promise((r) => setTimeout(r, 2000 * attempt));
+  }
+}
+
 async function getToken() {
-  const res = await fetch(`${API}/identity/v1/oauth2/token`, {
+  const res = await fetchRetry(`${API}/identity/v1/oauth2/token`, {
     method: "POST",
     headers: {
       "Content-Type": "application/x-www-form-urlencoded",
@@ -42,19 +54,11 @@ async function getToken() {
 }
 
 async function api(token, path) {
-  for (let attempt = 1; ; attempt++) {
-    const res = await fetch(API + path, {
-      headers: { Authorization: `Bearer ${token}`, "X-EBAY-C-MARKETPLACE-ID": MARKETPLACE },
-    });
-    if (res.ok) return res.json();
-    if ((res.status === 429 || res.status >= 500) && attempt < 4) {
-      await new Promise((r) => setTimeout(r, 2000 * attempt));
-      continue;
-    }
-    const err = new Error(`eBay API ${res.status} for ${path}: ${await res.text()}`);
-    err.status = res.status;
-    throw err;
-  }
+  const res = await fetchRetry(API + path, {
+    headers: { Authorization: `Bearer ${token}`, "X-EBAY-C-MARKETPLACE-ID": MARKETPLACE },
+  });
+  if (res.ok) return res.json();
+  throw new Error(`eBay API ${res.status} for ${path}: ${await res.text()}`);
 }
 
 // Turns a numeric code like &#233; into its letter (é); leaves bad ones as they were.
@@ -73,11 +77,11 @@ function htmlToText(html = "") {
     .replace(/&nbsp;/g, " ")
     .replace(/&#x([0-9a-f]+);/gi, (m, h) => safeChar(parseInt(h, 16), m))
     .replace(/&#(\d+);/g, (m, d) => safeChar(parseInt(d, 10), m))
-    .replace(/&amp;/g, "&")
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
     .replace(/&quot;/g, '"')
-    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&apos;/g, "'")
+    .replace(/&amp;/g, "&") // last, so "&amp;lt;" stays the text "&lt;"
     .replace(/[ \t]+/g, " ")
     .replace(/\n\s*\n\s*\n+/g, "\n\n")
     .trim()

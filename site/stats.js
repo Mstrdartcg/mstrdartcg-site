@@ -20,8 +20,9 @@
 
   if (!statsUrl) { $("st-error").textContent = "Stats aren't set up yet (config.js statsUrl)."; $("st-error").hidden = false; $("st-login").hidden = false; return; }
 
-  const saved = () => { try { return localStorage.getItem(PW) || sessionStorage.getItem(PW) || ""; } catch (e) { return ""; } };
-  const forget = () => { try { localStorage.removeItem(PW); sessionStorage.removeItem(PW); } catch (e) {} };
+  let typed = ""; // the password that worked on this visit (also covers browsers that block storage)
+  const saved = () => { if (typed) return typed; try { return localStorage.getItem(PW) || sessionStorage.getItem(PW) || ""; } catch (e) { return ""; } };
+  const forget = () => { typed = ""; try { localStorage.removeItem(PW); sessionStorage.removeItem(PW); } catch (e) {} };
   const get = (path, pw) => fetch(statsUrl + path, { headers: { Authorization: "Bearer " + pw }, cache: "no-store" });
 
   let lockMsg = "";
@@ -37,9 +38,9 @@
   const items = new Map(((window.LISTINGS || {}).items || []).map((it) => [String(it.id), it.title]));
   const PAGES = { "/": "Home", "/index.html": "Home", "/items.html": "Individual Items", "/drop.html": "Stock Drop", "/archive/": "Media Archive", "/about.html": "About", "/faq.html": "FAQ", "/privacy.html": "Privacy notice", "/terms.html": "Terms of sale","/stats.html": "Stats (this page)", "/404.html": "Page not found" };
   function pageName(path) {
-    if (PAGES[path]) return PAGES[path];
+    if (PAGES[path] || PAGES[path + ".html"]) return PAGES[path] || PAGES[path + ".html"];
     const m = /^\/item\/([^/]+?)(?:\.html)?$/.exec(path || "");
-    if (m) { const id = decodeURIComponent(m[1]); return items.has(id) ? items.get(id) : `Item ${id} (no longer listed)`; }
+    if (m) { let id = m[1]; try { id = decodeURIComponent(id); } catch (e) {} return items.has(id) ? items.get(id) : `Item ${id} (no longer listed)`; }
     return path || "(unknown)";
   }
   function refName(host) {
@@ -84,7 +85,7 @@
       let name;
       if (link && r.path && r.path.startsWith("/")) {
         name = el("a", "stats-li-name", r.label);
-        name.href = r.path.slice(1) || "./";
+        name.href = location.origin + r.path;
         name.target = "_blank";
         name.rel = "noopener";
       } else name = el("span", "stats-li-name", r.label);
@@ -223,7 +224,7 @@
     return "ok";
   }
 
-  // which pages Google has listed; the Worker checks up to 25 pages per call, so call
+  // which pages Google has listed; the Worker checks up to 20 pages per call, so call
   // again (a few times) while some are still waiting for their first check
   const IDX_STATES = {
     "URL is unknown to Google": "Not found by Google yet",
@@ -244,7 +245,7 @@
       const path = gscPath(r.url);
       const li = el("li");
       const a = el("a", "stats-li-name", pageName(path));
-      a.href = path.slice(1) || "./";
+      a.href = location.origin + path;
       a.target = "_blank";
       a.rel = "noopener";
       a.title = pageName(path);
@@ -492,6 +493,7 @@
     if (s === "auth") { forget(); showLogin("That password didn't work."); return false; }
     if (s === "locked") { showLogin(lockMsg); return false; }
     if (s === "error") { showLogin("Couldn't reach the stats counter. Try again in a minute."); return false; }
+    typed = pw;
     $("st-login").hidden = true;
     $("st-out").hidden = false;
     loadAway();

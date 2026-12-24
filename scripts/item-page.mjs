@@ -30,6 +30,11 @@ function shortText(s, max) {
   return s.length > max ? s.slice(0, max - 1).replace(/\s+\S*$/, "") + "…" : s;
 }
 
+// Smaller copies of an eBay photo (same rule as ebayImg in site/app.js). Other photos stay as they are.
+const isEbayImg = (u) => /^https:\/\/i\.ebayimg\.com\/.*\/s-l\d+\.(jpe?g|png|webp)$/i.test(u || "");
+const ebayImg = (u, px) => (isEbayImg(u) ? u.replace(/\/s-l\d+\.\w+$/, `/s-l${px}.webp`) : u);
+const srcset = (u) => (isEbayImg(u) ? `${ebayImg(u, 500)} 500w, ${ebayImg(u, 960)} 960w, ${u} 1600w` : "");
+
 export function renderItemPage(it, cfg, version) {
   const v = version ? `?v=${version}` : "";
   const url = SITE + itemPath(it);
@@ -64,7 +69,7 @@ export function renderItemPage(it, cfg, version) {
 
   const thumbs = photos.length > 1
     ? `<div class="ip-thumbs">${photos.map((p, i) =>
-        `<button type="button" class="ip-thumb${i ? "" : " active"}" data-src="${esc(p)}" aria-label="Show photo ${i + 1} of ${photos.length}"><img src="${esc(p)}" alt="" loading="lazy" /></button>`).join("")}</div>`
+        `<button type="button" class="ip-thumb${i ? "" : " active"}" data-src="${esc(ebayImg(p, 960))}" data-srcset="${esc(srcset(p))}" aria-pressed="${!i}" aria-label="Show photo ${i + 1} of ${photos.length}"><img src="${esc(ebayImg(p, 500))}" alt="" loading="lazy" /></button>`).join("")}</div>`
     : "";
 
   return `<!DOCTYPE html>
@@ -107,7 +112,7 @@ export function renderItemPage(it, cfg, version) {
   <main class="wrap item-page">
     <div class="ip-grid">
       <div class="ip-photos">
-        <div class="ip-main ph-fill" id="ip-main"${photos[0] ? ` style="--ph: url(&quot;${esc(photos[0]).replace(/"/g, "%22")}&quot;)"` : ""}>${photos[0] ?`<img id="ip-photo" src="${esc(photos[0])}" alt="${esc(it.title)}" />` : ""}</div>
+        <div class="ip-main ph-fill" id="ip-main"${photos[0] ? ` style="--ph: url(&quot;${esc(ebayImg(photos[0], 500)).replace(/"/g, "%22")}&quot;)"` : ""}>${photos[0] ?`<img id="ip-photo" src="${esc(ebayImg(photos[0], 960))}"${isEbayImg(photos[0]) ? ` srcset="${esc(srcset(photos[0]))}" sizes="(max-width: 800px) 100vw, 560px"` : ""} alt="${esc(it.title)}" />` : ""}</div>
         ${thumbs}
       </div>
       <div class="ip-info">

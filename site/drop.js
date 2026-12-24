@@ -20,7 +20,7 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
       t.classList.remove("show");
-      setTimeout(() => (t.hidden = true), 250);
+      setTimeout(() => { if (!t.classList.contains("show")) t.hidden = true; }, 250);
     }, 2600);
   }
   const el = (tag, cls, text) => {

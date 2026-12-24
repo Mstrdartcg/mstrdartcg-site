@@ -29,6 +29,19 @@ function folderId(link) {
   return m ? m[1] : "";
 }
 
+// fetch, but a dropped connection, "slow down" (429) or Google server error is tried again
+// (3 tries in all): one hiccup used to hide the whole stock drop until the next run, or
+// leave a photo out and shift the numbers of the ones after it.
+async function fetchRetry(url) {
+  for (let attempt = 1; ; attempt++) {
+    let res = null, error = null;
+    try { res = await fetch(url); } catch (e) { error = e; }
+    if (res && res.status !== 429 && res.status < 500) return res;
+    if (attempt >= 3) { if (res) return res; throw error; }
+    await new Promise((r) => setTimeout(r, 1500 * attempt));
+  }
+}
+
 async function list(q, fields, orderBy) {
   const out = [];
   let pageToken = "";
@@ -42,7 +55,7 @@ async function list(q, fields, orderBy) {
     u.searchParams.set("includeItemsFromAllDrives", "true");
     u.searchParams.set("key", KEY);
     if (pageToken) u.searchParams.set("pageToken", pageToken);
-    const res = await fetch(u);
+    const res = await fetchRetry(u);
     if (!res.ok) throw new Error(`Google Drive said ${res.status}: ${(await res.text()).slice(0, 300)}`);
     const j = await res.json();
     out.push(...(j.files || []));
@@ -52,7 +65,7 @@ async function list(q, fields, orderBy) {
 }
 
 async function download(url, dest) {
-  const res = await fetch(url);
+  const res = await fetchRetry(url);
   if (!res.ok) throw new Error(`${res.status}`);
   const type = res.headers.get("content-type") || "";
   if (!type.startsWith("image/")) throw new Error(`not an image (${type})`);
@@ -108,7 +121,7 @@ try {
         ...(md.width && md.height ? { w: turned ? md.height : md.width, h: turned ? md.width : md.height } : {}),
       });
     } catch (e) {
-      console.log(`Skipped ${f.name}: ${e.message}`);
+      console.log(`::warning::Stock drop photo ${f.name} was left out this run: ${e.message}`);
     }
   }
 

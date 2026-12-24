@@ -2,10 +2,18 @@
 document.querySelectorAll(".ip-thumb").forEach((b) => {
   b.addEventListener("click", () => {
     const main = document.getElementById("ip-photo");
-    if (main) main.src = b.dataset.src;
+    if (main) {
+      main.srcset = b.dataset.srcset || "";
+      main.src = b.dataset.src;
+    }
+    // the soft blurred fill uses the small copy
     const wrap = document.getElementById("ip-main");
-    if (wrap) wrap.style.setProperty("--ph", `url("${b.dataset.src.replace(/["\\\n]/g, encodeURIComponent)}")`);
-    document.querySelectorAll(".ip-thumb").forEach((x) => x.classList.toggle("active", x === b));
+    const fill = b.querySelector("img");
+    if (wrap && fill) wrap.style.setProperty("--ph", `url("${fill.src.replace(/["\\\n]/g, encodeURIComponent)}")`);
+    document.querySelectorAll(".ip-thumb").forEach((x) => {
+      x.classList.toggle("active", x === b);
+      x.setAttribute("aria-pressed", String(x === b));
+    });
   });
 });
 
