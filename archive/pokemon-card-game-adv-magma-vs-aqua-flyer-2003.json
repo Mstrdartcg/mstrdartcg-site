@@ -1,0 +1,33 @@
+{
+  "slug": "pokemon-card-game-adv-magma-vs-aqua-flyer-2003",
+  "title": "Pokémon Card Game ADV Magma vs Aqua Flyer",
+  "titleJa": "ポケモンカードゲームADV マグマ団・アクア団ハーフデッキW / ギフトボックス",
+  "type": "Flyer",
+  "date": "October 2003",
+  "sort": "2003-10",
+  "added": "2026-12-23",
+  "card": "Team Magma and Team Aqua double decks, with Latias and Latios on the back.",
+  "lead": "A store flyer for the autumn 2003 Pokémon Card Game ADV products: the Team Magma and Team Aqua Half Deck W sets, the Magma vs Aqua: Two Ambitions expansion (October 24), and the ADV Gift Box (November 28).",
+  "related": ["840223773559", "188122278918", "840233166058"],
+  "relatedWords": ["battle road", "trainers magazine", "scoop", "deoxys"],
+  "pages": [
+    { "name": "Front", "width": 800, "height": 1118,
+      "driveJa": "1q41W7eKgWKKYgbn1vS1lhRRum4HrdGC7", "driveEn": "1GzJg-Hg3gScRK1QEYfm0QQO_07Q14WQ_",
+      "summary": "Team Magma and Team Aqua face off with their Half Deck W boxes, each holding two 30-card decks and a coin. The Magma vs Aqua: Two Ambitions expansion pack is at the bottom.",
+      "altJa": "Front of the 2003 Pokémon Card Game ADV flyer with the Team Magma and Team Aqua Half Deck W boxes and the Magma vs Aqua expansion pack, original Japanese",
+      "altEn": "Front of the 2003 Pokémon Card Game ADV flyer with the Team Magma and Team Aqua Half Deck W boxes and the Magma vs Aqua expansion pack, translated into English",
+      "text": [
+      { "heading": "Team Magma Half Deck W", "ja": "ポケモンカードゲームADV 構築済みデッキ マグマ団ハーフデッキW(ダブル)\n希望小売価格:1,400円(税別)\n●ハーフデッキ(カード30枚構築済みデッキ)/2個 ●コイン/1個 ●遊びかた説明書/1冊\n10.24 新たな戦いがはじまる", "en": "Pokémon Card Game ADV\nReady-made deck: Team Magma Half Deck W (Double)\nPrice: ¥1,400 (before tax)\n● Half Deck (ready-made, 30 cards): 2\n● Coin: 1\n● How-to-play guide: 1\nOctober 24: a new battle begins" },
+      { "heading": "Team Aqua Half Deck W", "ja": "ポケモンカードゲームADV 構築済みデッキ アクア団ハーフデッキW(ダブル)\n希望小売価格:1,400円(税別)\n●ハーフデッキ(カード30枚構築済みデッキ)/2個 ●コイン/1個 ●遊びかた説明書/1冊", "en": "Pokémon Card Game ADV\nReady-made deck: Team Aqua Half Deck W (Double)\nPrice: ¥1,400 (before tax)\n● Half Deck (ready-made, 30 cards): 2\n● Coin: 1   ● How-to-play guide: 1" },
+      { "heading": "Magma vs Aqua: Two Ambitions", "ja": "強化拡張パックex1 マグマVSアクア ふたつの野望\n希望小売価格:300円(税別) ●カード/10枚", "en": "Enhanced Expansion Pack ex1: Magma vs Aqua: Two Ambitions\nPrice: ¥300 (before tax)  ● 10 cards" }
+      ] },
+    { "name": "Back", "width": 800, "height": 1118,
+      "driveJa": "1hw8E8OVZ0qxUcX5-Z9lJC3cfEtVp3rNO", "driveEn": "16ILCxUx0GHPri9H861z9Aju-fCiy2Bfm",
+      "summary": "The back is all about the ADV Gift Box, with Latias and Latios artwork. It lists the contents, from two Half Decks and a playmat to a Pokémon Card Game CD-ROM.",
+      "altJa": "Back of the 2003 flyer with Latias and Latios and the contents of the Pokémon Card Game ADV Gift Box, original Japanese",
+      "altEn": "Back of the 2003 flyer with Latias and Latios and the contents of the Pokémon Card Game ADV Gift Box, translated into English",
+      "text": [
+      { "heading": "Pokémon Card Game ADV Gift Box", "ja": "ポケモンカードゲームADV ギフトボックス\n●ハーフデッキ(カード30枚構築済みデッキ)…2個 ●コイン…1個 ●ダメージカウンター…30個 ●マーカー…2個 ●プレイマット…1枚 ●ポケモンカードゲームの遊びかた…1冊 ●ポケモンカードゲーム★CD-ROM…1枚\n発売\n希望小売価格:2,500円(税別)\n発売元 株式会社ポケモン 販売元 株式会社メディアファクトリー", "en": "Pokémon Card Game ADV Gift Box\n● Half Decks (ready-made, 30 cards): 2\n● Coin: 1\n● Damage counters: 30\n● Markers: 2\n● Playmat: 1\n● How to Play the Pokémon Card Game: 1 book\n● Pokémon Card Game CD-ROM: 1\nOut\nPrice: ¥2,500 (before tax)\nPublished by The Pokémon Company. Sold by Media Factory", "note": "The Gift Box release date in the corner is November 28 (11/28)." }
+      ] }
+  ]
+}

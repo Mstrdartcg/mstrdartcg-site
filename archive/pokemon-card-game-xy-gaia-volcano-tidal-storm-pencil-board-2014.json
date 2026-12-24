@@ -1,0 +1,31 @@
+{
+  "slug": "pokemon-card-game-xy-gaia-volcano-tidal-storm-pencil-board-2014",
+  "title": "Pokémon Card Game XY Gaia Volcano & Tidal Storm Pencil Board",
+  "titleJa": "ポケモンカードゲームXY ガイアボルケーノ・タイダルストーム 下敷き",
+  "type": "Pencil board",
+  "date": "2014",
+  "sort": "2014-12",
+  "added": "2026-12-23",
+  "card": "Primal Groudon on one side, Primal Kyogre on the other.",
+  "lead": "A double-sided pencil board (a hard sheet that goes under writing paper) for the twin Pokémon Card Game XY expansions Gaia Volcano and Tidal Storm. One side shows Primal Groudon and the other Primal Kyogre, each with its Primal Reversion EX card in the corner.",
+  "related": ["840232372724", "188122278918", "840223533844"],
+  "relatedWords": ["rayquaza", "kyogre", "groudon", "charizard"],
+  "pages": [
+    { "name": "Front", "width": 800, "height": 1104,
+      "driveJa": "1gkk5Yly80jp7deBqLHVh_DGa728Fh463", "driveEn": "1cBT2G33egXg_oOrm4kquq1OnHmBNUk2G",
+      "summary": "Primal Groudon stands in a storm of lava and lightning for the Gaia Volcano expansion. The Primal Groudon-EX card with its Gaia Volcano attack is shown at the lower right.",
+      "altJa": "Pokémon Card Game XY Gaia Volcano pencil board side with Primal Groudon and the Primal Groudon-EX card, original Japanese",
+      "altEn": "Pokémon Card Game XY Gaia Volcano pencil board side with Primal Groudon and the Primal Groudon-EX card, translated into English",
+      "text": [
+      { "heading": "Gaia Volcano", "ja": "ガイアボルケーノ\nポケモンカードゲーム XY", "en": "Gaia Volcano\nPokémon Card Game XY", "note": "The card shown is Primal Groudon-EX (240 HP). Its attack Gaia Volcano does 100 damage, plus 100 more if a Stadium is in play (the Stadium is then discarded)." }
+      ] },
+    { "name": "Back", "width": 800, "height": 1104,
+      "driveJa": "1XRdEKKLgUK-Qw_uqKPIutYfUtg-9Ftl5", "driveEn": "1heCB_blwsEFLnDef2vKJJNcmwJ7C1mPR",
+      "summary": "Primal Kyogre rises through sunlit water for the Tidal Storm expansion. The Primal Kyogre-EX card with its Tidal Storm attack is shown at the lower right.",
+      "altJa": "Pokémon Card Game XY Tidal Storm pencil board side with Primal Kyogre and the Primal Kyogre-EX card, original Japanese",
+      "altEn": "Pokémon Card Game XY Tidal Storm pencil board side with Primal Kyogre and the Primal Kyogre-EX card, translated into English",
+      "text": [
+      { "heading": "Tidal Storm", "ja": "タイダルストーム\nポケモンカードゲーム XY", "en": "Tidal Storm\nPokémon Card Game XY", "note": "The card shown is Primal Kyogre-EX (240 HP). Its attack Tidal Storm does 150 damage and also hits every Pokémon-EX on the opponent's Bench." }
+      ] }
+  ]
+}

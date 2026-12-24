@@ -1,0 +1,24 @@
+{
+  "slug": "nintendo-64-pokemon-double-get-campaign-flyer-1997",
+  "title": "Nintendo 64 Pokémon Double Get Campaign Flyer",
+  "titleJa": "NINTENDO64 ダブルゲットだぜキャンペーン",
+  "type": "Flyer",
+  "date": "December 1997",
+  "sort": "1997-12",
+  "added": "2026-12-23",
+  "card": "Buy a Nintendo 64, get the Cool Porygon and Hungry Snorlax cards and a music CD.",
+  "lead": "A Nintendo flyer for the Double Get Campaign, which ran in Japan from December 10, 1997 to January 31, 1998. Everyone who bought a Nintendo 64 got two Pokémon gifts: a special card set with Cool Porygon and Hungry Snorlax, and the music CD Singing Pokédex, Volume 1.",
+  "related": ["840065991694", "840223773559", "187453634046"],
+  "relatedWords": ["battle road", "trainers magazine", "scoop", "deoxys"],
+  "pages": [
+    { "name": "Front", "width": 800, "height": 1012,
+      "driveJa": "176uwNRygCRgc2_VLWD_u-hQLoNiBQOcu", "driveEn": "129FAChPUtqIYqEWwUxSAw7LWZ7r1Le8G",
+      "summary": "Arrows run from the Nintendo 64 to both gifts: the Cool Porygon and Hungry Snorlax cards on the left, and the CD in its red Pokédex case on the right. The dates and details are at the bottom.",
+      "altJa": "1997 Nintendo 64 Double Get Campaign flyer with the Cool Porygon and Hungry Snorlax cards and the Singing Pokédex music CD, original Japanese",
+      "altEn": "1997 Nintendo 64 Double Get Campaign flyer with the Cool Porygon and Hungry Snorlax cards and the Singing Pokédex music CD, translated into English",
+      "text": [
+      { "heading": "Double Get Campaign", "ja": "ロクヨンかうと、ついてくる。\n超限定ポケモンスペシャルカードセット\n超限定ポケモンスペシャル音楽CD\nダブルゲットだぜキャンペーン\n今、NINTENDO64を買うとスペシャル音楽CD「うたうポケモン図鑑第1巻」とポケモンカードゲーム・スペシャルカードセット「かっこいいポリゴン/くいしんぼカビゴン」をもれなくダブルプレゼント!!", "en": "Buy a 64, and these come with it.\nSuper-limited Pokémon special card set\nSuper-limited Pokémon special music CD\nDouble Get Campaign\nBuy a NINTENDO 64 now and everyone gets a double gift: the special music CD \"Singing Pokédex, Volume 1\" and the Pokémon Card Game special card set \"Cool Porygon / Hungry Snorlax\"!!", "note": "The campaign name plays on \"Get da ze!\", Satoshi's (Ash's) catchphrase when he catches a Pokémon." },
+      { "heading": "Nintendo", "ja": "任天堂株式会社 本社\n任天堂テレホンサービス 東京/大阪/京都/名古屋/岡山/札幌\nインターネットの任天堂ホームページ", "en": "Nintendo Co., Ltd., head office (address: see the original)\nNintendo telephone service: Tokyo, Osaka, Kyoto, Nagoya, Okayama, Sapporo (numbers: see the original)\nNintendo website" }
+      ] }
+  ]
+}

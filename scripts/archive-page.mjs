@@ -131,7 +131,11 @@ const NUMBER = { 1: "one", 2: "two", 3: "three", 4: "four" };
 function pageCount(e) {
   const inside = e.pages.filter((p) => /^inside/i.test(p.name)).length;
   if (e.pages.length === 1) return "1";
-  const main = inside ? `front, ${NUMBER[inside] || inside} inside page${inside === 1 ? "" : "s"} and back` : "front and back";
+  // An unnumbered "Inside" is one scan of both inside pages
+  const names = e.pages.map((p) => p.name.toLowerCase());
+  const main = names.includes("poster") ? `${names.includes("inside") ? "front, inside spread" : "front"} and poster`
+    : names.includes("inside") ? "front, inside spread and back"
+    : inside ? `front, ${NUMBER[inside] || inside} inside page${inside === 1 ? "" : "s"} and back` : "front and back";
   return `${e.pages.length} (${main}${e.pages.some((p) => /^insert/i.test(p.name)) ? ", plus an insert" : ""})`;
 }
 
@@ -192,7 +196,7 @@ ${e.pages.map((p, i) => `
 }
 
 export function renderArchiveIndex(entries, opts) {
-  const desc = "Scans of vintage Japanese Pokémon flyers and Players News issues, with English translations beside the originals.";
+  const desc = "Scans of vintage Japanese Pokémon flyers, posters and Players News issues, with English translations beside the originals.";
   const title = "Japanese Pokémon Flyer Archive";
   const ld = {
     "@context": "https://schema.org", "@type": "CollectionPage", name: title, description: desc, url: SITE + "/archive/",
@@ -200,7 +204,7 @@ export function renderArchiveIndex(entries, opts) {
   };
   const body = `  <main class="wrap arc-page">
     <h1 class="arc-title">${title}</h1>
-    <p class="arc-intro">Original Japanese Pokémon flyers from my collection, scanned and translated into English. Each document has its own page, with every side shown next to its translation.</p>
+    <p class="arc-intro">Original Japanese Pokémon flyers, posters and other printed items from my collection, scanned and translated into English. Each document has its own page, with every side shown next to its translation.</p>
     <ul class="arc-list">${entries.map((e) => `
       <li><a href="${archivePath(e)}"><img src="${thumb(e)}" alt="${esc(`Front of ${e.title}`)}" loading="lazy" /><span class="arc-count">${e.pages.length} page${e.pages.length === 1 ? "" : "s"}</span><strong>${esc(e.title)}</strong><span class="arc-date">${esc(e.date)}</span><span class="arc-sum">${esc(e.card)}</span></a></li>`).join("")}
     </ul>

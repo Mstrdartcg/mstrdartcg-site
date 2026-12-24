@@ -1,0 +1,23 @@
+{
+  "slug": "pokemon-pinball-ruby-and-sapphire-flyer-2003",
+  "title": "Pokémon Pinball: Ruby & Sapphire Flyer",
+  "titleJa": "ポケモンピンボール ルビー&サファイア",
+  "type": "Flyer",
+  "date": "August 2003",
+  "sort": "2003-08",
+  "added": "2026-12-23",
+  "card": "The Game Boy Advance pinball game, with the Ruby and Sapphire tables.",
+  "lead": "A flyer for Pokémon Pinball: Ruby & Sapphire on the Game Boy Advance, released in Japan on August 1, 2003. It shows both pinball tables and says 201 Pokémon from Ruby and Sapphire appear in the game.",
+  "related": ["188122278918", "840232372724", "840223773559"],
+  "relatedWords": ["battle road", "trainers magazine", "scoop", "deoxys"],
+  "pages": [
+    { "name": "Front", "width": 800, "height": 1024,
+      "driveJa": "1JQblqfmbx88nrJ0lGVtCoJkf6RNtix-t", "driveEn": "1XsqwpUqT7qaP2MnQHiO4T8XCYdqlZ0Hk",
+      "summary": "Pikachu, Torchic, Mudkip, Treecko and Pichu sit on the game logo under the Ruby and Sapphire tables. Chinchou, Kecleon, Shroomish, Spoink, Jirachi and Seedot play around the edges, with the release date and price at the bottom.",
+      "altJa": "Pokémon Pinball: Ruby & Sapphire flyer with the two pinball tables, Pikachu, Torchic, Mudkip, Treecko, Pichu and Jirachi, original Japanese",
+      "altEn": "Pokémon Pinball: Ruby & Sapphire flyer with the two pinball tables, Pikachu, Torchic, Mudkip, Treecko, Pichu and Jirachi, translated into English",
+      "text": [
+      { "heading": "Flip it, hit it, get Pokémon!", "ja": "はじいて、ぶつけて、ポケモンゲット!\nルビー&サファイア\nルビー・サファイアの201種類のポケモンが登場!\n8月1日(金)発売中!\nメーカー希望小売価格4,800円(税別)\n任天堂ホームページ\nポケットモンスターオフィシャルサイト", "en": "Flip it, hit it, get Pokémon!\nRuby & Sapphire\n201 kinds of Pokémon from Ruby and Sapphire appear!\nAugust 1 (Fri): Out Now!\nPrice: ¥4,800 (before tax)\nNintendo website\nPokémon official site" }
+      ] }
+  ]
+}
