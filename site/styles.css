@@ -760,12 +760,15 @@ dialog#order { width: min(560px, 94vw); }
    ===================================================================== */
 
 /* ---- page background: soft spotlight + fine dot texture instead of flat ---- */
-body {
+/* The pattern sits on its own layer that never scrolls. As a fixed background on the body it was redrawn on
+   every scroll step, and with no solid color under it the page flashed white during fast scrolling. */
+body { background: #1a1e1d; }
+body::before {
+  content: ""; position: fixed; top: 0; left: 0; right: 0; height: 100vh; height: 100lvh; z-index: -1; pointer-events: none;
   background:
     radial-gradient(1200px 600px at 50% -10%, rgba(54,118,101,.28), transparent 70%),
     radial-gradient(circle at 1px 1px, rgba(255,255,255,.035) 1px, transparent 1.5px) 0 0 / 14px 14px,
     linear-gradient(180deg, #1d2221 0%, #161a19 100%);
-  background-attachment: fixed;
 }
 
 /* ---- header: lit from above, casts a shadow on the page ---- */
