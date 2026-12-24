@@ -35,7 +35,8 @@ const isEbayImg = (u) => /^https:\/\/i\.ebayimg\.com\/.*\/s-l\d+\.(jpe?g|png|web
 const ebayImg = (u, px) => (isEbayImg(u) ? u.replace(/\/s-l\d+\.\w+$/, `/s-l${px}.webp`) : u);
 const srcset = (u) => (isEbayImg(u) ? `${ebayImg(u, 500)} 500w, ${ebayImg(u, 960)} 960w, ${u} 1600w` : "");
 
-export function renderItemPage(it, cfg, version) {
+// docs: matching Media Archive documents, from archiveDocsFor in archive-page.mjs
+export function renderItemPage(it, cfg, version, docs = []) {
   const v = version ? `?v=${version}` : "";
   const url = SITE + itemPath(it);
   const price = sitePrice(it, cfg);
@@ -130,7 +131,11 @@ export function renderItemPage(it, cfg, version) {
           <a class="btn ghost" href="${esc(it.url)}" target="_blank" rel="noopener">View on eBay</a>
         </div>
       </div>
-    </div>
+    </div>${docs.length ? `
+    <h2 class="about-sub">From the Media Archive</h2>
+    <ul class="arc-list">${docs.map((d) => `
+      <li><a href="${esc(d.path)}"><img src="${esc(d.thumb)}" alt="" loading="lazy" /><strong>${esc(d.title)}</strong><span class="arc-date">${esc(d.date)}</span><span class="arc-sum">${esc(d.note)}</span></a></li>`).join("")}
+    </ul>` : ""}
   </main>
 
   <footer class="foot">

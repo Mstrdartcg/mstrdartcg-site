@@ -1,0 +1,32 @@
+{
+  "about": "Which Media Archive documents show under \"From the Media Archive\" on an item's page (built by scripts/build-item-pages.mjs). Only real matches: the same product, film, event or campaign. An item matches a rule by its eBay number (ids) or when its title has every word of one group (words; accents and capitals don't matter), so similar new listings are matched on their own. Up to 3 documents per item.",
+  "rules": [
+    { "ids": ["840024626386"], "words": [["deoxys", "movie"]], "docs": [
+      { "slug": "7-eleven-pokemon-destiny-deoxys-movie-ticket-flyer-2004", "note": "The advance ticket flyer for the same movie." },
+      { "slug": "toys-r-us-pokemon-destiny-deoxys-sticker-flyer-2004", "note": "A toy store giveaway for the same movie." } ] },
+    { "ids": ["840223637536"], "words": [["scoop", "2004", "summer"]], "docs": [
+      { "slug": "pokemon-card-game-players-news-2004-06-summer", "note": "A checklist of that summer's Deoxys promo cards." } ] },
+    { "ids": ["188122277676"], "words": [["scoop", "2004", "winter"]], "docs": [
+      { "slug": "pokemon-card-game-random-starter-flight-of-legends-flyer-2004", "note": "Card sets made for the same games, FireRed and LeafGreen." } ] },
+    { "ids": ["840232372724"], "words": [["clash of the blue sky"]], "docs": [
+      { "slug": "pokemon-card-game-players-news-2004-06-summer", "note": "Announces Clash of the Blue Sky and the Rayquaza deck." } ] },
+    { "ids": ["840062780696", "840206304020"], "words": [["celebi", "advance"]], "docs": [
+      { "slug": "pokemon-crystal-mobile-system-gb-celebi-flyer-2001", "note": "Another Celebi flyer from 2001, for Pokémon Crystal." } ] },
+    { "ids": ["188840279033", "840233190716"], "words": [["black", "rayquaza"], ["shiny", "rayquaza"]], "docs": [
+      { "slug": "pokemon-news-black-rayquaza-campaign-flyer-2015", "note": "The 2015 campaign that gave away a shiny black Rayquaza." } ] },
+    { "ids": ["840223566059", "187453634046", "188792955449", "187810074633"], "words": [["primal", "groudon"], ["primal", "kyogre"], ["genshi", "groudon"], ["genshi", "kyogre"], ["omega ruby"], ["alpha sapphire"]], "docs": [
+      { "slug": "pokemon-omega-ruby-alpha-sapphire-hoenn-pokedex-poster-2014", "note": "A free poster from the launch of Omega Ruby and Alpha Sapphire." } ] },
+    { "ids": ["187453634046", "188792955449", "187810074633"], "words": [["primal", "groudon"], ["primal", "kyogre"], ["genshi", "groudon"], ["genshi", "kyogre"]], "docs": [
+      { "slug": "pokemon-card-game-xy-gaia-volcano-tidal-storm-pencil-board-2014", "note": "Primal Groudon and Primal Kyogre on a card game pencil board." } ] },
+    { "ids": ["188507656892"], "words": [["temple of the sea"]], "docs": [
+      { "slug": "pokemon-card-game-summer-product-flyer-poster-2006", "note": "The card game's Manaphy sets for the same movie." },
+      { "slug": "pokemon-card-game-players-news-2006-06-summer", "note": "That summer's club newsletter, with the Manaphy VS Pack." } ] },
+    { "ids": ["840031727872"], "words": [["lucario", "gift box"]], "docs": [
+      { "slug": "pokemon-card-game-players-news-2005-10-autumn", "note": "Announces this Gift Box, with its contents and release date." } ] },
+    { "ids": ["840223773559"], "words": [["battle road"]], "docs": [
+      { "slug": "pokemon-card-game-players-news-2004-03-spring", "note": "A full guide to Battle Road two years later." },
+      { "slug": "pokemon-card-game-players-news-2003-10-autumn", "note": "Announces the Battle Road tournament of autumn 2003." } ] },
+    { "ids": ["840066013227"], "words": [], "docs": [
+      { "slug": "jr-east-pokemon-happy-adventure-rally-2002-flyer", "note": "A Pokémon Card e promo rally from the same summer." } ] }
+  ]
+}

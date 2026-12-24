@@ -7,7 +7,7 @@
 import { readFile, readdir, writeFile, mkdir, rm } from "node:fs/promises";
 import vm from "node:vm";
 import { renderItemPage, renderSitemap } from "./item-page.mjs";
-import { archiveImages, archivePath, entryProblems, renderArchiveIndex, renderArchivePage } from "./archive-page.mjs";
+import { archiveDocsFor, archiveImages, archivePath, entryProblems, renderArchiveIndex, renderArchivePage } from "./archive-page.mjs";
 
 const site = new URL("../site/", import.meta.url);
 
@@ -27,9 +27,6 @@ const items = (data.items || []).filter((it) => it && it.id && it.title && it.eb
 const dir = new URL("item/", site);
 await rm(dir, { recursive: true, force: true });
 await mkdir(dir, { recursive: true });
-for (const it of items) {
-  await writeFile(new URL(`${encodeURIComponent(String(it.id))}.html`, dir), renderItemPage(it, cfg, version));
-}
 
 // The archive (old flyers with translations): one page per archive/<slug>.json, plus a front page.
 // Nothing is written while there are no finished entries. A bad entry stops the run.
@@ -44,6 +41,18 @@ for (const f of (await readdir(entriesDir).catch(() => [])).filter((n) => n.ends
   entries.push(e);
 }
 entries.sort((a, b) => b.sort.localeCompare(a.sort) || a.slug.localeCompare(b.slug)); // newest document first
+
+// The item pages, each with the archive documents that go with it
+const { rules } = JSON.parse(await readFile(new URL("shop-archive-links.json", import.meta.url), "utf8"));
+for (const d of rules.flatMap((r) => r.docs)) if (!entries.some((e) => e.slug === d.slug)) console.log(`::warning::shop-archive-links.json names "${d.slug}", which is not in the archive.`);
+let linked = 0;
+for (const it of items) {
+  const docs = archiveDocsFor(it, rules, entries);
+  if (docs.length) linked++;
+  await writeFile(new URL(`${encodeURIComponent(String(it.id))}.html`, dir), renderItemPage(it, cfg, version, docs));
+}
+console.log(`${linked} item pages link to the archive`);
+
 const lastChange = (e) => e.updated || e.added;
 if (entries.length) {
   const out = new URL("archive/", site);

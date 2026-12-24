@@ -88,6 +88,17 @@ export function relatedItems(e, items) {
   return [...new Set([...picked, ...byWord])].slice(0, 3);
 }
 
+// The other way round: the documents that go with an item for sale (rules in shop-archive-links.json), up to 3
+export function archiveDocsFor(it, rules, entries) {
+  const title = plain(it.title);
+  const hits = rules.filter((r) => (r.ids || []).includes(String(it.id)) || (r.words || []).some((g) => g.length && g.every((w) => title.includes(plain(w)))));
+  const seen = new Set();
+  return hits.flatMap((r) => r.docs).filter((d) => !seen.has(d.slug) && seen.add(d.slug)).slice(0, 3).flatMap((d) => {
+    const e = entries.find((x) => x.slug === d.slug);
+    return e ? [{ path: archivePath(e), thumb: thumb(e), title: e.title, date: e.date, note: d.note }] : [];
+  });
+}
+
 function shell({ title, desc, path, image, type, ld, body, cfg, version, csp }) {
   const v = version ? `?v=${version}` : "";
   const name = cfg.siteName || "MSTRDARTCG";
