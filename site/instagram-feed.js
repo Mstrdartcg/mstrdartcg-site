@@ -1,6 +1,36 @@
 // Generated automatically from your Behold.so Instagram feed. Do not edit by hand.
 window.INSTAGRAM_POSTS = [
  {
+  "id": "18153003892560696",
+  "permalink": "https://www.instagram.com/p/DhOa-_4H_yc/",
+  "mediaType": "CAROUSEL_ALBUM",
+  "timestamp": "2026-12-21T21:15:52+0000",
+  "prunedCaption": "Have you seen this Mew?\n\nMew ex 007/PLAY never saw an english release. Unlike the other ex play promos distrubuted in Japan, this one remained exclusive to the Pokémon Players Club.\n\nIt was available across multiple seasons:\n\nSeasons 1 & 2. Awarded to members who earned 15,000 EXP Points (flyer in the background)\n\nSeasons 3 & 4. Awarded to members who earned 7,000 EXP Points after the club lowered the point\ndistribution thresholds. (Last photo)",
+  "sizes": {
+   "medium": {
+    "mediaUrl": "https://behold.pictures/c93453c33504c8f94e634ec990631b9ce21a5c754d1eedaccd1f9dd604371473/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODE1MzAwMzg5MjU2MDY5NiIsImgiOiIxdHhnNjhnIn0.jpg?class=originalMedium"
+   },
+   "large": {
+    "mediaUrl": "https://behold.pictures/c93453c33504c8f94e634ec990631b9ce21a5c754d1eedaccd1f9dd604371473/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODE1MzAwMzg5MjU2MDY5NiIsImgiOiIxdHhnNjhnIn0.jpg?class=originalLarge"
+   }
+  }
+ },
+ {
+  "id": "18491048464118344",
+  "permalink": "https://www.instagram.com/reel/DgvZjymJafp/",
+  "mediaType": "VIDEO",
+  "timestamp": "2026-12-09T20:07:17+0000",
+  "prunedCaption": "That glow on the red ❤️\n\n\n\nCase by @forge.acrylics\nGuard by @gem.mint.guards",
+  "sizes": {
+   "medium": {
+    "mediaUrl": "https://behold.pictures/711e78325a8e2f091bf5b5ae0232cd5584c325d3a6c7b1f4e125f1f26ad42ed5/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODQ5MTA0ODQ2NDExODM0NCIsImgiOiJ6NmRzbmYifQ.jpg?class=originalMedium"
+   },
+   "large": {
+    "mediaUrl": "https://behold.pictures/711e78325a8e2f091bf5b5ae0232cd5584c325d3a6c7b1f4e125f1f26ad42ed5/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODQ5MTA0ODQ2NDExODM0NCIsImgiOiJ6NmRzbmYifQ.jpg?class=originalLarge"
+   }
+  }
+ },
+ {
   "id": "18386035981232019",
   "permalink": "https://www.instagram.com/p/DgI4khMpUHY/",
   "mediaType": "IMAGE",
@@ -8,10 +38,10 @@ window.INSTAGRAM_POSTS = [
   "prunedCaption": "Vintage pack appreciation post. These 4 sets are my favotites out of the sealed WOTC pack collection.",
   "sizes": {
    "medium": {
-    "mediaUrl": "https://behold.pictures/3d312940ad9c7b5f45d6596a7b51838f3b690d87ab0a3f6bcc6d2c9ed53c91dc/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODM4NjAzNTk4MTIzMjAxOSIsImgiOiIxdDk5ZmE2In0.jpg?class=originalMedium"
+    "mediaUrl": "https://behold.pictures/e01b17a33bd25d0b8d4ade9a61302ee445e1c39f84a2b4dbac91f83fe34d8e24/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODM4NjAzNTk4MTIzMjAxOSIsImgiOiI0bzk3aCJ9.jpg?class=originalMedium"
    },
    "large": {
-    "mediaUrl": "https://behold.pictures/3d312940ad9c7b5f45d6596a7b51838f3b690d87ab0a3f6bcc6d2c9ed53c91dc/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODM4NjAzNTk4MTIzMjAxOSIsImgiOiIxdDk5ZmE2In0.jpg?class=originalLarge"
+    "mediaUrl": "https://behold.pictures/e01b17a33bd25d0b8d4ade9a61302ee445e1c39f84a2b4dbac91f83fe34d8e24/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODM4NjAzNTk4MTIzMjAxOSIsImgiOiI0bzk3aCJ9.jpg?class=originalLarge"
    }
   }
  },
@@ -23,10 +53,10 @@ window.INSTAGRAM_POSTS = [
   "prunedCaption": "Sequential trio? 🤯😤 Shout out to those of you who I sold clean pack fresh sets to before these guys went crazy!\n\n@gem.mint.guards for the sick guard options 🧡",
   "sizes": {
    "medium": {
-    "mediaUrl": "https://behold.pictures/61fba0eea4cef79bd9308e3338338514c0e39bb535a28b6dc36956caca23fe2e/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODEyMDA3MzE5MjgwMzc3MiIsImgiOiJoNXFxeGoifQ.jpg?class=originalMedium"
+    "mediaUrl": "https://behold.pictures/b570ca1a96eeb691fc72c8ea939b39264375bba0ff28bb133a327eb5d7bc19ac/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODEyMDA3MzE5MjgwMzc3MiIsImgiOiIxZDBpNW1jIn0.jpg?class=originalMedium"
    },
    "large": {
-    "mediaUrl": "https://behold.pictures/61fba0eea4cef79bd9308e3338338514c0e39bb535a28b6dc36956caca23fe2e/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODEyMDA3MzE5MjgwMzc3MiIsImgiOiJoNXFxeGoifQ.jpg?class=originalLarge"
+    "mediaUrl": "https://behold.pictures/b570ca1a96eeb691fc72c8ea939b39264375bba0ff28bb133a327eb5d7bc19ac/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODEyMDA3MzE5MjgwMzc3MiIsImgiOiIxZDBpNW1jIn0.jpg?class=originalLarge"
    }
   }
  },
@@ -38,10 +68,10 @@ window.INSTAGRAM_POSTS = [
   "prunedCaption": "Did you know there was a virtual Pokémon Center to explore in late 1999?\n\nWith this AOL trial disc, users were given 100 free hours to access AOL Japan and got access to the Pokémon Center Online! There were multiple floors to explore including an event area, game center, shopping floor and a tutorial. The disc also included a fun bonus videos for users to watch.\n\nWould you enjoy waiting in today's PC queues in a virtual store?",
   "sizes": {
    "medium": {
-    "mediaUrl": "https://behold.pictures/3596e3805b4fc7233248f245aff67f547e88e5a0bea9d7a4a29889773c5ce896/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODEyMDQ1NTM0ODAwNjY4MSIsImgiOiJydjZwenIifQ.jpg?class=originalMedium"
+    "mediaUrl": "https://behold.pictures/5ebdccd80a350fc4639990d8728457d443f31ff49cd802e07a24566967980efa/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODEyMDQ1NTM0ODAwNjY4MSIsImgiOiJzZTcyaXIifQ.jpg?class=originalMedium"
    },
    "large": {
-    "mediaUrl": "https://behold.pictures/3596e3805b4fc7233248f245aff67f547e88e5a0bea9d7a4a29889773c5ce896/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODEyMDQ1NTM0ODAwNjY4MSIsImgiOiJydjZwenIifQ.jpg?class=originalLarge"
+    "mediaUrl": "https://behold.pictures/5ebdccd80a350fc4639990d8728457d443f31ff49cd802e07a24566967980efa/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODEyMDQ1NTM0ODAwNjY4MSIsImgiOiJzZTcyaXIifQ.jpg?class=originalLarge"
    }
   }
  },
@@ -53,40 +83,10 @@ window.INSTAGRAM_POSTS = [
   "prunedCaption": "First up is a promotional flyer from the Pokémon Center Hiroshima, distributed during a special 6-month continuous Pokémon distribution campaign in 2016 for a shiny Rayquaza.\n\nSecond up is the flag for the \"Rayquaza and the Sky Pillar Campaign\" (レックウザとそらのはしらキャンペーン), which ran at Japanese Pokémon Centers in July and August 2016.\n\nAs part of the celebration for the Pokémon Omega Ruby and Alpha Sapphire era, Pokémon Centers hosted the \"Pokémon Center Battle Championship Match\" (ポケモンセンターバトル チャンピオン決定戦).\n\nHow the Flag Was Used\n\nAccording to official event protocols from the Pokémon Center staff blog:\n• The \"Champion's Seat\" Indicator: These flags were placed directly on the battle tables at the Pokémon Center tournament areas.\n• The Challenge Mechanic: The player currently on a winning streak would hold the table with this flag. Subsequent challengers would step up to try and defeat the \"Champion\" to take over the table and the flag.\n• Distribution: Because they were functional tournament equipment rather than retail items, they were strictly marked \"Not for Sale\" (非売品) and only made their way to the secondary market via tournament organizers, store staff, or specialized prize distribution.\n\nDo you know what Pokémon made it onto the matching flag for a similar campaign?",
   "sizes": {
    "medium": {
-    "mediaUrl": "https://behold.pictures/1fb0aaf2cc29f0c29948442f7e6584bfaa57a85cce2bf051da2e2327d17f59b8/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxNzk5ODQ0MzE3NzEwNDQzMCIsImgiOiIxMDN3YzVuIn0.jpg?class=originalMedium"
+    "mediaUrl": "https://behold.pictures/1998c1b46e088279d1b42eda6220cc4c8c856c3ba0d443a4a13750a2f5b77ae1/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxNzk5ODQ0MzE3NzEwNDQzMCIsImgiOiJtajl3YXUifQ.jpg?class=originalMedium"
    },
    "large": {
-    "mediaUrl": "https://behold.pictures/1fb0aaf2cc29f0c29948442f7e6584bfaa57a85cce2bf051da2e2327d17f59b8/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxNzk5ODQ0MzE3NzEwNDQzMCIsImgiOiIxMDN3YzVuIn0.jpg?class=originalLarge"
-   }
-  }
- },
- {
-  "id": "18062285885543119",
-  "permalink": "https://www.instagram.com/p/DfLCN0RH8yr/",
-  "mediaType": "CAROUSEL_ALBUM",
-  "timestamp": "2026-10-31T20:38:55+0000",
-  "prunedCaption": "If I had a nickel for every really cool JR Rally promotion, I'd have a lot of nickels. But that's besides the point. Have you seen cooler promos than these? 😍 Bonus points if you know where the 7th bonus card comes from with alternate artwork of Pikachu....\n\nHappy Adventure Rally 2002 (ポケモン ハッピー アドベンチャー ラリー 2002)\n* Host: JR East (Japan Railways East)\n* Location/Route: Operated along the JR Yamanote Line and select train stations in Tokyo.\n* Dates: August 3 to August 18, 2002.\n* How It Worked: Participants visited specific train station checkpoints to collect a set of six exclusive promotional Pokémon e-Reader cards.",
-  "sizes": {
-   "medium": {
-    "mediaUrl": "https://behold.pictures/fc21dbb814f711ac629893e1f7b7a7e43ebdd0011d0178c8ac8ba41903393d08/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODA2MjI4NTg4NTU0MzExOSIsImgiOiIxYmR5aHExIn0.jpg?class=originalMedium"
-   },
-   "large": {
-    "mediaUrl": "https://behold.pictures/fc21dbb814f711ac629893e1f7b7a7e43ebdd0011d0178c8ac8ba41903393d08/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODA2MjI4NTg4NTU0MzExOSIsImgiOiIxYmR5aHExIn0.jpg?class=originalLarge"
-   }
-  }
- },
- {
-  "id": "17971560132188760",
-  "permalink": "https://www.instagram.com/p/DfIbASaHyFf/",
-  "mediaType": "CAROUSEL_ALBUM",
-  "timestamp": "2026-10-30T20:17:48+0000",
-  "prunedCaption": "Shadow Lugia appreciation post!\n\nI have collected Shadow Lugia whenever it has come up over the last few years.\n\nThis year I sent off my famitsu lenticular (back in March) and recently just got it back. Shoutout to @forge.acrylics and @gem.mint.guards for the acrylic case and guard for such an amazing piece.\n\nThe gamecube lenticular preorder bonus I sent in 2 years back and was fortunate enough to hit the 10 on 🙌\n\nThe shikishi artboard was a really cool pickup I got from Mercari Japan a few years ago from an artist selling their works. Wish I could link their stuff, but can't find it anymore :(",
-  "sizes": {
-   "medium": {
-    "mediaUrl": "https://behold.pictures/932bc0f0c63eb7e944f131f0ccd4e714924cef6effe24935389859570afe7413/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxNzk3MTU2MDEzMjE4ODc2MCIsImgiOiIxZDI0MTh1In0.jpg?class=originalMedium"
-   },
-   "large": {
-    "mediaUrl": "https://behold.pictures/932bc0f0c63eb7e944f131f0ccd4e714924cef6effe24935389859570afe7413/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxNzk3MTU2MDEzMjE4ODc2MCIsImgiOiIxZDI0MTh1In0.jpg?class=originalLarge"
+    "mediaUrl": "https://behold.pictures/1998c1b46e088279d1b42eda6220cc4c8c856c3ba0d443a4a13750a2f5b77ae1/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxNzk5ODQ0MzE3NzEwNDQzMCIsImgiOiJtajl3YXUifQ.jpg?class=originalLarge"
    }
   }
  }
