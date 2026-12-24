@@ -8,6 +8,7 @@
 //   "draft": true,                        optional: true = not published
 //   "title": "English title",             the page heading and Google title
 //   "titleJa": "Japanese title as printed",
+//   "section": "events",              where it is listed on the front page: an id from SECTIONS below
 //   "type": "Event flyer",
 //   "date": "July 1999",                  as sure as we can be; say "about 1999" if estimated
 //   "sort": "1999-07",                    for the order on the front page (newest first)
@@ -49,11 +50,24 @@ export const archiveImages = (e) => e.pages.flatMap((p) => ["japanese", "english
   caption: `${e.title}, ${p.name.toLowerCase()}, ${lang === "japanese" ? "original Japanese" : "English translation"}`,
 })));
 
+// The groups on the front page, in this order. "years": true = small cards grouped by year, for a long series.
+// "drop" is cut from the start of the titles on those small cards.
+const SECTIONS = [
+  { id: "card-game", name: "Card Game Flyers & Posters" },
+  { id: "video-games", name: "Video Games" },
+  { id: "events", name: "Events & Rallies" },
+  { id: "movies-toys", name: "Movies & Toys" },
+  { id: "players-news", name: "Players News", years: true, drop: "Pokémon Card Game Players News, ",
+    intro: "The newsletter for members of the Pokémon Card Game Players club." },
+];
+const inSection = (entries, id) => entries.filter((x) => x.section === id);
+
 // Lists what is wrong with an entry (empty = fine)
 export function entryProblems(e) {
   const out = [];
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(e?.slug || "") || e.slug === "index") out.push("bad slug");
   for (const k of ["title", "date", "sort", "added", "card", "lead"]) if (!e?.[k]) out.push(`no ${k}`);
+  if (!SECTIONS.some((s) => s.id === e?.section)) out.push(`section must be one of: ${SECTIONS.map((s) => s.id).join(", ")}`);
   if (!e?.pages?.length) out.push("no pages");
   for (const p of e?.pages || []) {
     const at = p.name || "a page";
@@ -166,8 +180,15 @@ export function renderArchivePage(e, items, opts) {
           <a class="btn arc-dl" href="${esc(driveDownload(id))}" rel="noopener" aria-label="${esc(`Download ${ja ? "original" : "English"}: ${which}`)}">Download ${ja ? "original" : "English"}</a>
         </figure>`;
   };
+  // The documents before and after this one in its section, in the order of the front page (newest first)
+  const section = SECTIONS.find((s) => s.id === e.section);
+  const group = inSection(opts.entries || [], e.section);
+  const at = group.findIndex((x) => x.slug === e.slug);
+  const step = (x, label, rel) => x ? `<a href="${archivePath(x)}" rel="${rel}"><span>${label}</span>${esc(x.title)}</a>` : "";
+  const newer = at > 0 ? group[at - 1] : null;
+  const older = at >= 0 ? group[at + 1] : null;
   const body = `  <main class="wrap arc-page">
-    <p class="arc-crumb"><a href="/archive/">← All archive documents</a></p>
+    <p class="arc-crumb"><a href="/archive/">← Media Archive</a> <span aria-hidden="true">/</span> <a href="/archive/#${section.id}">${esc(section.name)}</a></p>
     <h1 class="arc-title">${esc(e.title)}</h1>
     ${e.titleJa ? `<p class="arc-ja-title" lang="ja">${esc(e.titleJa)}</p>` : ""}
     <p class="arc-lead">${esc(e.lead)}</p>
@@ -186,6 +207,7 @@ ${e.pages.map((p, i) => `
         ${p.text.map((t) => `<div class="arc-row">${t.heading ? `<h3>${esc(t.heading)}</h3>` : ""}<p lang="ja">${esc(t.ja)}</p><p>${esc(t.en)}</p>${t.note ? `<p class="arc-unsure">Translation note: ${esc(t.note)}</p>` : ""}</div>`).join("\n        ")}
       </details>
     </section>`).join("\n")}
+    ${newer || older ? `<nav class="arc-steps" aria-label="${esc(`More in ${section.name}`)}">${step(newer, "← Newer", "prev")}${step(older, "Older →", "next")}</nav>` : ""}
     ${related.length ? `
     <h2 class="about-sub">Related items in the shop</h2>
     <ul class="arc-list">${related.map((it) => `
@@ -196,18 +218,34 @@ ${e.pages.map((p, i) => `
 }
 
 export function renderArchiveIndex(entries, opts) {
-  const desc = "Scans of vintage Japanese Pokémon flyers, posters and Players News issues, with English translations beside the originals.";
-  const title = "Japanese Pokémon Flyer Archive";
+  const desc = "Scans of vintage Japanese Pokémon flyers, posters, event leaflets and Players News issues, with English translations beside the originals.";
+  const title = "Japanese Pokémon Media Archive";
   const ld = {
     "@context": "https://schema.org", "@type": "CollectionPage", name: title, description: desc, url: SITE + "/archive/",
     hasPart: entries.map((e) => ({ "@type": "Article", headline: e.title, url: SITE + archivePath(e) })),
   };
+  const card = (e) => `
+      <li><a href="${archivePath(e)}"><img src="${thumb(e)}" alt="${esc(`Front of ${e.title}`)}" loading="lazy" /><span class="arc-count">${e.pages.length} page${e.pages.length === 1 ? "" : "s"}</span><strong>${esc(e.title)}</strong><span class="arc-date">${esc(e.date)}</span><span class="arc-sum">${esc(e.card)}</span></a></li>`;
+  const small = (e, s) => `
+      <li><a href="${archivePath(e)}"><img src="${thumb(e)}" alt="${esc(`Front of ${e.title}`)}" loading="lazy" /><strong>${esc(s.drop && e.title.startsWith(s.drop) ? e.title.slice(s.drop.length) : e.title)}</strong><span class="arc-date">${esc(e.date)}</span></a></li>`;
+  const shown = SECTIONS.map((s) => ({ ...s, list: inSection(entries, s.id) })).filter((s) => s.list.length);
+  const lists = (s) => s.years
+    ? [...new Set(s.list.map((e) => e.sort.slice(0, 4)))].map((year) => `
+    <h3 class="arc-year">${year}</h3>
+    <ul class="arc-list arc-small">${s.list.filter((e) => e.sort.startsWith(year)).map((e) => small(e, s)).join("")}
+    </ul>`).join("")
+    : `
+    <ul class="arc-list">${s.list.map(card).join("")}
+    </ul>`;
   const body = `  <main class="wrap arc-page">
     <h1 class="arc-title">${title}</h1>
     <p class="arc-intro">Original Japanese Pokémon flyers, posters and other printed items from my collection, scanned and translated into English. Each document has its own page, with every side shown next to its translation.</p>
-    <ul class="arc-list">${entries.map((e) => `
-      <li><a href="${archivePath(e)}"><img src="${thumb(e)}" alt="${esc(`Front of ${e.title}`)}" loading="lazy" /><span class="arc-count">${e.pages.length} page${e.pages.length === 1 ? "" : "s"}</span><strong>${esc(e.title)}</strong><span class="arc-date">${esc(e.date)}</span><span class="arc-sum">${esc(e.card)}</span></a></li>`).join("")}
-    </ul>
+    <nav class="arc-tabs" aria-label="Archive sections">${shown.map((s) => `<a href="#${s.id}">${esc(s.name)} <span>${s.list.length}</span></a>`).join("")}</nav>
+${shown.map((s) => `
+    <section class="arc-group" id="${s.id}">
+    <h2>${esc(s.name)}</h2>${s.intro ? `
+    <p>${esc(s.intro)}</p>` : ""}${lists(s)}
+    </section>`).join("\n")}
   </main>`;
   return shell({ ...opts, title: `${title}, Translated`, desc, path: "/archive/", image: "/og-image.jpg", type: "website", ld, body });
 }

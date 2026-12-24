@@ -50,7 +50,7 @@ if (entries.length) {
   await mkdir(out, { recursive: true });
   const csp = index.match(/<meta http-equiv="Content-Security-Policy" content="([^"]*)"/)[1];
   const opts = { cfg, version, csp };
-  for (const e of entries) await writeFile(new URL(`${e.slug}.html`, out), renderArchivePage(e, items, opts));
+  for (const e of entries) await writeFile(new URL(`${e.slug}.html`, out), renderArchivePage(e, items, { ...opts, entries }));
   await writeFile(new URL("index.html", out), renderArchiveIndex(entries, opts));
 }
 console.log(`Archive: ${entries.length} pages`);

@@ -1287,6 +1287,39 @@ a.stats-li-name:hover { color: var(--yellow); }
 @media (max-width: 760px) {
   .arc-title { font-size: 1.8rem; }
 }
+/* ---------- archive front page: sections, with jump buttons that stay under the header ---------- */
+.arc-tabs {
+  position: sticky; top: 68px; z-index: 4; display: flex; flex-wrap: wrap; gap: 8px; margin: 0 -20px 26px; padding: 12px 20px;
+  background: var(--bg); border-bottom: 3px solid var(--ink);
+}
+.arc-tabs a {
+  flex: none; padding: 7px 14px; border: 2px solid rgba(255,255,255,.25); border-radius: 999px; background: var(--panel);
+  color: var(--text); font-weight: 700; font-size: .92rem; text-decoration: none; white-space: nowrap;
+}
+.arc-tabs a:hover, .arc-tabs a:focus-visible { border-color: var(--yellow); color: var(--yellow); }
+.arc-tabs span { color: var(--yellow); margin-left: 4px; }
+.arc-group { margin: 0 0 44px; scroll-margin-top: 150px; }
+.arc-group h2 { font-family: var(--display); font-weight: 400; letter-spacing: 1px; font-size: 1.9rem; line-height: 1.1; margin: 0 0 14px; color: var(--yellow); }
+.arc-group > p { margin: -6px 0 14px; color: #dfe3df; }
+.arc-year { margin: 20px 0 10px; font-size: 1.1rem; }
+.arc-small { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+.arc-small a { padding: 9px; gap: 3px; border-width: 3px; }
+.arc-small strong { font-size: .95rem; line-height: 1.3; }
+.arc-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 0 0 34px; }
+.arc-steps a { padding: 14px 16px; border: 3px solid var(--ink); border-radius: var(--radius); background: var(--panel); color: var(--text); font-weight: 700; text-decoration: none; }
+.arc-steps a:hover, .arc-steps a:focus-visible { outline: 3px solid var(--yellow); }
+.arc-steps span { display: block; color: var(--yellow); font-size: .88rem; }
+.arc-steps a[rel="next"] { grid-column: 2; text-align: right; }
+@media (max-width: 1000px) { /* one row that swipes sideways, so the bar never covers a heading */
+  .arc-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .arc-tabs::-webkit-scrollbar { display: none; }
+}
+@media (max-width: 760px) {
+  .arc-small { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 420px) {
+  .arc-tabs { margin-left: -14px; margin-right: -14px; padding-left: 14px; padding-right: 14px; } /* same as .wrap on phones */
+}
 /* ---------- archive: original and English scans side by side ---------- */
 .arc-lead { max-width: 75ch; margin: 0 0 18px; line-height: 1.6; color: #dfe3df; font-size: 1.05rem; }
 .arc-jump { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 22px; }
