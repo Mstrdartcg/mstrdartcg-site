@@ -749,6 +749,7 @@ dialog#order { width: min(560px, 94vw); }
 }
 @media (max-width: 420px) {
   .wrap { padding: 0 14px; }
+  .cat-row { margin-right: -14px; padding-right: 14px; } /* same as the page margin, or the page slides sideways */
   .brand span { font-size: 1.6rem; letter-spacing: 1.5px; }
   .links { gap: 8px; }
 }
