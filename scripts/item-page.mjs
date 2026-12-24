@@ -105,7 +105,7 @@ export function renderItemPage(it, cfg, version) {
   <header class="top">
     <div class="wrap top-inner">
       <a class="brand" href="/"><span>${esc(name)}</span></a>
-      <nav class="links"><a class="pill" href="/" style="display:inline-block">← Back to shop</a></nav>
+      <nav class="links"><a class="pill" href="/" style="display:inline-block"><span class="arr" aria-hidden="true"></span>Back to shop</a></nav>
     </div>
   </header>
 

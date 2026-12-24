@@ -53,7 +53,7 @@
     cap.textContent = p.prunedCaption || p.caption || "";
     const more = document.createElement("span");
     more.className = "more";
-    more.textContent = "View on Instagram →";
+    more.append("View on Instagram", Object.assign(document.createElement("span"), { className: "arr arr-r" }));
 
     a.append(ph, cap, more);
     return a;

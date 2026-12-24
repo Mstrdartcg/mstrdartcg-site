@@ -123,7 +123,7 @@ function shell({ title, desc, path, image, type, ld, body, cfg, version, csp }) 
   <header class="top">
     <div class="wrap top-inner">
       <a class="brand" href="/"><span>${esc(name)}</span></a>
-      <nav class="links"><a class="pill" href="/" style="display:inline-block">← Back to shop</a></nav>
+      <nav class="links"><a class="pill" href="/" style="display:inline-block"><span class="arr" aria-hidden="true"></span>Back to shop</a></nav>
     </div>
   </header>
 
@@ -188,7 +188,7 @@ export function renderArchivePage(e, items, opts) {
   const newer = at > 0 ? group[at - 1] : null;
   const older = at >= 0 ? group[at + 1] : null;
   const body = `  <main class="wrap arc-page">
-    <p class="arc-crumb"><a href="/archive/">← Media Archive</a> <span aria-hidden="true">/</span> <a href="/archive/#${section.id}">${esc(section.name)}</a></p>
+    <p class="arc-crumb"><a href="/archive/"><span class="arr" aria-hidden="true"></span>Media Archive</a> <span aria-hidden="true">/</span> <a href="/archive/#${section.id}">${esc(section.name)}</a></p>
     <h1 class="arc-title">${esc(e.title)}</h1>
     ${e.titleJa ? `<p class="arc-ja-title" lang="ja">${esc(e.titleJa)}</p>` : ""}
     <p class="arc-lead">${esc(e.lead)}</p>
@@ -207,7 +207,7 @@ ${e.pages.map((p, i) => `
         ${p.text.map((t) => `<div class="arc-row">${t.heading ? `<h3>${esc(t.heading)}</h3>` : ""}<p lang="ja">${esc(t.ja)}</p><p>${esc(t.en)}</p>${t.note ? `<p class="arc-unsure">Translation note: ${esc(t.note)}</p>` : ""}</div>`).join("\n        ")}
       </details>
     </section>`).join("\n")}
-    ${newer || older ? `<nav class="arc-steps" aria-label="${esc(`More in ${section.name}`)}">${step(newer, "← Newer", "prev")}${step(older, "Older →", "next")}</nav>` : ""}
+    ${newer || older ? `<nav class="arc-steps" aria-label="${esc(`More in ${section.name}`)}">${step(newer, '<span class="arr" aria-hidden="true"></span>Newer', "prev")}${step(older, 'Older<span class="arr arr-r" aria-hidden="true"></span>', "next")}</nav>` : ""}
     ${related.length ? `
     <h2 class="about-sub">Related items in the shop</h2>
     <ul class="arc-list">${related.map((it) => `

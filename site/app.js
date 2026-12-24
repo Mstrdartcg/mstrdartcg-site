@@ -125,7 +125,7 @@
     const d = new Date(drop.updatedAt);
     const when = isNaN(d) ? "" : d.toLocaleDateString("en-US", { month: "long", day: "numeric" });
     $("drop-home-sub").textContent = [drop.title, when && "Updated " + when, `${n} photo${n === 1 ? "" : "s"}`].filter(Boolean).join(" · ");
-    $("drop-home-btn").textContent = `See all ${n} photo${n === 1 ? "" : "s"} →`;
+    $("drop-home-btn").replaceChildren(`See all ${n} photo${n === 1 ? "" : "s"}`, Object.assign(document.createElement("span"), { className: "arr arr-r" }));
     const strip = $("drop-strip");
     drop.photos.slice(0, 10).forEach((p, i) => {
       const a = document.createElement("a");

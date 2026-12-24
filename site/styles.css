@@ -1355,3 +1355,11 @@ a.stats-li-name:hover { color: var(--yellow); }
 .arc-sheet { padding: 14px; }
   .arc-pair, .arc-row { grid-template-columns: 1fr; }
 }
+
+/* Arrows on links and buttons: <span class="arr"> points left, "arr arr-r" right. Drawn here because the site font has no arrow, so each phone used its own (often too low). */
+.arr, .arc-steps .arr {
+  display: inline-block; width: .95em; height: .7em; margin: 0 .35em 0 0; vertical-align: -.03em;
+  background: currentColor; forced-color-adjust: none;
+  clip-path: polygon(0 .35em, .35em 0, .435em .085em, .23em .29em, .95em .29em, .95em .41em, .23em .41em, .435em .615em, .35em .7em);
+}
+.arr.arr-r, .arc-steps .arr-r { margin: 0 0 0 .35em; transform: scaleX(-1); }

@@ -218,7 +218,7 @@
     const n = totalRings(), m = circled().length;
     $("ask-bar").hidden = n === 0;
     $("ask-bar-text").textContent = `${plural(n, "item")} circled on ${plural(m, "photo")}`;
-    $("dv-ask").textContent = n ? `Ask about ${plural(n, "item")} →` : "Ask about these →";
+    $("dv-ask").replaceChildren(n ? `Ask about ${plural(n, "item")}` : "Ask about these", Object.assign(document.createElement("span"), { className: "arr arr-r" }));
     $("dv-ask").disabled = n === 0;
     document.body.classList.toggle("has-ask-bar", n > 0);
   }
