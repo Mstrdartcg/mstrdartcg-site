@@ -158,7 +158,8 @@ a { color: inherit; }
   box-shadow: 0 4px 0 var(--ink);
 }
 .slide .ph { position: relative; aspect-ratio: 1 / 1; background: #000; border-bottom: 4px solid var(--ink); }
-.slide .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Out of the flow, so a tall cover (a reel) can't stretch the square and every card with it. */
+.slide .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .vtag {
   position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,.7); color: #fff;
   font-size: .75rem; font-weight: 800; padding: 3px 9px; border-radius: 999px;
