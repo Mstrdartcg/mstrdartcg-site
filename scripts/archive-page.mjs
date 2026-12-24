@@ -131,7 +131,8 @@ const NUMBER = { 1: "one", 2: "two", 3: "three", 4: "four" };
 function pageCount(e) {
   const inside = e.pages.filter((p) => /^inside/i.test(p.name)).length;
   if (e.pages.length === 1) return "1";
-  return `${e.pages.length} (${inside ? `front, ${NUMBER[inside] || inside} inside page${inside === 1 ? "" : "s"} and back` : "front and back"})`;
+  const main = inside ? `front, ${NUMBER[inside] || inside} inside page${inside === 1 ? "" : "s"} and back` : "front and back";
+  return `${e.pages.length} (${main}${e.pages.some((p) => /^insert/i.test(p.name)) ? ", plus an insert" : ""})`;
 }
 
 export function renderArchivePage(e, items, opts) {
