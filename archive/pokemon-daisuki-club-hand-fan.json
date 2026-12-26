@@ -1,0 +1,32 @@
+{
+  "slug": "pokemon-daisuki-club-hand-fan",
+  "title": "Pokémon Daisuki Club Hand Fan",
+  "titleJa": "ポケモンだいすきクラブ うちわ",
+  "section": "events",
+  "type": "Hand fan",
+  "date": "Mid-2000s",
+  "sort": "2005-01",
+  "added": "2026-12-25",
+  "card": "The official fan club's fan, with Plusle and Minun's tug of war.",
+  "lead": "A round paper hand fan from the Pokémon Daisuki Club, the official Pokémon fan club in Japan. \"Daisuki\" means \"love it\". The other side shows Plusle and Minun as a tug-of-war cheer squad. No date is printed on it; going by the Pokémon shown, our guess is the mid-2000s.",
+  "related": ["188122278918", "840024626386", "840223637536"],
+  "relatedWords": ["battle road", "trainers magazine", "scoop", "deoxys"],
+  "pages": [
+    { "name": "Front", "width": 800, "height": 789,
+      "driveJa": "1u-ft7VxmbfaFcCM9ipau0-3ReN4f2aXy", "driveEn": "1NfbmnXZKcGT4x0dgWglUN0zvj8brhb3_",
+      "summary": "Ludicolo, Squirtle, Munchlax, Charmander, Treecko, Pikachu, Torchic, Loudred, Mudkip and Bulbasaur cheering under the club's name.",
+      "altJa": "Front of the Pokémon Daisuki Club hand fan with Pikachu, Munchlax, Ludicolo, Loudred and other Pokémon cheering, original Japanese",
+      "altEn": "Front of the Pokémon Daisuki Club hand fan with Pikachu, Munchlax, Ludicolo, Loudred and other Pokémon cheering, translated into English",
+      "text": [
+      { "heading": "Pokémon Daisuki Club", "ja": "ポケモン\nだいすきクラブ", "en": "Pokémon\nPokémon Daisuki Club", "note": "The logo is left as printed; the small line above it is our translation." }
+      ] },
+    { "name": "Back", "width": 800, "height": 800,
+      "driveJa": "1_wwDa9z5xU0SY0XdntenjjsEgFAABNdb", "driveEn": "1tN68Yj9qJsUoyIdtmSd_V-Fz5BlSjngU",
+      "summary": "Plusle and Minun with folding fans marked plus and minus, and a rope with a Poké Ball in the middle.",
+      "altJa": "Back of the Pokémon Daisuki Club hand fan with Plusle and Minun and a tug-of-war rope, original Japanese",
+      "altEn": "Back of the Pokémon Daisuki Club hand fan with Plusle and Minun and a tug-of-war rope, translated into English",
+      "text": [
+      { "heading": "Plusle and Minun", "ja": "プラスル・マイナン\nつなひき\nおうえんだん", "en": "Plusle & Minun\nTug-of-War\nCheer Squad" }
+      ] }
+  ]
+}

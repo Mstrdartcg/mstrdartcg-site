@@ -1,0 +1,36 @@
+{
+  "slug": "pokemon-battle-patchin-flyer-2005",
+  "title": "Pokémon Battle Patchin Round Flyer",
+  "titleJa": "ポケモンバトルパッチン",
+  "section": "movies-toys",
+  "type": "Flyer",
+  "date": "April 2005",
+  "sort": "2005-04",
+  "added": "2026-12-25",
+  "card": "A disc-shaped flyer for a game of flipping your rival's Pokémon discs.",
+  "lead": "A round flyer for Pokémon Battle Patchin, a two-player game of cardboard discs developed by Creatures and sold by Media Factory in Japan. You flip your opponent's discs over with your own. The front looks like a giant Mew disc. The flyer gives the release date as Friday, April 15, which matches 2005.",
+  "related": ["187453634046", "188122278918", "840232372724"],
+  "relatedWords": ["battle road", "trainers magazine", "scoop", "deoxys"],
+  "pages": [
+    { "name": "Front", "width": 800, "height": 800,
+      "driveJa": "19cpr3KmKUw1q1UMq10eEySk7suyZ8ahT", "driveEn": "1eYAkRZGuK4IgTjap_Jdkr1ufvutZDpEK",
+      "summary": "A large Mew disc, No. 151, with its attack speed, and the game's logo across the middle.",
+      "altJa": "Front of the 2005 Pokémon Battle Patchin round flyer, a giant Mew disc, original Japanese",
+      "altEn": "Front of the 2005 Pokémon Battle Patchin round flyer, a giant Mew disc, translated into English",
+      "text": [
+      { "heading": "The Mew disc", "ja": "ミュウ\n超\nポケモンバトルパッチン", "en": "Mew\nPsychic\nPokémon Battle Patchin", "note": "The game's logo is left as printed." }
+      ] },
+    { "name": "Back", "width": 800, "height": 795,
+      "driveJa": "1AI9KOUM3TkXLsyVyfn8RIS89iVkFax93", "driveEn": "1OVGK4mqsmQBr7KdfWVD5suQ2PBmOP4lI",
+      "summary": "Kyogre and Groudon face off over the battle field. The flyer explains the rules, shows a short comic, and lists what is in the starter set.",
+      "altJa": "Back of the 2005 Pokémon Battle Patchin round flyer with Kyogre, Groudon, the rules and the starter set, original Japanese",
+      "altEn": "Back of the 2005 Pokémon Battle Patchin round flyer with Kyogre, Groudon, the rules and the starter set, translated into English",
+      "text": [
+      { "heading": "Battle Patchin", "ja": "はじけるアクションバトルゲーム! キミだけの最強フォーメーションで勝負だ!!", "en": "A flipping, popping action battle game!\nFight with your own ultimate formation!!" },
+      { "heading": "How to play", "ja": "オモテになったらバトルエントリー!\n大中小、3つのサイズのパッチンで戦うぞ!\nオモテになっているパッチンがウラになったら「きぜつ」だ!相手のポケモンをすべて「きぜつ」させよう!\nフィールドのナンバー順にポケモンバトル!\nウラになっているパッチンは待機状態。", "en": "Face up: it enters the battle!\nBattle with 3 sizes of Patchin: large, medium and small!\nA face-up Patchin that gets flipped over has fainted! Make all of your opponent's Pokémon faint!\nPokémon battle in the order of the field numbers!\nA face-down Patchin is on standby." },
+      { "heading": "The comic", "ja": "いけー アチャモ\nラティオスがウラになったぞ\nきぜつか…こんどはまけないぞ!", "en": "Go,\nTorchic!\nLatios got\nflipped!\nIt fainted... I won't lose next time!" },
+      { "heading": "What is Pokémon Battle Patchin?", "ja": "ポケモンバトルパッチンとは?\nポケモンバトルパッチンは2人で遊ぶアクションバトルゲーム!! 自分のポケモンで相手のポケモンをひっくり返せばキミの勝ち!! ポケモンのとくちょうを考えて、最強フォーメーションでバトルだ!", "en": "What is Pokémon Battle Patchin?\nPokémon Battle Patchin is an action battle game for 2!! Flip your opponent's Pokémon with your own and you win!! Think about what each Pokémon does best and battle with the ultimate formation!" },
+      { "heading": "The starter set", "ja": "4月15日(金)発売\nポケモンバトルパッチン スターターセット\n2人対戦用 価格:1,470円(税込)対象年齢6才以上\nパッチン18枚(大パッチン2枚/中パッチン4枚/小パッチン6枚/チャレンジパッチン6枚) バトルフィールド1コ ゲームルールBOOK\n※ポケモンバトルパッチンはポケモンパッチンとまぜて遊ぶことはできません。\nポケモンパッチンオフィシャルサイト\n開発:(株)クリーチャーズ 発売・販売:(株)メディアファクトリー\nカスタマーサポートセンター TEL.03-5469-4880《月~金(祝日除く)10~18時》", "en": "Out Friday, April 15\nPokémon Battle Patchin Starter Set\nFor 2 players. Price: ¥1,470 (tax included). Ages 6 and up\n• 18 Patchin (2 large, 4 medium, 6 small, 6 Challenge)\n• 1 battle field\n• Game rule book\n* Can't be played mixed with Pokémon Patchin.\nOfficial Pokémon Patchin site\nDeveloped by Creatures Inc.\nPublished by Media Factory\nCustomer support: tel. 03-5469-4880 (Mon–Fri except holidays, 10:00–18:00)" }
+      ] }
+  ]
+}

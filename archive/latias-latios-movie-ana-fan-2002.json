@@ -1,0 +1,35 @@
+{
+  "slug": "latias-latios-movie-ana-fan-2002",
+  "title": "Latias and Latios Movie Hand Fan with ANA",
+  "titleJa": "水の都の護神 ラティアスとラティオス うちわ",
+  "section": "movies-toys",
+  "type": "Hand fan",
+  "date": "Summer 2002",
+  "sort": "2002-07",
+  "added": "2026-12-25",
+  "card": "The fifth movie on one side, the airline ANA's Pikachu summer on the other.",
+  "lead": "A round paper hand fan for the fifth Pokémon movie, given out in Japan in the summer of 2002 while the film was in cinemas. Abroad the film is called Pokémon Heroes. The other side is an ad for the airline ANA's Pikachu summer family trips, with prizes for children who flew between July 1 and September 30.",
+  "related": ["840066013227", "840223773559", "188507708638"],
+  "relatedWords": ["battle road", "trainers magazine", "scoop", "deoxys"],
+  "pages": [
+    { "name": "Front", "width": 800, "height": 795,
+      "driveJa": "14HD1tS6HEoKaMXczYbIE9O9WVzioY1RD", "driveEn": "1OJn5THXmLz1WWpZ7dUJjO-7BlZVFWDvj",
+      "summary": "Latias and Latios over the water city, with Ash and Pikachu, Misty, Totodile, and the thieves Annie and Oakley. Below is the short film shown with it, with Pikachu, the Pichu Brothers, Wobbuffet, Volbeat and Duskull.",
+      "altJa": "Front of the 2002 Latias and Latios movie hand fan with Latias, Latios, Ash and Pikachu, original Japanese",
+      "altEn": "Front of the 2002 Latias and Latios movie hand fan with Latias, Latios, Ash and Pikachu, translated into English",
+      "text": [
+      { "heading": "The movie", "ja": "劇場版ポケットモンスター\n水の都の護神 ラティアスとラティオス\n大ヒット上映中!\nピカピカ星空キャンプ", "en": "Pocket Monsters the Movie\nGuardian Gods of the City of Water: Latias and Latios\nA big hit, now showing!\nPika Pika Starry Sky Camp (the short film shown with it)", "note": "The title logos are left as printed." }
+      ] },
+    { "name": "Back", "width": 800, "height": 795,
+      "driveJa": "1tUu7tigzhR5ZdN2Inf4Ett_x09KZsZNR", "driveEn": "1Qudt1fjbTvR7LEo7Y-5mmmIxLm2Mwo15",
+      "summary": "A waving Pikachu, two Pichu in swim rings, and two ways to get Pokémon goods by flying with ANA or taking one of its tours.",
+      "altJa": "Back of the 2002 Latias and Latios movie hand fan with a waving Pikachu and an ANA campaign, original Japanese",
+      "altEn": "Back of the 2002 Latias and Latios movie hand fan with a waving Pikachu and an ANA campaign, translated into English",
+      "text": [
+      { "heading": "ANA's Pika Summer Family Trips", "ja": "ANA'S WELCOME ピカ夏家族旅行\nどこに連れてってくれるのかなあ?", "en": "ANA's Welcome: Pika Summer Family Trips\nI wonder where they'll take us?", "note": "\"Minna de Asobi ni Sora Ikou\" means \"Let's all fly off and have fun\", a play on the words for \"sky\" and \"so, let's go\". ANK was ANA's sister airline Air Nippon." },
+      { "heading": "Fly with ANA or ANK and enter", "ja": "ANA・ANKの飛行機に乗って応募しよう。\n抽選で総計5,000名様に当たる!\nA賞\nANAオリジナル モンスターコレクション(6体セット)\nB賞\nANAオリジナル ポケモンピクニックセット ※実際のデザインは異なる場合がございます。\n対象期間:7月1日~9月30日ご搭乗分\nお子様の搭乗半券2枚を集めて専用応募用紙にてご応募できます。\n国内線小児運賃、夏休み割引運賃(小児)、国際線G・E・T運賃の小児割引が対象となります。詳しくは、空港または旅行会社にある専用応募用紙をご覧ください。\n応募締切り、10月11日(金)当日消印有効 お問い合わせは、ANAポケモンジェット事務局またはFAXサービスまで TEL.03-5447-7807(毎日9:00~17:00) FAX.0570-088088(24時間)", "en": "Fly with ANA or ANK and enter!\n5,000 winners in all!\nPrize A\nANA original Monster Collection (set of 6)\nPrize B\nANA original Pokémon Picnic Set\n* Real designs may differ.\nFlights from July 1 to September 30\nCollect 2 of your child's boarding pass stubs and enter with the special form.\nFor domestic child fares, summer child discounts and international G.E.T child discounts. Forms are at airports and travel agents.\nPostmark by Friday, October 11. Questions: ANA Pokémon Jet Office, tel. 03-5447-7807 (daily 9:00–17:00), fax 0570-088088 (24 hours)" },
+      { "heading": "Get it on a Pika Summer Family Trip", "ja": "「ピカ夏家族旅行」のツアーでもらおう。\nご参加のお子様にプレゼント!\nご出発日:国内ツアー/7~9月 海外ツアー/6~10月\n海外のご出発日は方面により異なります。詳しくは旅行会社にあるパンフレットをご覧ください。\nANA'Sピカ夏家族旅行 オリジナルパジャマ(キンチャク型リュック付き) ※実際のデザインは異なる場合がございます。", "en": "Get it on a Pika Summer Family Trip!\nA gift for every child on the tour!\nDepartures:\nTours in Japan: July–September\nTours abroad: June–October\nDates abroad depend on where you go. See the brochure at travel agents.\nANA's Pika Summer Family Trip original pajamas (with a drawstring backpack)\n* The real design may differ." },
+      { "heading": "The tour companies", "ja": "全日空ハローツアー 全日空スカイホリデー", "en": "ANA Hello Tour / ANA Sky Holiday" }
+      ] }
+  ]
+}

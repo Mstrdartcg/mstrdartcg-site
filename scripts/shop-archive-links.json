@@ -1,6 +1,16 @@
 {
   "about": "Which Media Archive documents show under \"From the Media Archive\" on an item's page (built by scripts/build-item-pages.mjs). Only real matches: the same product, film, event or campaign. An item matches a rule by its eBay number (ids) or when its title has every word of one group (words; accents and capitals don't matter), so similar new listings are matched on their own. Up to 3 documents per item.",
   "rules": [
+    { "ids": ["840062780696"], "words": [["celebi", "pokemon center news"]], "docs": [
+      { "slug": "pokemon-center-news-celebi-green-game-boy-advance-flyer-2001", "note": "The same flyer, scanned and translated." } ] },
+    { "ids": ["840233171843"], "words": [["revelation", "lugia"]], "docs": [
+      { "slug": "revelation-lugia-movie-fan-1999", "note": "A paper hand fan for the same movie." } ] },
+    { "ids": ["188507656892"], "words": [["temple of the sea"]], "docs": [
+      { "slug": "pokemon-ranger-manaphy-movie-fan-2006", "note": "A paper hand fan for the same movie." } ] },
+    { "ids": ["840223762908", "840223759736", "840223666935", "840223660211"], "words": [["trainers", "vol.18"], ["trainers", "vol.19"]], "docs": [
+      { "slug": "pokemon-card-fan-club-relaunch-flyer-2001", "note": "The fan club flyer that lists when this issue was mailed." } ] },
+    { "ids": ["840233234050", "840233236048", "840233238888", "840233166058", "840233137532"], "words": [], "docs": [
+      { "slug": "pokemon-card-fan-club-sign-up-flyer-1999", "note": "How fans in Japan joined the club that mailed this magazine." } ] },
     { "ids": ["840024626386"], "words": [["deoxys", "movie"]], "docs": [
       { "slug": "7-eleven-pokemon-destiny-deoxys-movie-ticket-flyer-2004", "note": "The advance ticket flyer for the same movie." },
       { "slug": "toys-r-us-pokemon-destiny-deoxys-sticker-flyer-2004", "note": "A toy store giveaway for the same movie." } ] },
