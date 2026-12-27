@@ -1,0 +1,16 @@
+// Cloudflare hosting for the site: only the finished files in site/, no server code.
+// Used by .github/workflows/update-site.yml.
+{
+  "name": "mstrdartcg-site",
+  "account_id": "2775f30781e9500c1d05fdc8de167789",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./site",
+    // "none" keeps every address exactly as it is today (/drop.html stays /drop.html).
+    // scripts/cloudflare-rules.mjs writes the rules that make "/" and "/archive/" work.
+    "html_handling": "none",
+    "not_found_handling": "404-page"
+  }
+}
