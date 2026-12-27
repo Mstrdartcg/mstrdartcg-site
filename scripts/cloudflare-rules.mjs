@@ -28,6 +28,12 @@ const headers = `# the workers.dev copy must never show up in Google
 https://:project.:account.workers.dev/*
   X-Robots-Tag: noindex
 
+# no other site may show these pages inside its own (stops click tricks), and browsers must not guess file types
+/*
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+
 # photos keep the same name for good, so browsers may keep them for a day
 /drop/*
   Cache-Control: public, max-age=86400
