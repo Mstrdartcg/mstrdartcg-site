@@ -1,6 +1,21 @@
 // Generated automatically from your Behold.so Instagram feed. Do not edit by hand.
 window.INSTAGRAM_POSTS = [
  {
+  "id": "18428919361153021",
+  "permalink": "https://www.instagram.com/p/DhYzX48ny4B/",
+  "mediaType": "CAROUSEL_ALBUM",
+  "timestamp": "2026-12-25T22:01:23+0000",
+  "prunedCaption": "Merry Christmas everyone! Some Pokémon Tomy and Pokémon Center Christmas items for your feed today 🎅",
+  "sizes": {
+   "medium": {
+    "mediaUrl": "https://behold.pictures/073493f9f4e2b60241bde30d887b35bf84338470c828b44211d163e622c75bdd/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODQyODkxOTM2MTE1MzAyMSIsImgiOiIxM25oeG90In0.jpg?class=originalMedium"
+   },
+   "large": {
+    "mediaUrl": "https://behold.pictures/073493f9f4e2b60241bde30d887b35bf84338470c828b44211d163e622c75bdd/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODQyODkxOTM2MTE1MzAyMSIsImgiOiIxM25oeG90In0.jpg?class=originalLarge"
+   }
+  }
+ },
+ {
   "id": "18153003892560696",
   "permalink": "https://www.instagram.com/p/DhOa-_4H_yc/",
   "mediaType": "CAROUSEL_ALBUM",
@@ -23,10 +38,10 @@ window.INSTAGRAM_POSTS = [
   "prunedCaption": "That glow on the red ❤️\n\n\n\nCase by @forge.acrylics\nGuard by @gem.mint.guards",
   "sizes": {
    "medium": {
-    "mediaUrl": "https://behold.pictures/1d470ace0737da352405eda9b94b6f28ef32e02eafeeebb568ae55f9f5cec369/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODQ5MTA0ODQ2NDExODM0NCIsImgiOiJ1OGg5czgifQ.jpg?class=originalMedium"
+    "mediaUrl": "https://behold.pictures/88c86e36ee9473dd92d1d3265062aaab136278b9e2a64f60dd5499484962122f/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODQ5MTA0ODQ2NDExODM0NCIsImgiOiIxODRza3V6In0.jpg?class=originalMedium"
    },
    "large": {
-    "mediaUrl": "https://behold.pictures/1d470ace0737da352405eda9b94b6f28ef32e02eafeeebb568ae55f9f5cec369/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODQ5MTA0ODQ2NDExODM0NCIsImgiOiJ1OGg5czgifQ.jpg?class=originalLarge"
+    "mediaUrl": "https://behold.pictures/88c86e36ee9473dd92d1d3265062aaab136278b9e2a64f60dd5499484962122f/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODQ5MTA0ODQ2NDExODM0NCIsImgiOiIxODRza3V6In0.jpg?class=originalLarge"
    }
   }
  },
@@ -72,21 +87,6 @@ window.INSTAGRAM_POSTS = [
    },
    "large": {
     "mediaUrl": "https://behold.pictures/5ebdccd80a350fc4639990d8728457d443f31ff49cd802e07a24566967980efa/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODEyMDQ1NTM0ODAwNjY4MSIsImgiOiJzZTcyaXIifQ.jpg?class=originalLarge"
-   }
-  }
- },
- {
-  "id": "17998443177104430",
-  "permalink": "https://www.instagram.com/p/DfiQJdrH0aP/",
-  "mediaType": "CAROUSEL_ALBUM",
-  "timestamp": "2026-11-09T21:03:12+0000",
-  "prunedCaption": "First up is a promotional flyer from the Pokémon Center Hiroshima, distributed during a special 6-month continuous Pokémon distribution campaign in 2016 for a shiny Rayquaza.\n\nSecond up is the flag for the \"Rayquaza and the Sky Pillar Campaign\" (レックウザとそらのはしらキャンペーン), which ran at Japanese Pokémon Centers in July and August 2016.\n\nAs part of the celebration for the Pokémon Omega Ruby and Alpha Sapphire era, Pokémon Centers hosted the \"Pokémon Center Battle Championship Match\" (ポケモンセンターバトル チャンピオン決定戦).\n\nHow the Flag Was Used\n\nAccording to official event protocols from the Pokémon Center staff blog:\n• The \"Champion's Seat\" Indicator: These flags were placed directly on the battle tables at the Pokémon Center tournament areas.\n• The Challenge Mechanic: The player currently on a winning streak would hold the table with this flag. Subsequent challengers would step up to try and defeat the \"Champion\" to take over the table and the flag.\n• Distribution: Because they were functional tournament equipment rather than retail items, they were strictly marked \"Not for Sale\" (非売品) and only made their way to the secondary market via tournament organizers, store staff, or specialized prize distribution.\n\nDo you know what Pokémon made it onto the matching flag for a similar campaign?",
-  "sizes": {
-   "medium": {
-    "mediaUrl": "https://behold.pictures/1998c1b46e088279d1b42eda6220cc4c8c856c3ba0d443a4a13750a2f5b77ae1/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxNzk5ODQ0MzE3NzEwNDQzMCIsImgiOiJtajl3YXUifQ.jpg?class=originalMedium"
-   },
-   "large": {
-    "mediaUrl": "https://behold.pictures/1998c1b46e088279d1b42eda6220cc4c8c856c3ba0d443a4a13750a2f5b77ae1/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxNzk5ODQ0MzE3NzEwNDQzMCIsImgiOiJtajl3YXUifQ.jpg?class=originalLarge"
    }
   }
  }
