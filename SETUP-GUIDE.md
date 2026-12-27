@@ -1,6 +1,6 @@
 # MstrDar TCG website: setup guide
 
-**How it works:** Every 4 hours, GitHub (free) runs a small program. It uses eBay's official API to get your active listings: titles, photos, descriptions and prices. It then rebuilds your website, which shows each price 15% below eBay. GitHub Pages hosts the site for free.
+**How it works:** Every 4 hours, GitHub (free) runs a small program. It uses eBay's official API to get your active listings: titles, photos, descriptions and prices. It then rebuilds your website, which shows each price 15% below eBay. Cloudflare hosts the site for free, and a spare copy stays on GitHub Pages.
 
 **Cost:** hosting is $0. A `.com` domain is about $10–12 per year.
 
