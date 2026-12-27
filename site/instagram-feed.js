@@ -1,6 +1,21 @@
 // Generated automatically from your Behold.so Instagram feed. Do not edit by hand.
 window.INSTAGRAM_POSTS = [
  {
+  "id": "18423694285086112",
+  "permalink": "https://www.instagram.com/reel/DhbkZJzpSbz/",
+  "mediaType": "VIDEO",
+  "timestamp": "2026-12-26T23:49:09+0000",
+  "prunedCaption": "This Poké Ball is a CD-ROM.\n\nIn 1999, this AOL Japan disc opened a third Pokémon Center: Pokémon Center Online. After Tokyo and Osaka, the newest one was on the internet, and only AOL members could get in.\n\nIt had an event area, a game center, a shopping floor and a tutorial. The disc also came with 100 free hours of AOL and two bonus Pokémon videos.\n\nWould you have logged on?",
+  "sizes": {
+   "medium": {
+    "mediaUrl": "https://behold.pictures/1d5edab8608410f23fafe0654198abb4c31a79eb589abc82b6af37500cd29c77/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODQyMzY5NDI4NTA4NjExMiIsImgiOiI5eHVoNWwifQ.jpg?class=originalMedium"
+   },
+   "large": {
+    "mediaUrl": "https://behold.pictures/1d5edab8608410f23fafe0654198abb4c31a79eb589abc82b6af37500cd29c77/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODQyMzY5NDI4NTA4NjExMiIsImgiOiI5eHVoNWwifQ.jpg?class=originalLarge"
+   }
+  }
+ },
+ {
   "id": "18428919361153021",
   "permalink": "https://www.instagram.com/p/DhYzX48ny4B/",
   "mediaType": "CAROUSEL_ALBUM",
@@ -8,10 +23,10 @@ window.INSTAGRAM_POSTS = [
   "prunedCaption": "Merry Christmas everyone! Some Pokémon Tomy and Pokémon Center Christmas items for your feed today 🎅",
   "sizes": {
    "medium": {
-    "mediaUrl": "https://behold.pictures/073493f9f4e2b60241bde30d887b35bf84338470c828b44211d163e622c75bdd/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODQyODkxOTM2MTE1MzAyMSIsImgiOiIxM25oeG90In0.jpg?class=originalMedium"
+    "mediaUrl": "https://behold.pictures/54fe0f6cb8fea35f5f4f35d29a1a68838deb5864671c467fbb3e94d5613b1a45/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODQyODkxOTM2MTE1MzAyMSIsImgiOiIxbWt0NDh4In0.jpg?class=originalMedium"
    },
    "large": {
-    "mediaUrl": "https://behold.pictures/073493f9f4e2b60241bde30d887b35bf84338470c828b44211d163e622c75bdd/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODQyODkxOTM2MTE1MzAyMSIsImgiOiIxM25oeG90In0.jpg?class=originalLarge"
+    "mediaUrl": "https://behold.pictures/54fe0f6cb8fea35f5f4f35d29a1a68838deb5864671c467fbb3e94d5613b1a45/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODQyODkxOTM2MTE1MzAyMSIsImgiOiIxbWt0NDh4In0.jpg?class=originalLarge"
    }
   }
  },
@@ -23,10 +38,10 @@ window.INSTAGRAM_POSTS = [
   "prunedCaption": "Have you seen this Mew?\n\nMew ex 007/PLAY never saw an english release. Unlike the other ex play promos distrubuted in Japan, this one remained exclusive to the Pokémon Players Club.\n\nIt was available across multiple seasons:\n\nSeasons 1 & 2. Awarded to members who earned 15,000 EXP Points (flyer in the background)\n\nSeasons 3 & 4. Awarded to members who earned 7,000 EXP Points after the club lowered the point\ndistribution thresholds. (Last photo)",
   "sizes": {
    "medium": {
-    "mediaUrl": "https://behold.pictures/5ae4541f4be2881bf575b816fefd15c0b12ce012bde6916b309dae276f7d1e07/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODE1MzAwMzg5MjU2MDY5NiIsImgiOiIxdGFkMHliIn0.jpg?class=originalMedium"
+    "mediaUrl": "https://behold.pictures/b7bf0fdee4ddd11169305429b004a1e61f906f6b0adc6ecdafe99591f0191bf3/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODE1MzAwMzg5MjU2MDY5NiIsImgiOiIxMG1zaHFuIn0.jpg?class=originalMedium"
    },
    "large": {
-    "mediaUrl": "https://behold.pictures/5ae4541f4be2881bf575b816fefd15c0b12ce012bde6916b309dae276f7d1e07/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODE1MzAwMzg5MjU2MDY5NiIsImgiOiIxdGFkMHliIn0.jpg?class=originalLarge"
+    "mediaUrl": "https://behold.pictures/b7bf0fdee4ddd11169305429b004a1e61f906f6b0adc6ecdafe99591f0191bf3/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODE1MzAwMzg5MjU2MDY5NiIsImgiOiIxMG1zaHFuIn0.jpg?class=originalLarge"
    }
   }
  },
@@ -38,10 +53,10 @@ window.INSTAGRAM_POSTS = [
   "prunedCaption": "That glow on the red ❤️\n\n\n\nCase by @forge.acrylics\nGuard by @gem.mint.guards",
   "sizes": {
    "medium": {
-    "mediaUrl": "https://behold.pictures/88c86e36ee9473dd92d1d3265062aaab136278b9e2a64f60dd5499484962122f/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODQ5MTA0ODQ2NDExODM0NCIsImgiOiIxODRza3V6In0.jpg?class=originalMedium"
+    "mediaUrl": "https://behold.pictures/93ad59f23bdec76f8b8f3f461d3d37857751d44599fcb2cc0f447193c6e32ffc/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODQ5MTA0ODQ2NDExODM0NCIsImgiOiIxa3dnbHZsIn0.jpg?class=originalMedium"
    },
    "large": {
-    "mediaUrl": "https://behold.pictures/88c86e36ee9473dd92d1d3265062aaab136278b9e2a64f60dd5499484962122f/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODQ5MTA0ODQ2NDExODM0NCIsImgiOiIxODRza3V6In0.jpg?class=originalLarge"
+    "mediaUrl": "https://behold.pictures/93ad59f23bdec76f8b8f3f461d3d37857751d44599fcb2cc0f447193c6e32ffc/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODQ5MTA0ODQ2NDExODM0NCIsImgiOiIxa3dnbHZsIn0.jpg?class=originalLarge"
    }
   }
  },
@@ -53,10 +68,10 @@ window.INSTAGRAM_POSTS = [
   "prunedCaption": "Vintage pack appreciation post. These 4 sets are my favotites out of the sealed WOTC pack collection.",
   "sizes": {
    "medium": {
-    "mediaUrl": "https://behold.pictures/35e6a8268560be77303a94611c0bf77fd7fd92407013bccc0440d945f878bd14/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODM4NjAzNTk4MTIzMjAxOSIsImgiOiIxN3JxZGJyIn0.jpg?class=originalMedium"
+    "mediaUrl": "https://behold.pictures/5642a6d3bd75e790daf44ea4e313344ca28cda2943a06104b15a345554f70c38/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODM4NjAzNTk4MTIzMjAxOSIsImgiOiJycHF5aHMifQ.jpg?class=originalMedium"
    },
    "large": {
-    "mediaUrl": "https://behold.pictures/35e6a8268560be77303a94611c0bf77fd7fd92407013bccc0440d945f878bd14/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODM4NjAzNTk4MTIzMjAxOSIsImgiOiIxN3JxZGJyIn0.jpg?class=originalLarge"
+    "mediaUrl": "https://behold.pictures/5642a6d3bd75e790daf44ea4e313344ca28cda2943a06104b15a345554f70c38/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODM4NjAzNTk4MTIzMjAxOSIsImgiOiJycHF5aHMifQ.jpg?class=originalLarge"
    }
   }
  },
@@ -72,21 +87,6 @@ window.INSTAGRAM_POSTS = [
    },
    "large": {
     "mediaUrl": "https://behold.pictures/b570ca1a96eeb691fc72c8ea939b39264375bba0ff28bb133a327eb5d7bc19ac/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODEyMDA3MzE5MjgwMzc3MiIsImgiOiIxZDBpNW1jIn0.jpg?class=originalLarge"
-   }
-  }
- },
- {
-  "id": "18120455348006681",
-  "permalink": "https://www.instagram.com/p/DfsgI6gH-f1/",
-  "mediaType": "CAROUSEL_ALBUM",
-  "timestamp": "2026-11-13T20:35:20+0000",
-  "prunedCaption": "Did you know there was a virtual Pokémon Center to explore in late 1999?\n\nWith this AOL trial disc, users were given 100 free hours to access AOL Japan and got access to the Pokémon Center Online! There were multiple floors to explore including an event area, game center, shopping floor and a tutorial. The disc also included a fun bonus videos for users to watch.\n\nWould you enjoy waiting in today's PC queues in a virtual store?",
-  "sizes": {
-   "medium": {
-    "mediaUrl": "https://behold.pictures/5ebdccd80a350fc4639990d8728457d443f31ff49cd802e07a24566967980efa/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODEyMDQ1NTM0ODAwNjY4MSIsImgiOiJzZTcyaXIifQ.jpg?class=originalMedium"
-   },
-   "large": {
-    "mediaUrl": "https://behold.pictures/5ebdccd80a350fc4639990d8728457d443f31ff49cd802e07a24566967980efa/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODEyMDQ1NTM0ODAwNjY4MSIsImgiOiJzZTcyaXIifQ.jpg?class=originalLarge"
    }
   }
  }
