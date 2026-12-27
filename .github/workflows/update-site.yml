@@ -92,18 +92,13 @@ jobs:
 
       # The same finished site also goes to Cloudflare (wrangler.jsonc). These steps come after
       # the GitHub upload so the two Cloudflare rule files don't end up on GitHub Pages.
-      # While GitHub is still the live host, a problem here only shows as a warning.
+      # Cloudflare is the live host: a problem here fails the run, and GitHub emails the owner.
       - name: Publish to Cloudflare
-        id: cloudflare
-        continue-on-error: true
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
           node scripts/cloudflare-rules.mjs
           npx --yes wrangler@4 deploy
-      - name: Warn if Cloudflare was not updated
-        if: steps.cloudflare.outcome == 'failure'
-        run: echo "::warning title=Cloudflare::The Cloudflare copy of the site was not updated in this run."
       # GitHub sometimes can't find the just-uploaded site for a few seconds
       # ("No artifacts named github-pages were found"). Wait first, and retry once if it still fails.
       - name: Give GitHub time to register the upload
