@@ -13,14 +13,14 @@
   "relatedWords": ["battle road", "trainers magazine", "scoop", "deoxys"],
   "pages": [
     { "name": "Front", "width": 800, "height": 1124,
-      "driveJa": "1cc16GfrTp4ChtXWlTMy2PEYL2F6LqA6p", "driveEn": "1sX08KAY2KIN41VzOZEWlGhg9sneYU7Ba",
+      "driveJa": "1cc16GfrTp4ChtXWlTMy2PEYL2F6LqA6p", "driveEn": "1zMkZsypBfwhJEM8P8Oz2umgKGXEm2wsT",
       "summary": "Pikachu in a starry cape and Cosmog under a sky of Pokémon constellations, among them Charizard, Mew and Galarian Rapidash, with the dates, opening hours and venue.",
       "altJa": "Front of the 2026 Pokémon Astronomical Observatory flyer with Pikachu at a telescope, Cosmog and Pokémon constellations, original Japanese",
       "altEn": "Front of the 2026 Pokémon Astronomical Observatory flyer with Pikachu at a telescope, Cosmog and Pokémon constellations, translated into English",
       "text": [
       { "heading": "Pokémon Astronomical Observatory", "ja": "特別企画展\nポケモン天文台", "en": "Special Exhibition\nPokémon Astronomical Observatory" },
       { "heading": "Dates, hours and venue", "ja": "会期\n2026 7/5 SUN ▶ 2026 9/15 TUE\n※8/14(金)休館\n時間\n9:30~18:00[最終入場17:30]\n会場\nかくだ田園ホール\n宮城県角田市角田字牛舘10番地\n※都合により、事前のご案内情報を変更させていただく場合がございます。ご来場前には、必ず公式サイトにて最新情報をご確認くださいますようお願い申し上げます。\n詳細は公式サイトより", "en": "Dates\nJuly 5 (Sunday) to September 15 (Tuesday), 2026\n* Closed Aug 14 (Fri)\nHours\n9:30 to 18:00 [last entry 17:30]\nVenue\nKakuda Den-en Hall\nKakuda City, Miyagi Prefecture\n* These details may change. Before you visit, please be sure to check the official site for the latest information.\nDetails on the official site", "note": "The full street address is in the Japanese text." },
-      { "heading": "Organizers", "ja": "【主催】ポケモン天文台宮城県実行委員会、角田市教育委員会、自然科学研究機構 国立天文台 【特別協力】株式会社ポケモン 【制作協力】NHKプロモーション 【展示制作】NHKアート 【監修】自然科学研究機構 国立天文台 【協力】宇宙航空研究開発機構(JAXA)", "en": "Organizers: Pokémon Astronomical Observatory Miyagi Executive Committee, Kakuda City Board of Education, National Astronomical Observatory of Japan (NAOJ)\nSpecial cooperation: The Pokémon Company  |  Production: NHK Promotions  |  Exhibits: NHK Art  |  Supervision: NAOJ\nCooperation: Japan Aerospace Exploration Agency (JAXA)" }
+      { "heading": "Organizers", "ja": "【主催】ポケモン天文台宮城県実行委員会、角田市教育委員会、自然科学研究機構 国立天文台 【特別協力】株式会社ポケモン 【制作協力】NHKプロモーション 【展示制作】NHKアート 【監修】自然科学研究機構 国立天文台 【協力】宇宙航空研究開発機構(JAXA)", "en": "Organizers: Pokémon Astronomical Observatory Miyagi Executive Committee, Kakuda City Board of Education, National Astronomical Observatory of Japan (NAOJ)\nSpecial cooperation: The Pokémon Company  |  Production cooperation: NHK Promotions  |  Exhibit production: NHK Art  |  Supervision: NAOJ\nCooperation: Japan Aerospace Exploration Agency (JAXA)" }
       ] },
     { "name": "Back", "width": 800, "height": 1125,
       "driveJa": "13K6atfA65aqiqoYOQT4qLAymB77vFQUC", "driveEn": "1tD0_VuGVTAb-DgCtKhnQFKMaKcvUEC9U",
