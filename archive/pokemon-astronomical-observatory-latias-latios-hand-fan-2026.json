@@ -1,0 +1,34 @@
+{
+  "slug": "pokemon-astronomical-observatory-latias-latios-hand-fan-2026",
+  "title": "Pokémon Astronomical Observatory Latias and Latios Hand Fan",
+  "titleJa": "ポケモン天文台 角田会場 紙うちわ ラティアス・ラティオス",
+  "section": "events",
+  "type": "Hand fan",
+  "date": "Summer 2026",
+  "sort": "2026-08",
+  "added": "2026-12-27",
+  "card": "The paper fan given to weekday visitors of the Kakuda exhibition.",
+  "lead": "A round paper hand fan from the Kakuda run of the Pokémon Astronomical Observatory exhibition in Miyagi Prefecture. The exhibition's flyer, also in this archive, says it was the second of two weekday visitor gifts, given out from August 10 to September 15, 2026 while supplies lasted. The first showed Jirachi.",
+  "related": ["188507704828", "188507656892", "188507707455"],
+  "relatedWords": ["battle road", "trainers magazine", "scoop", "deoxys"],
+  "pages": [
+    { "name": "Front", "width": 800, "height": 806,
+      "driveJa": "1-FoUKMIoRYyD3-W6u6LBdfZkheOMT9xD", "driveEn": "1q7EXQNgcKFpiT7hwh-mYwKm7NTe4mHt9",
+      "summary": "The exhibition's main picture, with Pikachu at a telescope, Cosmog and Pokémon constellations, plus the dates, hours and venue. The hole near the bottom is the thumb hole.",
+      "altJa": "Front of the 2026 Pokémon Astronomical Observatory hand fan with Pikachu at a telescope and Cosmog, original Japanese",
+      "altEn": "Front of the 2026 Pokémon Astronomical Observatory hand fan with Pikachu at a telescope and Cosmog, translated into English",
+      "text": [
+      { "heading": "Pokémon Astronomical Observatory", "ja": "特別企画展\nポケモン天文台", "en": "Special Exhibition\nPokémon Astronomical Observatory" },
+      { "heading": "Dates, hours and venue", "ja": "会期\n2026 7/5 SUN ▶ 2026 9/15 TUE\n※8/14(金)休館\n時間\n9:30~18:00[最終入場17:30]\n会場\nかくだ田園ホール\n宮城県角田市角田字牛舘10番地\n詳細は公式サイトより", "en": "Dates\nJuly 5 (Sunday) to September 15 (Tuesday), 2026\n* Closed Aug 14 (Fri)\nHours\n9:30 to 18:00 [last entry 17:30]\nVenue\nKakuda Den-en Hall\nKakuda City, Miyagi Prefecture\nDetails on\nthe official\nsite", "note": "The full street address is in the Japanese text." },
+      { "heading": "Organizers", "ja": "【主催】ポケモン天文台宮城県実行委員会、角田市教育委員会、自然科学研究機構 国立天文台\n【特別協力】株式会社ポケモン 【制作協力】NHKプロモーション 【展示制作】NHKアート 【監修】自然科学研究機構 国立天文台 【協力】宇宙航空研究開発機構(JAXA)", "en": "Organizers: Pokémon Astronomical Observatory Miyagi Executive Committee, Kakuda City Board of Education, National Astronomical Observatory of Japan (NAOJ)\nSpecial cooperation: The Pokémon Company\nProduction: NHK Promotions\nExhibits: NHK Art\nSupervision: NAOJ\nCooperation: Japan Aerospace Exploration Agency (JAXA)" }
+      ] },
+    { "name": "Back", "width": 800, "height": 801,
+      "driveJa": "1KghBsYA_HPP4rUU3XaMnpLOJWJvUV1HE", "driveEn": "1V1zVolDV3ZWRxYBmczsKSGvb8IlAGkk1",
+      "summary": "Latias and Latios flying together inside a ring of gold stars, moons and suns.",
+      "altJa": "Back of the 2026 Pokémon Astronomical Observatory hand fan with Latias and Latios, original Japanese",
+      "altEn": "Back of the 2026 Pokémon Astronomical Observatory hand fan with Latias and Latios, translated into English",
+      "text": [
+      { "heading": "The exhibition", "ja": "特別企画展「ポケモン天文台」角田会場", "en": "Special Exhibition: Pokémon Astronomical Observatory, Kakuda venue", "note": "The name around the edge is already printed in English." }
+      ] }
+  ]
+}
