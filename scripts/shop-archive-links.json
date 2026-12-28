@@ -19,6 +19,7 @@
     { "ids": ["188122277676"], "words": [["scoop", "2004", "winter"]], "docs": [
       { "slug": "pokemon-card-game-random-starter-flight-of-legends-flyer-2004", "note": "Card sets made for the same games, FireRed and LeafGreen." } ] },
     { "ids": ["840232372724"], "words": [["clash of the blue sky"]], "docs": [
+      { "slug": "pokemon-card-game-clash-of-the-blue-sky-hand-fan-2004", "note": "A paper hand fan that advertised Clash of the Blue Sky." },
       { "slug": "pokemon-card-game-players-news-2004-06-summer", "note": "Announces Clash of the Blue Sky and the Rayquaza deck." } ] },
     { "ids": ["840062780696", "840206304020"], "words": [["celebi", "advance"]], "docs": [
       { "slug": "pokemon-crystal-mobile-system-gb-celebi-flyer-2001", "note": "Another Celebi flyer from 2001, for Pokémon Crystal." } ] },
