@@ -1365,6 +1365,14 @@
     e.preventDefault();
     if ($("rq-submit").disabled) return;
     $("rq-error").hidden = true;
+    // Say what's missing right above the button: the browser's own bubble is easy to miss on a phone.
+    const missing = [...reqForm.querySelectorAll("input, textarea")].find((f) => !f.checkValidity() || (f.required && !f.value.trim()));
+    if (missing) {
+      const name = missing.name === "Reply to" ? "your email or Instagram handle" : missing.name === "Desired price (USD)" ? "your desired price (numbers only)" : missing.name.toLowerCase();
+      $("rq-error").textContent = `Please fill in: ${name}`;
+      $("rq-error").hidden = false;
+      return;
+    }
     $("rq-submit").disabled = true;
     $("rq-submit").textContent = "Sending…";
     const photo = await MSTR_SEND.shrinkPhoto($("rq-photo").files[0]);

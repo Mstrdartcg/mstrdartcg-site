@@ -13,7 +13,8 @@
   async function shrinkPhoto(file) {
     if (!file || file.size < 700 * 1024) return file;
     try {
-      const bmp = await createImageBitmap(file);
+      // a phone that takes too long over this sends the photo as it is
+      const bmp = await Promise.race([createImageBitmap(file), new Promise((_, no) => setTimeout(() => no(new Error("slow")), 6000))]);
       const k = Math.min(1, 2000 / Math.max(bmp.width, bmp.height));
       const cv = document.createElement("canvas");
       cv.width = Math.round(bmp.width * k);
@@ -32,14 +33,19 @@
   }
 
   async function sendRequest(form, kind, photo) {
-    const backup = () => { form.submit(); return new Promise(() => {}); }; // the page is leaving
+    const backup = () => {
+      const btn = form.querySelector("[type=submit]");
+      if (btn) btn.textContent = "Still sending, up to a minute…";
+      form.submit();
+      return new Promise(() => {}); // the page is leaving
+    };
     if (!url) return backup();
     const data = new FormData(form);
     data.set("kind", kind);
     data.delete("attachment");
     if (photo) data.set("attachment", photo, photo.name);
     const stop = new AbortController();
-    const timer = setTimeout(() => stop.abort(), 45000);
+    const timer = setTimeout(() => stop.abort(), photo ? 45000 : 12000);
     try {
       const res = await fetch(url, { method: "POST", body: data, signal: stop.signal });
       const out = await res.json();
