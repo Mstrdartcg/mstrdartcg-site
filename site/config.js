@@ -24,7 +24,12 @@ window.SITE_CONFIG = {
   // Optional: an email address buyers can use. Leave "" to hide it.
   contactEmail: "",
 
-  // Where "Request an item" forms are emailed (via formsubmit.co).
+  // Where the request forms are sent: the shop's Cloudflare Worker
+  // "mstrdartcg-requests" (code in workers/request-worker.js).
+  // Leave "" to send everything through formsubmit.co instead.
+  requestUrl: "/api/request",
+
+  // Backup if that doesn't answer: formsubmit.co.
   // This is FormSubmit's private code for the shop's Gmail inbox, so the
   // address itself never appears in the page source.
   requestEmail: "4ddc81c36873f6a0f6983e0abcea2629",

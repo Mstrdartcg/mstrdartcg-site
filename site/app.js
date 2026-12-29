@@ -1340,7 +1340,7 @@
   // =====================================================================
   const reqForm = $("request-form");
   reqForm.action = `https://formsubmit.co/${cfg.requestEmail}`;
-  // after sending, FormSubmit sends the shopper back here
+  // FormSubmit is only the backup way to send (send-request.js); it sends the shopper back here
   $("rq-next").value = location.origin + location.pathname + "?request=sent";
   $("request-close").addEventListener("click", () => $("request").close());
   $("request").addEventListener("click", (e) => {
@@ -1357,15 +1357,30 @@
       $("rq-photo").value = "";
     }
   });
-  reqForm.addEventListener("submit", () => {
-    $("rq-submit").disabled = true;
-    $("rq-submit").textContent = "Sending…";
-  });
-  // re-enable the button if the shopper comes back with the Back button
-  window.addEventListener("pageshow", () => {
+  function requestReady() {
     $("rq-submit").disabled = false;
     $("rq-submit").textContent = "Send request";
+  }
+  reqForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if ($("rq-submit").disabled) return;
+    $("rq-error").hidden = true;
+    $("rq-submit").disabled = true;
+    $("rq-submit").textContent = "Sending…";
+    const photo = await MSTR_SEND.shrinkPhoto($("rq-photo").files[0]);
+    const out = await MSTR_SEND.sendRequest(reqForm, "item", photo);
+    requestReady();
+    if (out.ok) {
+      reqForm.reset();
+      if ($("request").open) $("request").close();
+      toast("Request sent ✓ I'll get back to you soon");
+    } else {
+      $("rq-error").textContent = out.error;
+      $("rq-error").hidden = false;
+    }
   });
+  // re-enable the button if the shopper comes back with the Back button
+  window.addEventListener("pageshow", requestReady);
   if (new URLSearchParams(location.search).get("request") === "sent") {
     history.replaceState(null, "", location.pathname);
     setTimeout(() => toast("Request sent ✓ I'll get back to you soon"), 400);

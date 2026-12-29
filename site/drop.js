@@ -871,7 +871,7 @@
   // --- Instagram, step 3 ---
   $("ask-open-ig").href = dmUrl;
 
-  // --- through the site (emailed by FormSubmit, with the circled photos attached) ---
+  // --- through the site (send-request.js, with the circled photos attached; FormSubmit is the backup) ---
   const form = $("pane-site");
   form.action = `https://formsubmit.co/${cfg.requestEmail}`;
   $("ask-next").value = location.origin + location.pathname + "?ask=sent";
@@ -879,8 +879,8 @@
     e.preventDefault();
     const err = $("ask-error");
     err.hidden = true;
-    if (!form.reportValidity() || !totalRings()) return;
     const btn = $("ask-submit");
+    if (btn.disabled || !form.reportValidity() || !totalRings()) return;
     btn.disabled = true;
     btn.textContent = "Getting photos ready…";
     try {
@@ -893,7 +893,17 @@
       $("ask-subject").value = `Stock drop question: ${plural(totalRings(), "item")}${D.title ? " from " + D.title : ""}`;
       btn.textContent = "Sending…";
       trackAsk();
-      form.submit();
+      const out = await MSTR_SEND.sendRequest(form, "drop", file);
+      btn.textContent = "Send to MSTRDARTCG";
+      btn.disabled = false;
+      if (out.ok) {
+        askSent();
+        refreshBadges();
+        if (ask.open) ask.close();
+      } else {
+        err.textContent = out.error;
+        err.hidden = false;
+      }
     } catch (ex) {
       err.textContent = "Sorry, this browser couldn't attach the photos. Please use the Instagram option instead.";
       err.hidden = false;
@@ -905,12 +915,16 @@
     $("ask-submit").disabled = !totalRings();
     $("ask-submit").textContent = "Send to MSTRDARTCG";
   });
-  if (new URLSearchParams(location.search).get("ask") === "sent") {
-    history.replaceState(null, "", location.pathname);
+  // the question went through: clear the circles and say so
+  function askSent() {
     state.rings = {};
     state.note = "";
     save();
     setTimeout(() => toast("Sent ✓ I'll get back to you with prices soon"), 400);
+  }
+  if (new URLSearchParams(location.search).get("ask") === "sent") { // back from the backup way
+    history.replaceState(null, "", location.pathname);
+    askSent();
   }
 
   // ---------- keep popups in step with the address (links, Back / Forward) ----------
