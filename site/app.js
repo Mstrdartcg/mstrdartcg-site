@@ -122,9 +122,8 @@
   const drop = window.DROP;
   if (drop && Array.isArray(drop.photos) && drop.photos.length) {
     const n = drop.photos.length;
-    const d = new Date(drop.updatedAt);
-    const when = isNaN(d) ? "" : d.toLocaleDateString("en-US", { month: "long", day: "numeric" });
-    $("drop-home-sub").textContent = [drop.title, when && "Updated " + when, `${n} photo${n === 1 ? "" : "s"}`].filter(Boolean).join(" · ");
+    // the album's name already holds the date the photos are from, so no upload date here
+    $("drop-home-sub").textContent = [drop.title, `${n} photo${n === 1 ? "" : "s"}`].filter(Boolean).join(" · ");
     $("drop-home-btn").replaceChildren(`See all ${n} photo${n === 1 ? "" : "s"}`, Object.assign(document.createElement("span"), { className: "arr arr-r" }));
     const strip = $("drop-strip");
     drop.photos.slice(0, 10).forEach((p, i) => {
@@ -145,8 +144,9 @@
     // "NEW" for the first couple of weeks of a drop (config.js dropNewDays).
     // The banner + menu dot also go away once this visitor has opened the drop.
     const newDays = Number(cfg.dropNewDays ?? 14);
-    const age = (Date.now() - d.getTime()) / 864e5;
-    if (!isNaN(d) && newDays > 0 && age >= -1 && age < newDays) {
+    const added = new Date(drop.updatedAt); // when the album was made
+    const age = (Date.now() - added.getTime()) / 864e5;
+    if (!isNaN(added) && newDays > 0 && age >= -1 && age < newDays) {
       const tag = () => { const t = document.createElement("span"); t.className = "new-tag new-inline"; t.textContent = "NEW"; return t; };
       $("drop-home-title").append(tag());
       const label = [...$("menu-drop").childNodes].find((x) => x.nodeType === 3 && x.textContent.trim());

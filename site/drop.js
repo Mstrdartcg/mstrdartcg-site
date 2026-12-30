@@ -30,10 +30,6 @@
     return e;
   };
   const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
-  const dateText = (iso) => {
-    const d = new Date(iso);
-    return isNaN(d) ? "" : d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
-  };
 
   // ---------- popup addresses + the Back button (same idea as the shop) ----------
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
@@ -141,8 +137,8 @@
   // =====================================================================
   //  PAGE: title, how-to, photo grid
   // =====================================================================
-  const when = dateText(D.updatedAt);
-  $("drop-meta").textContent = [D.title, when && "Updated " + when, plural(photos.length, "photo")].filter(Boolean).join(" · ");
+  // the album's name already holds the date the photos are from, so no upload date here
+  $("drop-meta").textContent = [D.title, plural(photos.length, "photo")].filter(Boolean).join(" · ");
   $("drop-how").hidden = false;
   if (D.albumUrl) {
     $("drop-album-link").href = D.albumUrl;
