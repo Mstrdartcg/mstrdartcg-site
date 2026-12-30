@@ -528,6 +528,15 @@
     });
   });
 
+  // a tap that just misses the round Previous / Next button means that button, not a circle
+  function arrowAt(x, y) {
+    for (const [id, d] of [["dv-prev", -1], ["dv-next", 1]]) {
+      const b = $(id), r = b.getBoundingClientRect();
+      if (r.width && !b.disabled && Math.hypot(x - r.left - r.width / 2, y - r.top - r.height / 2) <= r.width / 2 + 22) return d;
+    }
+    return 0;
+  }
+
   // a tap on the photo: remove the circle there, or add a new one
   function tapAt(x, y) {
     const r = frame.getBoundingClientRect();
@@ -620,7 +629,10 @@
     applyZoom();
     if (e.type !== "pointerup" || g.pinched || g.pinch) return;
     const dx = p.x - g.x, dy = p.y - g.y;
-    if (!g.moved) tapAt(p.x, p.y);
+    if (!g.moved) {
+      const turn = arrowAt(p.x, p.y);
+      if (turn) step(turn); else tapAt(p.x, p.y);
+    }
     else if (s <= 1.01 && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
   }
   stage.addEventListener("pointerup", endPointer);
@@ -701,29 +713,136 @@
     }
     return out;
   }
-  // all circled photos stacked into one picture, kept under the 5 MB email limit
-  async function combinedFile() {
-    const list = circled();
-    const ims = [];
-    for (const c of list) ims.push(await loadImage(c.p.src));
-    let w = 1400, q = 0.85;
-    for (let attempt = 0; attempt < 6; attempt++) {
-      const heights = ims.map((im) => Math.round(w * im.naturalHeight / im.naturalWidth) + Math.max(26, Math.round(w / 26)));
-      let total = heights.reduce((a, b) => a + b, 0) + 12 * (ims.length - 1);
-      // phones can't make very large pictures; shrink if needed
-      const maxArea = 14e6;
-      if (w * total > maxArea) { w = Math.floor(Math.sqrt(maxArea * w / total)); continue; }
-      const cv = document.createElement("canvas");
-      cv.width = w; cv.height = total;
-      const ctx = cv.getContext("2d");
-      ctx.fillStyle = "#111113"; ctx.fillRect(0, 0, w, total);
-      let y = 0;
-      list.forEach((c, k) => { y += paintMarked(ctx, ims[k], c, y, w) + 12; });
+  // the part of a photo around one circle, as shares of the photo's width:
+  // left, top and side of a square with the item in the middle
+  function closeUp(r, ratio) { // ratio = photo height / width
+    const half = Math.min(0.5, ratio / 2, Math.max(r.r * 1.9, 0.055));
+    const keep = (v, max) => Math.max(half, Math.min(max - half, v));
+    return { left: keep(r.x, 1) - half, top: keep(r.y * ratio, ratio) - half, side: half * 2 };
+  }
+  // one picture for the email with a close-up of every circled item, kept under 5 MB.
+  // (The email also links to the full photos: circlesLink.)
+  async function closeUpsFile() {
+    const list = circled(), n = totalRings();
+    const cols = n === 1 ? 1 : n < 5 ? 2 : 3, rows = Math.ceil(n / cols);
+    let cell = n === 1 ? 1200 : n < 5 ? 700 : 480;
+    // phones can't make very large pictures; shrink if needed
+    cell = Math.floor(Math.min(cell, Math.sqrt(14e6 / (cols * rows * 1.1)), 15000 / (rows * 1.1)));
+    const foot = Math.round(cell * 0.09), gap = 6;
+    const cv = document.createElement("canvas");
+    cv.width = cols * (cell + gap) - gap;
+    cv.height = rows * (cell + foot + gap) - gap;
+    const ctx = cv.getContext("2d");
+    ctx.fillStyle = "#111113"; ctx.fillRect(0, 0, cv.width, cv.height);
+    let k = 0;
+    for (const c of list) {
+      const im = await loadImage(c.p.src);
+      const W = im.naturalWidth;
+      for (const r of c.rings) {
+        const x = (k % cols) * (cell + gap), y = Math.floor(k / cols) * (cell + foot + gap);
+        const v = closeUp(r, im.naturalHeight / W), z = cell / v.side;
+        ctx.drawImage(im, v.left * W, v.top * W, v.side * W, v.side * W, x, y, cell, cell);
+        ctx.save();
+        ctx.beginPath(); ctx.rect(x, y, cell, cell); ctx.clip();
+        const lw = Math.max(3, cell / 110);
+        ctx.beginPath(); ctx.arc(x + (r.x - v.left) * z, y + (r.y * im.naturalHeight / W - v.top) * z, r.r * z, 0, Math.PI * 2);
+        ctx.lineWidth = lw * 2; ctx.strokeStyle = "rgba(17,17,19,.85)"; ctx.stroke();
+        ctx.lineWidth = lw; ctx.strokeStyle = "#ffe866"; ctx.stroke();
+        ctx.restore();
+        ctx.fillStyle = "#1b1f1e"; ctx.fillRect(x, y + cell, cell, foot);
+        ctx.fillStyle = "#ffe866"; ctx.font = `800 ${Math.round(foot * 0.6)}px Inter, Arial, sans-serif`;
+        ctx.textAlign = "left"; ctx.textBaseline = "middle";
+        ctx.fillText(`#${r.n}  ·  Photo ${c.i + 1}`, x + foot * 0.4, y + cell + foot / 2);
+        k++;
+      }
+      loaded.delete(c.p.src); // dozens of big photos kept open can be too much for a phone
+    }
+    for (const q of [0.85, 0.75, 0.6, 0.45]) {
       const blob = await toBlob(cv, q);
-      if (blob && blob.size < 4.7 * 1024 * 1024) return new File([blob], "mstrdartcg-drop-circled.jpg", { type: "image/jpeg" });
-      w = Math.floor(w * 0.8); q = Math.max(0.6, q - 0.08);
+      if (blob && blob.size < 4.7 * 1024 * 1024) return new File([blob], "mstrdartcg-drop-close-ups.jpg", { type: "image/jpeg" });
     }
     throw new Error("Too big");
+  }
+
+  // ---------- a link that shows circled photos one by one (goes in the shop's email) ----------
+  // #circles=<photo>.<photo>…  photo = first 8 characters of its id, then 9 characters
+  // per circle: x, y and radius as shares × 10000, each 3 characters in base 36
+  const ID = 8;
+  const pack = (v) => Math.round(v * 10000).toString(36).padStart(3, "0");
+  function circlesLink() {
+    return location.origin + location.pathname + "#circles=" +
+      circled().map((c) => c.p.id.slice(0, ID) + c.rings.map((r) => pack(r.x) + pack(r.y) + pack(r.r)).join("")).join(".");
+  }
+  function showCircles(code) {
+    let n = 0, gone = 0;
+    const list = [];
+    for (const part of code.split(".")) {
+      const nums = part.slice(ID).match(/[0-9a-z]{9}/g);
+      if (!nums) continue;
+      const rings = nums.map((s) => {
+        const [x, y, r] = [0, 3, 6].map((k) => Math.min(1, parseInt(s.substr(k, 3), 36) / 10000));
+        return { x, y, r, n: ++n };
+      });
+      const i = photos.findIndex((p) => p.id.slice(0, ID) === part.slice(0, ID));
+      if (i < 0) gone += rings.length;
+      else list.push({ p: photos[i], i, rings });
+    }
+    const view = el("div", "circles-view");
+    view.append(el("p", "drop-meta", list.length
+      ? `${plural(n - gone, "item")} circled on ${plural(list.length, "photo")}. Tap a photo to open it full size.`
+      : "These photos were from an earlier drop and are no longer on the site. The close-ups in the email still show the items."));
+    if (gone && list.length) view.append(el("p", "drop-meta", `${plural(gone, "item")} can't be shown because the photo was taken down.`));
+    const picture = (c, rings, v) => { // v = close-up, or the whole photo without it
+      const W = c.p.w || 4000, H = c.p.h || 3000;
+      const a = el("a", "circles-pic");
+      a.href = `https://lh3.googleusercontent.com/d/${encodeURIComponent(c.p.id)}=s8000`;
+      a.target = "_blank"; a.rel = "noopener";
+      a.style.aspectRatio = v ? "1" : `${W} / ${H}`;
+      const box = el("div", "circles-in");
+      if (v) {
+        box.style.width = 100 / v.side + "%";
+        box.style.left = -100 * v.left / v.side + "%";
+        box.style.top = -100 * v.top / v.side + "%";
+        box.style.aspectRatio = `${W} / ${H}`;
+      }
+      const im = el("img");
+      im.loading = "lazy";
+      im.alt = `Photo ${c.i + 1}, ${rings.map((r) => "#" + r.n).join(", ")}`;
+      im.src = c.p.src;
+      // a close-up shows the site's copy first, then swaps in a sharper one once it has arrived
+      if (v) im.addEventListener("load", () => {
+        const big = new Image();
+        big.onload = () => { im.src = big.src; };
+        big.src = `https://lh3.googleusercontent.com/d/${encodeURIComponent(c.p.id)}=s4000`;
+      }, { once: true });
+      const svg = document.createElementNS(SVG, "svg");
+      svg.setAttribute("class", "ask-rings");
+      drawRingsInto(svg, rings, W, H);
+      box.append(im, svg);
+      a.append(box);
+      if (v) { // the number goes in the corner, so it can't cover the item
+        svg.querySelectorAll(".ring-tag, .ring-num").forEach((e) => e.remove());
+        a.append(el("span", "circles-num", "#" + rings[0].n));
+      }
+      return a;
+    };
+    for (const c of list) {
+      const sec = el("section", "circles-photo");
+      sec.append(el("h2", null, `Photo ${c.i + 1}  ·  ${numbersOf(c)}`));
+      const row = el("div", "circles-row");
+      for (const r of c.rings) row.append(picture(c, [r], closeUp(r, (c.p.h || 3000) / (c.p.w || 4000))));
+      row.append(picture(c, c.rings));
+      sec.append(row);
+      view.append(sec);
+    }
+    const back = el("a", "btn ghost", "See the whole stock drop");
+    back.href = location.pathname;
+    view.append(back);
+    document.querySelector(".drop-h1").textContent = "Circled items";
+    document.querySelectorAll(".drop-page > :not(.drop-h1)").forEach((e) => e.remove());
+    document.querySelector(".drop-page").append(view);
+    $("ask-bar").remove();
+    document.title = "Circled items · MSTRDARTCG";
   }
 
   // =====================================================================
@@ -880,11 +999,12 @@
     btn.disabled = true;
     btn.textContent = "Getting photos ready…";
     try {
-      const file = await combinedFile();
+      const file = await closeUpsFile();
       const dt = new DataTransfer();
       dt.items.add(file);
       $("ask-file").files = dt.files;
       $("ask-items").value = circled().map((c) => `Photo ${c.i + 1}: ${numbersOf(c)}`).join("\n");
+      $("ask-link").value = circlesLink();
       $("ask-message-field").value = state.note.trim() || "(none)";
       $("ask-subject").value = `Stock drop question: ${plural(totalRings(), "item")}${D.title ? " from " + D.title : ""}`;
       btn.textContent = "Sending…";
@@ -936,6 +1056,11 @@
     } else if (h === "#ask") openAsk();
   }
   window.addEventListener("popstate", syncPopups);
+
+  if (location.hash.startsWith("#circles=")) { // the shop's link to a shopper's circled photos
+    showCircles(location.hash.slice(9));
+    return;
+  }
 
   refreshBadges();
   const linkDrop = new URLSearchParams(location.search).get("d");

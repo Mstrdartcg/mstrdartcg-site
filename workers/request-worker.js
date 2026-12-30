@@ -31,7 +31,7 @@ const RETRY_AFTER = 5 * 60e3;        // leaves the first try time to finish
 // what each form may send: [field, longest text, required]
 const FORMS = {
   item: [["Item name", 150, true], ["Description", 2000, true], ["Desired price (USD)", 20, true]],
-  drop: [["Subject", 200, false], ["Items", 5000, true], ["Message", 1000, false]],
+  drop: [["Subject", 200, false], ["Items", 5000, true], ["See the photos", 9000, false], ["Message", 1000, false]],
 };
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -40,7 +40,10 @@ const isEmail = (s) => /^[^\s@<>",;]+@[^\s@<>",;]+\.[^\s@<>",;]+$/.test(s);
 function buildEmail(env, r, photo) {
   const f = r.fields;
   const subject = (r.kind === "item" ? `Item request: ${f["Item name"]}` : f.Subject || "Stock drop question").replace(/\s+/g, " ").slice(0, 200);
-  const rows = Object.entries(f).filter(([k, v]) => k !== "Subject" && v);
+  // the link to the shopper's circled photos becomes a button; only the shop's own page is allowed
+  const seen = f["See the photos"] || "";
+  const photos = /^https:\/\/www\.mstrdartcg\.com\/drop(\.html)?#circles=[\w.-]+$/.test(seen) ? seen : "";
+  const rows = Object.entries(f).filter(([k, v]) => k !== "Subject" && k !== "See the photos" && v);
   rows.push(["Reply to", r.contact]);
   const handle = r.contact.replace(/^@/, "");
   const chat = !isEmail(r.contact) && /^[\w.]{1,30}$/.test(handle) ? `https://ig.me/m/${handle}` : "";
@@ -48,8 +51,9 @@ function buildEmail(env, r, photo) {
     to: env.SHOP_EMAIL,
     from: FROM,
     subject,
-    text: rows.map(([k, v]) => `${k}: ${v}`).join("\n\n") + (chat ? `\n\nInstagram chat: ${chat}` : ""),
-    html: '<table cellpadding="8" style="border-collapse:collapse;font-family:sans-serif">' +
+    text: rows.map(([k, v]) => `${k}: ${v}`).join("\n\n") + (photos ? `\n\nSee the circled photos: ${photos}` : "") + (chat ? `\n\nInstagram chat: ${chat}` : ""),
+    html: (photos ? `<p><a href="${photos}" style="display:inline-block;padding:12px 18px;background:#ffe866;color:#111113;font-family:sans-serif;font-weight:bold;text-decoration:none;border-radius:8px">See the circled photos</a></p>` : "") +
+      '<table cellpadding="8" style="border-collapse:collapse;font-family:sans-serif">' +
       rows.map(([k, v]) => `<tr><th align="left" valign="top" style="border:1px solid #ccc">${esc(k)}</th><td style="border:1px solid #ccc;white-space:pre-wrap">${esc(v)}</td></tr>`).join("") +
       "</table>" + (chat ? `<p><a href="${chat}">Open Instagram chat</a></p>` : ""),
   };

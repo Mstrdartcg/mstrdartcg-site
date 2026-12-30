@@ -21,15 +21,15 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="apple-touch-icon" href="icon-192.png" />
-  <link rel="stylesheet" href="styles.css?v=102" />
+  <link rel="stylesheet" href="styles.css?v=103" />
   <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/bebas-neue-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <script src="config.js?v=102"></script>
-  <script src="ig-note.js?v=102" defer></script>
-  <script src="drop-feed.js?v=102"></script>
-  <script src="drop-tags.js?v=102"></script>
-  <script src="drop-spots.js?v=102"></script>
-  <script src="analytics.js?v=102" defer></script>
+  <script src="config.js?v=103"></script>
+  <script src="ig-note.js?v=103" defer></script>
+  <script src="drop-feed.js?v=103"></script>
+  <script src="drop-tags.js?v=103"></script>
+  <script src="drop-spots.js?v=103"></script>
+  <script src="analytics.js?v=103" defer></script>
 </head>
 <body class="drop-body">
   <header class="top">
@@ -161,6 +161,7 @@
         <label for="ask-contact">Your email or Instagram handle <span class="req">*</span></label>
         <input id="ask-contact" name="Reply to" required maxlength="150" placeholder="So I can get back to you" />
         <input type="hidden" name="Items" id="ask-items" />
+        <input type="hidden" name="See the photos" id="ask-link" />
         <input type="hidden" name="Message" id="ask-message-field" />
         <input type="file" name="attachment" id="ask-file" class="hp" tabindex="-1" aria-hidden="true" />
         <input type="hidden" name="_subject" id="ask-subject" value="Stock drop question from MSTRDARTCG.com" />
@@ -176,7 +177,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="send-request.js?v=102"></script>
-  <script src="drop.js?v=102"></script>
+  <script src="send-request.js?v=103"></script>
+  <script src="drop.js?v=103"></script>
 </body>
 </html>
