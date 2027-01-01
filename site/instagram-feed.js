@@ -1,6 +1,21 @@
 // Generated automatically from your Behold.so Instagram feed. Do not edit by hand.
 window.INSTAGRAM_POSTS = [
  {
+  "id": "18123464927088485",
+  "permalink": "https://www.instagram.com/reel/Dhnztn0p1Aj/",
+  "mediaType": "VIDEO",
+  "timestamp": "2026-12-31T17:53:36+0000",
+  "prunedCaption": "In 2001, catching Celebi in Pokémon Crystal took a cell phone.\n\nIn Japan, the Mobile Adapter GB connected your Game Boy to your phone. If you loaded the Pokémon News between March 28 and May 29, you could pick up the GS Ball in Goldenrod City, show it to Kurt, and take it to the shrine in Ilex Forest.\n\nThe Celebi waiting there was level 30, and you were its Original Trainer. But if you knocked it out, it never came back.\n\nSee the full flyer in Japanese and English at www.mstrdartcg.com (link in bio).\n\nDid you get to participate in this event?",
+  "sizes": {
+   "medium": {
+    "mediaUrl": "https://behold.pictures/68cd366f7ecbae969289c527dd67ff55e0669d6431267dd57f2f00a5faa673ab/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODEyMzQ2NDkyNzA4ODQ4NSIsImgiOiIxb3B0bTl2In0.jpg?class=originalMedium"
+   },
+   "large": {
+    "mediaUrl": "https://behold.pictures/68cd366f7ecbae969289c527dd67ff55e0669d6431267dd57f2f00a5faa673ab/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODEyMzQ2NDkyNzA4ODQ4NSIsImgiOiIxb3B0bTl2In0.jpg?class=originalLarge"
+   }
+  }
+ },
+ {
   "id": "17922675411493881",
   "permalink": "https://www.instagram.com/p/DhlUa-en0Eo/",
   "mediaType": "CAROUSEL_ALBUM",
@@ -8,10 +23,10 @@ window.INSTAGRAM_POSTS = [
   "prunedCaption": "My website is live! www.mstrdartcg.com\n\nFor a few years now I have operated by mainly just posting photos to facebook, instagram, reddit, etc... it's time everything found a centralized home. The site will continue to evolve over time (maybe when it reaches level 35) so if you have any issues or suggestions please let me know 😄\n\nWhat you'll find:\n• Every listed item at 15% off my eBay price when you order directly with me (not everything is posted on ebay)\n• Stock drops you can shop by tapping the items you like in the photos (the majority of my inventory)\n• A free archive of Japanese Pokémon flyers and posters, translated into English (new scans will be added regularly)\n• A request form if you're looking for something I don't have\n\nNo account needed, and nothing is charged on the site. Link in bio.\n\nWhat are you hunting for right now?",
   "sizes": {
    "medium": {
-    "mediaUrl": "https://behold.pictures/681c03269e8a79389f92aaeeb8b653769ed8cd9916483f412dc4aeac544f0b62/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxNzkyMjY3NTQxMTQ5Mzg4MSIsImgiOiIxdnRzNnNjIn0.jpg?class=originalMedium"
+    "mediaUrl": "https://behold.pictures/0027246eb9af0dd72159b346ac2527ed8eb90b5dc6a5e313c186162fd1a20ce6/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxNzkyMjY3NTQxMTQ5Mzg4MSIsImgiOiIxNWIyMWUifQ.jpg?class=originalMedium"
    },
    "large": {
-    "mediaUrl": "https://behold.pictures/681c03269e8a79389f92aaeeb8b653769ed8cd9916483f412dc4aeac544f0b62/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxNzkyMjY3NTQxMTQ5Mzg4MSIsImgiOiIxdnRzNnNjIn0.jpg?class=originalLarge"
+    "mediaUrl": "https://behold.pictures/0027246eb9af0dd72159b346ac2527ed8eb90b5dc6a5e313c186162fd1a20ce6/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxNzkyMjY3NTQxMTQ5Mzg4MSIsImgiOiIxNWIyMWUifQ.jpg?class=originalLarge"
    }
   }
  },
@@ -23,10 +38,10 @@ window.INSTAGRAM_POSTS = [
   "prunedCaption": "This Poké Ball is a CD-ROM.\n\nIn 1999, this AOL Japan disc opened a third Pokémon Center: Pokémon Center Online. After Tokyo and Osaka, the newest one was on the internet, and only AOL members could get in.\n\nIt had an event area, a game center, a shopping floor and a tutorial. The disc also came with 100 free hours of AOL and two bonus Pokémon videos.\n\nWould you have logged on?",
   "sizes": {
    "medium": {
-    "mediaUrl": "https://behold.pictures/c2d4979b39fa49d1e47568195950e5eeee4cb056594046a4e95512249a7c96b7/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODQyMzY5NDI4NTA4NjExMiIsImgiOiJzMDZ5bzcifQ.jpg?class=originalMedium"
+    "mediaUrl": "https://behold.pictures/1838fc3f3dc5c602f84fca2897f1fde6d7c9406b2a25ddf2b87cd3f87294ba1b/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODQyMzY5NDI4NTA4NjExMiIsImgiOiJtdDZxdWIifQ.jpg?class=originalMedium"
    },
    "large": {
-    "mediaUrl": "https://behold.pictures/c2d4979b39fa49d1e47568195950e5eeee4cb056594046a4e95512249a7c96b7/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODQyMzY5NDI4NTA4NjExMiIsImgiOiJzMDZ5bzcifQ.jpg?class=originalLarge"
+    "mediaUrl": "https://behold.pictures/1838fc3f3dc5c602f84fca2897f1fde6d7c9406b2a25ddf2b87cd3f87294ba1b/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODQyMzY5NDI4NTA4NjExMiIsImgiOiJtdDZxdWIifQ.jpg?class=originalLarge"
    }
   }
  },
@@ -68,25 +83,10 @@ window.INSTAGRAM_POSTS = [
   "prunedCaption": "That glow on the red ❤️\n\n\n\nCase by @forge.acrylics\nGuard by @gem.mint.guards",
   "sizes": {
    "medium": {
-    "mediaUrl": "https://behold.pictures/a590410e5a971710d7f0745ac1e0e77b7361021125b8470b3c921ab0a36d69ac/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODQ5MTA0ODQ2NDExODM0NCIsImgiOiJ1cnBsOTEifQ.jpg?class=originalMedium"
+    "mediaUrl": "https://behold.pictures/56cdf510312443e3409b042b5407fe0f0397046b103a32e2fc3bea15ae0ee386/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODQ5MTA0ODQ2NDExODM0NCIsImgiOiIxbWVrZzNoIn0.jpg?class=originalMedium"
    },
    "large": {
-    "mediaUrl": "https://behold.pictures/a590410e5a971710d7f0745ac1e0e77b7361021125b8470b3c921ab0a36d69ac/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODQ5MTA0ODQ2NDExODM0NCIsImgiOiJ1cnBsOTEifQ.jpg?class=originalLarge"
-   }
-  }
- },
- {
-  "id": "18386035981232019",
-  "permalink": "https://www.instagram.com/p/DgI4khMpUHY/",
-  "mediaType": "IMAGE",
-  "timestamp": "2026-11-24T21:07:36+0000",
-  "prunedCaption": "Vintage pack appreciation post. These 4 sets are my favotites out of the sealed WOTC pack collection.",
-  "sizes": {
-   "medium": {
-    "mediaUrl": "https://behold.pictures/9ce025680a2fdf547b3eab7e758c7b2c89d8c21e6d16efd9a750318569eb73b2/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODM4NjAzNTk4MTIzMjAxOSIsImgiOiI2ODIxN3UifQ.jpg?class=originalMedium"
-   },
-   "large": {
-    "mediaUrl": "https://behold.pictures/9ce025680a2fdf547b3eab7e758c7b2c89d8c21e6d16efd9a750318569eb73b2/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODM4NjAzNTk4MTIzMjAxOSIsImgiOiI2ODIxN3UifQ.jpg?class=originalLarge"
+    "mediaUrl": "https://behold.pictures/56cdf510312443e3409b042b5407fe0f0397046b103a32e2fc3bea15ae0ee386/eyJ0IjoxLCJ1IjoiVVlPYzdxY2pnU09RZWFQWGQxaTVHQThoTnRsMiIsImYiOiJmRG1Za041c1ZqZ2t3c0kzWDVtZyIsInAiOiIxODQ5MTA0ODQ2NDExODM0NCIsImgiOiIxbWVrZzNoIn0.jpg?class=originalLarge"
    }
   }
  }
